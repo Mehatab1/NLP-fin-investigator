@@ -115,7 +115,8 @@ IDF(q)     = ln( (N − n(q) + 0.5) / (n(q) + 0.5) + 1 )
 * IDF and avgdl are computed at query time from stored counts → incremental.
 
 ### 3.2 Dense retrieval
-A sentence-transformer (MiniLM-L6, 384 dimensions) maps text to a vector;
+A sentence-transformer (e5-small-v2, 384 dimensions, chosen over MiniLM-L6 and
+bge-small in experiment G4; it expects the prefixes "query: " and "passage: ") maps text to a vector;
 cosine similarity cos(u,v) = u·v/(|u||v|) measures meaning. Vectors are normalised,
 so the inner product **is** the cosine. Stored in FAISS:
 * **IndexFlatIP**: exact, compares with every vector (O(N)).
@@ -138,8 +139,9 @@ The fine-tuned intent classifier predicts exact / semantic / temporal /
 relationship / multi_hop, and the router chooses: BM25-weighted hybrid, dense-weighted
 hybrid, temporal filter, graph, or decomposition.
 
-**Likely questions:** Why does dense retrieval lose to BM25 on our data? (Financial
-questions hinge on exact names and numbers; MiniLM was trained on general web text.)
+**Likely questions:** Why did dense retrieval with MiniLM lose to BM25 on our data? (Financial
+questions hinge on exact names and numbers; MiniLM was trained on general web text. The
+stronger e5 model closed much of the gap, see G4.)
 What does k=60 in RRF do? (It flattens the bonus of rank 1 vs rank 2.)
 
 ---
@@ -150,7 +152,7 @@ What does k=60 in RRF do? (It flattens the bonus of rank 1 vs rank 2.)
 |---|---|---|
 | Query intent classification | DeBERTa-v3-small | **fine-tuned** (baseline: TF-IDF+LR, rules) |
 | Natural language inference / contradiction | cross-encoder nli-deberta-v3-small | pretrained |
-| Semantic similarity | all-MiniLM-L6-v2 bi-encoder | pretrained |
+| Semantic similarity | e5-small-v2 bi-encoder | pretrained |
 | NER + relations | spaCy + rules | pretrained + rules |
 
 ### 4.1 Fine-tuning DeBERTa-v3-small
@@ -171,8 +173,8 @@ What does k=60 in RRF do? (It flattens the bonus of rank 1 vs rank 2.)
   patterns (distribution shift). Also, the intents **overlap**: "Where is
   'LinkedIn Ireland' incorporated?" is both *exact* and *relationship*. A
   multi-label formulation and more natural training data are the recommended fix.
-* Routing still mattered less than expected: even the oracle router
-  (gold intents) improves nDCG@10 only slightly over plain hybrid.
+* Consequence for routing: with the fine-tuned classifier the router was slightly worse
+  than with the hand-written rules (see report §8.2).
 
 ### 4.3 NLI cross-encoder
 Premise and hypothesis are fed **together** → attention across both texts →

@@ -91,6 +91,15 @@ def number_present(number, text, reference_decimals=2):
     return False
 
 
+ABSTENTION_PATTERN = re.compile(r"does not contain|not enough information|cannot fully answer|insufficient|"
+                                r"no information|not available|cannot be determined")
+
+
+def is_abstention(answer):
+    """Did the system decline to answer (fully or by returning only partial verified statements)?"""
+    return bool(ABSTENTION_PATTERN.search(answer.lower()))
+
+
 def answer_is_correct(query, answer):
     """
     Automatic correctness check (strict and conservative):
@@ -100,12 +109,16 @@ def answer_is_correct(query, answer):
     Percentages (e.g. "+15.7%") are optional because they are derived values.
     """
     lowered = answer.lower()
-    abstained = bool(re.search(r"does not contain|not enough information|cannot fully answer|insufficient|"
-                               r"no information|not available|cannot be determined", lowered))
+    abstained = is_abstention(answer)
     if query["expected"] == "abstain":
         return abstained
-    reference = re.sub(r"[+-]?\d+(?:\.\d+)?%", "", query["reference_answer"])
-    reference = re.sub(r"\((?:FY|fiscal )?\s?\d{4}\)", "", reference)
+    reference = query["reference_answer"]
+    reference = re.sub(r"[+-]?\d+(?:\.\d+)?%", "", reference)                    # derived percentages: optional
+    reference = re.sub(r"by (?:about )?\$?[\d.,]+ ?(?:billion|million)?", "", reference)  # derived differences: optional
+    reference = re.sub(r"\((?:ended|FY|fiscal)[^)]*\)", "", reference)              # "(ended January 28, 2024)"
+    reference = re.sub(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+                       r" \d{1,2},? \d{4}", "", reference)                        # dates
+    reference = re.sub(r"\b\d+-K\b", "", reference)                               # form names (10-K, 8-K)
     numbers = meaningful_numbers(reference)
     if numbers:
         return all(number_present(number, answer, decimals) for number, decimals in numbers)

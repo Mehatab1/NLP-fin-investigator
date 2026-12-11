@@ -1,0 +1,9 @@
+dataset,index,vectors,efSearch,recall@10_vs_exact,ms_per_query,build_s
+corpus,Flat (exact),2960,,1.0,0.066,0.0
+corpus,HNSW M=32,2960,16.0,1.0,0.018,0.09
+corpus,HNSW M=32,2960,64.0,1.0,0.03,0.09
+corpus,HNSW M=32,2960,128.0,1.0,0.055,0.09
+synthetic_200k,Flat (exact),200000,,1.0,10.654,0.0
+synthetic_200k,HNSW M=32,200000,16.0,0.058,0.18,82.49
+synthetic_200k,HNSW M=32,200000,64.0,0.145,0.599,82.49
+synthetic_200k,HNSW M=32,200000,128.0,0.229,1.108,82.49

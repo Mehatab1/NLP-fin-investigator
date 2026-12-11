@@ -49,7 +49,7 @@
   },
   "chunks": 2960,
   "relations": 5387,
-  "ingestion_seconds": 106.9,
+  "ingestion_seconds": 110.0,
   "ingestion_log": [
     {
       "file": "AAPL_2024-11-01_subsidiary_list.htm",
@@ -71,7 +71,7 @@
       "ticker": "AAPL",
       "chunks": 12,
       "relations": 19,
-      "seconds": 0.49
+      "seconds": 0.5
     },
     {
       "file": "AAPL_2024-08-01_earnings_release.htm",
@@ -93,7 +93,7 @@
       "ticker": "AAPL",
       "chunks": 9,
       "relations": 15,
-      "seconds": 0.33
+      "seconds": 0.34
     },
     {
       "file": "AAPL_2024-02-01_earnings_release.htm",
@@ -104,7 +104,7 @@
       "ticker": "AAPL",
       "chunks": 8,
       "relations": 13,
-      "seconds": 0.3
+      "seconds": 0.31
     },
     {
       "file": "AAPL_2023-11-03_subsidiary_list.htm",
@@ -132,7 +132,7 @@
       "ticker": "AAPL",
       "chunks": 9,
       "relations": 10,
-      "seconds": 0.33
+      "seconds": 0.34
     },
     {
       "file": "AAPL_2023-05-04_earnings_release.htm",
@@ -143,7 +143,7 @@
       "ticker": "AAPL",
       "chunks": 9,
       "relations": 13,
-      "seconds": 0.33
+      "seconds": 0.34
     },
     {
       "file": "AAPL_2023-02-02_earnings_release.htm",
@@ -154,7 +154,7 @@
       "ticker": "AAPL",
       "chunks": 8,
       "relations": 13,
-      "seconds": 0.3
+      "seconds": 0.31
     },
     {
       "file": "AAPL_2022-10-28_subsidiary_list.htm",
@@ -171,7 +171,7 @@
       "ticker": "AAPL",
       "chunks": 10,
       "relations": 14,
-      "seconds": 0.35
+      "seconds": 0.43
     },
     {
       "file": "AAPL_2022-07-28_earnings_release.htm",
@@ -182,7 +182,7 @@
       "ticker": "AAPL",
       "chunks": 9,
       "relations": 11,
-      "seconds": 0.33
+      "seconds": 0.34
     },
     {
       "file": "AAPL_2022-04-28_earnings_release.htm",
@@ -193,7 +193,7 @@
       "ticker": "AAPL",
       "chunks": 10,
       "relations": 13,
-      "seconds": 0.35
+      "seconds": 0.36
     },
     {
       "file": "AAPL_2022-01-27_earnings_release.htm",
@@ -204,7 +204,7 @@
       "ticker": "AAPL",
       "chunks": 8,
       "relations": 11,
-      "seconds": 0.3
+      "seconds": 0.31
     },
     {
       "file": "AAPL_2021-10-29_subsidiary_list.htm",
@@ -226,7 +226,7 @@
       "ticker": "AAPL",
       "chunks": 10,
       "relations": 12,
-      "seconds": 0.35
+      "seconds": 0.36
     },
     {
       "file": "AAPL_2021-07-27_earnings_release.htm",
@@ -237,7 +237,7 @@
       "ticker": "AAPL",
       "chunks": 10,
       "relations": 12,
-      "seconds": 0.34
+      "seconds": 0.36
     },
     {
       "file": "AAPL_2021-04-28_earnings_release.txt",
@@ -248,7 +248,7 @@
       "ticker": "AAPL",
       "chunks": 10,
       "relations": 13,
-      "seconds": 0.34
+      "seconds": 0.35
     },
     {
       "file": "AAPL_2021-01-27_earnings_release.pdf",
@@ -259,7 +259,7 @@
       "ticker": "AAPL",
       "chunks": 5,
       "relations": 3,
-      "seconds": 0.15
+      "seconds": 0.16
     },
     {
       "file": "AAPL_FY2021_facts.json",
@@ -314,7 +314,7 @@
       "ticker": "MSFT",
       "chunks": 17,
       "relations": 26,
-      "seconds": 0.65
+      "seconds": 0.67
     },
     {
       "file": "MSFT_2024-07-30_subsidiary_list.htm",
@@ -325,7 +325,7 @@
       "ticker": "MSFT",
       "chunks": 1,
       "relations": 18,
-      "seconds": 0.04
+      "seconds": 0.03
     },
     {
       "file": "MSFT_2024-07-30_earnings_release.htm",
@@ -336,7 +336,7 @@
       "ticker": "MSFT",
       "chunks": 23,
       "relations": 27,
-      "seconds": 0.86
+      "seconds": 0.89
     },
     {
       "file": "MSFT_2024-04-25_earnings_release.htm",
@@ -347,7 +347,7 @@
       "ticker": "MSFT",
       "chunks": 19,
       "relations": 26,
-      "seconds": 1.01
+      "seconds": 1.03
     },
     {
       "file": "MSFT_2024-01-30_earnings_release.htm",
@@ -358,7 +358,7 @@
       "ticker": "MSFT",
       "chunks": 22,
       "relations": 31,
-      "seconds": 0.81
+      "seconds": 0.83
     },
     {
       "file": "MSFT_2023-10-24_earnings_release.htm",
@@ -369,7 +369,7 @@
       "ticker": "MSFT",
       "chunks": 17,
       "relations": 28,
-      "seconds": 0.68
+      "seconds": 0.69
     },
     {
       "file": "MSFT_2023-07-27_subsidiary_list.htm",
@@ -391,7 +391,7 @@
       "ticker": "MSFT",
       "chunks": 30,
       "relations": 45,
-      "seconds": 1.14
+      "seconds": 1.17
     },
     {
       "file": "MSFT_2023-04-25_earnings_release.htm",
@@ -402,7 +402,7 @@
       "ticker": "MSFT",
       "chunks": 20,
       "relations": 29,
-      "seconds": 0.76
+      "seconds": 0.78
     },
     {
       "file": "MSFT_2023-01-24_earnings_release.htm",
@@ -413,7 +413,7 @@
       "ticker": "MSFT",
       "chunks": 22,
       "relations": 28,
-      "seconds": 1.17
+      "seconds": 1.18
     },
     {
       "file": "MSFT_2022-10-25_earnings_release.htm",
@@ -424,7 +424,7 @@
       "ticker": "MSFT",
       "chunks": 20,
       "relations": 27,
-      "seconds": 0.75
+      "seconds": 0.77
     },
     {
       "file": "MSFT_2022-07-28_subsidiary_list.htm",
@@ -446,7 +446,7 @@
       "ticker": "MSFT",
       "chunks": 33,
       "relations": 46,
-      "seconds": 1.2
+      "seconds": 1.23
     },
     {
       "file": "MSFT_2022-04-26_earnings_release.htm",
@@ -457,7 +457,7 @@
       "ticker": "MSFT",
       "chunks": 22,
       "relations": 30,
-      "seconds": 0.83
+      "seconds": 0.85
     },
     {
       "file": "MSFT_2022-01-25_earnings_release.htm",
@@ -468,7 +468,7 @@
       "ticker": "MSFT",
       "chunks": 19,
       "relations": 24,
-      "seconds": 0.72
+      "seconds": 0.74
     },
     {
       "file": "MSFT_2021-10-26_earnings_release.htm",
@@ -479,7 +479,7 @@
       "ticker": "MSFT",
       "chunks": 20,
       "relations": 28,
-      "seconds": 0.74
+      "seconds": 0.76
     },
     {
       "file": "MSFT_2021-07-29_subsidiary_list.htm",
@@ -501,7 +501,7 @@
       "ticker": "MSFT",
       "chunks": 32,
       "relations": 41,
-      "seconds": 1.48
+      "seconds": 1.5
     },
     {
       "file": "MSFT_2021-04-27_earnings_release.txt",
@@ -512,7 +512,7 @@
       "ticker": "MSFT",
       "chunks": 23,
       "relations": 29,
-      "seconds": 0.75
+      "seconds": 0.78
     },
     {
       "file": "MSFT_2021-01-26_earnings_release.pdf",
@@ -523,7 +523,7 @@
       "ticker": "MSFT",
       "chunks": 20,
       "relations": 26,
-      "seconds": 0.66
+      "seconds": 0.68
     },
     {
       "file": "MSFT_FY2021_facts.json",
@@ -578,7 +578,7 @@
       "ticker": "NVDA",
       "chunks": 23,
       "relations": 43,
-      "seconds": 0.81
+      "seconds": 0.83
     },
     {
       "file": "NVDA_2024-08-28_earnings_release.htm",
@@ -600,7 +600,7 @@
       "ticker": "NVDA",
       "chunks": 19,
       "relations": 47,
-      "seconds": 0.68
+      "seconds": 0.7
     },
     {
       "file": "NVDA_2024-02-21_subsidiary_list.htm",
@@ -622,7 +622,7 @@
       "ticker": "NVDA",
       "chunks": 22,
       "relations": 29,
-      "seconds": 0.78
+      "seconds": 0.79
     },
     {
       "file": "NVDA_2023-11-21_earnings_release.htm",
@@ -633,7 +633,7 @@
       "ticker": "NVDA",
       "chunks": 22,
       "relations": 42,
-      "seconds": 0.77
+      "seconds": 0.8
     },
     {
       "file": "NVDA_2023-08-23_earnings_release.htm",
@@ -644,7 +644,7 @@
       "ticker": "NVDA",
       "chunks": 24,
       "relations": 39,
-      "seconds": 0.81
+      "seconds": 0.84
     },
     {
       "file": "NVDA_2023-05-24_earnings_release.htm",
@@ -655,7 +655,7 @@
       "ticker": "NVDA",
       "chunks": 18,
       "relations": 35,
-      "seconds": 0.63
+      "seconds": 0.64
     },
     {
       "file": "NVDA_2023-02-24_subsidiary_list.htm",
@@ -666,7 +666,7 @@
       "ticker": "NVDA",
       "chunks": 3,
       "relations": 146,
-      "seconds": 0.12
+      "seconds": 0.11
     },
     {
       "file": "NVDA_2023-02-22_earnings_release.htm",
@@ -677,7 +677,7 @@
       "ticker": "NVDA",
       "chunks": 23,
       "relations": 31,
-      "seconds": 0.8
+      "seconds": 0.83
     },
     {
       "file": "NVDA_2022-11-16_earnings_release.htm",
@@ -688,7 +688,7 @@
       "ticker": "NVDA",
       "chunks": 23,
       "relations": 35,
-      "seconds": 0.82
+      "seconds": 0.81
     },
     {
       "file": "NVDA_2022-08-24_earnings_release.htm",
@@ -699,7 +699,7 @@
       "ticker": "NVDA",
       "chunks": 21,
       "relations": 37,
-      "seconds": 0.74
+      "seconds": 0.76
     },
     {
       "file": "NVDA_2022-08-08_earnings_release.htm",
@@ -710,7 +710,7 @@
       "ticker": "NVDA",
       "chunks": 8,
       "relations": 10,
-      "seconds": 0.3
+      "seconds": 0.31
     },
     {
       "file": "NVDA_2022-05-25_earnings_release.htm",
@@ -721,7 +721,7 @@
       "ticker": "NVDA",
       "chunks": 20,
       "relations": 37,
-      "seconds": 0.7
+      "seconds": 0.72
     },
     {
       "file": "NVDA_2022-03-18_subsidiary_list.htm",
@@ -743,7 +743,7 @@
       "ticker": "NVDA",
       "chunks": 23,
       "relations": 48,
-      "seconds": 0.81
+      "seconds": 0.83
     },
     {
       "file": "NVDA_2021-11-17_earnings_release.htm",
@@ -754,7 +754,7 @@
       "ticker": "NVDA",
       "chunks": 23,
       "relations": 43,
-      "seconds": 0.81
+      "seconds": 0.83
     },
     {
       "file": "NVDA_2021-08-18_earnings_release.htm",
@@ -765,7 +765,7 @@
       "ticker": "NVDA",
       "chunks": 23,
       "relations": 37,
-      "seconds": 0.78
+      "seconds": 1.14
     },
     {
       "file": "NVDA_2021-05-26_earnings_release.txt",
@@ -776,7 +776,7 @@
       "ticker": "NVDA",
       "chunks": 21,
       "relations": 57,
-      "seconds": 0.69
+      "seconds": 0.71
     },
     {
       "file": "NVDA_2021-02-26_subsidiary_list.htm",
@@ -798,7 +798,7 @@
       "ticker": "NVDA",
       "chunks": 15,
       "relations": 12,
-      "seconds": 0.5
+      "seconds": 0.51
     },
     {
       "file": "NVDA_FY2021_facts.json",
@@ -853,7 +853,7 @@
       "ticker": "AMD",
       "chunks": 28,
       "relations": 64,
-      "seconds": 0.98
+      "seconds": 1.01
     },
     {
       "file": "AMD_2024-07-30_earnings_release.htm",
@@ -864,7 +864,7 @@
       "ticker": "AMD",
       "chunks": 29,
       "relations": 54,
-      "seconds": 1.35
+      "seconds": 1.02
     },
     {
       "file": "AMD_2024-04-30_earnings_release.htm",
@@ -875,7 +875,7 @@
       "ticker": "AMD",
       "chunks": 25,
       "relations": 57,
-      "seconds": 0.88
+      "seconds": 0.89
     },
     {
       "file": "AMD_2024-01-31_subsidiary_list.htm",
@@ -897,7 +897,7 @@
       "ticker": "AMD",
       "chunks": 34,
       "relations": 60,
-      "seconds": 1.18
+      "seconds": 1.21
     },
     {
       "file": "AMD_2023-10-31_earnings_release.htm",
@@ -908,7 +908,7 @@
       "ticker": "AMD",
       "chunks": 29,
       "relations": 53,
-      "seconds": 1.0
+      "seconds": 1.04
     },
     {
       "file": "AMD_2023-08-01_earnings_release.htm",
@@ -919,7 +919,7 @@
       "ticker": "AMD",
       "chunks": 29,
       "relations": 55,
-      "seconds": 1.0
+      "seconds": 1.03
     },
     {
       "file": "AMD_2023-05-02_earnings_release.htm",
@@ -930,7 +930,7 @@
       "ticker": "AMD",
       "chunks": 20,
       "relations": 45,
-      "seconds": 0.7
+      "seconds": 0.72
     },
     {
       "file": "AMD_2023-02-27_subsidiary_list.htm",
@@ -941,7 +941,7 @@
       "ticker": "AMD",
       "chunks": 5,
       "relations": 174,
-      "seconds": 0.19
+      "seconds": 0.2
     },
     {
       "file": "AMD_2023-01-31_earnings_release.htm",
@@ -952,7 +952,7 @@
       "ticker": "AMD",
       "chunks": 33,
       "relations": 54,
-      "seconds": 1.14
+      "seconds": 1.16
     },
     {
       "file": "AMD_2022-11-01_earnings_release.htm",
@@ -963,7 +963,7 @@
       "ticker": "AMD",
       "chunks": 26,
       "relations": 44,
-      "seconds": 0.88
+      "seconds": 0.9
     },
     {
       "file": "AMD_2022-10-06_earnings_release.htm",
@@ -974,7 +974,7 @@
       "ticker": "AMD",
       "chunks": 9,
       "relations": 20,
-      "seconds": 0.31
+      "seconds": 0.32
     },
     {
       "file": "AMD_2022-08-02_earnings_release.htm",
@@ -985,7 +985,7 @@
       "ticker": "AMD",
       "chunks": 26,
       "relations": 51,
-      "seconds": 0.89
+      "seconds": 0.91
     },
     {
       "file": "AMD_2022-05-03_earnings_release.htm",
@@ -996,7 +996,7 @@
       "ticker": "AMD",
       "chunks": 29,
       "relations": 49,
-      "seconds": 1.01
+      "seconds": 1.03
     },
     {
       "file": "AMD_2022-02-03_subsidiary_list.htm",
@@ -1018,7 +1018,7 @@
       "ticker": "AMD",
       "chunks": 33,
       "relations": 44,
-      "seconds": 1.11
+      "seconds": 1.14
     },
     {
       "file": "AMD_2021-10-26_earnings_release.htm",
@@ -1029,7 +1029,7 @@
       "ticker": "AMD",
       "chunks": 26,
       "relations": 42,
-      "seconds": 0.89
+      "seconds": 0.92
     },
     {
       "file": "AMD_2021-07-27_earnings_release.htm",
@@ -1040,7 +1040,7 @@
       "ticker": "AMD",
       "chunks": 26,
       "relations": 34,
-      "seconds": 0.88
+      "seconds": 1.25
     },
     {
       "file": "AMD_2021-04-27_earnings_release.txt",
@@ -1051,7 +1051,7 @@
       "ticker": "AMD",
       "chunks": 25,
       "relations": 49,
-      "seconds": 0.81
+      "seconds": 0.83
     },
     {
       "file": "AMD_2021-01-29_subsidiary_list.htm",
@@ -1062,7 +1062,7 @@
       "ticker": "AMD",
       "chunks": 3,
       "relations": 80,
-      "seconds": 0.11
+      "seconds": 0.12
     },
     {
       "file": "AMD_2021-01-26_earnings_release.pdf",
@@ -1073,7 +1073,7 @@
       "ticker": "AMD",
       "chunks": 11,
       "relations": 11,
-      "seconds": 0.36
+      "seconds": 0.38
     },
     {
       "file": "AMD_FY2021_facts.json",
@@ -1084,7 +1084,7 @@
       "ticker": "AMD",
       "chunks": 1,
       "relations": 0,
-      "seconds": 0.04
+      "seconds": 0.05
     },
     {
       "file": "AMD_FY2022_facts.json",
@@ -1095,7 +1095,7 @@
       "ticker": "AMD",
       "chunks": 1,
       "relations": 0,
-      "seconds": 0.04
+      "seconds": 0.05
     },
     {
       "file": "AMD_FY2023_facts.json",
@@ -1106,7 +1106,7 @@
       "ticker": "AMD",
       "chunks": 1,
       "relations": 0,
-      "seconds": 0.04
+      "seconds": 0.05
     },
     {
       "file": "AMD_FY2024_facts.json",
@@ -1117,7 +1117,7 @@
       "ticker": "AMD",
       "chunks": 1,
       "relations": 0,
-      "seconds": 0.04
+      "seconds": 0.05
     },
     {
       "file": "INTC_2024-10-31_earnings_release.htm",
@@ -1128,7 +1128,7 @@
       "ticker": "INTC",
       "chunks": 38,
       "relations": 57,
-      "seconds": 1.66
+      "seconds": 1.35
     },
     {
       "file": "INTC_2024-08-01_earnings_release.htm",
@@ -1139,7 +1139,7 @@
       "ticker": "INTC",
       "chunks": 38,
       "relations": 49,
-      "seconds": 1.33
+      "seconds": 1.36
     },
     {
       "file": "INTC_2024-04-25_earnings_release.htm",
@@ -1150,7 +1150,7 @@
       "ticker": "INTC",
       "chunks": 32,
       "relations": 48,
-      "seconds": 1.13
+      "seconds": 1.16
     },
     {
       "file": "INTC_2024-01-26_subsidiary_list.htm",
@@ -1172,7 +1172,7 @@
       "ticker": "INTC",
       "chunks": 41,
       "relations": 55,
-      "seconds": 1.41
+      "seconds": 1.46
     },
     {
       "file": "INTC_2023-10-26_earnings_release.htm",
@@ -1183,7 +1183,7 @@
       "ticker": "INTC",
       "chunks": 36,
       "relations": 58,
-      "seconds": 1.22
+      "seconds": 1.26
     },
     {
       "file": "INTC_2023-07-27_earnings_release.htm",
@@ -1194,7 +1194,7 @@
       "ticker": "INTC",
       "chunks": 35,
       "relations": 61,
-      "seconds": 1.2
+      "seconds": 1.23
     },
     {
       "file": "INTC_2023-04-27_earnings_release.htm",
@@ -1205,7 +1205,7 @@
       "ticker": "INTC",
       "chunks": 34,
       "relations": 62,
-      "seconds": 1.17
+      "seconds": 1.2
     },
     {
       "file": "INTC_2023-01-27_subsidiary_list.htm",
@@ -1227,7 +1227,7 @@
       "ticker": "INTC",
       "chunks": 49,
       "relations": 57,
-      "seconds": 1.62
+      "seconds": 1.69
     },
     {
       "file": "INTC_2022-10-27_earnings_release.htm",
@@ -1238,7 +1238,7 @@
       "ticker": "INTC",
       "chunks": 42,
       "relations": 58,
-      "seconds": 1.41
+      "seconds": 1.44
     },
     {
       "file": "INTC_2022-07-28_earnings_release.htm",
@@ -1249,7 +1249,7 @@
       "ticker": "INTC",
       "chunks": 41,
       "relations": 62,
-      "seconds": 1.38
+      "seconds": 1.42
     },
     {
       "file": "INTC_2022-04-28_earnings_release.htm",
@@ -1260,7 +1260,7 @@
       "ticker": "INTC",
       "chunks": 39,
       "relations": 54,
-      "seconds": 1.29
+      "seconds": 1.68
     },
     {
       "file": "INTC_2022-01-27_subsidiary_list.htm",
@@ -1282,7 +1282,7 @@
       "ticker": "INTC",
       "chunks": 43,
       "relations": 54,
-      "seconds": 1.8
+      "seconds": 1.51
     },
     {
       "file": "INTC_2021-10-21_earnings_release.htm",
@@ -1293,7 +1293,7 @@
       "ticker": "INTC",
       "chunks": 39,
       "relations": 61,
-      "seconds": 1.32
+      "seconds": 1.36
     },
     {
       "file": "INTC_2021-07-22_earnings_release.htm",
@@ -1304,7 +1304,7 @@
       "ticker": "INTC",
       "chunks": 37,
       "relations": 46,
-      "seconds": 1.25
+      "seconds": 1.28
     },
     {
       "file": "INTC_2021-04-22_earnings_release.htm",
@@ -1315,7 +1315,7 @@
       "ticker": "INTC",
       "chunks": 36,
       "relations": 51,
-      "seconds": 1.23
+      "seconds": 1.27
     },
     {
       "file": "INTC_2021-01-22_subsidiary_list.htm",
@@ -1326,7 +1326,7 @@
       "ticker": "INTC",
       "chunks": 2,
       "relations": 50,
-      "seconds": 0.06
+      "seconds": 0.07
     },
     {
       "file": "INTC_2021-01-21_earnings_release.txt",
@@ -1337,7 +1337,7 @@
       "ticker": "INTC",
       "chunks": 38,
       "relations": 51,
-      "seconds": 1.22
+      "seconds": 1.27
     },
     {
       "file": "INTC_2021-01-14_earnings_release.pdf",
@@ -1392,7 +1392,7 @@
       "ticker": "INTC",
       "chunks": 1,
       "relations": 1,
-      "seconds": 0.04
+      "seconds": 0.05
     },
     {
       "file": "QCOM_2024-11-06_subsidiary_list.htm",
@@ -1414,7 +1414,7 @@
       "ticker": "QCOM",
       "chunks": 30,
       "relations": 29,
-      "seconds": 1.03
+      "seconds": 1.06
     },
     {
       "file": "QCOM_2024-07-31_earnings_release.htm",
@@ -1425,7 +1425,7 @@
       "ticker": "QCOM",
       "chunks": 24,
       "relations": 28,
-      "seconds": 0.83
+      "seconds": 0.85
     },
     {
       "file": "QCOM_2024-05-01_earnings_release.htm",
@@ -1436,7 +1436,7 @@
       "ticker": "QCOM",
       "chunks": 23,
       "relations": 26,
-      "seconds": 0.8
+      "seconds": 0.82
     },
     {
       "file": "QCOM_2024-01-31_earnings_release.htm",
@@ -1447,7 +1447,7 @@
       "ticker": "QCOM",
       "chunks": 22,
       "relations": 27,
-      "seconds": 0.77
+      "seconds": 0.8
     },
     {
       "file": "QCOM_2023-11-01_subsidiary_list.htm",
@@ -1469,7 +1469,7 @@
       "ticker": "QCOM",
       "chunks": 31,
       "relations": 31,
-      "seconds": 1.08
+      "seconds": 1.12
     },
     {
       "file": "QCOM_2023-08-02_earnings_release.htm",
@@ -1480,7 +1480,7 @@
       "ticker": "QCOM",
       "chunks": 26,
       "relations": 27,
-      "seconds": 0.89
+      "seconds": 0.92
     },
     {
       "file": "QCOM_2023-05-03_earnings_release.htm",
@@ -1491,7 +1491,7 @@
       "ticker": "QCOM",
       "chunks": 25,
       "relations": 29,
-      "seconds": 0.89
+      "seconds": 1.26
     },
     {
       "file": "QCOM_2023-02-02_earnings_release.htm",
@@ -1502,7 +1502,7 @@
       "ticker": "QCOM",
       "chunks": 23,
       "relations": 28,
-      "seconds": 1.15
+      "seconds": 0.84
     },
     {
       "file": "QCOM_2022-11-02_subsidiary_list.htm",
@@ -1524,7 +1524,7 @@
       "ticker": "QCOM",
       "chunks": 30,
       "relations": 28,
-      "seconds": 1.05
+      "seconds": 1.08
     },
     {
       "file": "QCOM_2022-07-27_earnings_release.htm",
@@ -1535,7 +1535,7 @@
       "ticker": "QCOM",
       "chunks": 25,
       "relations": 35,
-      "seconds": 0.86
+      "seconds": 0.88
     },
     {
       "file": "QCOM_2022-04-27_earnings_release.htm",
@@ -1546,7 +1546,7 @@
       "ticker": "QCOM",
       "chunks": 24,
       "relations": 30,
-      "seconds": 0.83
+      "seconds": 0.85
     },
     {
       "file": "QCOM_2022-02-02_earnings_release.htm",
@@ -1557,7 +1557,7 @@
       "ticker": "QCOM",
       "chunks": 21,
       "relations": 27,
-      "seconds": 0.73
+      "seconds": 0.75
     },
     {
       "file": "QCOM_2021-11-03_subsidiary_list.htm",
@@ -1568,7 +1568,7 @@
       "ticker": "QCOM",
       "chunks": 1,
       "relations": 12,
-      "seconds": 0.03
+      "seconds": 0.04
     },
     {
       "file": "QCOM_2021-11-03_earnings_release.htm",
@@ -1579,7 +1579,7 @@
       "ticker": "QCOM",
       "chunks": 29,
       "relations": 35,
-      "seconds": 1.0
+      "seconds": 1.03
     },
     {
       "file": "QCOM_2021-07-28_earnings_release.htm",
@@ -1590,7 +1590,7 @@
       "ticker": "QCOM",
       "chunks": 23,
       "relations": 26,
-      "seconds": 0.8
+      "seconds": 0.83
     },
     {
       "file": "QCOM_2021-04-28_earnings_release.txt",
@@ -1601,7 +1601,7 @@
       "ticker": "QCOM",
       "chunks": 23,
       "relations": 30,
-      "seconds": 0.75
+      "seconds": 0.78
     },
     {
       "file": "QCOM_2021-02-03_earnings_release.pdf",
@@ -1612,7 +1612,7 @@
       "ticker": "QCOM",
       "chunks": 9,
       "relations": 21,
-      "seconds": 0.31
+      "seconds": 0.32
     },
     {
       "file": "QCOM_FY2021_facts.json",
@@ -1623,7 +1623,7 @@
       "ticker": "QCOM",
       "chunks": 1,
       "relations": 0,
-      "seconds": 0.04
+      "seconds": 0.05
     },
     {
       "file": "QCOM_FY2022_facts.json",
@@ -1634,7 +1634,7 @@
       "ticker": "QCOM",
       "chunks": 1,
       "relations": 0,
-      "seconds": 0.05
+      "seconds": 0.04
     },
     {
       "file": "QCOM_FY2023_facts.json",
@@ -1667,7 +1667,7 @@
       "ticker": "WMT",
       "chunks": 36,
       "relations": 45,
-      "seconds": 1.19
+      "seconds": 1.22
     },
     {
       "file": "WMT_2024-08-15_earnings_release.htm",
@@ -1678,7 +1678,7 @@
       "ticker": "WMT",
       "chunks": 37,
       "relations": 41,
-      "seconds": 1.24
+      "seconds": 1.29
     },
     {
       "file": "WMT_2024-05-16_earnings_release.htm",
@@ -1689,7 +1689,7 @@
       "ticker": "WMT",
       "chunks": 34,
       "relations": 38,
-      "seconds": 1.12
+      "seconds": 1.16
     },
     {
       "file": "WMT_2024-03-15_subsidiary_list.htm",
@@ -1711,7 +1711,7 @@
       "ticker": "WMT",
       "chunks": 42,
       "relations": 54,
-      "seconds": 1.36
+      "seconds": 1.78
     },
     {
       "file": "WMT_2023-11-16_earnings_release.txt",
@@ -1722,7 +1722,7 @@
       "ticker": "WMT",
       "chunks": 38,
       "relations": 53,
-      "seconds": 1.19
+      "seconds": 1.23
     },
     {
       "file": "WMT_2023-08-17_earnings_release.pdf",
@@ -1733,7 +1733,7 @@
       "ticker": "WMT",
       "chunks": 10,
       "relations": 8,
-      "seconds": 0.31
+      "seconds": 0.32
     },
     {
       "file": "WMT_FY2021_facts.json",
@@ -1788,7 +1788,7 @@
       "ticker": "TGT",
       "chunks": 22,
       "relations": 17,
-      "seconds": 0.73
+      "seconds": 0.76
     },
     {
       "file": "TGT_2024-08-21_earnings_release.htm",
@@ -1799,7 +1799,7 @@
       "ticker": "TGT",
       "chunks": 23,
       "relations": 19,
-      "seconds": 1.12
+      "seconds": 0.78
     },
     {
       "file": "TGT_2024-05-22_earnings_release.htm",
@@ -1810,7 +1810,7 @@
       "ticker": "TGT",
       "chunks": 20,
       "relations": 15,
-      "seconds": 0.68
+      "seconds": 0.7
     },
     {
       "file": "TGT_2024-03-13_subsidiary_list.htm",
@@ -1832,7 +1832,7 @@
       "ticker": "TGT",
       "chunks": 25,
       "relations": 19,
-      "seconds": 0.85
+      "seconds": 0.87
     },
     {
       "file": "TGT_2023-11-15_earnings_release.htm",
@@ -1843,7 +1843,7 @@
       "ticker": "TGT",
       "chunks": 23,
       "relations": 17,
-      "seconds": 0.76
+      "seconds": 0.78
     },
     {
       "file": "TGT_2023-08-16_earnings_release.htm",
@@ -1854,7 +1854,7 @@
       "ticker": "TGT",
       "chunks": 24,
       "relations": 21,
-      "seconds": 0.79
+      "seconds": 0.83
     },
     {
       "file": "TGT_2023-05-17_earnings_release.htm",
@@ -1865,7 +1865,7 @@
       "ticker": "TGT",
       "chunks": 22,
       "relations": 17,
-      "seconds": 0.74
+      "seconds": 0.77
     },
     {
       "file": "TGT_2023-03-08_subsidiary_list.htm",
@@ -1887,7 +1887,7 @@
       "ticker": "TGT",
       "chunks": 26,
       "relations": 21,
-      "seconds": 0.86
+      "seconds": 0.9
     },
     {
       "file": "TGT_2022-11-16_earnings_release.htm",
@@ -1898,7 +1898,7 @@
       "ticker": "TGT",
       "chunks": 24,
       "relations": 18,
-      "seconds": 0.81
+      "seconds": 0.84
     },
     {
       "file": "TGT_2022-08-17_earnings_release.htm",
@@ -1909,7 +1909,7 @@
       "ticker": "TGT",
       "chunks": 24,
       "relations": 21,
-      "seconds": 0.8
+      "seconds": 0.82
     },
     {
       "file": "TGT_2022-05-18_earnings_release.htm",
@@ -1920,7 +1920,7 @@
       "ticker": "TGT",
       "chunks": 21,
       "relations": 20,
-      "seconds": 0.7
+      "seconds": 0.73
     },
     {
       "file": "TGT_2022-03-09_subsidiary_list.htm",
@@ -1942,7 +1942,7 @@
       "ticker": "TGT",
       "chunks": 26,
       "relations": 28,
-      "seconds": 0.86
+      "seconds": 0.88
     },
     {
       "file": "TGT_2021-11-17_earnings_release.htm",
@@ -1953,7 +1953,7 @@
       "ticker": "TGT",
       "chunks": 24,
       "relations": 24,
-      "seconds": 0.79
+      "seconds": 0.82
     },
     {
       "file": "TGT_2021-08-18_earnings_release.htm",
@@ -1964,7 +1964,7 @@
       "ticker": "TGT",
       "chunks": 25,
       "relations": 22,
-      "seconds": 0.83
+      "seconds": 0.86
     },
     {
       "file": "TGT_2021-05-19_earnings_release.txt",
@@ -1975,7 +1975,7 @@
       "ticker": "TGT",
       "chunks": 21,
       "relations": 19,
-      "seconds": 0.68
+      "seconds": 0.7
     },
     {
       "file": "TGT_2021-03-10_subsidiary_list.htm",
@@ -1997,7 +1997,7 @@
       "ticker": "TGT",
       "chunks": 23,
       "relations": 20,
-      "seconds": 0.72
+      "seconds": 0.74
     },
     {
       "file": "TGT_FY2021_facts.json",
@@ -2074,7 +2074,7 @@
       "ticker": "INTC",
       "chunks": 1,
       "relations": 1,
-      "seconds": 0.03
+      "seconds": 0.04
     },
     {
       "file": "NOTE_NVDA_2022-03-20_analyst_note.docx",
@@ -2118,7 +2118,7 @@
       "ticker": "AMD",
       "chunks": 1,
       "relations": 2,
-      "seconds": 0.03
+      "seconds": 0.04
     },
     {
       "file": "NOTE_WMT_2024-06-01_analyst_note.docx",

@@ -13,14 +13,14 @@
   },
   "nli_only": {
     "accuracy": 0.812,
-    "precision_unsupported": 0.817,
-    "recall_unsupported": 0.967,
+    "precision_unsupported": 0.821,
+    "recall_unsupported": 0.958,
     "f1_unsupported": 0.885,
     "accuracy_by_type": {
-      "supported": 0.35,
+      "supported": 0.375,
       "wrong_entity": 1.0,
       "wrong_number": 1.0,
-      "wrong_period": 0.9
+      "wrong_period": 0.875
     }
   },
   "numbers_only": {
@@ -85,7 +85,7 @@
   },
   "claims": 160,
   "mean_ms_per_claim": {
-    "ours": 48.6,
-    "llm_self_check": 176.9
+    "ours": 48.3,
+    "llm_self_check": 177.9
   }
 }

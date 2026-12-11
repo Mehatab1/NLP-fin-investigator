@@ -37,7 +37,7 @@ it is evidenced. Status: ✅ done · ⚠️ done with a documented limitation.
 |---|---|---|---|
 | ≥3 listed tasks | Intent classification, NLI/contradiction detection, semantic similarity, NER, relation extraction | finvest/nlp/ | ✅ |
 | Train / fine-tune ≥1 transformer | DeBERTa-v3-small intent classifier | scripts/train_intent.py; models/ | ✅ |
-| Baseline comparison | Rules and TF-IDF+LR on validation and test queries | results/intent_classifier.json, intent_on_eval_queries.json | ⚠️ fine-tuned model generalises poorly (discussed) |
+| Baseline comparison | Rules and TF-IDF+LR on validation and test queries; router ablation | results/intent_classifier.json, intent_on_eval_queries.json, retrieval_summary.csv | ⚠️ fine-tuned model generalises poorly to real questions (discussed in report §5.2, §8.2) |
 | Architecture justification | Docstring + report §5 | finvest/nlp/intent.py | ✅ |
 
 ## 4D. Multi-step retrieval

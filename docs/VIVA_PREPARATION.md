@@ -35,9 +35,9 @@ abstention, and an adaptive router — the LLM only phrases verified findings.
 **Explain BM25.** Sum over query terms of IDF × saturated, length-normalised term
 frequency; k1 controls saturation, b length normalisation (EXPLANATIONS §3.1).
 
-**Why did dense retrieval perform worse than BM25?** Our questions hinge on exact
-names, numbers and fiscal periods; a general 384-dimensional embedding model blurs
-"fiscal 2022" and "fiscal 2023" and rare subsidiary names.
+**Why was dense retrieval weak?** Our questions hinge on exact names, numbers and fiscal
+periods; MiniLM blurred "fiscal 2022" vs "fiscal 2023" and rare subsidiary names (nDCG 0.307
+vs BM25 0.479). Switching to e5-small-v2 (G4) raised dense nDCG to 0.491 and hybrid to 0.575.
 
 **Why MinHash?** Comparing shingle sets of all pairs is expensive; 128 minima estimate
 the Jaccard similarity with ±0.04 error, because P[min h(A)=min h(B)] = J(A,B).
@@ -57,8 +57,8 @@ verifier uses independent signals (NLI model, numbers, structured facts). In our
 claim-set evaluation a 7B LLM judge was a strong *baseline*, but it is 5× slower and
 gives no reason; we report both and the combination.
 
-**Why Qwen2.5-7B?** Experiment G1: dev accuracy 0.10 (0.5B), 0.33 (1.5B), 0.80 (7B) at
-~0.9 s median latency and 17.7 GB GPU memory, which fits the 48 GB A6000.
+**Why Qwen2.5-7B?** Experiment G1: dev accuracy 0.17 (0.5B), 0.57 (1.5B), 1.00 (7B) at
+~0.9 s median latency and 17 GB GPU memory, which fits the 48 GB A6000.
 
 **Why exact FAISS instead of HNSW?** With ~3,000 vectors exact search takes ~0.1 ms;
 HNSW only pays off at hundreds of thousands of vectors (synthetic 200k test), and it
@@ -72,6 +72,13 @@ for contradiction tests, intent classifier generalisation.
 questions, table-aware fact extraction, a fine-tuned financial NLI model, human
 evaluation of answers, larger and more diverse corpus.
 
-## 4. Numbers to remember
-Fill in from docs/REPORT.md after the final evaluation run (all numbers there come from
-executed scripts).
+## 4. Numbers to remember (final run, docs/REPORT.md)
+* Corpus: 190 documents, 5 formats, 188 indexed, 2,960 chunks, 5,387 relations; duplicates 6/6 detected.
+* Retrieval nDCG@10: BM25 0.479, dense (e5) 0.491, hybrid 0.575, **adaptive 0.598**, oracle 0.616; Hit@5 adaptive 0.969.
+* Intent (test): rules 0.61, TF-IDF 0.51, DeBERTa 0.48 macro-F1 — but DeBERTa 1.00 on unseen templates.
+* Answers: accuracy 0.656 (answerable), **precision of shown answers 0.905**, wrong answers 6.2 % (10.9 % without verifier), abstention on unanswerable 5/6.
+* Decomposition ablation (16 multi-hop): 0.750 vs 0.625 accuracy.
+* Contradiction module: 8/8 consistency questions classified correctly.
+* Verifier (160 claims): ours F1 0.942, NLI-only 0.885, LLM self-check 0.996 (3.7× slower).
+* G1: dev accuracy 0.17 / 0.57 / 1.00 for 0.5B / 1.5B / 7B; 7B median 0.89 s, 17 GB.
+* Latency: median 1.2 s end to end.

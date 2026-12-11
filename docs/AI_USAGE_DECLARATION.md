@@ -58,6 +58,8 @@ documents how AI was used.
 | Target fiscal years mislabelled (Target names the year by its start) | Company-specific fiscal-year naming |
 | 1.5B model abstained on 2/3 of answerable dev questions | Model-size experiment G1 → 7B model selected |
 | Intent classifier perfect on validation but weak on real questions | Reported honestly as distribution shift (see report) |
+| Evaluation script counted dates ("January 28, 2024") and form names ("10-K") in reference answers as required numbers | Metric fixed; all stored runs re-scored with the corrected metric (no system re-run needed) |
+| MiniLM embeddings weak on financial questions | Experiment G4 on the dev set → e5-small-v2; final test run repeated with e5, earlier run kept |
 
 ## Responsibility
 The student has reviewed this declaration and the code and is responsible for the

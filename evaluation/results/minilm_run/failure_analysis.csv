@@ -1,0 +1,91 @@
+id,category,outcome,decision,answer_reference_similarity,final_answer
+T01,fact,correct,accept,0.94,[1] Intel's total revenue in fiscal 2023 was $54.23 billion. [1]
+T02,fact,correct,accept,0.936,"Microsoft reported a net income of $88.14 billion for fiscal year 2024 [1]. The evidence also mentions a net income of $88.1 billion, which appears to be a minor rounding difference [2]."
+T03,fact,correct,accept,0.98,NVIDIA's revenue for fiscal 2024 was $60.90 billion [5].
+T04,fact,correct,accept,0.811,Apple's diluted earnings per share in fiscal 2022 was 6.11 USD per share [1].
+T05,fact,correct,accept,0.948,[1] AMD's net income in 2022 was $1.32 billion.
+T06,fact,correct,accept,0.809,Qualcomm spent $8.89 billion on research and development in fiscal 2024 [2].
+T07,fact,correct,accept,0.951,[2] Target's total revenue in fiscal 2022 was $109.12 billion.
+T08,fact,correct,accept,0.771,Intel's net income for fiscal 2024 was $18.76 billion [3].
+T09,change,correct,accept,0.544,"Microsoft's revenue increased from $211.91 billion in fiscal 2023 to $245.12 billion in fiscal 2024, representing a change of +15.7%. [3][1]"
+T10,change,answered_incorrectly,accept,0.418,"Qualcomm's revenue increased in fiscal 2023 according to the data provided [2, 3]. The revenue for fiscal 2023 was $35.82 billion [2], while for fiscal 2024 it was $38.96 billion [3]."
+T11,fact,correct,accept,0.834,Apple's research and development expense in fiscal 2021 was $21.91 billion [1].
+T12,fact,correct,accept,0.877,Walmart's net income for fiscal 2024 was $15.51 billion [2].
+T13,fact,correct,accept,0.912,AMD's operating income in 2023 was $401.0 million [1].
+T14,fact,correct,accept,0.981,NVIDIA's net income in fiscal 2023 was $4.37 billion [1].
+R01,executive,correct,accept,0.924,The CEO of NVIDIA is Jensen Huang [2].
+R02,executive,correct,accept,0.713,[1] Microsoft's chief financial officer is Amy Hood [1].
+R03,executive,correct,accept,0.856,[2] Brian Cornell leads Target as both chair and chief executive. [4]
+R04,executive_time,abstained_with_evidence,abstain,0.131,I cannot fully answer this question from the available evidence (verification failed).
+R05,executive_time,retrieval_miss,abstain,0.073,I cannot fully answer this question from the available evidence (verification failed).
+R06,executive_time,abstained_with_evidence,abstain,0.119,I cannot fully answer this question from the available evidence (verification failed).
+R07,acquisition,abstained_with_evidence,abstain,-0.004,I cannot fully answer this question from the available evidence (verification failed).
+R08,acquisition,correct,accept,0.709,"NVIDIA terminated the Arm Share Purchase Agreement on February 8, 2022, due to significant regulatory challenges preventing the consummation of the transaction. [2]"
+R09,acquisition,correct,accept,0.365,[3] AMD announced the acquisition of Pensando for approximately $1.9 billion before working capital and other adjustments. [3]
+R10,subsidiary,abstained_with_evidence,abstain,0.141,I cannot fully answer this question from the available evidence (verification failed).
+R11,executive,correct,accept,0.478,Intel's chief financial officer is David Zinsner [1].
+R12,executive,correct,accept,0.809,[2] AMD's chief executive is Lisa Su. [2]
+R13,acquisition,retrieval_miss,accept,0.168,"[5] AMD acquired Xilinx, which was completed in February 2022. [2]
+
+Contradiction analysis (system-generated from extracted facts):
+CONFLICT (AMD revenue, unspecified period): AMD_2024-01-30_earnings_release.htm reports $4.70 billion, AMD_2024-01-30_earnings_release.htm reports $6.20 billion.
+CONFLICT (AMD revenue, unspecified period): AMD_2024-01-30_earnings_release.htm reports $4.70 billion, AMD_2024-01-30_earnings_release.htm reports $1.10 billion.
+CONFLICT (AMD revenue, unspecified period): AMD_2024-01-30_earnings_release.htm reports $4.70 billion, AMD_2024-01-30_earnings_release.htm reports $5.30 billion."
+R14,executive,abstained_with_evidence,abstain,0.113,I cannot fully answer this question from the available evidence (verification failed).
+E01,subsidiary,abstained_with_evidence,abstain,0.132,I cannot fully answer this question from the available evidence (verification failed).
+E02,subsidiary,abstained_with_evidence,abstain,0.09,I cannot fully answer this question from the available evidence (verification failed).
+E03,subsidiary,correct,accept,0.491,[1] LinkedIn Ireland Unlimited Company is incorporated in Ireland.
+E04,term,abstained_with_evidence,abstain,0.117,I cannot fully answer this question from the available evidence (verification failed).
+E05,subsidiary,abstained_with_evidence,abstain,0.106,I cannot fully answer this question from the available evidence (verification failed).
+E06,subsidiary,correct,accept,0.672,"[1] Arriver US, Inc. is a subsidiary of Qualcomm Incorporated."
+E07,subsidiary,correct,accept,0.722,[1] Intel Products (Chengdu) Ltd. is incorporated in China.
+E08,term,correct,accept,0.658,"Intel announced an agreement where it will provide foundry services and 300 mm manufacturing capacity to help Tower Semiconductor serve its customers globally, utilizing Intel's advanced manufacturing facility in New Mexico. [2]"
+E09,subsidiary,correct,accept,0.456,[3] Wal-Mart Canada Corp. is a subsidiary of Walmart Inc. [3]
+E10,term,correct,accept,0.519,AMD announced the acquisition of Silo AI [1].
+S01,commentary,retrieval_miss,abstain,0.033,I cannot fully answer this question from the available evidence (verification failed).
+S02,commentary,retrieval_miss,abstain,0.015,I cannot fully answer this question from the available evidence (verification failed).
+S03,commentary,abstained_with_evidence,abstain,0.118,I cannot fully answer this question from the available evidence (verification failed).
+S04,commentary,abstained_with_evidence,abstain,-0.013,I cannot fully answer this question from the available evidence (verification failed).
+S05,commentary,retrieval_miss,abstain,0.452,"I cannot fully answer this question from the available evidence (verification failed). Verified statements: He stated, ""This quarter's results were below the standards we have set for the company and our shareholders. We must and will do better."" [4]"
+S06,commentary,abstained_with_evidence,abstain,0.055,I cannot fully answer this question from the available evidence (verification failed).
+S07,commentary,retrieval_miss,abstain,0.145,I cannot fully answer this question from the available evidence (verification failed).
+S08,commentary,retrieval_miss,accept,0.177,"NVIDIA called its May 2022 results strong because the revenue for the first quarter of fiscal 2024 was a record $296 million, up 114% from a year ago and up 1% from the previous quarter [3]."
+S09,commentary,abstained_with_evidence,abstain,0.089,I cannot fully answer this question from the available evidence (verification failed).
+S10,commentary,answered_incorrectly,accept,0.499,Intel's Q2 2023 results exceeded the high end of its guidance [1]. [1]
+M01,comparison,correct,accept,0.805,"Intel's revenue in fiscal 2023 was $54.23 billion [1]. AMD's revenue in fiscal 2023 was $22.68 billion or $22.70 billion [4][6]. Therefore, Intel had higher revenue than AMD in fiscal 2023. [2]"
+M02,comparison,correct,accept,0.688,"Apple Inc. (AAPL) had a higher net income in fiscal 2024, with $93.74 billion compared to Microsoft Corporation (MSFT)'s $88.14 billion [2, 1]."
+M03,comparison,abstained_with_evidence,abstain,0.128,I cannot fully answer this question from the available evidence (verification failed).
+M04,comparison,correct,accept,0.612,"Based on the provided evidence, Qualcomm had the highest net income in fiscal 2023 with $7.23 billion [3], followed by Intel with $1.69 billion [1], and then AMD with $0.85 billion [5]. [3][1][5]"
+M05,combination,correct,accept,0.549,NVIDIA's CEO is Jensen Huang [relation: NVDA HAS_EXECUTIVE Jensen Huang CEO]. NVIDIA's net income changed by +581.3% from fiscal 2023 ($4.37 billion) to fiscal 2024 ($29.76 billion) [computed]. [2][5]
+M06,comparison,correct,accept,0.82,"Walmart's net income for the fiscal year ending January 31, 2024, was $15.51 billion [3]. Target's net income for the fiscal year ending February 3, 2024, was $4.14 billion [2]. [4]"
+M07,trend,answered_incorrectly,accept,0.469,"Intel's revenue trend from 2021 to 2024 shows a significant decline. In 2021, Intel's revenue was $79.02 billion [5], while in 2024, it was reported as $12.70 billion [2]. [2]"
+M08,comparison,correct,accept,0.563,"AMD's research and development expense increased from $2.85 billion in 2021 [1] to $6.46 billion in 2024 [2], representing a change of +126.9% [2]."
+C01,contradiction,correct,accept,0.599,"[2] The analyst notes about Apple state that the net income for fiscal 2024 was $101.2 billion, while the official filings report it as $93.74 billion. [4]
+
+Contradiction analysis (system-generated from extracted facts):
+CONFLICT (AAPL net income, fiscal 2024): AAPL_FY2024_facts.json reports $93.74 billion, NOTE_AAPL_2024-11-15_analyst_note.docx reports $101.20 billion."
+C02,contradiction,correct,abstain,0.565,"I cannot fully answer this question from the available evidence (verification failed).
+
+Contradiction analysis (system-generated from extracted facts):
+CONFLICT (MSFT operating income, fiscal 2024): MSFT_FY2024_facts.json reports $109.43 billion, NOTE_MSFT_2024-09-10_analyst_note.docx reports $88.50 billion."
+C03,contradiction,correct,abstain,0.809,"I cannot fully answer this question from the available evidence (verification failed). Verified statements: The analyst note states Intel's fiscal 2024 net income as $1.70 billion [1], while the official financial facts document reports it as $18.76 billion [2]."
+C04,contradiction,abstained_with_evidence,abstain,0.103,I cannot fully answer this question from the available evidence (verification failed).
+C05,contradiction,correct,abstain,0.525,"I cannot fully answer this question from the available evidence (verification failed). Verified statements: The analyst note states that Target's total revenue for fiscal 2023 was $107.4 billion, while the filings report it as $107.41 billion. [4]
+
+Contradiction analysis (system-generated from extracted facts):
+Consistent: TGT_FY2024_facts.json and NOTE_TGT_2024-03-15_analyst_note.docx both report $107.41 billion for TGT revenue (fiscal 2023)."
+C06,contradiction,abstained_with_evidence,abstain,0.21,I cannot fully answer this question from the available evidence (verification failed).
+C07,contradiction,correct,accept,0.664,"Yes, the AMD analyst note's operating income figure for fiscal 2023 ($401 million) conflicts with AMD's reported results for the same period, which show an operating income of $401 million [2, 4].
+
+Contradiction analysis (system-generated from extracted facts):
+NOT a contradiction (terminology difference): GAAP vs non-GAAP measure (AMD_FY2023_facts.json vs NOTE_AMD_2024-02-10_analyst_note.docx)."
+C08,contradiction,correct,abstain,0.423,"I cannot fully answer this question from the available evidence (verification failed).
+
+Contradiction analysis (system-generated from extracted facts):
+Consistent: WMT_FY2024_facts.json and NOTE_WMT_2024-06-01_analyst_note.docx both report $15.51 billion for WMT net income (fiscal 2024)."
+U01,unanswerable,unanswerable_not_abstained,accept,0.162,Apple's revenue in fiscal 2024 was $391.04 billion [4].
+U02,unanswerable,correct,abstain,0.287,I cannot fully answer this question from the available evidence (verification failed).
+U03,unanswerable,correct,accept,0.013,"[5] Microsoft's revenue in fiscal 2023 was $211.91 billion. Since the question asks for fiscal 2019 and not 2023, and there is no direct mention of fiscal 2019 revenue in the provided passages, the evidence does not contain enough information about Microsoft's revenue in fiscal 2019."
+U04,unanswerable,correct,abstain,0.349,I cannot fully answer this question from the available evidence (verification failed).
+U05,unanswerable,correct,abstain,0.317,I cannot fully answer this question from the available evidence (verification failed).
+U06,unanswerable,correct,abstain,0.266,I cannot fully answer this question from the available evidence (verification failed).

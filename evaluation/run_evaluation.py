@@ -159,7 +159,12 @@ def summarise(frame):
         answerable = group[group["category"] != "unanswerable"]
         unanswerable = group[group["category"] == "unanswerable"]
         multi = group[group["intent"] == "multi_hop"]
+        answered = answerable[[not metrics.is_abstention(str(a)) for a in answerable["final_answer"].fillna("")]]
         summary[system] = {
+            "answered_rate_answerable": round(len(answered) / len(answerable), 3) if len(answerable) else None,
+            "precision_of_given_answers": mean(answered["answer_correct"].astype(float)),
+            "wrong_answer_rate_answerable": round(float((~answered["answer_correct"].astype(bool)).sum()) / len(answerable), 3)
+            if len(answerable) else None,
             "answer_accuracy_all": mean(group["answer_correct"].astype(float)),
             "answer_accuracy_answerable": mean(answerable["answer_correct"].astype(float)),
             "abstention_accuracy_unanswerable": mean(unanswerable["answer_correct"].astype(float)),
@@ -181,7 +186,19 @@ def summarise(frame):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--skip-generation", action="store_true")
+    parser.add_argument("--rescore", action="store_true",
+                        help="recompute correctness and summaries from the saved answers (no model runs)")
     args = parser.parse_args()
+    if args.rescore:
+        queries = {q["id"]: q for q in load_queries()}
+        frame = pd.read_csv(RESULTS / "answers_per_query.csv")
+        frame["answer_correct"] = [metrics.answer_is_correct(queries[i], str(a))
+                                   for i, a in zip(frame["id"], frame["final_answer"].fillna(""))]
+        frame.to_csv(RESULTS / "answers_per_query.csv", index=False)
+        summary = summarise(frame)
+        (RESULTS / "answer_summary.json").write_text(json.dumps(summary, indent=2))
+        print(json.dumps(summary, indent=2))
+        return
     RESULTS.mkdir(parents=True, exist_ok=True)
     queries = load_queries()
     knowledge_base = KnowledgeBase()

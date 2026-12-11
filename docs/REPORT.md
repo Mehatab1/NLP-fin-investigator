@@ -1,0 +1,442 @@
+# Fin-Investigator: an intelligent multi-document investigation system for financial filings
+
+**Technical report — NLP Examination WS 2026**
+Author: Mehatab · Repository: https://github.com/Mehatab1/NLP-fin-investigator
+
+All numbers in this report were produced by the scripts in `evaluation/` and `experiments/`;
+raw outputs are stored in `evaluation/results/` and `experiments/results/`.
+
+---
+
+## 1. Problem and scope
+Financial information about a company is spread over many heterogeneous documents:
+quarterly press releases, annual XBRL data, lists of subsidiaries and third-party notes.
+The same figure appears in several places, sometimes rounded, restated, reported for a
+different period or on a different accounting basis, and sometimes simply wrong.
+An analyst needs a tool that finds the relevant pieces, connects them, flags real
+conflicts without raising false alarms, and states clearly what is supported, inferred,
+contradictory or missing.
+
+**Domain:** financial intelligence. **Corpus:** 8 US companies (Apple, Microsoft,
+NVIDIA, AMD, Intel, Qualcomm, Walmart, Target), filings 2021–2024.
+
+## 2. Data
+| Type | Format | Count |
+|---|---|---|
+| Earnings press releases (8-K Ex. 99.1) | HTML 105, PDF 8, TXT 8 | 121 |
+| Lists of subsidiaries (10-K Ex. 21) | HTML | 29 |
+| Annual XBRL facts (one file per company and fiscal year) | JSON | 32 |
+| Synthetic analyst notes with planted errors | DOCX | 8 |
+| **Total** | **5 formats** | **190** |
+
+Source: SEC EDGAR (public US government records, downloaded with the SEC fair-access
+rules). The PDF and TXT files are conversions of real releases (they replace the HTML
+originals, so they are not duplicates). The analyst notes are synthetic, labelled as such,
+and contain 7 planted cases (4 genuine contradictions, 3 differences that are *not*
+contradictions). Full provenance, preprocessing and limitations: docs/DATASET.md.
+
+After de-duplication **188 documents** are indexed → **2,960 chunks**, **5,387 relations**;
+the full ingestion takes 110 s on the A6000 server.
+
+## 3. Architecture
+
+```
+          ┌──────────────── INGESTION (A) ────────────────┐
+ files ──►│ parse (5 formats) → clean → SHA-256 / MinHash │──► SQLite (documents, chunks, entities, relations)
+          │ → metadata → classify → chunk → NER/relations │──► BM25 index (from scratch)
+          └───────────────────────────────────────────────┘──► FAISS (e5 vectors)    ──► entity graph
+                                     │
+ question ──► intent classifier (C) ──► router (B) ──► BM25 | dense | hybrid RRF | temporal | graph
+                    │ multi_hop                               │
+                    ▼                                         ▼
+              decomposer (D) ──► one retrieval per sub-question ──► evidence (round-robin)
+                                                              │
+                     fact extraction ──► contradiction analysis (E) ──► inferences, missing info
+                                                              │
+                     local LLM (Qwen2.5-7B) writes a cited answer
+                                                              │
+                     verifier (F): NLI + numeric grounding + fact matching
+                       accept │ retrieve more & regenerate │ abstain
+                                                              ▼
+       answer + SUPPORTED FACTS | CONFLICTS | INFERENCES | MISSING | UNCERTAINTY (+ sources)
+```
+
+**Design principle.** The LLM is used only to phrase the answer. Facts, contradictions and
+inferences are computed by deterministic, inspectable code, and the generated text is
+verified afterwards. This keeps the system explainable and makes each component
+measurable on its own.
+
+**Storage choice.** SQLite + a pickled BM25 index + FAISS + NetworkX: no servers, a few
+hundred MB, reproducible on any machine. A vector database or graph database would add
+operations work without benefit at this scale.
+
+## 4. Document processing (requirement A)
+* **Parsing:** BeautifulSoup (HTML, table rows kept as "cell | cell"), PyMuPDF (PDF),
+  python-docx (DOCX), plain text, and JSON → one sentence per XBRL metric naming the
+  company's own fiscal-year label (e.g. Target's year ending 3 Feb 2024 is "fiscal 2023").
+* **Preprocessing decisions:** no lower-casing, stemming or stop-word removal in stored
+  text (transformers expect natural text; exact numbers and terms must survive);
+  normalisation only inside BM25; removal of repeated legal disclaimers; 200-word
+  chunks with 40-word overlap (G2).
+* **Duplicates:** SHA-256 on normalised text (exact); MinHash with 128 universal hash
+  functions on 5-word shingles, threshold 0.8 (near). Test files: **3/3 exact copies** and
+  **3/3 edited copies** (estimated similarity 0.93–0.99) detected; two real Apple
+  Exhibit-21 lists of consecutive years were also flagged (0.91, 0.93) — correct, since
+  they are nearly identical.
+* **Classification:** TF-IDF + logistic regression over 4 document types; 5-fold
+  cross-validated macro-F1 = 1.00. The task is easy because types differ strongly; we do
+  not claim more.
+* **NER and relations:** spaCy + financial regular expressions; rule-based relations
+  (HAS_EXECUTIVE with role, SUBSIDIARY_OF, INCORPORATED_IN, ACQUIRED with status,
+  MENTIONS). Example extractions: NVDA→Jensen Huang (CEO, 17 releases), AMD→Xilinx
+  (completed), NVDA→Arm (terminated), MSFT→Activision Blizzard (completed).
+* **Incremental addition:** one code path (`add_document`) used both for the initial
+  build and for uploads; BM25 stores raw counts (IDF computed at query time), FAISS
+  `add_with_ids`, SQLite inserts.
+
+## 5. Retrieval (requirement B) and transformer components (requirement C)
+
+### 5.1 Retrieval approaches
+1. **BM25, implemented from scratch** (`finvest/retrieval/bm25.py`):
+   score(D,Q) = Σ IDF(q)·f(q,D)(k1+1) / (f(q,D) + k1(1−b+b|D|/avgdl)),
+   IDF(q) = ln((N−n(q)+0.5)/(n(q)+0.5)+1), k1 = 1.5, b = 0.75. k1 saturates repeated
+   terms, b normalises for length, IDF rewards rare terms. A unit test checks the
+   implementation against a hand computation of the formula.
+2. **Dense:** e5-small-v2 embeddings (chosen in G4 over all-MiniLM-L6-v2 and bge-small), cosine similarity in FAISS `IndexFlatIP`.
+3. **Hybrid:** weighted Reciprocal Rank Fusion, RRF(d) = Σ w_r/(60 + rank_r(d)).
+4. **Temporal:** query years/quarters → filter on chunk fiscal year or filing year.
+5. **Graph:** relation edges of the companies/people in the query → chunks holding the
+   evidence sentence, fused with hybrid results.
+6. **Adaptive router:** intent → weights/strategy (exact → BM25-heavy, semantic →
+   dense-heavy, temporal → filter, relationship → graph, multi_hop → decomposition).
+   BM25 queries are expanded with official company names and metric synonyms.
+
+### 5.2 Fine-tuned intent classifier
+DeBERTa-v3-small (≈44 M backbone parameters) with a linear classification head, full
+fine-tuning (AdamW, lr 3·10⁻⁵, batch 16, 4 epochs, warm-up + linear decay, cross-entropy).
+Rationale: self-attention captures word-order cues ("compare A and B", "who is the CEO of"),
+the small model trains in < 1 minute, and full fine-tuning makes parameter-efficient methods
+unnecessary. Training data: 892 template-generated queries; validation: 281 queries from
+*held-out templates*.
+
+| Intent classifier | Validation (unseen templates) acc / macro-F1 | **Test queries** (70, hand-written) acc / macro-F1 |
+|---|---|---|
+| Rule-based router | 0.669 / 0.678 | **0.700 / 0.614** |
+| TF-IDF (word+char n-grams) + LR | 0.833 / 0.855 | 0.614 / 0.511 |
+| **DeBERTa-v3-small, fine-tuned** | **1.000 / 1.000** | 0.600 / 0.479 |
+
+The fine-tuned model is best on the template distribution but **does not generalise** to
+the hand-written test questions, where the simple rules are better. Two causes: (1) the
+template data lacks the diversity of real questions (distribution shift), and (2) the
+intents overlap — "Where is 'LinkedIn Ireland Unlimited Company' incorporated?" is both
+*exact* and *relationship*; most "errors" are such boundary cases (exact↔relationship 7,
+semantic↔temporal 7). Because neighbouring intents route to similar strategies, the
+retrieval cost of these errors is small (§8.2).
+
+### 5.3 Other transformer tasks
+* **NLI / contradiction detection:** cross-encoder nli-deberta-v3-small (premise and
+  hypothesis attend to each other) — used by the verifier and as a second opinion on
+  contradictions.
+* **Semantic similarity:** e5-small-v2 bi-encoder (retrieval; pre-selection of statement pairs).
+* **NER / relation extraction** as in §4.
+
+## 6. Investigation, contradictions and verification (requirements D, E, F)
+* **Decomposition (D):** rules split a question per company, per year, per source type
+  (official vs analyst notes) and per clause; each sub-question gets its own retrieval;
+  context is filled round-robin so every sub-question contributes. **Inferences** — numbers
+  stated in no single document, such as "Intel revenue was higher than AMD's by $31.55
+  billion" or "+15.7 % from FY2023 to FY2024" — are computed from facts of different
+  documents and shown with both sources.
+* **Contradictions (E):** facts = (company, metric, fiscal year, quarter, scope, GAAP basis,
+  value). A pair is a **genuine contradiction** only if everything but the value matches and
+  the values differ by > 2 %; otherwise it is an **entity, period, scope or terminology
+  difference**. Handled explicitly: company-specific fiscal-year naming (Target), stock
+  splits (per-share values), GAAP vs non-GAAP, quarter vs full year. NLI adds a
+  contradiction probability for the two source sentences.
+* **Verification (F):** each generated sentence is checked by (1) NLI entailment against its
+  cited passages, (2) numeric grounding (all numbers must appear, allowing unit scaling and
+  rounding), (3) structured fact matching. Supported ⇔ numbers grounded ∧ no fact mismatch ∧
+  (entailment ≥ 0.5 ∨ fact match). If fewer than 50 % of claims are supported (or one is
+  contradicted), the unsupported claims are used as new queries, the answer is regenerated
+  once, and otherwise the system **abstains**, returning only verified statements.
+  Missing information is reported per sub-question (e.g. "No revenue figure for AMD for
+  fiscal 2023 was found").
+
+## 7. Resource-constrained optimisation (requirement G)
+All configuration choices were made on the **development set** (30 queries); test-set
+numbers are shown only for transparency. Files: `experiments/results/`.
+
+**G1 – Generator model size and G7 – generation latency** (dev set, 6 passages):
+
+| Model | Dev accuracy | Claim support | Median latency | Tokens/s | Peak GPU memory |
+|---|---|---|---|---|---|
+| Qwen2.5-0.5B-Instruct | 0.167 | 0.167 | 0.30 s | 74.5 | 3.4 GB |
+| Qwen2.5-1.5B-Instruct | 0.567 | 0.567 | 0.44 s | 56.0 | 5.4 GB |
+| **Qwen2.5-7B-Instruct** | **1.000** | **0.967** | 0.89 s | 28.2 | 17.0 GB |
+
+The small models mostly *abstained* although the answer was in passage [1]. The 7B model
+doubles latency but is the only one that reliably uses the evidence; it fits the 48 GB GPU
+with room to spare → **selected**. (An earlier run of the same experiment, before the
+retrieval fixes, gave 0.10 / 0.33 / 0.80 with the same ranking.)
+
+**G6 – Context length** (7B, dev set):
+
+| Passages in prompt | Accuracy | Mean prompt tokens | Median latency |
+|---|---|---|---|
+| 3 | 1.000 | 1,286 | 0.78 s |
+| 6 | 1.000 | 1,946 | 0.89 s |
+| 10 | 1.000 | 1,946 | 0.89 s |
+
+Single-fact dev questions need only 3 passages (12 % faster). 10 = 6 because a single
+question retrieves only k = 5 passages. **6 is kept** because multi-hop questions need room
+for at least two sub-questions; this choice is a judgement beyond the dev measurements.
+
+**G2 – Chunk size and G4 – embedding model** (separate indexes, no NLP step; relevance =
+chunk of a query company containing an answer key, recomputed for every chunking):
+
+| Variant | Chunks | Build | Dense nDCG@10 dev / test | Hybrid MRR dev | Hybrid nDCG@10 dev / test | Hybrid ms/query |
+|---|---|---|---|---|---|---|
+| 100 words, MiniLM | 5,872 | 22.6 s | 0.285 / 0.303 | 0.883 | 0.366 / 0.442 | 5.4 |
+| 200 words, MiniLM | 2,960 | 21.5 s | 0.278 / 0.307 | 0.840 | 0.383 / 0.479 | 4.7 |
+| 400 words, MiniLM | 1,528 | 20.9 s | 0.312 / 0.346 | 0.840 | 0.389 / 0.518 | 4.2 |
+| 200 words, bge-small-en-v1.5 | 2,960 | 26.3 s | 0.386 / 0.420 | 0.967 | 0.408 / 0.514 | 6.8 |
+| **200 words, e5-small-v2** | 2,960 | 26.8 s | 0.341 / **0.491** | **1.000** | **0.409 / 0.575** | 6.8 |
+
+*Chunk size:* larger chunks rank slightly better (and are easier to count as relevant,
+because a larger chunk is more likely to contain an answer key). We keep **200 words**:
+the generator prompt includes at most 170 words per passage, so 400-word chunks would be
+cut in half, and 200 words is the best compromise without that loss.
+*Embedding model:* **e5-small-v2** is best on the dev set (hybrid MRR 1.00) at the same 384
+dimensions; cost +25 % indexing time and +2 ms per query → **selected**. The final test
+evaluation (§8) was run with e5; an earlier full test run with MiniLM is kept in
+`evaluation/results/minilm_run/` (adaptive nDCG@10 0.491 vs 0.598 with e5).
+
+**G3 – Retrieval depth** (adaptive router, final index):
+
+| k | 1 | 3 | 5 | 10 | 20 |
+|---|---|---|---|---|---|
+| Hit@k dev | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| Hit@k test | 0.797 | 0.938 | 0.953 | 0.984 | 1.000 |
+| Document recall@k test | 0.298 | 0.525 | 0.621 | 0.737 | 0.849 |
+
+Dev Hit@k saturates at k = 1; **k = 5** keeps a margin for harder questions while
+the context stays within 6 passages. Deeper retrieval mainly finds *more copies* of the same
+fact (document recall keeps rising), which the context could not hold anyway.
+
+**G5 – Exact vs approximate index:**
+
+| Data | Index | Vectors | ms/query | Recall@10 vs exact | Build |
+|---|---|---|---|---|---|
+| Corpus | Flat (exact) | 2,960 | 0.066 | 1.000 | — |
+| Corpus | HNSW M=32, efSearch 16/64/128 | 2,960 | 0.018 / 0.030 / 0.055 | 1.000 | 0.09 s |
+| Synthetic | Flat (exact) | 200,000 | 10.65 | 1.000 | — |
+| Synthetic | HNSW M=32, efSearch 16/64/128 | 200,000 | 0.18 / 0.60 / 1.11 | 0.058 / 0.145 / 0.229 | 82.5 s |
+
+At our scale both indexes answer in well under 0.1 ms, so approximate search buys nothing
+and adds a parameter → **exact search selected**. At 200k vectors HNSW is 10–60× faster.
+Its very low recall on the synthetic set is *not* representative: random isotropic vectors
+in 384 dimensions are almost equidistant (concentration of measure), so the exact top-10
+is nearly arbitrary and hard to reproduce; on real, clustered embeddings HNSW recall is
+usually high. A fair large-scale test would need real embeddings.
+
+**Final configuration** (`finvest/config.py`): 200-word chunks (40 overlap), e5-small-v2,
+exact FAISS, k = 5, 6 context passages, Qwen2.5-7B-Instruct (fallback 1.5B for small GPUs).
+
+
+## 8. Evaluation
+
+### 8.1 Protocol
+* **Test set:** 70 hand-written queries (14 temporal facts/changes, 14 relationship,
+  10 exact-term, 10 semantic, 8 multi-hop, 8 contradiction, 6 unanswerable). Reference
+  answers were written from the source documents (figures from SEC XBRL); a document is
+  relevant if it belongs to a query company and contains an answer key; relevance lists
+  are frozen in `evaluation/queries.json` and verified by the author
+  (`evaluation/verification_sheet.csv`).
+* **Separation:** the intent model never sees test queries; a separate 30-query
+  **development set** (automatically generated from XBRL facts for other company/metric/year
+  combinations) was used for debugging and all configuration choices.
+* **History, reported honestly:** a first full test run (v1, 1.5B generator, MiniLM, before the
+  development set existed) is kept unchanged in `evaluation/results/v1_initial/`. After
+  v1, problems were diagnosed on the dev set only. The automatic scoring script itself had
+  a bug (dates such as "January 28, 2024" in reference answers were treated as required
+  numbers); it was fixed and **all** runs were re-scored with the corrected metric. After the
+  configuration experiments (§7) a second test run with MiniLM was superseded by the final run
+  with e5-small-v2; it is kept in `evaluation/results/minilm_run/` and quoted where relevant.
+* **Answer scoring:** strict and automatic — all reference numbers (or, for non-numeric
+  answers, a key name/phrase) must appear in the final answer; derived percentages and
+  differences are optional; unanswerable queries must be declined.
+
+### 8.2 Retrieval (64 answerable queries, top-10)
+| Strategy | P@5 | Recall@5 (docs) | Hit@5 | MRR | nDCG@10 | ms/query |
+|---|---|---|---|---|---|---|
+| BM25 (from scratch) | 0.319 | 0.487 | 0.797 | 0.748 | 0.479 | 1.8 |
+| Dense (e5-small-v2) | 0.334 | 0.611 | 0.891 | 0.739 | 0.491 | 9.1 |
+| Hybrid RRF | 0.406 | 0.635 | 0.906 | 0.784 | 0.575 | 7.4 |
+| Temporal | 0.416 | 0.646 | 0.938 | 0.836 | 0.596 | 7.6 |
+| Graph | 0.256 | 0.542 | 0.703 | 0.479 | 0.433 | 16.1 |
+| **Adaptive (DeBERTa router)** | **0.419** | 0.642 | **0.969** | 0.866 | 0.598 | 21.1 |
+| Adaptive (rule router) — ablation | 0.413 | **0.657** | **0.969** | 0.869 | 0.595 | 9.4 |
+| Adaptive (oracle intents) — ablation | **0.419** | 0.651 | 0.938 | **0.879** | **0.616** | 8.9 |
+
+nDCG@10 by intent: exact — hybrid 0.889, BM25 0.856, dense 0.728; relationship — graph
+0.598 vs hybrid 0.526 vs BM25 0.350; temporal — temporal filter 0.467 vs hybrid 0.445;
+semantic — adaptive 0.541 vs hybrid 0.444 vs BM25 0.302; multi-hop — adaptive 0.623 vs BM25 0.527.
+
+*Findings.* (1) Routing beats every single approach: the adaptive engine improves nDCG@10
+from 0.575 (best fixed combination, hybrid) to 0.598 and Hit@5 from 0.906 to 0.969. (2) Each
+specialised approach wins where it was designed to: BM25/hybrid for exact terms, graph for
+relationships, the temporal filter for periods. (3) **Router ablation:** despite its lower
+intent accuracy, the DeBERTa router performs on par with the rule router (0.598 vs 0.595)
+because most of its errors are between intents that route to similar strategies; the oracle
+(0.616) shows the remaining headroom. (4) With MiniLM instead of e5 (earlier run) dense
+retrieval was far weaker (nDCG 0.307) and the rule router beat DeBERTa (0.526 vs 0.491) — the
+embedding choice (G4) mattered more than the router.
+
+### 8.3 End-to-end answers and ablations (70 queries)
+| System | Accuracy (answerable) | Answered rate | **Precision of given answers** | **Wrong answers shown** | Abstention on unanswerable | Claim support | Citation precision | Median / p90 latency |
+|---|---|---|---|---|---|---|---|---|
+| v1 (1.5B, MiniLM, before fixes) | 0.328 | — | 0.840 | — | — | — | — | — |
+| **Full system (final)** | 0.656 | 0.656 | **0.905** | **6.2 %** | 0.833 | 0.764 | 0.775 | 1.2 s / 4.3 s |
+| Ablation: no verification | **0.812** | 0.922 | 0.881 | 10.9 % | 0.833 | — | — | 1.0 s / 2.1 s |
+
+**Ablation — verification.** Without the verifier the system answers more questions (92 %
+vs 66 %) and more of them correctly in absolute terms, but it shows **75 % more wrong answers
+(10.9 % vs 6.2 % of answerable queries)**; with the verifier, 90.5 % of the answers that are
+shown are correct. The verifier does what it is designed for — trading coverage for
+reliability — but it is clearly too conservative: 17 queries were declined although relevant
+evidence had been retrieved (§9).
+
+**Ablation — multi-step decomposition (16 multi-hop and contradiction queries).**
+| | Full system | No decomposition | Earlier MiniLM run (full / none) |
+|---|---|---|---|
+| Answer accuracy | **0.750** | 0.625 | 0.750 / 0.500 |
+| Wrong answers shown | **0** | 1 | 1 / 4 |
+| Company coverage | **1.000** | 0.969 | 1.000 / 0.896 |
+| Contradiction questions: both source types retrieved | 0.875 | 0.875 | 0.875 / 0.750 |
+| Contradiction detection accuracy (8 cases) | 1.000 | 1.000 | 1.000 / 0.875 |
+
+Decomposition improves multi-hop accuracy by 12.5 points (25 points with the weaker
+retriever): with one retrieval pass, evidence for one of the compared companies is sometimes
+missing, so the answer cannot be built from combined evidence. The better the single-pass
+retriever, the smaller this gap — an honest caveat on the size of the effect.
+
+**Contradiction intelligence.** All 8 consistency questions were classified correctly by the
+contradiction module (4 genuine contradictions flagged; the NVIDIA stock split, Target
+fiscal-year label, AMD GAAP vs non-GAAP and the consistent Walmart case **not** flagged).
+Answer accuracy on these questions is lower (0.75) because in 2 cases the generated text was
+rejected by the verifier and the answer declined, although the conflict section was correct.
+
+### 8.4 Independent evaluation of the verifier (160 labelled claims)
+| Verifier | Accuracy | F1 (detect unsupported) | Supported kept | Wrong number caught | Wrong period caught | Wrong entity caught | ms/claim |
+|---|---|---|---|---|---|---|---|
+| **Ours** (NLI + numbers + facts) | 0.912 | 0.942 | 0.80 | 1.00 | 0.85 | 1.00 | 48 |
+| NLI only | 0.812 | 0.885 | 0.375 | 1.00 | 0.875 | 1.00 | — |
+| Numbers only | 0.463 | 0.442 | 1.00 | 0.85 | 0.00 | 0.00 | — |
+| Lexical overlap | 0.750 | 0.857 | 0.00 | 1.00 | 1.00 | 1.00 | — |
+| LLM self-check (Qwen2.5-7B, yes/no) | **0.994** | **0.996** | 0.975 | 1.00 | 1.00 | 1.00 | 178 |
+| Ours ∧ LLM self-check | 0.944 | 0.964 | 0.775 | 1.00 | 1.00 | 1.00 | 226 |
+
+Claims are paraphrases of XBRL facts (supported) and perturbations: value changed by
+8–35 %, fiscal year shifted, company swapped (unsupported); each checked against the true
+passage plus a distractor. *Findings:* the small NLI model alone rejects most correct
+paraphrases (it does not see that "$391.0 billion" = "391,035,000,000 USD"); adding numeric
+grounding and fact matching raises accuracy from 0.81 to 0.91. A 7B LLM judge is
+surprisingly strong on these **clean, single-fact** claims, but it is 3.7× slower, gives no
+explanation, and its yes/no can not be traced to evidence; our verifier gives the reason
+(entailment score, ungrounded numbers, fact mismatch). Because the claim set is synthetic
+and easy, the LLM result should not be over-interpreted; the examination also excludes the
+self-check as the *only* mechanism. Combining both catches every perturbation at a small
+cost in kept supported claims — a sensible high-stakes setting.
+
+### 8.5 Runtime and resources
+Final configuration on the A6000: median end-to-end latency 1.2 s (p90 4.3 s; the slowest
+questions need a second retrieval round and regeneration), peak GPU memory 17.8 GB (7B
+generator in bfloat16), mean prompt length 2,057 tokens, retrieval 2–21 ms per query, full
+corpus ingestion 110 s, verifier 48 ms per claim.
+
+## 9. Failure analysis
+Outcome of the 70 test queries (full system): **47 correct**, **17 declined although relevant
+evidence was retrieved**, **2 retrieval misses**, **3 wrong answers shown**, **1 unanswerable
+question answered** (`evaluation/results/failure_analysis.csv`).
+
+| Category (queries) | Correct | Main failure mode |
+|---|---|---|
+| Single facts (12) | 12 | — |
+| Comparisons (6) | 5 | M03 declined by the verifier |
+| Changes (2) / trend (1) / combination (1) | 1 / 0 / 1 | T10 declined after the verifier rejected a wrong "increase"; M07 mixed a quarterly figure into an annual trend |
+| Contradiction questions (8) | 6 | C04, C06: conflict analysis right, generated text rejected → declined |
+| Executives (6) | 5 | R14 declined |
+| Executives over time (3) | 1 | R04, R06 declined: relations carry no time stamps |
+| Acquisitions (4) | 2 | R07 declined; R13 retrieval miss (answered "Xilinx" instead of "ZT Systems") |
+| Subsidiaries (8) | 4 | 4 declined: Exhibit-21 rows ("Name \| Country") are poor NLI premises |
+| Other exact terms (3) | 3 | — |
+| Semantic commentary (10) | 2 | 5 declined, 2 incomplete paraphrases, 1 retrieval miss |
+| Unanswerable (6) | 5 | U01 answered with fiscal 2024 instead of declining |
+
+**Pattern.** Numeric questions work well (12/12 facts, 5/6 comparisons): numbers can be
+grounded and matched as structured facts. The weak spot is **non-numeric answers** (names,
+places, quotations): 13 of the 17 declines concern such claims, where the verifier relies on
+the NLI model alone, and that model is weak on table rows and paraphrased quotations.
+
+**Examples.**
+* *T10 — "Did Qualcomm's revenue increase or decrease in fiscal 2023?"* The generator compared
+  fiscal 2023 with fiscal 2024 and wrote "increased". The verifier rejected that sentence and
+  the system declined, returning only the verified revenue figures — safe, but not an answer.
+  In the MiniLM run the same wrong sentence had been *accepted*, because each number was
+  individually grounded: sentence-level checks cannot see the direction of a comparison.
+* *M07 — Intel revenue trend.* A quarterly figure ($12.7 billion) from a press release was
+  presented next to annual values. The fact extractor labelled it as a quarter, but this did
+  not reach the generator's wording, and the number itself was grounded.
+* *U01 — "Apple's revenue in fiscal 2026?"* The missing-information check correctly noted that
+  2026 is outside the corpus, but the generator answered for fiscal 2024 and that claim was
+  (correctly) entailed by its evidence: the verifier does not compare the period of the answer
+  with the period of the question.
+* *Semantic commentary* (S01–S10): the evidence is a long quotation; the model paraphrases it,
+  and the NLI model judges paraphrased opinions as "neutral". Several answers were reasonable
+  but were declined or failed the key-phrase check — a limitation of both the verifier and the
+  automatic metric.
+
+**Unexpected results.** (1) The fine-tuned intent model scored perfectly on unseen templates
+but was the weakest classifier on real questions (§5.2), yet routing quality hardly suffered.
+(2) The verifier lowers absolute accuracy; this is the intended precision/coverage trade-off,
+but its threshold is too strict for narrative claims. (3) HNSW brought no benefit at our scale
+(§7). (4) The LLM self-check baseline was stronger than expected on synthetic single-fact
+claims. (5) The embedding model (G4) changed retrieval quality more than any routing decision.
+
+## 10. Limitations and recommendations
+**Limitations:** small corpus (8 companies, 4 years, English); rule-based relations without
+time stamps; numbers inside tables are not used for facts; automatic answer scoring is strict
+and misses paraphrases; contradiction tests rely on 8 synthetic notes; the intent model was
+trained on templates; a single annotator for the reference answers; the development set used
+for configuration contains only numeric fact questions.
+
+**Recommendations (in order of expected benefit):**
+1. Claim-type-specific verification: keep the strict numeric checks, but verify names and
+   quotations with relation/graph evidence and a stronger (or finance-tuned) NLI model; add a
+   **question–answer consistency check** (asked period, direction of change).
+2. Time-stamped relations ("CEO from–to") for temporal relationship questions.
+3. Replace the template intent data with real, multi-label questions.
+4. Table-aware fact extraction from press-release tables.
+5. Keep **exact FAISS search** below ~100k vectors; evaluate HNSW on real embeddings before
+   switching at larger scale.
+6. Keep the 7B generator on a ≥24 GB GPU; on smaller hardware the 1.5B model needs a more
+   permissive prompt, because it abstains far too often.
+
+## 11. References
+* Robertson, S., Zaragoza, H. (2009). The Probabilistic Relevance Framework: BM25 and Beyond. *Foundations and Trends in IR* 3(4).
+* Broder, A. (1997). On the resemblance and containment of documents. *Compression and Complexity of Sequences*.
+* Cormack, G., Clarke, C., Büttcher, S. (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. *SIGIR*.
+* He, P., Gao, J., Chen, W. (2023). DeBERTaV3: Improving DeBERTa using ELECTRA-style pre-training with gradient-disentangled embedding sharing. *ICLR*.
+* Reimers, N., Gurevych, I. (2019). Sentence-BERT. *EMNLP*. (sentence-transformers, all-MiniLM-L6-v2, cross-encoder/nli-deberta-v3-small)
+* Malkov, Y., Yashunin, D. (2018). Efficient and robust approximate nearest neighbor search using HNSW graphs. *IEEE TPAMI*.
+* Johnson, J., Douze, M., Jégou, H. (2019). Billion-scale similarity search with GPUs (FAISS). *IEEE Trans. Big Data*.
+* Qwen Team (2024). Qwen2.5 Technical Report. arXiv:2412.15115.
+* Xiao, S. et al. (2023). C-Pack: Packaged resources to advance general Chinese embedding (BGE). arXiv:2309.07597.
+* Wang, L. et al. (2022). Text embeddings by weakly-supervised contrastive pre-training (E5). arXiv:2212.03533.
+* Honnibal, M., Montani, I. spaCy: Industrial-strength NLP. https://spacy.io
+* U.S. SEC. EDGAR full-text and XBRL APIs. https://www.sec.gov/edgar
+* Libraries: PyTorch, Hugging Face Transformers, scikit-learn, FAISS, NetworkX, BeautifulSoup, PyMuPDF, python-docx, Streamlit.
+
+## Appendix: reproduction
+See README.md. One command per step; all random seeds are fixed (intent training 42, data
+generation 13, dev set 5, claim set 11, MinHash 42).

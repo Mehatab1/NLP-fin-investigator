@@ -12,7 +12,7 @@ in period, entity, scope or terminology, writes a cited answer with a local LLM 
 | | |
 |---|---|
 | Corpus | 190 SEC EDGAR documents of 8 companies (2021–2024) in **5 formats** (HTML, PDF, TXT, DOCX, JSON) + 8 synthetic analyst notes with planted errors |
-| Retrieval | BM25 (from scratch), dense (MiniLM + FAISS), hybrid RRF, temporal, entity-graph, adaptive router |
+| Retrieval | BM25 (from scratch), dense (e5-small-v2 + FAISS), hybrid RRF, temporal, entity-graph, adaptive router |
 | Transformers | fine-tuned DeBERTa-v3-small intent classifier, NLI cross-encoder, sentence embeddings, Qwen2.5-7B-Instruct generator |
 | Evaluation | 70 test queries, retrieval + answer metrics, 3 ablations, verifier evaluation on 160 claims, 7 optimisation experiments |
 

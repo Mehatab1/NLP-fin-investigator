@@ -1,0 +1,31 @@
+{
+  "outcome_counts": {
+    "correct": 43,
+    "abstained_with_evidence": 16,
+    "retrieval_miss": 7,
+    "answered_incorrectly": 3,
+    "unanswerable_not_abstained": 1
+  },
+  "mean_similarity_by_outcome": {
+    "abstained_with_evidence": 0.10199999809265137,
+    "answered_incorrectly": 0.4620000123977661,
+    "correct": 0.6629999876022339,
+    "retrieval_miss": 0.15199999511241913,
+    "unanswerable_not_abstained": 0.16200000047683716
+  },
+  "mean_similarity_by_category": {
+    "acquisition": 0.3100000023841858,
+    "change": 0.48100000619888306,
+    "combination": 0.5490000247955322,
+    "commentary": 0.15700000524520874,
+    "comparison": 0.6029999852180481,
+    "contradiction": 0.4869999885559082,
+    "executive": 0.6489999890327454,
+    "executive_time": 0.1080000028014183,
+    "fact": 0.8960000276565552,
+    "subsidiary": 0.35100001096725464,
+    "term": 0.4309999942779541,
+    "trend": 0.4690000116825104,
+    "unanswerable": 0.23199999332427979
+  }
+}
