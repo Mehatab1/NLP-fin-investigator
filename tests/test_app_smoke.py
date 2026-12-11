@@ -10,7 +10,7 @@ pytestmark = pytest.mark.slow
 
 
 def test_app_investigates_and_compares():
-    app = AppTest.from_file("app/streamlit_app.py", default_timeout=600)
+    app = AppTest.from_file("../app/streamlit_app.py", default_timeout=600)
     app.run()
     assert not app.exception
     app.text_area[0].input("Compare Intel and AMD revenue in fiscal 2023")
