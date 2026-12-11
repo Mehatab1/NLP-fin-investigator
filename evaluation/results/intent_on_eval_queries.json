@@ -1,0 +1,400 @@
+{
+  "rule_based": {
+    "accuracy": 0.7,
+    "macro_f1": 0.614,
+    "errors": [
+      {
+        "id": "R13",
+        "gold": "relationship",
+        "predicted": "semantic"
+      },
+      {
+        "id": "E01",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "E02",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "E03",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "E04",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "E07",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "E10",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "S01",
+        "gold": "semantic",
+        "predicted": "relationship"
+      },
+      {
+        "id": "S02",
+        "gold": "semantic",
+        "predicted": "relationship"
+      },
+      {
+        "id": "S03",
+        "gold": "semantic",
+        "predicted": "temporal"
+      },
+      {
+        "id": "S04",
+        "gold": "semantic",
+        "predicted": "temporal"
+      },
+      {
+        "id": "S05",
+        "gold": "semantic",
+        "predicted": "relationship"
+      },
+      {
+        "id": "S06",
+        "gold": "semantic",
+        "predicted": "relationship"
+      },
+      {
+        "id": "S07",
+        "gold": "semantic",
+        "predicted": "temporal"
+      },
+      {
+        "id": "S08",
+        "gold": "semantic",
+        "predicted": "temporal"
+      },
+      {
+        "id": "S09",
+        "gold": "semantic",
+        "predicted": "temporal"
+      },
+      {
+        "id": "S10",
+        "gold": "semantic",
+        "predicted": "multi_hop"
+      },
+      {
+        "id": "M07",
+        "gold": "multi_hop",
+        "predicted": "temporal"
+      },
+      {
+        "id": "C03",
+        "gold": "multi_hop",
+        "predicted": "temporal"
+      },
+      {
+        "id": "C04",
+        "gold": "multi_hop",
+        "predicted": "temporal"
+      },
+      {
+        "id": "C06",
+        "gold": "multi_hop",
+        "predicted": "temporal"
+      }
+    ]
+  },
+  "tfidf_logreg": {
+    "accuracy": 0.614,
+    "macro_f1": 0.511,
+    "errors": [
+      {
+        "id": "T06",
+        "gold": "temporal",
+        "predicted": "multi_hop"
+      },
+      {
+        "id": "R04",
+        "gold": "relationship",
+        "predicted": "temporal"
+      },
+      {
+        "id": "R08",
+        "gold": "relationship",
+        "predicted": "temporal"
+      },
+      {
+        "id": "R09",
+        "gold": "relationship",
+        "predicted": "temporal"
+      },
+      {
+        "id": "R14",
+        "gold": "relationship",
+        "predicted": "temporal"
+      },
+      {
+        "id": "E01",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "E02",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "E03",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "E04",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "E05",
+        "gold": "exact",
+        "predicted": "semantic"
+      },
+      {
+        "id": "E06",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "E07",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "E08",
+        "gold": "exact",
+        "predicted": "semantic"
+      },
+      {
+        "id": "E09",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "E10",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "S02",
+        "gold": "semantic",
+        "predicted": "temporal"
+      },
+      {
+        "id": "S03",
+        "gold": "semantic",
+        "predicted": "temporal"
+      },
+      {
+        "id": "S04",
+        "gold": "semantic",
+        "predicted": "temporal"
+      },
+      {
+        "id": "S05",
+        "gold": "semantic",
+        "predicted": "temporal"
+      },
+      {
+        "id": "S07",
+        "gold": "semantic",
+        "predicted": "temporal"
+      },
+      {
+        "id": "S08",
+        "gold": "semantic",
+        "predicted": "temporal"
+      },
+      {
+        "id": "S09",
+        "gold": "semantic",
+        "predicted": "multi_hop"
+      },
+      {
+        "id": "M05",
+        "gold": "multi_hop",
+        "predicted": "temporal"
+      },
+      {
+        "id": "M07",
+        "gold": "multi_hop",
+        "predicted": "temporal"
+      },
+      {
+        "id": "C03",
+        "gold": "multi_hop",
+        "predicted": "temporal"
+      },
+      {
+        "id": "C04",
+        "gold": "multi_hop",
+        "predicted": "temporal"
+      },
+      {
+        "id": "C06",
+        "gold": "multi_hop",
+        "predicted": "temporal"
+      }
+    ]
+  },
+  "deberta_v3_small_finetuned": {
+    "accuracy": 0.6,
+    "macro_f1": 0.479,
+    "errors": [
+      {
+        "id": "R04",
+        "gold": "relationship",
+        "predicted": "temporal"
+      },
+      {
+        "id": "R05",
+        "gold": "relationship",
+        "predicted": "temporal"
+      },
+      {
+        "id": "R07",
+        "gold": "relationship",
+        "predicted": "multi_hop"
+      },
+      {
+        "id": "R08",
+        "gold": "relationship",
+        "predicted": "semantic"
+      },
+      {
+        "id": "R09",
+        "gold": "relationship",
+        "predicted": "multi_hop"
+      },
+      {
+        "id": "R14",
+        "gold": "relationship",
+        "predicted": "temporal"
+      },
+      {
+        "id": "E01",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "E02",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "E03",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "E04",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "E06",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "E08",
+        "gold": "exact",
+        "predicted": "semantic"
+      },
+      {
+        "id": "E09",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "E10",
+        "gold": "exact",
+        "predicted": "relationship"
+      },
+      {
+        "id": "S01",
+        "gold": "semantic",
+        "predicted": "temporal"
+      },
+      {
+        "id": "S02",
+        "gold": "semantic",
+        "predicted": "multi_hop"
+      },
+      {
+        "id": "S03",
+        "gold": "semantic",
+        "predicted": "temporal"
+      },
+      {
+        "id": "S04",
+        "gold": "semantic",
+        "predicted": "temporal"
+      },
+      {
+        "id": "S05",
+        "gold": "semantic",
+        "predicted": "temporal"
+      },
+      {
+        "id": "S06",
+        "gold": "semantic",
+        "predicted": "multi_hop"
+      },
+      {
+        "id": "S07",
+        "gold": "semantic",
+        "predicted": "temporal"
+      },
+      {
+        "id": "S08",
+        "gold": "semantic",
+        "predicted": "temporal"
+      },
+      {
+        "id": "S09",
+        "gold": "semantic",
+        "predicted": "multi_hop"
+      },
+      {
+        "id": "S10",
+        "gold": "semantic",
+        "predicted": "temporal"
+      },
+      {
+        "id": "M07",
+        "gold": "multi_hop",
+        "predicted": "temporal"
+      },
+      {
+        "id": "C04",
+        "gold": "multi_hop",
+        "predicted": "temporal"
+      },
+      {
+        "id": "C06",
+        "gold": "multi_hop",
+        "predicted": "temporal"
+      },
+      {
+        "id": "U04",
+        "gold": "semantic",
+        "predicted": "relationship"
+      }
+    ]
+  }
+}
