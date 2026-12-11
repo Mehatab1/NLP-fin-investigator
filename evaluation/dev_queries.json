@@ -1,0 +1,482 @@
+[
+ {
+  "id": "D01",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Qualcomm's R&D expense in fiscal 2022?",
+  "reference_answer": "$8.19 billion",
+  "answer_keys": [
+   "8.19 billion",
+   "8,194",
+   "8.2 billion"
+  ],
+  "tickers": [
+   "QCOM"
+  ]
+ },
+ {
+  "id": "D02",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was NVIDIA's operating income in fiscal 2021?",
+  "reference_answer": "$4.53 billion",
+  "answer_keys": [
+   "4.53 billion",
+   "4,532",
+   "4.5 billion"
+  ],
+  "tickers": [
+   "NVDA"
+  ]
+ },
+ {
+  "id": "D03",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Target's revenue in fiscal 2020?",
+  "reference_answer": "$93.56 billion",
+  "answer_keys": [
+   "93.56 billion",
+   "93,561",
+   "93.6 billion"
+  ],
+  "tickers": [
+   "TGT"
+  ]
+ },
+ {
+  "id": "D04",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was AMD's net income in fiscal 2021?",
+  "reference_answer": "$3.16 billion",
+  "answer_keys": [
+   "3.16 billion",
+   "3,162",
+   "3.2 billion"
+  ],
+  "tickers": [
+   "AMD"
+  ]
+ },
+ {
+  "id": "D05",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Walmart's operating income in fiscal 2021?",
+  "reference_answer": "$22.55 billion",
+  "answer_keys": [
+   "22.55 billion",
+   "22,548",
+   "22.5 billion"
+  ],
+  "tickers": [
+   "WMT"
+  ]
+ },
+ {
+  "id": "D06",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Target's revenue in fiscal 2023?",
+  "reference_answer": "$107.41 billion",
+  "answer_keys": [
+   "107.41 billion",
+   "107,412",
+   "107.4 billion"
+  ],
+  "tickers": [
+   "TGT"
+  ]
+ },
+ {
+  "id": "D07",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Qualcomm's R&D expense in fiscal 2023?",
+  "reference_answer": "$8.82 billion",
+  "answer_keys": [
+   "8.82 billion",
+   "8,818",
+   "8.8 billion"
+  ],
+  "tickers": [
+   "QCOM"
+  ]
+ },
+ {
+  "id": "D08",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Intel's operating income in fiscal 2023?",
+  "reference_answer": "$0.09 billion",
+  "answer_keys": [
+   "0.09 billion",
+   "93",
+   "0.1 billion"
+  ],
+  "tickers": [
+   "INTC"
+  ]
+ },
+ {
+  "id": "D09",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Apple's revenue in fiscal 2022?",
+  "reference_answer": "$394.33 billion",
+  "answer_keys": [
+   "394.33 billion",
+   "394,328",
+   "394.3 billion"
+  ],
+  "tickers": [
+   "AAPL"
+  ]
+ },
+ {
+  "id": "D10",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Intel's net income in fiscal 2021?",
+  "reference_answer": "$19.87 billion",
+  "answer_keys": [
+   "19.87 billion",
+   "19,868",
+   "19.9 billion"
+  ],
+  "tickers": [
+   "INTC"
+  ]
+ },
+ {
+  "id": "D11",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was NVIDIA's net income in fiscal 2021?",
+  "reference_answer": "$4.33 billion",
+  "answer_keys": [
+   "4.33 billion",
+   "4,332",
+   "4.3 billion"
+  ],
+  "tickers": [
+   "NVDA"
+  ]
+ },
+ {
+  "id": "D12",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Target's net income in fiscal 2021?",
+  "reference_answer": "$6.95 billion",
+  "answer_keys": [
+   "6.95 billion",
+   "6,946",
+   "6.9 billion"
+  ],
+  "tickers": [
+   "TGT"
+  ]
+ },
+ {
+  "id": "D13",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Apple's R&D expense in fiscal 2022?",
+  "reference_answer": "$26.25 billion",
+  "answer_keys": [
+   "26.25 billion",
+   "26,251",
+   "26.3 billion"
+  ],
+  "tickers": [
+   "AAPL"
+  ]
+ },
+ {
+  "id": "D14",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Microsoft's net income in fiscal 2022?",
+  "reference_answer": "$72.74 billion",
+  "answer_keys": [
+   "72.74 billion",
+   "72,738",
+   "72.7 billion"
+  ],
+  "tickers": [
+   "MSFT"
+  ]
+ },
+ {
+  "id": "D15",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Apple's R&D expense in fiscal 2024?",
+  "reference_answer": "$31.37 billion",
+  "answer_keys": [
+   "31.37 billion",
+   "31,370",
+   "31.4 billion"
+  ],
+  "tickers": [
+   "AAPL"
+  ]
+ },
+ {
+  "id": "D16",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was AMD's R&D expense in fiscal 2021?",
+  "reference_answer": "$2.85 billion",
+  "answer_keys": [
+   "2.85 billion",
+   "2,845",
+   "2.8 billion"
+  ],
+  "tickers": [
+   "AMD"
+  ]
+ },
+ {
+  "id": "D17",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Intel's operating income in fiscal 2021?",
+  "reference_answer": "$19.46 billion",
+  "answer_keys": [
+   "19.46 billion",
+   "19,456",
+   "19.5 billion"
+  ],
+  "tickers": [
+   "INTC"
+  ]
+ },
+ {
+  "id": "D18",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Target's operating income in fiscal 2021?",
+  "reference_answer": "$8.95 billion",
+  "answer_keys": [
+   "8.95 billion",
+   "8,946",
+   "8.9 billion"
+  ],
+  "tickers": [
+   "TGT"
+  ]
+ },
+ {
+  "id": "D19",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was AMD's revenue in fiscal 2022?",
+  "reference_answer": "$23.60 billion",
+  "answer_keys": [
+   "23.60 billion",
+   "23,601",
+   "23.6 billion"
+  ],
+  "tickers": [
+   "AMD"
+  ]
+ },
+ {
+  "id": "D20",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Intel's revenue in fiscal 2024?",
+  "reference_answer": "$53.10 billion",
+  "answer_keys": [
+   "53.10 billion",
+   "53,101",
+   "53.1 billion"
+  ],
+  "tickers": [
+   "INTC"
+  ]
+ },
+ {
+  "id": "D21",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Apple's operating income in fiscal 2024?",
+  "reference_answer": "$123.22 billion",
+  "answer_keys": [
+   "123.22 billion",
+   "123,216",
+   "123.2 billion"
+  ],
+  "tickers": [
+   "AAPL"
+  ]
+ },
+ {
+  "id": "D22",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Qualcomm's net income in fiscal 2021?",
+  "reference_answer": "$9.04 billion",
+  "answer_keys": [
+   "9.04 billion",
+   "9,043",
+   "9.0 billion"
+  ],
+  "tickers": [
+   "QCOM"
+  ]
+ },
+ {
+  "id": "D23",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Walmart's net income in fiscal 2021?",
+  "reference_answer": "$13.51 billion",
+  "answer_keys": [
+   "13.51 billion",
+   "13,510",
+   "13.5 billion"
+  ],
+  "tickers": [
+   "WMT"
+  ]
+ },
+ {
+  "id": "D24",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Apple's net income in fiscal 2021?",
+  "reference_answer": "$94.68 billion",
+  "answer_keys": [
+   "94.68 billion",
+   "94,680",
+   "94.7 billion"
+  ],
+  "tickers": [
+   "AAPL"
+  ]
+ },
+ {
+  "id": "D25",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Microsoft's revenue in fiscal 2024?",
+  "reference_answer": "$245.12 billion",
+  "answer_keys": [
+   "245.12 billion",
+   "245,122",
+   "245.1 billion"
+  ],
+  "tickers": [
+   "MSFT"
+  ]
+ },
+ {
+  "id": "D26",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was AMD's net income in fiscal 2023?",
+  "reference_answer": "$0.85 billion",
+  "answer_keys": [
+   "0.85 billion",
+   "854",
+   "0.9 billion"
+  ],
+  "tickers": [
+   "AMD"
+  ]
+ },
+ {
+  "id": "D27",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was NVIDIA's net income in fiscal 2022?",
+  "reference_answer": "$9.75 billion",
+  "answer_keys": [
+   "9.75 billion",
+   "9,752",
+   "9.8 billion"
+  ],
+  "tickers": [
+   "NVDA"
+  ]
+ },
+ {
+  "id": "D28",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Microsoft's revenue in fiscal 2023?",
+  "reference_answer": "$211.91 billion",
+  "answer_keys": [
+   "211.91 billion",
+   "211,915",
+   "211.9 billion"
+  ],
+  "tickers": [
+   "MSFT"
+  ]
+ },
+ {
+  "id": "D29",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was AMD's operating income in fiscal 2022?",
+  "reference_answer": "$1.26 billion",
+  "answer_keys": [
+   "1.26 billion",
+   "1,264",
+   "1.3 billion"
+  ],
+  "tickers": [
+   "AMD"
+  ]
+ },
+ {
+  "id": "D30",
+  "intent": "temporal",
+  "category": "fact",
+  "expected": "answer",
+  "question": "What was Walmart's net income in fiscal 2023?",
+  "reference_answer": "$11.68 billion",
+  "answer_keys": [
+   "11.68 billion",
+   "11,680",
+   "11.7 billion"
+  ],
+  "tickers": [
+   "WMT"
+  ]
+ }
+]

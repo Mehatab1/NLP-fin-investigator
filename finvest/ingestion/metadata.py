@@ -90,3 +90,18 @@ def chunk_period(chunk_text):
     years = detect_fiscal_years(chunk_text)
     quarters = detect_quarters(chunk_text)
     return (years[-1] if years else None, quarters[0] if quarters else None)
+
+
+def fiscal_year_label(ticker, period_end):
+    """
+    Convert a fiscal-year END date (datetime.date) into the company's own
+    fiscal-year name. Most companies name the fiscal year after the calendar
+    year in which it ends (Apple FY2024 ends Sept 2024; NVIDIA and Walmart
+    FY2024 end in January 2024). Target names it after the year in which it
+    STARTS: the year ending 3 February 2024 is Target's "fiscal 2023".
+    Getting this wrong would create false contradictions (a terminology /
+    period difference, not a conflict).
+    """
+    if ticker == "TGT" and period_end.month <= 2:
+        return period_end.year - 1
+    return period_end.year

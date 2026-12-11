@@ -24,8 +24,9 @@ from finvest import config
 SYSTEM_PROMPT = (
     "You are a careful financial investigation assistant. Answer the question using ONLY the numbered "
     "evidence passages. After every sentence put the number of the passage that supports it, like [2]. "
-    "Do not use outside knowledge. Keep numbers exactly as written in the evidence. If the evidence does not "
-    "contain the answer, write: 'The evidence does not contain enough information about <topic>.' "
+    "The extracted facts list is taken from the same passages and can be used directly. "
+    "Do not use outside knowledge. Keep numbers exactly as written in the evidence. Only if neither the facts "
+    "nor the passages contain the answer, write: 'The evidence does not contain enough information about <topic>.' "
     "Answer in at most 5 short sentences."
 )
 

@@ -15,6 +15,7 @@ JSON tree cannot.
 """
 
 import json
+from datetime import date
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -93,13 +94,19 @@ def parse_json(path):
         # Unknown JSON: fall back to a readable dump of all key/value pairs
         return json.dumps(data, indent=1)
 
+    from finvest.ingestion.metadata import fiscal_year_label
+
     company = data["company"]
-    lines = [f"{company} ({data['ticker']}) annual financial facts reported in Form 10-K "
-             f"for the fiscal year ending {data['fiscal_year_end']}."]
+    end = date.fromisoformat(data["fiscal_year_end"])
+    label = fiscal_year_label(data["ticker"], end)
+    # The company's own fiscal-year name is written out, so that a question
+    # about "fiscal 2023" matches lexically and the period is unambiguous.
+    lines = [f"{company} ({data['ticker']}) annual financial facts for fiscal {label} "
+             f"(fiscal year ending {data['fiscal_year_end']}), reported in Form 10-K."]
     for metric, record in data["metrics"].items():
         name = METRIC_NAMES.get(metric, metric)
         lines.append(
-            f"{company} {name} for the fiscal year ending {record['period_end']} was "
+            f"{company} {name} for fiscal {label} (fiscal year ending {record['period_end']}) was "
             f"{format_number(record['value'], record['unit'])}, as filed on {record['filed']}."
         )
     return "\n".join(lines)

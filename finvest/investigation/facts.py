@@ -14,6 +14,7 @@ terminology (requirement E).
 import re
 from datetime import date
 
+from finvest.ingestion.metadata import fiscal_year_label
 from finvest.nlp.relations import split_sentences
 from finvest.retrieval.query_analysis import find_companies
 
@@ -32,20 +33,6 @@ QUARTER_PATTERN = re.compile(r"\b(first|second|third|fourth) quarter\b|\bQ([1-4]
 QUARTER_WORDS = {"first": 1, "second": 2, "third": 3, "fourth": 4}
 FISCAL_YEAR_PATTERN = re.compile(r"\bfiscal(?: year)? (\d{4})\b|\bFY ?'?(\d{2,4})\b", re.IGNORECASE)
 YEAR_END_PATTERN = re.compile(r"fiscal year ending (\d{4})-(\d{2})-(\d{2})")
-
-
-def fiscal_year_label(ticker, period_end):
-    """
-    Convert a fiscal-year END date into the company's own fiscal-year name.
-    Most companies name the fiscal year after the calendar year in which it
-    ends (Apple FY2024 ends Sept 2024; NVIDIA and Walmart FY2024 end Jan 2024).
-    Target names it after the year in which it STARTS: the year ending
-    3 February 2024 is Target's "fiscal 2023". Getting this wrong would create
-    false contradictions (a terminology/period difference, not a conflict).
-    """
-    if ticker == "TGT" and period_end.month <= 2:
-        return period_end.year - 1
-    return period_end.year
 
 
 def parse_value(match, sentence):

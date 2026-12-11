@@ -130,7 +130,10 @@ class Investigator:
         timings["generation"] = time.perf_counter() - step
 
         step = time.perf_counter()
+        # Premises for verification: the computed inferences and the structured facts
+        # (both were extracted from retrieved passages, so they are evidence-based)
         premises = [inference["text"] for inference in inferences]
+        premises += [fact["sentence"] for fact in relevant_facts][:30]
         verification = verifier.verify_answer(answer, context, premises) if self.use_verification else None
         rounds = 1
         if verification and verification["decision"] == "retrieve_more":
@@ -158,7 +161,7 @@ class Investigator:
 
         result.update({
             "answer": answer, "context": context, "verification": verification, "rounds": rounds,
-            "final_answer": self.final_answer(answer, verification),
+            "final_answer": self.final_answer(answer, verification) + self.conflict_summary(question, contradiction_report),
             "generation": generation_stats, "timings": {k: round(v, 3) for k, v in timings.items()},
         })
         return result
@@ -262,6 +265,34 @@ class Investigator:
             if year > 2024:
                 missing.append(f"The corpus covers filings from 2021 to 2024; {year} may be outside it.")
         return sorted(set(missing))
+
+    @staticmethod
+    def conflict_summary(question, report):
+        """
+        For consistency questions, add the contradiction module's own findings
+        (system-generated from the extracted facts, so fully grounded) to the answer.
+        """
+        if not decomposer.CONSISTENCY_WORDS.search(question):
+            return ""
+        lines = []
+        for pair in report["genuine_contradictions"][:3]:
+            a, b = pair["fact_a"], pair["fact_b"]
+            lines.append(f"CONFLICT ({a['ticker']} {a['metric'].replace('_', ' ')}, {fact_tools.describe_period(a)}): "
+                         f"{a['file_name']} reports {fact_tools.format_value(a['value'], a['unit'])}, "
+                         f"{b['file_name']} reports {fact_tools.format_value(b['value'], b['unit'])}.")
+        for pair in report["explained_differences"]:
+            if pair["category"] in ("scope_difference", "terminology_difference") and len(lines) < 5:
+                lines.append(f"NOT a contradiction ({pair['category'].replace('_', ' ')}): {pair['explanation']} "
+                             f"({pair['fact_a']['file_name']} vs {pair['fact_b']['file_name']}).")
+        if not report["genuine_contradictions"]:
+            for pair in report["consistent"][:2]:
+                a, b = pair["fact_a"], pair["fact_b"]
+                lines.append(f"Consistent: {a['file_name']} and {b['file_name']} both report "
+                             f"{fact_tools.format_value(a['value'], a['unit'])} for {a['ticker']} "
+                             f"{a['metric'].replace('_', ' ')} ({fact_tools.describe_period(a)}).")
+        if not lines:
+            return "\n\nContradiction analysis: no comparable figures were found in the retrieved evidence."
+        return "\n\nContradiction analysis (system-generated from extracted facts):\n" + "\n".join(lines)
 
     @staticmethod
     def final_answer(answer, verification):
