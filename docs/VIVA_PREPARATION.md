@@ -1,0 +1,77 @@
+# Viva preparation
+
+## 1. Two-minute pitch
+"I built an investigation system for company financial filings. It ingests SEC
+documents in five formats, removes duplicates with SHA-256 and MinHash, and builds
+three kinds of index: BM25 which I implemented myself, dense embeddings in FAISS, and
+an entity graph. A fine-tuned DeBERTa model predicts the query type, and a router picks
+or combines the retrieval approaches. Complex questions are decomposed into
+sub-questions with separate retrievals. Numbers are extracted as structured facts, so
+the system can tell a real contradiction from a difference in period, company, scope
+or accounting basis. A local Qwen model writes a cited answer, and a verifier checks
+every sentence with NLI, numeric grounding and fact matching, and abstains if the
+evidence is insufficient. I evaluated it on 70 hand-written queries with ablations and
+seven optimisation experiments."
+
+## 2. Demo script (about 8 minutes)
+1. **Corpus tab** — 190 documents, 5 formats, duplicates and their similarity, relations table.
+2. **Investigate:** "Compare Intel and AMD revenue in fiscal 2023" → show the 2 sub-questions,
+   evidence from two companies, the computed inference (difference), verified claims.
+3. **Investigate:** "Does the analyst note on Intel report Intel's fiscal 2024 net income
+   correctly?" → CONFLICT section: note $1.7 billion vs filing −$18.8 billion.
+4. **Investigate:** "Did NVIDIA's earnings per share really fall from fiscal 2021 to fiscal
+   2022?" → "NOT a contradiction (scope difference): stock split".
+5. **Investigate:** "What was Apple's revenue in fiscal 2026?" → abstention + missing information.
+6. **Compare strategies:** "Where is \"LinkedIn Ireland Unlimited Company\" incorporated?" →
+   BM25 finds the Exhibit 21 row, dense retrieval does not (rare name).
+7. **Upload:** upload a duplicate file (from data/raw/duplicates) → "exact_duplicate"; upload a
+   new PDF → indexed with predicted type, chunks and relations, then ask about it.
+
+## 3. Likely examiner questions and short answers
+**Why is this more than RAG?** Structured fact extraction, contradiction taxonomy,
+multi-step decomposition with computed inferences, claim-level verification with
+abstention, and an adaptive router — the LLM only phrases verified findings.
+
+**Explain BM25.** Sum over query terms of IDF × saturated, length-normalised term
+frequency; k1 controls saturation, b length normalisation (EXPLANATIONS §3.1).
+
+**Why did dense retrieval perform worse than BM25?** Our questions hinge on exact
+names, numbers and fiscal periods; a general 384-dimensional embedding model blurs
+"fiscal 2022" and "fiscal 2023" and rare subsidiary names.
+
+**Why MinHash?** Comparing shingle sets of all pairs is expensive; 128 minima estimate
+the Jaccard similarity with ±0.04 error, because P[min h(A)=min h(B)] = J(A,B).
+
+**Your fine-tuned model is worse than rules on the test queries — why keep it?**
+It is the required trained component and wins clearly on unseen *templates* (validation),
+which shows the method works; the test result exposes distribution shift from
+synthetic templates and overlapping intent definitions. That is a finding, reported
+honestly, with a concrete fix: multi-label intents and more natural training data.
+
+**How do you know a contradiction is genuine?** Same company, metric, fiscal period,
+quarter/full-year scope and GAAP basis, values differ by more than 2 %; otherwise it is
+labelled as an entity, period, scope or terminology difference.
+
+**Why not just ask the LLM if it is right?** The exam forbids relying on that; our
+verifier uses independent signals (NLI model, numbers, structured facts). In our
+claim-set evaluation a 7B LLM judge was a strong *baseline*, but it is 5× slower and
+gives no reason; we report both and the combination.
+
+**Why Qwen2.5-7B?** Experiment G1: dev accuracy 0.10 (0.5B), 0.33 (1.5B), 0.80 (7B) at
+~0.9 s median latency and 17.7 GB GPU memory, which fits the 48 GB A6000.
+
+**Why exact FAISS instead of HNSW?** With ~3,000 vectors exact search takes ~0.1 ms;
+HNSW only pays off at hundreds of thousands of vectors (synthetic 200k test), and it
+can miss neighbours.
+
+**What are the main limitations?** Rule-based relations, table numbers not used,
+small corpus (8 companies), automatic answer scoring by numbers/keys, synthetic notes
+for contradiction tests, intent classifier generalisation.
+
+**What would you do with more time?** Multi-label intent model trained on real
+questions, table-aware fact extraction, a fine-tuned financial NLI model, human
+evaluation of answers, larger and more diverse corpus.
+
+## 4. Numbers to remember
+Fill in from docs/REPORT.md after the final evaluation run (all numbers there come from
+executed scripts).
