@@ -39,10 +39,20 @@ ACQUISITION_PATTERN = re.compile(
 )
 
 
+ABBREVIATIONS = ["Dr.", "Mr.", "Ms.", "Mrs.", "Inc.", "Corp.", "Ltd.", "Co.", "U.S.", "No.", "approx."]
+
+
 def split_sentences(text):
-    """A simple sentence splitter that is good enough for press releases."""
+    """
+    A simple sentence splitter that is good enough for press releases:
+    split after . ! ? (or a closing quote) followed by a capital letter, and at
+    line breaks. Abbreviations such as "Dr." are protected first.
+    """
+    for abbreviation in ABBREVIATIONS:
+        text = text.replace(abbreviation + " ", abbreviation.replace(".", "<DOT>") + " ")
     parts = re.split(r"(?<=[.!?\"])\s+(?=[A-Z\"])|\n+", text)
-    return [part.strip() for part in parts if len(part.strip()) > 20]
+    parts = [part.replace("<DOT>", ".").strip() for part in parts]
+    return [part for part in parts if len(part) > 20]
 
 
 def clean_person_name(name):
@@ -73,7 +83,9 @@ def executive_relations(text, document_ticker):
             if not is_plausible_person(name):
                 continue
             # Roles written within 80 characters after the name: "Lisa Su, AMD chair and CEO"
-            nearby = [match for match in role_matches if 0 <= match.start() - person["end"] <= 80]
+            nearby = [match for match in role_matches
+                      if 0 <= match.start() - person["end"] <= 80      # "Lisa Su, AMD chair and CEO"
+                      or 0 <= person["start"] - match.end() <= 25]     # "said AMD Chair and CEO Dr. Lisa Su"
             if not nearby:
                 continue
             roles = [ROLE_NORMALISATION.get(m.group(1).lower(), m.group(1).title()) for m in nearby]

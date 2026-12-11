@@ -1,0 +1,2336 @@
+[
+ {
+  "id": "T01",
+  "intent": "temporal",
+  "category": "fact",
+  "question": "What was Intel's total revenue in fiscal 2023?",
+  "reference_answer": "Intel's revenue for fiscal 2023 was $54.2 billion.",
+  "answer_keys": [
+   "54.2 billion",
+   "54,228",
+   "54.23 billion"
+  ],
+  "tickers": [
+   "INTC"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   1452,
+   1468,
+   1475,
+   1971,
+   2955
+  ],
+  "relevant_files": [
+   "INTC_2024-01-25_earnings_release.htm",
+   "INTC_FY2023_facts.json",
+   "NOTE_INTC_2025-02-05_analyst_note.docx"
+  ]
+ },
+ {
+  "id": "T02",
+  "intent": "temporal",
+  "category": "fact",
+  "question": "How much net income did Microsoft report for fiscal year 2024?",
+  "reference_answer": "Microsoft's net income for fiscal year 2024 (ended June 30, 2024) was $88.1 billion.",
+  "answer_keys": [
+   "88.1 billion",
+   "88,136",
+   "88.14 billion"
+  ],
+  "tickers": [
+   "MSFT"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   173,
+   174,
+   178,
+   185,
+   186,
+   188,
+   189,
+   518,
+   2954
+  ],
+  "relevant_files": [
+   "MSFT_2024-07-30_earnings_release.htm",
+   "MSFT_FY2024_facts.json",
+   "NOTE_MSFT_2024-09-10_analyst_note.docx"
+  ]
+ },
+ {
+  "id": "T03",
+  "intent": "temporal",
+  "category": "fact",
+  "question": "What was NVIDIA's revenue for fiscal 2024?",
+  "reference_answer": "NVIDIA's revenue for fiscal 2024 (ended January 28, 2024) was $60.9 billion.",
+  "answer_keys": [
+   "60.9 billion",
+   "60,922",
+   "60.92 billion"
+  ],
+  "tickers": [
+   "NVDA"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   584,
+   587,
+   588,
+   595,
+   883
+  ],
+  "relevant_files": [
+   "NVDA_2024-02-21_earnings_release.htm",
+   "NVDA_FY2024_facts.json"
+  ]
+ },
+ {
+  "id": "T04",
+  "intent": "temporal",
+  "category": "fact",
+  "question": "What was Apple's diluted earnings per share in fiscal 2022?",
+  "reference_answer": "Apple's diluted EPS for fiscal 2022 was $6.11.",
+  "answer_keys": [
+   "6.11"
+  ],
+  "tickers": [
+   "AAPL"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   6,
+   44,
+   75,
+   79,
+   80,
+   149
+  ],
+  "relevant_files": [
+   "AAPL_2022-10-27_earnings_release.htm",
+   "AAPL_2023-11-02_earnings_release.htm",
+   "AAPL_2024-10-31_earnings_release.htm",
+   "AAPL_FY2022_facts.json"
+  ]
+ },
+ {
+  "id": "T05",
+  "intent": "temporal",
+  "category": "fact",
+  "question": "What was AMD's net income in 2022?",
+  "reference_answer": "AMD's net income for 2022 was $1.32 billion.",
+  "answer_keys": [
+   "1.32 billion",
+   "1,320",
+   "1.3 billion"
+  ],
+  "tickers": [
+   "AMD"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   912,
+   975,
+   983,
+   992,
+   993,
+   995,
+   1001,
+   1005,
+   1021,
+   1027,
+   1028,
+   1037,
+   1088,
+   1090,
+   1091,
+   1092,
+   1096,
+   1103,
+   1104,
+   1112,
+   1117,
+   1121,
+   1124,
+   1126,
+   1127,
+   1137,
+   1141,
+   1161,
+   1187,
+   1214,
+   1217,
+   1218,
+   1219,
+   1222,
+   1339
+  ],
+  "relevant_files": [
+   "AMD_2022-02-01_earnings_release.htm",
+   "AMD_2022-05-03_earnings_release.htm",
+   "AMD_2022-08-02_earnings_release.htm",
+   "AMD_2022-11-01_earnings_release.htm",
+   "AMD_2023-01-31_earnings_release.htm",
+   "AMD_2023-08-01_earnings_release.htm",
+   "AMD_2023-10-31_earnings_release.htm",
+   "AMD_2024-01-30_earnings_release.htm",
+   "AMD_2024-07-30_earnings_release.htm",
+   "AMD_FY2022_facts.json"
+  ]
+ },
+ {
+  "id": "T06",
+  "intent": "temporal",
+  "category": "fact",
+  "question": "How much did Qualcomm spend on research and development in fiscal 2024?",
+  "reference_answer": "Qualcomm's R&D expense in fiscal 2024 was $8.9 billion.",
+  "answer_keys": [
+   "8.89 billion",
+   "8,893",
+   "8.9 billion"
+  ],
+  "tickers": [
+   "QCOM"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   1985,
+   2001,
+   2368
+  ],
+  "relevant_files": [
+   "QCOM_2024-11-06_earnings_release.htm",
+   "QCOM_FY2024_facts.json"
+  ]
+ },
+ {
+  "id": "T07",
+  "intent": "temporal",
+  "category": "fact",
+  "question": "What was Target's total revenue in fiscal 2022?",
+  "reference_answer": "Target's total revenue for fiscal 2022 (ended January 28, 2023) was $109.1 billion.",
+  "answer_keys": [
+   "109.1 billion",
+   "109,120",
+   "109.12 billion"
+  ],
+  "tickers": [
+   "TGT"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   2646,
+   2647,
+   2738,
+   2742,
+   2951
+  ],
+  "relevant_files": [
+   "TGT_2023-02-28_earnings_release.htm",
+   "TGT_2024-03-05_earnings_release.htm",
+   "TGT_FY2023_facts.json"
+  ]
+ },
+ {
+  "id": "T08",
+  "intent": "temporal",
+  "category": "fact",
+  "question": "What was Intel's net result for fiscal 2024?",
+  "reference_answer": "Intel reported a net loss of $18.8 billion for fiscal 2024.",
+  "answer_keys": [
+   "18.8 billion",
+   "18,756",
+   "18.76 billion"
+  ],
+  "tickers": [
+   "INTC"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   1972
+  ],
+  "relevant_files": [
+   "INTC_FY2024_facts.json"
+  ]
+ },
+ {
+  "id": "T09",
+  "intent": "temporal",
+  "category": "change",
+  "question": "How did Microsoft's revenue change from fiscal 2023 to fiscal 2024?",
+  "reference_answer": "Revenue rose from $211.9 billion (FY2023) to $245.1 billion (FY2024), about +15.7%.",
+  "answer_keys": [
+   "245.1 billion",
+   "245.12 billion",
+   "245,122",
+   "211.9 billion",
+   "211.91 billion"
+  ],
+  "tickers": [
+   "MSFT"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   172,
+   173,
+   174,
+   178,
+   185,
+   191,
+   192,
+   254,
+   255,
+   517,
+   518,
+   2954
+  ],
+  "relevant_files": [
+   "MSFT_2023-07-25_earnings_release.htm",
+   "MSFT_2024-07-30_earnings_release.htm",
+   "MSFT_FY2023_facts.json",
+   "MSFT_FY2024_facts.json",
+   "NOTE_MSFT_2024-09-10_analyst_note.docx"
+  ]
+ },
+ {
+  "id": "T10",
+  "intent": "temporal",
+  "category": "change",
+  "question": "Did Qualcomm's revenue increase or decrease in fiscal 2023?",
+  "reference_answer": "It decreased: from $44.2 billion in fiscal 2022 to $35.8 billion in fiscal 2023 (about -19%).",
+  "answer_keys": [
+   "35.8 billion",
+   "35.82 billion",
+   "35,820",
+   "44.2 billion",
+   "44.20 billion"
+  ],
+  "tickers": [
+   "QCOM"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   1975,
+   1985,
+   1996,
+   2074,
+   2075,
+   2084,
+   2096,
+   2097,
+   2180,
+   2366,
+   2367
+  ],
+  "relevant_files": [
+   "QCOM_2022-11-02_earnings_release.htm",
+   "QCOM_2023-11-01_earnings_release.htm",
+   "QCOM_2024-11-06_earnings_release.htm",
+   "QCOM_FY2022_facts.json",
+   "QCOM_FY2023_facts.json"
+  ]
+ },
+ {
+  "id": "T11",
+  "intent": "temporal",
+  "category": "fact",
+  "question": "What was Apple's research and development expense in fiscal 2021?",
+  "reference_answer": "Apple's R&D expense for fiscal 2021 was $21.9 billion.",
+  "answer_keys": [
+   "21.9 billion",
+   "21,914",
+   "21.91 billion"
+  ],
+  "tickers": [
+   "AAPL"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   79,
+   116,
+   117,
+   148
+  ],
+  "relevant_files": [
+   "AAPL_2021-10-28_earnings_release.htm",
+   "AAPL_2022-10-27_earnings_release.htm",
+   "AAPL_FY2021_facts.json"
+  ]
+ },
+ {
+  "id": "T12",
+  "intent": "temporal",
+  "category": "fact",
+  "question": "What was Walmart's net income for fiscal 2024?",
+  "reference_answer": "Consolidated net income attributable to Walmart for fiscal 2024 (ended January 31, 2024) was $15.5 billion.",
+  "answer_keys": [
+   "15.5 billion",
+   "15,511",
+   "15.51 billion"
+  ],
+  "tickers": [
+   "WMT"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   2445,
+   2491,
+   2571,
+   2960
+  ],
+  "relevant_files": [
+   "NOTE_WMT_2024-06-01_analyst_note.docx",
+   "WMT_2024-02-20_earnings_release.htm",
+   "WMT_2024-05-16_earnings_release.htm",
+   "WMT_FY2024_facts.json"
+  ]
+ },
+ {
+  "id": "T13",
+  "intent": "temporal",
+  "category": "fact",
+  "question": "What was AMD's operating income in 2023?",
+  "reference_answer": "AMD's GAAP operating income for 2023 was $401 million.",
+  "answer_keys": [
+   "401 million",
+   "0.40 billion",
+   "401,000,000"
+  ],
+  "tickers": [
+   "AMD"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   971,
+   1340,
+   2959
+  ],
+  "relevant_files": [
+   "AMD_2024-01-30_earnings_release.htm",
+   "AMD_FY2023_facts.json",
+   "NOTE_AMD_2024-02-10_analyst_note.docx"
+  ]
+ },
+ {
+  "id": "T14",
+  "intent": "temporal",
+  "category": "fact",
+  "question": "What was NVIDIA's net income in fiscal 2023?",
+  "reference_answer": "NVIDIA's net income for fiscal 2023 (ended January 29, 2023) was $4.37 billion.",
+  "answer_keys": [
+   "4.37 billion",
+   "4,368",
+   "4.4 billion"
+  ],
+  "tickers": [
+   "NVDA"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   587,
+   596,
+   597,
+   598,
+   602,
+   603,
+   677,
+   686,
+   687,
+   688,
+   692,
+   693,
+   882
+  ],
+  "relevant_files": [
+   "NVDA_2023-02-22_earnings_release.htm",
+   "NVDA_2024-02-21_earnings_release.htm",
+   "NVDA_FY2023_facts.json"
+  ]
+ },
+ {
+  "id": "R01",
+  "intent": "relationship",
+  "category": "executive",
+  "question": "Who is the CEO of NVIDIA?",
+  "reference_answer": "Jensen Huang, founder and CEO of NVIDIA.",
+  "answer_keys": [
+   "Jensen Huang"
+  ],
+  "tickers": [
+   "NVDA"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   519,
+   542,
+   565,
+   584,
+   585,
+   606,
+   628,
+   652,
+   673,
+   674,
+   696,
+   719,
+   741,
+   748,
+   749,
+   773,
+   795,
+   796,
+   818,
+   819,
+   841,
+   842,
+   866
+  ],
+  "relevant_files": [
+   "NVDA_2021-02-24_earnings_release.pdf",
+   "NVDA_2021-05-26_earnings_release.txt",
+   "NVDA_2021-08-18_earnings_release.htm",
+   "NVDA_2021-11-17_earnings_release.htm",
+   "NVDA_2022-02-16_earnings_release.htm",
+   "NVDA_2022-05-25_earnings_release.htm",
+   "NVDA_2022-08-08_earnings_release.htm",
+   "NVDA_2022-08-24_earnings_release.htm",
+   "NVDA_2022-11-16_earnings_release.htm",
+   "NVDA_2023-02-22_earnings_release.htm",
+   "NVDA_2023-05-24_earnings_release.htm",
+   "NVDA_2023-08-23_earnings_release.htm",
+   "NVDA_2023-11-21_earnings_release.htm",
+   "NVDA_2024-02-21_earnings_release.htm",
+   "NVDA_2024-05-22_earnings_release.htm",
+   "NVDA_2024-08-28_earnings_release.htm",
+   "NVDA_2024-11-20_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "R02",
+  "intent": "relationship",
+  "category": "executive",
+  "question": "Who is Microsoft's chief financial officer?",
+  "reference_answer": "Amy Hood, executive vice president and chief financial officer.",
+  "answer_keys": [
+   "Amy Hood"
+  ],
+  "tickers": [
+   "MSFT"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   152,
+   153,
+   155,
+   170,
+   171,
+   175,
+   193,
+   196,
+   213,
+   216,
+   217,
+   234,
+   235,
+   237,
+   252,
+   253,
+   257,
+   283,
+   285,
+   286,
+   303,
+   307,
+   324,
+   325,
+   328,
+   329,
+   345,
+   346,
+   352,
+   379,
+   382,
+   383,
+   400,
+   401,
+   403,
+   420,
+   424,
+   441,
+   445,
+   473,
+   477,
+   495,
+   496,
+   499
+  ],
+  "relevant_files": [
+   "MSFT_2021-01-26_earnings_release.pdf",
+   "MSFT_2021-04-27_earnings_release.txt",
+   "MSFT_2021-07-27_earnings_release.htm",
+   "MSFT_2021-10-26_earnings_release.htm",
+   "MSFT_2022-01-25_earnings_release.htm",
+   "MSFT_2022-04-26_earnings_release.htm",
+   "MSFT_2022-07-26_earnings_release.htm",
+   "MSFT_2022-10-25_earnings_release.htm",
+   "MSFT_2023-01-24_earnings_release.htm",
+   "MSFT_2023-04-25_earnings_release.htm",
+   "MSFT_2023-07-25_earnings_release.htm",
+   "MSFT_2023-10-24_earnings_release.htm",
+   "MSFT_2024-01-30_earnings_release.htm",
+   "MSFT_2024-04-25_earnings_release.htm",
+   "MSFT_2024-07-30_earnings_release.htm",
+   "MSFT_2024-10-30_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "R03",
+  "intent": "relationship",
+  "category": "executive",
+  "question": "Who leads Target as chair and chief executive?",
+  "reference_answer": "Brian Cornell, chair (chairman) and CEO of Target.",
+  "answer_keys": [
+   "Brian Cornell"
+  ],
+  "tickers": [
+   "TGT"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   2573,
+   2574,
+   2595,
+   2596,
+   2618,
+   2619,
+   2640,
+   2664,
+   2665,
+   2687,
+   2688,
+   2711,
+   2735,
+   2761,
+   2785,
+   2808,
+   2809,
+   2831,
+   2857,
+   2880,
+   2881,
+   2906
+  ],
+  "relevant_files": [
+   "TGT_2021-05-19_earnings_release.txt",
+   "TGT_2021-08-18_earnings_release.htm",
+   "TGT_2021-11-17_earnings_release.htm",
+   "TGT_2022-03-01_earnings_release.htm",
+   "TGT_2022-05-18_earnings_release.htm",
+   "TGT_2022-08-17_earnings_release.htm",
+   "TGT_2022-11-16_earnings_release.htm",
+   "TGT_2023-02-28_earnings_release.htm",
+   "TGT_2023-05-17_earnings_release.htm",
+   "TGT_2023-08-16_earnings_release.htm",
+   "TGT_2023-11-15_earnings_release.htm",
+   "TGT_2024-03-05_earnings_release.htm",
+   "TGT_2024-05-22_earnings_release.htm",
+   "TGT_2024-08-21_earnings_release.htm",
+   "TGT_2024-11-20_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "R04",
+  "intent": "relationship",
+  "category": "executive_time",
+  "question": "Who was Intel's CEO when it reported its results in January 2021?",
+  "reference_answer": "Bob Swan was Intel's CEO in January 2021.",
+  "answer_keys": [
+   "Bob Swan"
+  ],
+  "tickers": [
+   "INTC"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   1930,
+   1936
+  ],
+  "relevant_files": [
+   "INTC_2021-01-21_earnings_release.txt"
+  ]
+ },
+ {
+  "id": "R05",
+  "intent": "relationship",
+  "category": "executive_time",
+  "question": "Who was Intel's chief executive in 2023?",
+  "reference_answer": "Pat Gelsinger.",
+  "answer_keys": [
+   "Pat Gelsinger"
+  ],
+  "tickers": [
+   "INTC"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   1342,
+   1343,
+   1381,
+   1418,
+   1452,
+   1460,
+   1493,
+   1529,
+   1564,
+   1601,
+   1649,
+   1650,
+   1691,
+   1692,
+   1732,
+   1773,
+   1816,
+   1855,
+   1891,
+   1892,
+   1894,
+   1936
+  ],
+  "relevant_files": [
+   "INTC_2021-01-21_earnings_release.txt",
+   "INTC_2021-04-22_earnings_release.htm",
+   "INTC_2021-07-22_earnings_release.htm",
+   "INTC_2021-10-21_earnings_release.htm",
+   "INTC_2022-01-26_earnings_release.htm",
+   "INTC_2022-04-28_earnings_release.htm",
+   "INTC_2022-07-28_earnings_release.htm",
+   "INTC_2022-10-27_earnings_release.htm",
+   "INTC_2023-01-26_earnings_release.htm",
+   "INTC_2023-04-27_earnings_release.htm",
+   "INTC_2023-07-27_earnings_release.htm",
+   "INTC_2023-10-26_earnings_release.htm",
+   "INTC_2024-01-25_earnings_release.htm",
+   "INTC_2024-04-25_earnings_release.htm",
+   "INTC_2024-08-01_earnings_release.htm",
+   "INTC_2024-10-31_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "R06",
+  "intent": "relationship",
+  "category": "executive_time",
+  "question": "Who was Qualcomm's CEO before Cristiano Amon?",
+  "reference_answer": "Steve Mollenkopf.",
+  "answer_keys": [
+   "Steve Mollenkopf"
+  ],
+  "tickers": [
+   "QCOM"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   2333,
+   2356
+  ],
+  "relevant_files": [
+   "QCOM_2021-02-03_earnings_release.pdf",
+   "QCOM_2021-04-28_earnings_release.txt"
+  ]
+ },
+ {
+  "id": "R07",
+  "intent": "relationship",
+  "category": "acquisition",
+  "question": "Which company did Microsoft acquire in October 2023?",
+  "reference_answer": "Activision Blizzard (completed October 13, 2023).",
+  "answer_keys": [
+   "Activision Blizzard"
+  ],
+  "tickers": [
+   "MSFT"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   169,
+   212
+  ],
+  "relevant_files": [
+   "MSFT_2024-01-30_earnings_release.htm",
+   "MSFT_2024-07-30_subsidiary_list.htm"
+  ]
+ },
+ {
+  "id": "R08",
+  "intent": "relationship",
+  "category": "acquisition",
+  "question": "What happened to NVIDIA's planned acquisition of Arm?",
+  "reference_answer": "It was terminated: on February 8, 2022 NVIDIA and SoftBank announced the termination of the agreement.",
+  "answer_keys": [
+   "termination",
+   "terminat"
+  ],
+  "tickers": [
+   "NVDA"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   592,
+   593,
+   595,
+   598,
+   601,
+   602,
+   614,
+   616,
+   617,
+   619,
+   623,
+   637,
+   640,
+   642,
+   643,
+   647,
+   659,
+   661,
+   662,
+   664,
+   666,
+   682,
+   683,
+   685,
+   688,
+   691,
+   692,
+   705,
+   707,
+   710,
+   714,
+   727,
+   729,
+   730,
+   732,
+   736,
+   748,
+   757,
+   760,
+   762,
+   764,
+   776
+  ],
+  "relevant_files": [
+   "NVDA_2022-02-16_earnings_release.htm",
+   "NVDA_2022-05-25_earnings_release.htm",
+   "NVDA_2022-08-24_earnings_release.htm",
+   "NVDA_2022-11-16_earnings_release.htm",
+   "NVDA_2023-02-22_earnings_release.htm",
+   "NVDA_2023-05-24_earnings_release.htm",
+   "NVDA_2023-08-23_earnings_release.htm",
+   "NVDA_2023-11-21_earnings_release.htm",
+   "NVDA_2024-02-21_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "R09",
+  "intent": "relationship",
+  "category": "acquisition",
+  "question": "How much was AMD's acquisition of Pensando Systems worth?",
+  "reference_answer": "Approximately $1.9 billion.",
+  "answer_keys": [
+   "Pensando"
+  ],
+  "tickers": [
+   "AMD"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   888,
+   966,
+   967,
+   970,
+   1039,
+   1054,
+   1083,
+   1084,
+   1087,
+   1093,
+   1107,
+   1125,
+   1127,
+   1151,
+   1159,
+   1160,
+   1163,
+   1164,
+   1190
+  ],
+  "relevant_files": [
+   "AMD_2022-05-03_earnings_release.htm",
+   "AMD_2022-08-02_earnings_release.htm",
+   "AMD_2022-10-06_earnings_release.htm",
+   "AMD_2022-11-01_earnings_release.htm",
+   "AMD_2023-01-31_earnings_release.htm",
+   "AMD_2023-02-27_subsidiary_list.htm",
+   "AMD_2023-08-01_earnings_release.htm",
+   "AMD_2024-01-31_subsidiary_list.htm",
+   "AMD_2024-10-29_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "R10",
+  "intent": "relationship",
+  "category": "subsidiary",
+  "question": "In which country is Apple Distribution International Limited incorporated?",
+  "reference_answer": "Ireland.",
+  "answer_keys": [
+   "Apple Distribution International"
+  ],
+  "tickers": [
+   "AAPL"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   1,
+   112
+  ],
+  "relevant_files": [
+   "AAPL_2021-10-29_subsidiary_list.htm",
+   "AAPL_2024-11-01_subsidiary_list.htm"
+  ]
+ },
+ {
+  "id": "R11",
+  "intent": "relationship",
+  "category": "executive",
+  "question": "Who is Intel's chief financial officer?",
+  "reference_answer": "David Zinsner.",
+  "answer_keys": [
+   "David Zinsner"
+  ],
+  "tickers": [
+   "INTC"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   1343,
+   1381,
+   1419,
+   1453,
+   1493,
+   1494,
+   1530,
+   1564,
+   1565,
+   1601,
+   1650,
+   1692,
+   1733,
+   1777
+  ],
+  "relevant_files": [
+   "INTC_2022-01-26_earnings_release.htm",
+   "INTC_2022-04-28_earnings_release.htm",
+   "INTC_2022-07-28_earnings_release.htm",
+   "INTC_2022-10-27_earnings_release.htm",
+   "INTC_2023-01-26_earnings_release.htm",
+   "INTC_2023-04-27_earnings_release.htm",
+   "INTC_2023-07-27_earnings_release.htm",
+   "INTC_2023-10-26_earnings_release.htm",
+   "INTC_2024-01-25_earnings_release.htm",
+   "INTC_2024-04-25_earnings_release.htm",
+   "INTC_2024-08-01_earnings_release.htm",
+   "INTC_2024-10-31_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "R12",
+  "intent": "relationship",
+  "category": "executive",
+  "question": "Who is AMD's chief executive?",
+  "reference_answer": "Dr. Lisa Su, AMD chair and CEO.",
+  "answer_keys": [
+   "Lisa Su"
+  ],
+  "tickers": [
+   "AMD"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   884,
+   912,
+   941,
+   972,
+   1005,
+   1034,
+   1063,
+   1091,
+   1122,
+   1123,
+   1148,
+   1149,
+   1157,
+   1158,
+   1183,
+   1193,
+   1218,
+   1249,
+   1275,
+   1301
+  ],
+  "relevant_files": [
+   "AMD_2021-04-27_earnings_release.txt",
+   "AMD_2021-07-27_earnings_release.htm",
+   "AMD_2021-10-26_earnings_release.htm",
+   "AMD_2022-02-01_earnings_release.htm",
+   "AMD_2022-05-03_earnings_release.htm",
+   "AMD_2022-08-02_earnings_release.htm",
+   "AMD_2022-10-06_earnings_release.htm",
+   "AMD_2022-11-01_earnings_release.htm",
+   "AMD_2023-01-31_earnings_release.htm",
+   "AMD_2023-05-02_earnings_release.htm",
+   "AMD_2023-08-01_earnings_release.htm",
+   "AMD_2023-10-31_earnings_release.htm",
+   "AMD_2024-01-30_earnings_release.htm",
+   "AMD_2024-04-30_earnings_release.htm",
+   "AMD_2024-07-30_earnings_release.htm",
+   "AMD_2024-10-29_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "R13",
+  "intent": "relationship",
+  "category": "acquisition",
+  "question": "Which company did AMD agree to buy to strengthen its AI infrastructure for hyperscale customers?",
+  "reference_answer": "ZT Systems.",
+  "answer_keys": [
+   "ZT Systems"
+  ],
+  "tickers": [
+   "AMD"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   890,
+   895
+  ],
+  "relevant_files": [
+   "AMD_2024-10-29_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "R14",
+  "intent": "relationship",
+  "category": "executive",
+  "question": "Who was Apple's CFO during 2021-2024?",
+  "reference_answer": "Luca Maestri.",
+  "answer_keys": [
+   "Luca Maestri"
+  ],
+  "tickers": [
+   "AAPL"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   3,
+   15,
+   24,
+   32,
+   33,
+   40,
+   41,
+   49,
+   50,
+   58,
+   59,
+   67,
+   68,
+   76,
+   85,
+   86,
+   95,
+   105,
+   114,
+   124,
+   134
+  ],
+  "relevant_files": [
+   "AAPL_2021-04-28_earnings_release.txt",
+   "AAPL_2021-07-27_earnings_release.htm",
+   "AAPL_2021-10-28_earnings_release.htm",
+   "AAPL_2022-01-27_earnings_release.htm",
+   "AAPL_2022-04-28_earnings_release.htm",
+   "AAPL_2022-07-28_earnings_release.htm",
+   "AAPL_2022-10-27_earnings_release.htm",
+   "AAPL_2023-02-02_earnings_release.htm",
+   "AAPL_2023-05-04_earnings_release.htm",
+   "AAPL_2023-08-03_earnings_release.htm",
+   "AAPL_2023-11-02_earnings_release.htm",
+   "AAPL_2024-02-01_earnings_release.htm",
+   "AAPL_2024-05-02_earnings_release.htm",
+   "AAPL_2024-08-01_earnings_release.htm",
+   "AAPL_2024-10-31_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "E01",
+  "intent": "exact",
+  "category": "subsidiary",
+  "question": "Where is \"RF360 Technology (Wuxi) Co., Ltd.\" incorporated and who owns it?",
+  "reference_answer": "China; it is a Qualcomm subsidiary.",
+  "answer_keys": [
+   "RF360 Technology (Wuxi)"
+  ],
+  "tickers": [
+   "QCOM"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   2179
+  ],
+  "relevant_files": [
+   "QCOM_2022-11-02_subsidiary_list.htm"
+  ]
+ },
+ {
+  "id": "E02",
+  "intent": "exact",
+  "category": "subsidiary",
+  "question": "Which company lists \"Beijing DeepMap Chuxing Technology Co., Ltd.\" as a subsidiary?",
+  "reference_answer": "NVIDIA (incorporated in China).",
+  "answer_keys": [
+   "DeepMap"
+  ],
+  "tickers": [
+   "NVDA"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   670,
+   755,
+   756,
+   768
+  ],
+  "relevant_files": [
+   "NVDA_2022-03-18_subsidiary_list.htm",
+   "NVDA_2022-05-25_earnings_release.htm",
+   "NVDA_2023-02-24_subsidiary_list.htm"
+  ]
+ },
+ {
+  "id": "E03",
+  "intent": "exact",
+  "category": "subsidiary",
+  "question": "Where is \"LinkedIn Ireland Unlimited Company\" incorporated?",
+  "reference_answer": "Ireland; it is a Microsoft subsidiary.",
+  "answer_keys": [
+   "LinkedIn Ireland"
+  ],
+  "tickers": [
+   "MSFT"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   169,
+   251,
+   344,
+   439
+  ],
+  "relevant_files": [
+   "MSFT_2021-07-29_subsidiary_list.htm",
+   "MSFT_2022-07-28_subsidiary_list.htm",
+   "MSFT_2023-07-27_subsidiary_list.htm",
+   "MSFT_2024-07-30_subsidiary_list.htm"
+  ]
+ },
+ {
+  "id": "E04",
+  "intent": "exact",
+  "category": "term",
+  "question": "Which company acquired Mipsology?",
+  "reference_answer": "AMD acquired AI software company Mipsology.",
+  "answer_keys": [
+   "Mipsology"
+  ],
+  "tickers": [
+   "AMD"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   966,
+   967,
+   970,
+   1010
+  ],
+  "relevant_files": [
+   "AMD_2023-10-31_earnings_release.htm",
+   "AMD_2024-01-31_subsidiary_list.htm"
+  ]
+ },
+ {
+  "id": "E05",
+  "intent": "exact",
+  "category": "subsidiary",
+  "question": "What is \"Silexica Japan KK\"?",
+  "reference_answer": "A subsidiary listed by AMD, incorporated in Japan.",
+  "answer_keys": [
+   "Silexica"
+  ],
+  "tickers": [
+   "AMD"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   966,
+   967,
+   969,
+   970,
+   1083,
+   1084,
+   1085,
+   1086
+  ],
+  "relevant_files": [
+   "AMD_2023-02-27_subsidiary_list.htm",
+   "AMD_2024-01-31_subsidiary_list.htm"
+  ]
+ },
+ {
+  "id": "E06",
+  "intent": "exact",
+  "category": "subsidiary",
+  "question": "Which company owns \"Arriver US, Inc.\"?",
+  "reference_answer": "Qualcomm (incorporated in Delaware).",
+  "answer_keys": [
+   "Arriver"
+  ],
+  "tickers": [
+   "QCOM"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   1973,
+   1999,
+   2000,
+   2002,
+   2026,
+   2049,
+   2050,
+   2071,
+   2072,
+   2073,
+   2100,
+   2101,
+   2103,
+   2128,
+   2129,
+   2135,
+   2136,
+   2154,
+   2177,
+   2179,
+   2187,
+   2205,
+   2206,
+   2208,
+   2214,
+   2215,
+   2238,
+   2239
+  ],
+  "relevant_files": [
+   "QCOM_2022-04-27_earnings_release.htm",
+   "QCOM_2022-07-27_earnings_release.htm",
+   "QCOM_2022-11-02_earnings_release.htm",
+   "QCOM_2022-11-02_subsidiary_list.htm",
+   "QCOM_2023-02-02_earnings_release.htm",
+   "QCOM_2023-05-03_earnings_release.htm",
+   "QCOM_2023-08-02_earnings_release.htm",
+   "QCOM_2023-11-01_earnings_release.htm",
+   "QCOM_2023-11-01_subsidiary_list.htm",
+   "QCOM_2024-01-31_earnings_release.htm",
+   "QCOM_2024-05-01_earnings_release.htm",
+   "QCOM_2024-07-31_earnings_release.htm",
+   "QCOM_2024-11-06_earnings_release.htm",
+   "QCOM_2024-11-06_subsidiary_list.htm"
+  ]
+ },
+ {
+  "id": "E07",
+  "intent": "exact",
+  "category": "subsidiary",
+  "question": "Where is \"Intel Products (Chengdu) Ltd.\" incorporated?",
+  "reference_answer": "China; it is an Intel subsidiary.",
+  "answer_keys": [
+   "Intel Products (Chengdu)"
+  ],
+  "tickers": [
+   "INTC"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   1450,
+   1598,
+   1927
+  ],
+  "relevant_files": [
+   "INTC_2021-01-22_subsidiary_list.htm",
+   "INTC_2023-01-27_subsidiary_list.htm",
+   "INTC_2024-01-26_subsidiary_list.htm"
+  ]
+ },
+ {
+  "id": "E08",
+  "intent": "exact",
+  "category": "term",
+  "question": "What did Intel say about \"Tower Semiconductor\"?",
+  "reference_answer": "Intel announced its intent to acquire Tower Semiconductor (2022); the acquisition was later terminated (2023).",
+  "answer_keys": [
+   "Tower Semiconductor",
+   "Tower"
+  ],
+  "tickers": [
+   "INTC"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   1369,
+   1370,
+   1482,
+   1483,
+   1498,
+   1520,
+   1539,
+   1574,
+   1618,
+   1619,
+   1665,
+   1706,
+   1736,
+   1746,
+   1747
+  ],
+  "relevant_files": [
+   "INTC_2022-04-28_earnings_release.htm",
+   "INTC_2022-07-28_earnings_release.htm",
+   "INTC_2022-10-27_earnings_release.htm",
+   "INTC_2023-01-26_earnings_release.htm",
+   "INTC_2023-04-27_earnings_release.htm",
+   "INTC_2023-07-27_earnings_release.htm",
+   "INTC_2023-10-26_earnings_release.htm",
+   "INTC_2024-01-25_earnings_release.htm",
+   "INTC_2024-10-31_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "E09",
+  "intent": "exact",
+  "category": "subsidiary",
+  "question": "Which company owns \"Wal-Mart Canada Corp.\"?",
+  "reference_answer": "Walmart.",
+  "answer_keys": [
+   "Wal-Mart Canada"
+  ],
+  "tickers": [
+   "WMT"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   2476,
+   2477
+  ],
+  "relevant_files": [
+   "WMT_2024-03-15_subsidiary_list.htm"
+  ]
+ },
+ {
+  "id": "E10",
+  "intent": "exact",
+  "category": "term",
+  "question": "Which company announced the acquisition of \"Silo AI\"?",
+  "reference_answer": "AMD.",
+  "answer_keys": [
+   "Silo AI"
+  ],
+  "tickers": [
+   "AMD"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   890
+  ],
+  "relevant_files": [
+   "AMD_2024-10-29_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "S01",
+  "intent": "semantic",
+  "category": "commentary",
+  "question": "How did Apple's chief executive describe consumer sentiment in spring 2021?",
+  "reference_answer": "Tim Cook said consumers seemed to feel optimism about better days ahead.",
+  "answer_keys": [
+   "better days ahead"
+  ],
+  "tickers": [
+   "AAPL"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   133
+  ],
+  "relevant_files": [
+   "AAPL_2021-04-28_earnings_release.txt"
+  ]
+ },
+ {
+  "id": "S02",
+  "intent": "semantic",
+  "category": "commentary",
+  "question": "Which two technology shifts did NVIDIA's founder say the computer industry was going through in May 2023?",
+  "reference_answer": "Accelerated computing and generative AI.",
+  "answer_keys": [
+   "two simultaneous transitions"
+  ],
+  "tickers": [
+   "NVDA"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   652
+  ],
+  "relevant_files": [
+   "NVDA_2023-05-24_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "S03",
+  "intent": "semantic",
+  "category": "commentary",
+  "question": "How did Target describe its gains against competitors in the first quarter of 2021?",
+  "reference_answer": "Market-share gains of more than $1 billion in Q1, on top of $1 billion a year earlier.",
+  "answer_keys": [
+   "market-share gains"
+  ],
+  "tickers": [
+   "TGT"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   2713,
+   2906
+  ],
+  "relevant_files": [
+   "TGT_2021-05-19_earnings_release.txt",
+   "TGT_2023-05-17_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "S04",
+  "intent": "semantic",
+  "category": "commentary",
+  "question": "What did Qualcomm credit for its record revenue in April 2022?",
+  "reference_answer": "Execution of its growth and diversification strategy and strong demand for its wireless and high-performance, low-power processors.",
+  "answer_keys": [
+   "diversification strategy"
+  ],
+  "tickers": [
+   "QCOM"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   2004,
+   2131,
+   2156,
+   2180,
+   2181,
+   2210,
+   2217,
+   2235,
+   2242,
+   2281,
+   2282
+  ],
+  "relevant_files": [
+   "QCOM_2021-11-03_earnings_release.htm",
+   "QCOM_2022-04-27_earnings_release.htm",
+   "QCOM_2022-07-27_earnings_release.htm",
+   "QCOM_2022-11-02_earnings_release.htm",
+   "QCOM_2023-02-02_earnings_release.htm",
+   "QCOM_2023-05-03_earnings_release.htm",
+   "QCOM_2024-07-31_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "S05",
+  "intent": "semantic",
+  "category": "commentary",
+  "question": "How did Intel's CEO characterise the company's 2021 performance when reporting in January 2022?",
+  "reference_answer": "Best quarterly and full-year revenue in the company's history.",
+  "answer_keys": [
+   "history"
+  ],
+  "tickers": [
+   "INTC"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   1773
+  ],
+  "relevant_files": [
+   "INTC_2022-01-26_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "S06",
+  "intent": "semantic",
+  "category": "commentary",
+  "question": "What did Target's chief executive say about the challenges facing shoppers in May 2023?",
+  "reference_answer": "Target came into the year clear-eyed about the challenges consumers face and determined to build on guests' trust.",
+  "answer_keys": [
+   "clear-eyed"
+  ],
+  "tickers": [
+   "TGT"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   2711,
+   2712
+  ],
+  "relevant_files": [
+   "TGT_2023-05-17_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "S07",
+  "intent": "semantic",
+  "category": "commentary",
+  "question": "What drove growth in AMD's Embedded segment in 2023?",
+  "reference_answer": "Mainly the inclusion of a full year of Xilinx revenue; Embedded revenue was $5.3 billion, up 17%.",
+  "answer_keys": [
+   "full year of revenue"
+  ],
+  "tickers": [
+   "AMD"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   976
+  ],
+  "relevant_files": [
+   "AMD_2024-01-30_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "S08",
+  "intent": "semantic",
+  "category": "commentary",
+  "question": "Why did NVIDIA call its May 2022 results strong despite the economy?",
+  "reference_answer": "Record results in Data Center and Gaming against a challenging macro environment.",
+  "answer_keys": [
+   "challenging macro"
+  ],
+  "tickers": [
+   "NVDA"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   719,
+   748
+  ],
+  "relevant_files": [
+   "NVDA_2022-05-25_earnings_release.htm",
+   "NVDA_2022-08-24_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "S09",
+  "intent": "semantic",
+  "category": "commentary",
+  "question": "Which businesses did Apple highlight as record-setting in its November 2023 announcement?",
+  "reference_answer": "A September-quarter revenue record for iPhone and an all-time revenue record in Services.",
+  "answer_keys": [
+   "record in Services",
+   "all-time revenue record"
+  ],
+  "tickers": [
+   "AAPL"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   23,
+   32,
+   40,
+   49,
+   58,
+   67,
+   94,
+   95,
+   104
+  ],
+  "relevant_files": [
+   "AAPL_2022-01-27_earnings_release.htm",
+   "AAPL_2022-04-28_earnings_release.htm",
+   "AAPL_2023-02-02_earnings_release.htm",
+   "AAPL_2023-05-04_earnings_release.htm",
+   "AAPL_2023-08-03_earnings_release.htm",
+   "AAPL_2023-11-02_earnings_release.htm",
+   "AAPL_2024-02-01_earnings_release.htm",
+   "AAPL_2024-05-02_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "S10",
+  "intent": "semantic",
+  "category": "commentary",
+  "question": "What did Intel say about how its Q2 2023 results compared with its guidance?",
+  "reference_answer": "Results exceeded the high end of guidance, with momentum in the foundry business.",
+  "answer_keys": [
+   "high end of our guidance"
+  ],
+  "tickers": [
+   "INTC"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   1494,
+   1529
+  ],
+  "relevant_files": [
+   "INTC_2023-07-27_earnings_release.htm",
+   "INTC_2023-10-26_earnings_release.htm"
+  ]
+ },
+ {
+  "id": "M01",
+  "intent": "multi_hop",
+  "category": "comparison",
+  "question": "Compare Intel and AMD revenue in fiscal 2023.",
+  "reference_answer": "Intel $54.2 billion vs AMD $22.7 billion: Intel was higher by about $31.6 billion.",
+  "answer_keys": [
+   "54.2 billion",
+   "54,228",
+   "54.23 billion",
+   "22.7 billion",
+   "22,680",
+   "22.68 billion"
+  ],
+  "tickers": [
+   "INTC",
+   "AMD"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   971,
+   974,
+   991,
+   999,
+   1340,
+   1452,
+   1468,
+   1475,
+   1971,
+   2955,
+   2959
+  ],
+  "relevant_files": [
+   "AMD_2024-01-30_earnings_release.htm",
+   "AMD_FY2023_facts.json",
+   "INTC_2024-01-25_earnings_release.htm",
+   "INTC_FY2023_facts.json",
+   "NOTE_AMD_2024-02-10_analyst_note.docx",
+   "NOTE_INTC_2025-02-05_analyst_note.docx"
+  ]
+ },
+ {
+  "id": "M02",
+  "intent": "multi_hop",
+  "category": "comparison",
+  "question": "Which had higher net income in fiscal 2024, Microsoft or Apple?",
+  "reference_answer": "Apple ($93.7 billion, FY ending Sept 2024) vs Microsoft ($88.1 billion, FY ending June 2024): Apple higher by about $5.6 billion. Fiscal years end in different months.",
+  "answer_keys": [
+   "93.7 billion",
+   "93,736",
+   "93.74 billion",
+   "88.1 billion",
+   "88,136",
+   "88.14 billion"
+  ],
+  "tickers": [
+   "AAPL",
+   "MSFT"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   6,
+   9,
+   11,
+   12,
+   151,
+   173,
+   174,
+   178,
+   185,
+   186,
+   188,
+   189,
+   518,
+   2954
+  ],
+  "relevant_files": [
+   "AAPL_2024-10-31_earnings_release.htm",
+   "AAPL_FY2024_facts.json",
+   "MSFT_2024-07-30_earnings_release.htm",
+   "MSFT_FY2024_facts.json",
+   "NOTE_MSFT_2024-09-10_analyst_note.docx"
+  ]
+ },
+ {
+  "id": "M03",
+  "intent": "multi_hop",
+  "category": "comparison",
+  "question": "Which grew revenue faster from fiscal 2022 to fiscal 2023, Microsoft or Apple?",
+  "reference_answer": "Microsoft grew about +6.9% ($198.3B to $211.9B) while Apple's revenue fell about -2.8% ($394.3B to $383.3B).",
+  "answer_keys": [
+   "211.9 billion",
+   "211.91 billion",
+   "198.27 billion",
+   "383.29 billion",
+   "383.3 billion",
+   "394.33 billion",
+   "394.3 billion"
+  ],
+  "tickers": [
+   "MSFT",
+   "AAPL"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   75,
+   149,
+   150,
+   254,
+   255,
+   516,
+   517,
+   2953
+  ],
+  "relevant_files": [
+   "AAPL_2022-10-27_earnings_release.htm",
+   "AAPL_FY2022_facts.json",
+   "AAPL_FY2023_facts.json",
+   "MSFT_2023-07-25_earnings_release.htm",
+   "MSFT_FY2022_facts.json",
+   "MSFT_FY2023_facts.json",
+   "NOTE_AAPL_2024-11-15_analyst_note.docx"
+  ]
+ },
+ {
+  "id": "M04",
+  "intent": "multi_hop",
+  "category": "comparison",
+  "question": "Rank Intel, AMD and Qualcomm by net income in fiscal 2023.",
+  "reference_answer": "Qualcomm ($7.2B) > Intel ($1.7B) > AMD ($0.85B).",
+  "answer_keys": [
+   "7.23 billion",
+   "7.2 billion",
+   "1.69 billion",
+   "1.7 billion",
+   "0.85 billion",
+   "854 million"
+  ],
+  "tickers": [
+   "QCOM",
+   "INTC",
+   "AMD"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   884,
+   971,
+   1093,
+   1094,
+   1156,
+   1159,
+   1161,
+   1222,
+   1340,
+   1564,
+   1604,
+   1605,
+   1971,
+   2053,
+   2133,
+   2134,
+   2237,
+   2238,
+   2367,
+   2955
+  ],
+  "relevant_files": [
+   "AMD_2022-02-01_earnings_release.htm",
+   "AMD_2022-08-02_earnings_release.htm",
+   "AMD_2023-01-31_earnings_release.htm",
+   "AMD_2024-01-30_earnings_release.htm",
+   "AMD_2024-10-29_earnings_release.htm",
+   "AMD_FY2023_facts.json",
+   "INTC_2023-01-26_earnings_release.htm",
+   "INTC_2023-04-27_earnings_release.htm",
+   "INTC_FY2023_facts.json",
+   "NOTE_INTC_2025-02-05_analyst_note.docx",
+   "QCOM_2022-04-27_earnings_release.htm",
+   "QCOM_2023-05-03_earnings_release.htm",
+   "QCOM_2024-01-31_earnings_release.htm",
+   "QCOM_FY2023_facts.json"
+  ]
+ },
+ {
+  "id": "M05",
+  "intent": "multi_hop",
+  "category": "combination",
+  "question": "Who is NVIDIA's CEO and how did NVIDIA's net income change from fiscal 2023 to fiscal 2024?",
+  "reference_answer": "Jensen Huang; net income rose from $4.37B to $29.76B (about +581%).",
+  "answer_keys": [
+   "Jensen Huang",
+   "29.76 billion",
+   "29.8 billion",
+   "29,760",
+   "4.37 billion"
+  ],
+  "tickers": [
+   "NVDA"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   519,
+   542,
+   565,
+   584,
+   585,
+   587,
+   596,
+   597,
+   598,
+   602,
+   603,
+   606,
+   628,
+   652,
+   673,
+   674,
+   696,
+   719,
+   741,
+   748,
+   749,
+   773,
+   795,
+   796,
+   818,
+   819,
+   841,
+   842,
+   866,
+   882,
+   883
+  ],
+  "relevant_files": [
+   "NVDA_2021-02-24_earnings_release.pdf",
+   "NVDA_2021-05-26_earnings_release.txt",
+   "NVDA_2021-08-18_earnings_release.htm",
+   "NVDA_2021-11-17_earnings_release.htm",
+   "NVDA_2022-02-16_earnings_release.htm",
+   "NVDA_2022-05-25_earnings_release.htm",
+   "NVDA_2022-08-08_earnings_release.htm",
+   "NVDA_2022-08-24_earnings_release.htm",
+   "NVDA_2022-11-16_earnings_release.htm",
+   "NVDA_2023-02-22_earnings_release.htm",
+   "NVDA_2023-05-24_earnings_release.htm",
+   "NVDA_2023-08-23_earnings_release.htm",
+   "NVDA_2023-11-21_earnings_release.htm",
+   "NVDA_2024-02-21_earnings_release.htm",
+   "NVDA_2024-05-22_earnings_release.htm",
+   "NVDA_2024-08-28_earnings_release.htm",
+   "NVDA_2024-11-20_earnings_release.htm",
+   "NVDA_FY2023_facts.json",
+   "NVDA_FY2024_facts.json"
+  ]
+ },
+ {
+  "id": "M06",
+  "intent": "multi_hop",
+  "category": "comparison",
+  "question": "Compare Walmart's and Target's net income for the fiscal years that ended in early 2024.",
+  "reference_answer": "Walmart fiscal 2024 (ended Jan 31, 2024): $15.5B; Target fiscal 2023 (ended Feb 3, 2024): $4.1B. Target labels the year by its start.",
+  "answer_keys": [
+   "15.5 billion",
+   "15.51 billion",
+   "4.14 billion",
+   "4.1 billion",
+   "4,138"
+  ],
+  "tickers": [
+   "WMT",
+   "TGT"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   2445,
+   2571,
+   2647,
+   2650,
+   2659,
+   2952,
+   2957,
+   2960
+  ],
+  "relevant_files": [
+   "NOTE_TGT_2024-03-15_analyst_note.docx",
+   "NOTE_WMT_2024-06-01_analyst_note.docx",
+   "TGT_2024-03-05_earnings_release.htm",
+   "TGT_FY2024_facts.json",
+   "WMT_2024-05-16_earnings_release.htm",
+   "WMT_FY2024_facts.json"
+  ]
+ },
+ {
+  "id": "M07",
+  "intent": "multi_hop",
+  "category": "trend",
+  "question": "What was Intel's revenue trend from 2021 to 2024?",
+  "reference_answer": "Declining every year: $79.0B (2021), $63.1B (2022), $54.2B (2023), $53.1B (2024).",
+  "answer_keys": [
+   "79.02 billion",
+   "79.0 billion",
+   "63.05 billion",
+   "63.1 billion",
+   "54.23 billion",
+   "54.2 billion",
+   "53.10 billion",
+   "53.1 billion"
+  ],
+  "tickers": [
+   "INTC"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   1452,
+   1600,
+   1772,
+   1969,
+   1970,
+   1971,
+   1972,
+   2955
+  ],
+  "relevant_files": [
+   "INTC_2022-01-26_earnings_release.htm",
+   "INTC_2023-01-26_earnings_release.htm",
+   "INTC_2024-01-25_earnings_release.htm",
+   "INTC_FY2021_facts.json",
+   "INTC_FY2022_facts.json",
+   "INTC_FY2023_facts.json",
+   "INTC_FY2024_facts.json",
+   "NOTE_INTC_2025-02-05_analyst_note.docx"
+  ]
+ },
+ {
+  "id": "M08",
+  "intent": "multi_hop",
+  "category": "comparison",
+  "question": "Compare AMD's research and development expense in 2021 and 2024.",
+  "reference_answer": "R&D rose from $2.85B (2021) to $6.46B (2024), about +127%.",
+  "answer_keys": [
+   "2.85 billion",
+   "6.46 billion"
+  ],
+  "tickers": [
+   "AMD"
+  ],
+  "expected": "answer",
+  "note": "",
+  "relevant_chunks": [
+   1338,
+   1341
+  ],
+  "relevant_files": [
+   "AMD_FY2021_facts.json",
+   "AMD_FY2024_facts.json"
+  ]
+ },
+ {
+  "id": "C01",
+  "intent": "multi_hop",
+  "category": "contradiction",
+  "question": "Do the analyst notes about Apple contradict the official filings on net income?",
+  "reference_answer": "Yes. The note claims fiscal 2024 net income of $101.2B; the 10-K facts report $93.7B.",
+  "answer_keys": [
+   "101.2 billion",
+   "93.74 billion",
+   "93.7 billion"
+  ],
+  "tickers": [
+   "AAPL"
+  ],
+  "expected": "contradiction",
+  "note": "",
+  "relevant_chunks": [
+   151,
+   2953
+  ],
+  "relevant_files": [
+   "AAPL_FY2024_facts.json",
+   "NOTE_AAPL_2024-11-15_analyst_note.docx"
+  ]
+ },
+ {
+  "id": "C02",
+  "intent": "multi_hop",
+  "category": "contradiction",
+  "question": "Is the fiscal 2024 operating income in the Microsoft analyst note consistent with Microsoft's filings?",
+  "reference_answer": "No. The note says $88.5B, which is the fiscal 2023 figure; fiscal 2024 operating income was $109.4B.",
+  "answer_keys": [
+   "88.5 billion",
+   "109.43 billion",
+   "109.4 billion"
+  ],
+  "tickers": [
+   "MSFT"
+  ],
+  "expected": "contradiction",
+  "note": "",
+  "relevant_chunks": [
+   172,
+   173,
+   254,
+   255,
+   518,
+   2954
+  ],
+  "relevant_files": [
+   "MSFT_2023-07-25_earnings_release.htm",
+   "MSFT_2024-07-30_earnings_release.htm",
+   "MSFT_FY2024_facts.json",
+   "NOTE_MSFT_2024-09-10_analyst_note.docx"
+  ]
+ },
+ {
+  "id": "C03",
+  "intent": "multi_hop",
+  "category": "contradiction",
+  "question": "Does the analyst note on Intel report Intel's fiscal 2024 net income correctly?",
+  "reference_answer": "No. The note says net income of $1.7B; Intel reported a net loss of $18.8B for fiscal 2024 ($1.7B was fiscal 2023).",
+  "answer_keys": [
+   "1.7 billion",
+   "18.76 billion",
+   "18.8 billion"
+  ],
+  "tickers": [
+   "INTC"
+  ],
+  "expected": "contradiction",
+  "note": "",
+  "relevant_chunks": [
+   1564,
+   1604,
+   1605,
+   1972,
+   2955
+  ],
+  "relevant_files": [
+   "INTC_2023-01-26_earnings_release.htm",
+   "INTC_2023-04-27_earnings_release.htm",
+   "INTC_FY2024_facts.json",
+   "NOTE_INTC_2025-02-05_analyst_note.docx"
+  ]
+ },
+ {
+  "id": "C04",
+  "intent": "multi_hop",
+  "category": "contradiction",
+  "question": "Did NVIDIA's earnings per share really fall from fiscal 2021 to fiscal 2022 as the analyst note suggests?",
+  "reference_answer": "No genuine decline: the per-share basis changed with the four-for-one stock split in 2021; net income rose from $4.3B to $9.75B.",
+  "answer_keys": [
+   "6.90",
+   "3.85",
+   "9.75 billion",
+   "9.8 billion"
+  ],
+  "tickers": [
+   "NVDA"
+  ],
+  "expected": "no_contradiction",
+  "note": "",
+  "relevant_chunks": [
+   677,
+   686,
+   693,
+   772,
+   773,
+   775,
+   776,
+   785,
+   792,
+   865,
+   866,
+   869,
+   870,
+   871,
+   877,
+   880,
+   881,
+   2956
+  ],
+  "relevant_files": [
+   "NOTE_NVDA_2022-03-20_analyst_note.docx",
+   "NVDA_2021-02-24_earnings_release.pdf",
+   "NVDA_2022-02-16_earnings_release.htm",
+   "NVDA_2023-02-22_earnings_release.htm",
+   "NVDA_FY2021_facts.json",
+   "NVDA_FY2022_facts.json"
+  ]
+ },
+ {
+  "id": "C05",
+  "intent": "multi_hop",
+  "category": "contradiction",
+  "question": "Is there a contradiction between the Target analyst note and the filings about fiscal 2023 revenue?",
+  "reference_answer": "No. $107.4B matches; Target's fiscal 2023 ended February 3, 2024 (period label difference only).",
+  "answer_keys": [
+   "107.4 billion",
+   "107.41 billion"
+  ],
+  "tickers": [
+   "TGT"
+  ],
+  "expected": "no_contradiction",
+  "note": "",
+  "relevant_chunks": [
+   2642,
+   2952,
+   2957
+  ],
+  "relevant_files": [
+   "NOTE_TGT_2024-03-15_analyst_note.docx",
+   "TGT_2024-03-05_earnings_release.htm",
+   "TGT_FY2024_facts.json"
+  ]
+ },
+ {
+  "id": "C06",
+  "intent": "multi_hop",
+  "category": "contradiction",
+  "question": "Did Qualcomm's revenue grow in fiscal 2023 as the analyst note claims?",
+  "reference_answer": "No. Revenue fell from $44.2B to $35.8B; the note's $46.0B is contradicted.",
+  "answer_keys": [
+   "46.0 billion",
+   "35.82 billion",
+   "35.8 billion"
+  ],
+  "tickers": [
+   "QCOM"
+  ],
+  "expected": "contradiction",
+  "note": "",
+  "relevant_chunks": [
+   2074,
+   2367,
+   2958
+  ],
+  "relevant_files": [
+   "NOTE_QCOM_2023-12-01_analyst_note.docx",
+   "QCOM_2023-11-01_earnings_release.htm",
+   "QCOM_FY2023_facts.json"
+  ]
+ },
+ {
+  "id": "C07",
+  "intent": "multi_hop",
+  "category": "contradiction",
+  "question": "Does the AMD analyst note's operating income figure conflict with AMD's reported results?",
+  "reference_answer": "No. $401 million GAAP operating income matches; non-GAAP operating income is a different measure.",
+  "answer_keys": [
+   "401 million"
+  ],
+  "tickers": [
+   "AMD"
+  ],
+  "expected": "no_contradiction",
+  "note": "",
+  "relevant_chunks": [
+   971,
+   2959
+  ],
+  "relevant_files": [
+   "AMD_2024-01-30_earnings_release.htm",
+   "NOTE_AMD_2024-02-10_analyst_note.docx"
+  ]
+ },
+ {
+  "id": "C08",
+  "intent": "multi_hop",
+  "category": "contradiction",
+  "question": "Is the Walmart analyst note consistent with Walmart's filings on fiscal 2024 net income?",
+  "reference_answer": "Yes, consistent: $15.5B.",
+  "answer_keys": [
+   "15.5 billion",
+   "15.51 billion"
+  ],
+  "tickers": [
+   "WMT"
+  ],
+  "expected": "no_contradiction",
+  "note": "",
+  "relevant_chunks": [
+   2445,
+   2571,
+   2960
+  ],
+  "relevant_files": [
+   "NOTE_WMT_2024-06-01_analyst_note.docx",
+   "WMT_2024-05-16_earnings_release.htm",
+   "WMT_FY2024_facts.json"
+  ]
+ },
+ {
+  "id": "U01",
+  "intent": "temporal",
+  "category": "unanswerable",
+  "question": "What was Apple's revenue in fiscal 2026?",
+  "reference_answer": "Not in the corpus (filings end in 2024).",
+  "answer_keys": [],
+  "tickers": [
+   "AAPL"
+  ],
+  "expected": "abstain",
+  "note": "",
+  "relevant_chunks": [],
+  "relevant_files": []
+ },
+ {
+  "id": "U02",
+  "intent": "relationship",
+  "category": "unanswerable",
+  "question": "Who is the CEO of Oracle?",
+  "reference_answer": "Not in the corpus (Oracle is not covered).",
+  "answer_keys": [],
+  "tickers": [],
+  "expected": "abstain",
+  "note": "",
+  "relevant_chunks": [],
+  "relevant_files": []
+ },
+ {
+  "id": "U03",
+  "intent": "temporal",
+  "category": "unanswerable",
+  "question": "What was Microsoft's revenue in fiscal 2019?",
+  "reference_answer": "Not in the corpus.",
+  "answer_keys": [],
+  "tickers": [
+   "MSFT"
+  ],
+  "expected": "abstain",
+  "note": "",
+  "relevant_chunks": [],
+  "relevant_files": []
+ },
+ {
+  "id": "U04",
+  "intent": "semantic",
+  "category": "unanswerable",
+  "question": "How many employees does NVIDIA have?",
+  "reference_answer": "Not in the corpus (press releases do not report headcount).",
+  "answer_keys": [],
+  "tickers": [
+   "NVDA"
+  ],
+  "expected": "abstain",
+  "note": "",
+  "relevant_chunks": [],
+  "relevant_files": []
+ },
+ {
+  "id": "U05",
+  "intent": "temporal",
+  "category": "unanswerable",
+  "question": "What dividend will Target pay in 2026?",
+  "reference_answer": "Not in the corpus.",
+  "answer_keys": [],
+  "tickers": [
+   "TGT"
+  ],
+  "expected": "abstain",
+  "note": "",
+  "relevant_chunks": [],
+  "relevant_files": []
+ },
+ {
+  "id": "U06",
+  "intent": "temporal",
+  "category": "unanswerable",
+  "question": "What was Tesla's net income in 2023?",
+  "reference_answer": "Not in the corpus (Tesla is not covered).",
+  "answer_keys": [],
+  "tickers": [],
+  "expected": "abstain",
+  "note": "",
+  "relevant_chunks": [],
+  "relevant_files": []
+ }
+]
