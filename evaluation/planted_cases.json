@@ -1,0 +1,51 @@
+[
+  {
+    "file": "NOTE_AAPL_2024-11-15_analyst_note.docx",
+    "ticker": "AAPL",
+    "sentence": "Research and development expense reached $31.4 billion in fiscal 2024.",
+    "type": "genuine_contradiction",
+    "explanation": "XBRL facts report fiscal 2024 net income of $93.7 billion; the note says $101.2 billion."
+  },
+  {
+    "file": "NOTE_MSFT_2024-09-10_analyst_note.docx",
+    "ticker": "MSFT",
+    "sentence": "Net income for fiscal year 2024 was $88.1 billion.",
+    "type": "genuine_contradiction",
+    "explanation": "$88.5 billion is fiscal 2023 operating income; fiscal 2024 operating income was $109.4 billion."
+  },
+  {
+    "file": "NOTE_INTC_2025-02-05_analyst_note.docx",
+    "ticker": "INTC",
+    "sentence": "Research and development spending stayed above $16 billion in both years.",
+    "type": "genuine_contradiction",
+    "explanation": "Intel reported a net LOSS of $18.8 billion for fiscal 2024; $1.7 billion was fiscal 2023 net income."
+  },
+  {
+    "file": "NOTE_NVDA_2022-03-20_analyst_note.docx",
+    "ticker": "NVDA",
+    "sentence": "NVIDIA's diluted earnings per share were $3.85 for fiscal 2022.",
+    "type": "scope_difference",
+    "explanation": "The fall in EPS reflects NVIDIA's four-for-one stock split in July 2021 (per-share basis changed), not lower profit: net income rose."
+  },
+  {
+    "file": "NOTE_TGT_2024-03-15_analyst_note.docx",
+    "ticker": "TGT",
+    "sentence": "Target's total revenue for fiscal 2023 was $107.4 billion.",
+    "type": "period_label_difference",
+    "explanation": "Target names a fiscal year after the calendar year in which it starts; the same period appears in our XBRL file named by its end date (2024). Not a contradiction."
+  },
+  {
+    "file": "NOTE_QCOM_2023-12-01_analyst_note.docx",
+    "ticker": "QCOM",
+    "sentence": "Qualcomm's revenue grew in fiscal 2023 to $46.0 billion.",
+    "type": "genuine_contradiction",
+    "explanation": "Fiscal 2023 revenue fell to $35.8 billion from $44.2 billion in fiscal 2022."
+  },
+  {
+    "file": "NOTE_AMD_2024-02-10_analyst_note.docx",
+    "ticker": "AMD",
+    "sentence": "AMD's 2023 operating income was $401 million, much lower than its non-GAAP operating income.",
+    "type": "terminology_difference",
+    "explanation": "GAAP and non-GAAP operating income measure different things; different values are not a contradiction."
+  }
+]

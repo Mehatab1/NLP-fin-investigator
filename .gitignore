@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+
+# Secrets (never commit)
+.env
+
+# Large or regenerable data
+data/raw/
+data/processed/
+data/index/
+models/
+*.log
+
+# Jupyter
+.ipynb_checkpoints/

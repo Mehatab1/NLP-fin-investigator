@@ -1,0 +1,33 @@
+# Core numerical / ML stack (versions as tested on DataLab, Python 3.12)
+numpy==2.1.0
+pandas==2.3.3
+scikit-learn==1.7.2
+torch==2.9.0
+transformers==4.57.3
+sentence-transformers==5.2.0
+accelerate==1.12.0
+datasets==4.4.1
+
+# NLP utilities
+spacy==3.8.11
+# python -m spacy download en_core_web_sm
+
+# Retrieval and storage
+faiss-cpu==1.16.1
+networkx==3.5
+
+# Document parsing
+beautifulsoup4==4.14.2
+lxml
+pymupdf
+python-docx
+pypdf==6.5.0
+
+# Application
+streamlit==1.68.0
+requests
+python-dotenv
+
+# Testing / cross-checking only
+pytest
+rank_bm25
