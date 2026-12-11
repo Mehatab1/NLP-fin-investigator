@@ -1,0 +1,224 @@
+"""
+Streamlit interface for the examiner.
+
+Tabs
+  Investigate         ask an unseen question, see the verified answer and all evidence sections
+  Compare strategies  run all retrieval strategies side by side for the same query
+  Upload documents    add new PDF / HTML / TXT / DOCX / JSON files (incremental indexing)
+  Corpus              documents, metadata, duplicates, entities and relations
+  Evaluation          results of the evaluation and experiments
+
+Start from the project root:
+    streamlit run app/streamlit_app.py
+"""
+
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from finvest import config  # noqa: E402
+from finvest.investigation import facts as fact_tools  # noqa: E402
+from finvest.investigation.investigator import Investigator  # noqa: E402
+from finvest.nlp.intent import load_intent_classifier  # noqa: E402
+from finvest.retrieval.retrievers import STRATEGIES, Retriever  # noqa: E402
+from finvest.storage.knowledge_base import KnowledgeBase  # noqa: E402
+
+st.set_page_config(page_title="Fin-Investigator", layout="wide")
+
+EXAMPLE_QUESTIONS = [
+    "Compare Intel and AMD revenue in fiscal 2023",
+    "Do the analyst notes about Microsoft contradict the official filings on operating income?",
+    "Who is the CEO of NVIDIA?",
+    "How did Qualcomm's revenue change from 2022 to 2023?",
+    "What did Target say about inventory?",
+]
+
+
+@st.cache_resource(show_spinner="Loading models and indexes ...")
+def load_system():
+    knowledge_base = KnowledgeBase()
+    retriever = Retriever(knowledge_base, load_intent_classifier())
+    return knowledge_base, retriever, Investigator(retriever)
+
+
+knowledge_base, retriever, investigator = load_system()
+
+st.title("Fin-Investigator: multi-document investigation of company filings")
+st.caption("SEC EDGAR filings of 8 companies (2021-2024) + synthetic analyst notes. All models run locally.")
+
+tab_ask, tab_compare, tab_upload, tab_corpus, tab_eval = st.tabs(
+    ["Investigate", "Compare strategies", "Upload documents", "Corpus", "Evaluation"])
+
+
+def show_evidence(items, key_prefix):
+    for number, item in enumerate(items, start=1):
+        title = (f"[{number}] {item['file_name']} | {item['ticker']} | {item.get('document_date')} | "
+                 f"{item.get('doc_type')} | score {item['score']}")
+        with st.expander(title):
+            st.write(item["text"])
+
+
+# ------------------------------------------------------------------ Investigate
+with tab_ask:
+    col_question, col_options = st.columns([3, 1])
+    with col_options:
+        strategy = st.selectbox("Retrieval strategy", STRATEGIES, index=STRATEGIES.index("adaptive"))
+        example = st.selectbox("Examples", [""] + EXAMPLE_QUESTIONS)
+    with col_question:
+        question = st.text_area("Question", value=example, height=90)
+        run = st.button("Investigate", type="primary")
+
+    if run and question.strip():
+        with st.spinner("Retrieving, analysing, generating and verifying ..."):
+            result = investigator.investigate(question.strip(), strategy=strategy)
+
+        verification = result["verification"]
+        decision = verification["decision"]
+        badge = {"accept": "✅ verified", "abstain": "⚠️ abstained", "retrieve_more": "⚠️ partly verified"}[decision]
+        st.subheader(f"Answer  {badge}")
+        st.write(result["final_answer"])
+        st.caption(f"Intent: {result['intent']} | rounds: {result['rounds']} | supported claims: "
+                   f"{verification['supported_ratio']:.0%} | time: {result['timings'].get('total', 0):.1f}s")
+
+        left, right = st.columns(2)
+        with left:
+            st.markdown("#### ✅ Supported facts")
+            supported = [c for c in verification["claims"] if c["label"] == "supported"]
+            for claim in supported:
+                st.markdown(f"- {claim['sentence']}  \n  <small>entailment {claim['entailment']}</small>",
+                            unsafe_allow_html=True)
+            for item in result["graph_facts"][:6]:
+                st.markdown(f"- {item['subject']} **{item['relation']}** {item['object']} {item['detail']} "
+                            f"(found in {item['support_count']} passage(s))")
+            if not supported and not result["graph_facts"]:
+                st.write("None.")
+
+            st.markdown("#### ⚔️ Conflicting evidence")
+            conflicts = result["contradictions"]["genuine_contradictions"]
+            for pair in conflicts:
+                a, b = pair["fact_a"], pair["fact_b"]
+                st.error(f"{a['ticker']} {a['metric'].replace('_', ' ')} {fact_tools.describe_period(a)}: "
+                         f"**{fact_tools.format_value(a['value'], a['unit'])}** ({a['file_name']}) vs "
+                         f"**{fact_tools.format_value(b['value'], b['unit'])}** ({b['file_name']}). "
+                         f"NLI contradiction: {pair.get('nli_contradiction')}")
+            if not conflicts:
+                st.write("No genuine contradiction among the retrieved facts.")
+            explained = [p for p in result["contradictions"]["explained_differences"] if p["category"] != "period_difference"]
+            if explained:
+                st.markdown("**Differences that are NOT contradictions**")
+                for pair in explained[:6]:
+                    st.info(f"{pair['category'].replace('_', ' ')}: {pair['explanation']} "
+                            f"({pair['fact_a']['file_name']} / {pair['fact_b']['file_name']})")
+
+        with right:
+            st.markdown("#### 🧮 Inferences (computed, not stated in any single document)")
+            for inference in result["inferences"]:
+                st.markdown(f"- {inference['text']}  \n  <small>sources: {', '.join(inference['sources'])}</small>",
+                            unsafe_allow_html=True)
+            if not result["inferences"]:
+                st.write("None.")
+            st.markdown("#### ❓ Missing information")
+            for line in result["missing"] or ["Nothing detected."]:
+                st.markdown(f"- {line}")
+            st.markdown("#### ⚠️ Uncertainty")
+            uncertain = [c for c in verification["claims"] if c["label"] != "supported"]
+            for claim in uncertain:
+                reason = "numbers not found in evidence" if claim.get("numbers_grounded") is False else "not entailed by evidence"
+                if claim["label"] == "abstention":
+                    reason = "model said the evidence is insufficient"
+                st.warning(f"{claim['label']}: {claim['sentence']} ({reason})")
+            if not uncertain:
+                st.write("All generated claims were verified.")
+
+        with st.expander("Multi-step plan (sub-questions and their retrieval)"):
+            for sub in result["sub_questions"]:
+                st.markdown(f"- **{sub['question']}** -> {sub['retrieval']} -> chunks {sub['results']}")
+        with st.expander("Raw model answer and claim-level verification"):
+            st.write(result["answer"])
+            st.dataframe(pd.DataFrame([{k: c.get(k) for k in ["label", "claim", "citations", "entailment",
+                                                             "contradiction", "numbers_grounded"]}
+                                       for c in verification["claims"]]))
+        st.markdown("#### 📄 Evidence used in the prompt")
+        show_evidence(result["context"], "ask")
+        st.caption(f"Timings (s): {result['timings']} | generation: {result['generation']}")
+
+# ------------------------------------------------------------------ Compare strategies
+with tab_compare:
+    compare_query = st.text_input("Query", value="Intel net loss fiscal 2024")
+    top_k = st.slider("Top k", 3, 10, 5)
+    if st.button("Compare"):
+        columns = st.columns(len(STRATEGIES))
+        all_results = {}
+        for column, name in zip(columns, STRATEGIES):
+            results, info = retriever.retrieve(compare_query, name, top_k)
+            all_results[name] = results
+            with column:
+                st.markdown(f"**{name}**" + (f"  \nintent: {info['intent']}" if "intent" in info else ""))
+                for number, item in enumerate(results, start=1):
+                    st.markdown(f"{number}. {item['file_name']}  \n<small>{item['text'][:160]}...</small>",
+                                unsafe_allow_html=True)
+        overlap = {a: {b: len({r['chunk_id'] for r in all_results[a]} & {r['chunk_id'] for r in all_results[b]})
+                       for b in STRATEGIES} for a in STRATEGIES}
+        st.markdown("Shared results between strategies")
+        st.dataframe(pd.DataFrame(overlap))
+
+# ------------------------------------------------------------------ Upload
+with tab_upload:
+    st.write("Add new documents. They are parsed, checked for duplicates, classified, chunked, embedded and "
+             "analysed for entities and relations, then added to the existing indexes (no rebuild).")
+    uploads = st.file_uploader("Files", type=["pdf", "htm", "html", "txt", "docx", "json"], accept_multiple_files=True)
+    if uploads and st.button("Ingest"):
+        upload_dir = config.DATA_DIR / "uploads"
+        upload_dir.mkdir(parents=True, exist_ok=True)
+        for upload in uploads:
+            path = upload_dir / upload.name
+            path.write_bytes(upload.getbuffer())
+            try:
+                status = knowledge_base.add_document(path, hints={"origin": "uploaded in app"})
+            except Exception as error:  # show the problem instead of crashing the app
+                status = {"file": upload.name, "status": f"error: {error}"}
+            st.json(status)
+        knowledge_base.save()
+        retriever._chunk_cache = None
+        st.success("Indexes updated.")
+
+# ------------------------------------------------------------------ Corpus
+with tab_corpus:
+    documents = pd.DataFrame(knowledge_base.database.documents())
+    if not documents.empty:
+        metrics = st.columns(4)
+        metrics[0].metric("Documents", len(documents))
+        metrics[1].metric("Indexed", int((documents["status"] == "indexed").sum()))
+        metrics[2].metric("Duplicates", int((documents["status"] != "indexed").sum()))
+        metrics[3].metric("Chunks", knowledge_base.bm25.num_documents)
+        st.markdown("By format and type")
+        st.dataframe(documents.groupby(["file_format", "doc_type"], dropna=False).size().rename("documents"))
+        st.dataframe(documents[["doc_id", "file_name", "file_format", "doc_type", "predicted_type", "ticker",
+                                "document_date", "fiscal_year", "status", "duplicate_of", "similarity",
+                                "num_chunks", "origin"]], height=300)
+    relations = pd.DataFrame(knowledge_base.database.all_relations())
+    if not relations.empty:
+        relation_type = st.selectbox("Relation type", sorted(relations["relation"].unique()))
+        chosen = relations[relations["relation"] == relation_type]
+        st.dataframe(chosen.groupby(["subject", "object", "detail"]).size().rename("mentions")
+                     .sort_values(ascending=False).head(100))
+
+# ------------------------------------------------------------------ Evaluation
+with tab_eval:
+    results_dir = config.EVAL_DIR / "results"
+    files = sorted(results_dir.glob("*.json")) + sorted(results_dir.glob("*.csv")) if results_dir.exists() else []
+    if not files:
+        st.write("No evaluation results yet. Run: python -m evaluation.run_evaluation")
+    for file in files:
+        with st.expander(file.name):
+            if file.suffix == ".csv":
+                st.dataframe(pd.read_csv(file))
+            else:
+                data = json.loads(file.read_text())
+                st.json({k: v for k, v in data.items() if k != "ingestion_log"} if isinstance(data, dict) else data,
+                        expanded=False)
