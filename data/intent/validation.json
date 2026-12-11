@@ -1,0 +1,1126 @@
+[
+ {
+  "query": "exact wording of AMD Exhibit 21 disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Intel segment information disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Walmart Annual Report on Form 10-K disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of NVIDIA forward-looking statements disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Intel Annual Report on Form 10-K disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of IBM share repurchase disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Oracle forward-looking statements disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Microsoft share repurchase disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Intel forward-looking statements disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Microsoft non-GAAP disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of IBM Form 8-K disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Costco Annual Report on Form 10-K disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Microsoft forward-looking statements disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Walmart Item 2.02 disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Nike share repurchase disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Costco segment information disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Intel Form 8-K disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Tesla segment information disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Cisco share repurchase disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of AMD Item 2.02 disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Apple Exhibit 99.1 disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Walmart forward-looking statements disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Nike non-GAAP disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "exact wording of Netflix segment information disclosure",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"gross margin\" in Qualcomm's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"free cash flow\" in Oracle's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"dividend\" in Target's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"gross margin\" in IBM's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"dividend\" in Qualcomm's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"operating income\" in Qualcomm's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"dividend\" in AMD's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"R&D expense\" in Oracle's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"operating cash flow\" in Intel's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"data center revenue\" in NVIDIA's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"dividend\" in Intel's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"operating cash flow\" in IBM's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"diluted EPS\" in AMD's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"free cash flow\" in Intel's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"dividend\" in Nike's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"diluted EPS\" in NVIDIA's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"operating cash flow\" in Apple's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"gross margin\" in Tesla's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"R&D expense\" in Microsoft's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"diluted EPS\" in Intel's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"operating cash flow\" in AMD's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"R&D expense\" in IBM's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"operating income\" in Intel's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"operating income\" in Oracle's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Search for \"dividend\" in Oracle's Form 8-K",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing non-GAAP from Intel",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing Annual Report on Form 10-K from Oracle",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing forward-looking statements from Cisco",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing GAAP diluted EPS from Cisco",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing Form 8-K from AMD",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing forward-looking statements from Oracle",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing Item 2.02 from NVIDIA",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing segment information from AMD",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing non-GAAP from Target",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing Form 8-K from Nike",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing segment information from Microsoft",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing share repurchase from Cisco",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing share repurchase from Costco",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing share repurchase from Intel",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing Form 8-K from Adobe",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing segment information from Intel",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing share repurchase from Apple",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing Item 2.02 from Nike",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing Exhibit 99.1 from Cisco",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing GAAP diluted EPS from Intel",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing Form 8-K from IBM",
+  "intent": "exact"
+ },
+ {
+  "query": "Give me the line containing Exhibit 99.1 from Qualcomm",
+  "intent": "exact"
+ },
+ {
+  "query": "Which companies talk about chip shortages?",
+  "intent": "semantic"
+ },
+ {
+  "query": "Which companies talk about artificial intelligence demand?",
+  "intent": "semantic"
+ },
+ {
+  "query": "Which companies talk about consumer spending?",
+  "intent": "semantic"
+ },
+ {
+  "query": "Which companies talk about inventory levels?",
+  "intent": "semantic"
+ },
+ {
+  "query": "Which companies talk about supply chain problems?",
+  "intent": "semantic"
+ },
+ {
+  "query": "Which companies talk about store traffic?",
+  "intent": "semantic"
+ },
+ {
+  "query": "Which companies talk about pricing pressure?",
+  "intent": "semantic"
+ },
+ {
+  "query": "Which companies talk about PC market weakness?",
+  "intent": "semantic"
+ },
+ {
+  "query": "Which companies talk about cloud growth?",
+  "intent": "semantic"
+ },
+ {
+  "query": "What does management highlight as strengths?",
+  "intent": "semantic"
+ },
+ {
+  "query": "Describe the overall tone of Adobe's results announcement",
+  "intent": "semantic"
+ },
+ {
+  "query": "Describe the overall tone of IBM's results announcement",
+  "intent": "semantic"
+ },
+ {
+  "query": "Describe the overall tone of Intel's results announcement",
+  "intent": "semantic"
+ },
+ {
+  "query": "Describe the overall tone of Cisco's results announcement",
+  "intent": "semantic"
+ },
+ {
+  "query": "Describe the overall tone of Target's results announcement",
+  "intent": "semantic"
+ },
+ {
+  "query": "Describe the overall tone of Microsoft's results announcement",
+  "intent": "semantic"
+ },
+ {
+  "query": "Describe the overall tone of Costco's results announcement",
+  "intent": "semantic"
+ },
+ {
+  "query": "Describe the overall tone of Apple's results announcement",
+  "intent": "semantic"
+ },
+ {
+  "query": "Describe the overall tone of Oracle's results announcement",
+  "intent": "semantic"
+ },
+ {
+  "query": "Describe the overall tone of Qualcomm's results announcement",
+  "intent": "semantic"
+ },
+ {
+  "query": "Describe the overall tone of Tesla's results announcement",
+  "intent": "semantic"
+ },
+ {
+  "query": "Describe the overall tone of NVIDIA's results announcement",
+  "intent": "semantic"
+ },
+ {
+  "query": "Describe the overall tone of Walmart's results announcement",
+  "intent": "semantic"
+ },
+ {
+  "query": "What happened to Apple's dividend after 2021?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Netflix's data center revenue after fiscal 2024?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to AMD's operating cash flow after 2021?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Apple's data center revenue after fiscal 2024?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Costco's R&D expense after FY2023?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Costco's operating income after 2021?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Costco's diluted EPS after FY2023?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to IBM's data center revenue after 2021?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Target's operating income after 2024?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Qualcomm's gross margin after fiscal 2022?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Oracle's revenue after 2021?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Nike's free cash flow after fiscal 2024?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to AMD's R&D expense after FY2023?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Target's operating income after FY24?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Oracle's net income after 2024?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Oracle's data center revenue after fiscal 2023?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Costco's data center revenue after 2021?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Apple's net income after 2022?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Netflix's R&D expense after FY2023?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Qualcomm's operating income after fiscal 2022?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Netflix's revenue after fiscal 2023?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Tesla's dividend after 2023?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to Costco's data center revenue after 2022?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to NVIDIA's diluted EPS after 2021?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What happened to NVIDIA's revenue after 2022?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly data center revenue for Qualcomm",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly R&D expense for Cisco",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly gross margin for Netflix",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly R&D expense for IBM",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly free cash flow for Adobe",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly revenue for AMD",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly free cash flow for Oracle",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly revenue for Walmart",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly free cash flow for AMD",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly R&D expense for Microsoft",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly operating cash flow for AMD",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly net income for Nike",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly diluted EPS for Microsoft",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly gross margin for NVIDIA",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly net income for Microsoft",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly free cash flow for Apple",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly revenue for Apple",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly free cash flow for Cisco",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly R&D expense for Walmart",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly R&D expense for AMD",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly gross margin for AMD",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly operating cash flow for Walmart",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly net income for Oracle",
+  "intent": "temporal"
+ },
+ {
+  "query": "Latest quarterly diluted EPS for AMD",
+  "intent": "temporal"
+ },
+ {
+  "query": "free cash flow of NVIDIA between 2022 and 2023",
+  "intent": "temporal"
+ },
+ {
+  "query": "net income of Costco between 2022 and 2024",
+  "intent": "temporal"
+ },
+ {
+  "query": "diluted EPS of Tesla between 2021 and 2023",
+  "intent": "temporal"
+ },
+ {
+  "query": "operating income of Oracle between 2023 and 2024",
+  "intent": "temporal"
+ },
+ {
+  "query": "operating income of Target between 2023 and 2024",
+  "intent": "temporal"
+ },
+ {
+  "query": "free cash flow of Cisco between 2021 and 2023",
+  "intent": "temporal"
+ },
+ {
+  "query": "R&D expense of IBM between 2021 and 2022",
+  "intent": "temporal"
+ },
+ {
+  "query": "operating income of Walmart between 2022 and 2023",
+  "intent": "temporal"
+ },
+ {
+  "query": "diluted EPS of Intel between 2022 and 2024",
+  "intent": "temporal"
+ },
+ {
+  "query": "operating cash flow of Costco between 2022 and 2024",
+  "intent": "temporal"
+ },
+ {
+  "query": "operating cash flow of Intel between 2022 and 2023",
+  "intent": "temporal"
+ },
+ {
+  "query": "dividend of Apple between 2022 and 2023",
+  "intent": "temporal"
+ },
+ {
+  "query": "net income of Tesla between 2021 and 2023",
+  "intent": "temporal"
+ },
+ {
+  "query": "operating cash flow of NVIDIA between 2021 and 2023",
+  "intent": "temporal"
+ },
+ {
+  "query": "R&D expense of IBM between 2022 and 2024",
+  "intent": "temporal"
+ },
+ {
+  "query": "dividend of Intel between 2023 and 2024",
+  "intent": "temporal"
+ },
+ {
+  "query": "gross margin of Tesla between 2023 and 2024",
+  "intent": "temporal"
+ },
+ {
+  "query": "dividend of Netflix between 2022 and 2023",
+  "intent": "temporal"
+ },
+ {
+  "query": "net income of Netflix between 2021 and 2022",
+  "intent": "temporal"
+ },
+ {
+  "query": "net income of Cisco between 2022 and 2023",
+  "intent": "temporal"
+ },
+ {
+  "query": "diluted EPS of Microsoft between 2021 and 2022",
+  "intent": "temporal"
+ },
+ {
+  "query": "operating income of Qualcomm between 2021 and 2024",
+  "intent": "temporal"
+ },
+ {
+  "query": "revenue of Microsoft between 2021 and 2022",
+  "intent": "temporal"
+ },
+ {
+  "query": "free cash flow of Cisco between 2022 and 2024",
+  "intent": "temporal"
+ },
+ {
+  "query": "Who founded Cisco and what is their role?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Who founded AMD and what is their role?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Who founded Intel and what is their role?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Who founded Tesla and what is their role?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Who founded Target and what is their role?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Who founded NVIDIA and what is their role?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Who founded Netflix and what is their role?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Who founded Oracle and what is their role?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Who founded Costco and what is their role?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Who founded Qualcomm and what is their role?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Who founded Adobe and what is their role?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Who founded Walmart and what is their role?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Who founded Nike and what is their role?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Who founded Microsoft and what is their role?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Name the subsidiaries of Netflix in the Netherlands",
+  "intent": "relationship"
+ },
+ {
+  "query": "Name the subsidiaries of Microsoft in the Netherlands",
+  "intent": "relationship"
+ },
+ {
+  "query": "Name the subsidiaries of Apple in the Netherlands",
+  "intent": "relationship"
+ },
+ {
+  "query": "Name the subsidiaries of Oracle in the Netherlands",
+  "intent": "relationship"
+ },
+ {
+  "query": "Name the subsidiaries of Adobe in the Netherlands",
+  "intent": "relationship"
+ },
+ {
+  "query": "Name the subsidiaries of Target in the Netherlands",
+  "intent": "relationship"
+ },
+ {
+  "query": "Name the subsidiaries of Costco in the Netherlands",
+  "intent": "relationship"
+ },
+ {
+  "query": "Name the subsidiaries of Nike in the Netherlands",
+  "intent": "relationship"
+ },
+ {
+  "query": "Name the subsidiaries of Cisco in the Netherlands",
+  "intent": "relationship"
+ },
+ {
+  "query": "Name the subsidiaries of AMD in the Netherlands",
+  "intent": "relationship"
+ },
+ {
+  "query": "Name the subsidiaries of IBM in the Netherlands",
+  "intent": "relationship"
+ },
+ {
+  "query": "Name the subsidiaries of Tesla in the Netherlands",
+  "intent": "relationship"
+ },
+ {
+  "query": "Name the subsidiaries of NVIDIA in the Netherlands",
+  "intent": "relationship"
+ },
+ {
+  "query": "Name the subsidiaries of Intel in the Netherlands",
+  "intent": "relationship"
+ },
+ {
+  "query": "Which person is the CFO at AMD?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Which person is the CFO at Apple?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Which person is the CFO at Microsoft?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Which person is the CFO at Qualcomm?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Which person is the CFO at Walmart?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Which person is the CFO at Target?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Which person is the CFO at Nike?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Which person is the CFO at Adobe?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Which person is the CFO at Intel?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Which person is the CFO at Netflix?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Which person is the CFO at Costco?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Which person is the CFO at Cisco?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Which person is the CFO at Oracle?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Which person is the CFO at NVIDIA?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Combine AMD's dividend and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine Costco's operating cash flow and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine Apple's gross margin and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine Tesla's gross margin and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine NVIDIA's dividend and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine NVIDIA's net income and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine Target's R&D expense and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine Intel's operating cash flow and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine Oracle's net income and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine Walmart's free cash flow and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine AMD's data center revenue and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine NVIDIA's R&D expense and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine Qualcomm's free cash flow and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine Intel's data center revenue and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine AMD's operating cash flow and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine Oracle's dividend and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine Adobe's net income and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine Adobe's operating cash flow and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine NVIDIA's free cash flow and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine Nike's net income and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine Tesla's R&D expense and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Combine Oracle's diluted EPS and its subsidiaries list: where does it operate and how big is it?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Microsoft's dividend in 2021 higher than Cisco's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Target's gross margin in 2021 higher than Cisco's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Tesla's data center revenue in fiscal 2022 higher than IBM's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Tesla's diluted EPS in fiscal 2024 higher than Cisco's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Walmart's free cash flow in fiscal 2023 higher than Oracle's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Intel's revenue in FY24 higher than Qualcomm's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Oracle's gross margin in 2021 higher than Tesla's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Adobe's data center revenue in 2021 higher than NVIDIA's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Walmart's diluted EPS in fiscal 2022 higher than AMD's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was IBM's free cash flow in FY24 higher than Adobe's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Adobe's R&D expense in 2024 higher than AMD's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Target's operating cash flow in fiscal 2023 higher than Adobe's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Tesla's dividend in fiscal 2022 higher than Target's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Netflix's R&D expense in 2021 higher than Qualcomm's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was IBM's gross margin in 2023 higher than Target's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Microsoft's net income in 2023 higher than Intel's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Netflix's R&D expense in fiscal 2023 higher than Cisco's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Apple's dividend in fiscal 2023 higher than Microsoft's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Nike's free cash flow in fiscal 2022 higher than Netflix's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Target's R&D expense in 2023 higher than IBM's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was AMD's free cash flow in 2023 higher than Tesla's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Intel's R&D expense in fiscal 2023 higher than Netflix's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Oracle's free cash flow in fiscal 2024 higher than Tesla's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Intel's R&D expense in 2022 higher than Apple's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Was Intel's dividend in 2023 higher than Microsoft's and by how much?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported operating income of Intel contradicts Costco's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported net income of Oracle contradicts Tesla's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported diluted EPS of Adobe contradicts Nike's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported data center revenue of Nike contradicts IBM's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported gross margin of Cisco contradicts Costco's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported net income of Adobe contradicts Cisco's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported diluted EPS of Qualcomm contradicts Oracle's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported dividend of Costco contradicts Microsoft's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported net income of Netflix contradicts NVIDIA's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported net income of Walmart contradicts Costco's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported data center revenue of Nike contradicts Microsoft's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported dividend of Cisco contradicts Walmart's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported data center revenue of Adobe contradicts Costco's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported R&D expense of Intel contradicts Cisco's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported revenue of Walmart contradicts Netflix's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported operating cash flow of Adobe contradicts Cisco's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported revenue of Nike contradicts Tesla's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported operating income of Apple contradicts Nike's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported operating cash flow of Apple contradicts Target's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported operating income of Target contradicts Netflix's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported gross margin of Cisco contradicts Nike's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported operating income of Nike contradicts Costco's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported net income of Costco contradicts Tesla's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported revenue of Oracle contradicts Microsoft's claims",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Check whether the reported R&D expense of AMD contradicts Target's claims",
+  "intent": "multi_hop"
+ }
+]

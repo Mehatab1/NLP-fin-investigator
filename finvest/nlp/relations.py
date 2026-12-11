@@ -21,17 +21,21 @@ import re
 from finvest.nlp.entities import extract_entities, normalise_org
 
 ROLE_PATTERN = re.compile(
-    r"(chief executive officer|ceo|chief financial officer|cfo|president|chair(?:man|woman)?|"
-    r"founder|executive vice president|chief operating officer|coo)",
+    r"\b(chief executive officer|ceo|chief financial officer|cfo|president|chair(?:man|woman)?|"
+    r"founder|executive vice president|chief operating officer|coo)\b",
     re.IGNORECASE,
 )
+# When several roles are named ("chairman and chief executive officer") we keep the most specific
+ROLE_PRIORITY = ["CEO", "CFO", "COO", "President", "Chairman", "Chair", "Executive Vice President", "Founder"]
+TITLE_WORDS = {"treasurer", "chair", "chairman", "ceo", "cfo", "president", "executive", "vice", "founder", "dr.", "mr.", "ms."}
 ROLE_NORMALISATION = {
     "chief executive officer": "CEO", "ceo": "CEO",
     "chief financial officer": "CFO", "cfo": "CFO",
     "chief operating officer": "COO", "coo": "COO",
 }
 ACQUISITION_PATTERN = re.compile(
-    r"(?:acquisition of|acquired|acquire|to buy)\s+([A-Z][A-Za-z0-9&.\- ]{2,60}?)(?=[,.;(]| for | in | from | and )"
+    r"(?:acquisition of|acquired|acquire|to buy)\s+([A-Z][A-Za-z0-9&.\- ]{2,60}?)"
+    r"(?=[,.;(]| for | in | from | and | which | to | completed| was | is )"
 )
 
 
@@ -41,25 +45,43 @@ def split_sentences(text):
     return [part.strip() for part in parts if len(part.strip()) > 20]
 
 
+def clean_person_name(name):
+    """Remove title words in front of a name ("Treasurer Jean Hu" -> "Jean Hu")."""
+    words = name.split()
+    while words and words[0].lower().strip(",") in TITLE_WORDS:
+        words = words[1:]
+    return " ".join(words)
+
+
+def is_plausible_person(name):
+    """A person name has at least two capitalised words and no digits (filters 'Ryzen', 'Instinct GPU')."""
+    words = name.split()
+    return (len(words) >= 2 and all(word[0].isupper() for word in words)
+            and not any(character.isdigit() for character in name) and "GPU" not in name)
+
+
 def executive_relations(text, document_ticker):
     relations = []
     for sentence in split_sentences(text[:60_000]):
-        role_match = ROLE_PATTERN.search(sentence)
-        if not role_match or "said" not in sentence.lower() and "," not in sentence:
+        role_matches = list(ROLE_PATTERN.finditer(sentence))
+        if not role_matches:
             continue
         entities = extract_entities(sentence)
         people = [entity for entity in entities if entity["label"] == "PERSON"]
-        if not people:
-            continue
-        # Use the person closest to the role word
-        person = min(people, key=lambda entity: abs(entity["start"] - role_match.start()))
-        if abs(person["start"] - role_match.start()) > 80:
-            continue
-        orgs = [entity for entity in entities if entity["label"] == "ORG" and entity.get("ticker")]
-        company = orgs[0]["ticker"] if orgs else document_ticker
-        role = ROLE_NORMALISATION.get(role_match.group(1).lower(), role_match.group(1).title())
-        relations.append({"subject": company, "relation": "HAS_EXECUTIVE",
-                          "object": person["text"], "detail": role, "evidence": sentence[:300]})
+        for person in people:
+            name = clean_person_name(person["text"])
+            if not is_plausible_person(name):
+                continue
+            # Roles written within 80 characters after the name: "Lisa Su, AMD chair and CEO"
+            nearby = [match for match in role_matches if 0 <= match.start() - person["end"] <= 80]
+            if not nearby:
+                continue
+            roles = [ROLE_NORMALISATION.get(m.group(1).lower(), m.group(1).title()) for m in nearby]
+            role = min(roles, key=lambda r: ROLE_PRIORITY.index(r) if r in ROLE_PRIORITY else 99)
+            orgs = [entity for entity in entities if entity["label"] == "ORG" and entity.get("ticker")]
+            company = orgs[0]["ticker"] if orgs else document_ticker
+            relations.append({"subject": company, "relation": "HAS_EXECUTIVE",
+                              "object": name, "detail": role, "evidence": sentence[:300]})
     return relations
 
 
@@ -89,8 +111,15 @@ def acquisition_relations(text, document_ticker):
             target = match.group(1).strip()
             if len(target.split()) > 6 or target.lower().startswith(("the ", "a ", "an ")):
                 continue
+            lowered = sentence.lower()
+            if "terminat" in lowered or "abandon" in lowered:
+                status = "terminated"
+            elif "complet" in lowered or "closed" in lowered:
+                status = "completed"
+            else:
+                status = "announced/mentioned"
             relations.append({"subject": document_ticker, "relation": "ACQUIRED", "object": target,
-                              "detail": "", "evidence": sentence[:300]})
+                              "detail": status, "evidence": sentence[:300]})
     return relations
 
 
