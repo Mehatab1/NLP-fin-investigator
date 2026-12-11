@@ -57,20 +57,36 @@ def meaningful_numbers(text):
     """Numbers in a reference answer that the system answer must contain (years and small counters skipped)."""
     values = []
     for raw in NUMBER_PATTERN.findall(text):
+        raw = raw.rstrip(",.")
+        if not raw:
+            continue
         number = float(raw.replace(",", ""))
         if 1990 <= abs(number) <= 2035 and "." not in raw:
             continue
         if abs(number) < 5 and "." not in raw:
             continue
-        values.append(abs(number))
+        decimals = len(raw.split(".")[1]) if "." in raw else 0
+        values.append((abs(number), decimals))
     return values
 
 
-def number_present(number, text):
+def number_present(number, text, reference_decimals=2):
+    """
+    Is 'number' (from the reference) stated in 'text', allowing unit scaling and
+    rounding? Both sides may be rounded: "$0.09 billion" (reference) matches
+    "$93.0 million" (answer), and "$54.2 billion" matches "$54.23 billion".
+    """
     for raw in NUMBER_PATTERN.findall(text):
+        raw = raw.rstrip(",.")
+        if not raw:
+            continue
+        decimals = len(raw.split(".")[1]) if "." in raw else 0
         candidate = abs(float(raw.replace(",", "")))
         for scaled in (candidate, candidate / 1000, candidate / 1e6, candidate / 1e9, candidate * 1000):
-            if abs(scaled - number) <= 0.011 * max(number, 1e-9) + 0.051 * (number >= 10):
+            answer_rounding = 0.5 * 10 ** (-decimals) if scaled == candidate else 0.0
+            reference_rounding = 0.5 * 10 ** (-reference_decimals)
+            allowed = max(0.011 * number, answer_rounding, reference_rounding)
+            if abs(scaled - number) <= allowed + 1e-9:
                 return True
     return False
 
@@ -92,5 +108,5 @@ def answer_is_correct(query, answer):
     reference = re.sub(r"\((?:FY|fiscal )?\s?\d{4}\)", "", reference)
     numbers = meaningful_numbers(reference)
     if numbers:
-        return all(number_present(number, answer) for number in numbers)
+        return all(number_present(number, answer, decimals) for number, decimals in numbers)
     return any(key.lower() in lowered for key in query["answer_keys"])

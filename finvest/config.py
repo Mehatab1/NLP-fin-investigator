@@ -55,7 +55,11 @@ EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"   # default; tested i
 NLI_MODEL = "cross-encoder/nli-deberta-v3-small"
 INTENT_BASE_MODEL = "microsoft/deberta-v3-small"
 INTENT_MODEL_DIR = MODELS_DIR / "intent-deberta-v3-small"
-GENERATOR_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"                # default; tested in experiment G1
+# Chosen by experiment G1 on the development set: 7B answered 80 % of dev questions
+# correctly vs 33 % for 1.5B and 10 % for 0.5B, at ~0.9 s median latency and 17.7 GB
+# GPU memory (fits the 48 GB A6000). On machines without such a GPU use the 1.5B model.
+GENERATOR_MODEL = "Qwen/Qwen2.5-7B-Instruct"
+SMALL_GENERATOR_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"   # fallback for small GPUs / CPU
 SPACY_MODEL = "en_core_web_sm"
 
 # ---------------------------------------------------------------------------

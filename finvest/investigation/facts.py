@@ -93,6 +93,11 @@ def extract_facts(chunk):
         if value_match is None:
             continue
         value, unit = parse_value(value_match, sentence)
+        # Precision of the written number: "$0.9 billion" means 0.85-0.95 billion
+        written = value_match.group("number") or value_match.group("plain") or ""
+        decimals = len(written.split(".")[1]) if "." in written else 0
+        scale = SCALES.get((value_match.group("scale") or "").lower(), 1.0) if not value_match.group("plain") else 1.0
+        precision = 0.5 * 10 ** (-decimals) * scale
         if (metric == "diluted_eps") != (unit == "USD/share"):
             continue   # e.g. a dollar amount in billions next to the word EPS
         mentioned = find_companies(sentence)
@@ -101,7 +106,7 @@ def extract_facts(chunk):
             "ticker": mentioned[0] if mentioned else chunk.get("ticker"),
             "metric": metric, "fiscal_year": year, "quarter": quarter, "period_type": period_type,
             "basis": "non-GAAP" if re.search(r"non-gaap|adjusted", lowered) else "GAAP",
-            "value": value, "unit": unit,
+            "value": value, "unit": unit, "precision": precision,
             "sentence": sentence, "chunk_id": chunk.get("chunk_id"), "file_name": chunk.get("file_name"),
             "doc_type": chunk.get("doc_type"), "document_date": chunk.get("document_date"),
         })

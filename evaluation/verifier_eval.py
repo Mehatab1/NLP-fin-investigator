@@ -17,7 +17,9 @@ Systems compared
   nli_only       NLI entailment >= threshold
   numbers_only   numeric grounding only
   lexical        token overlap (Jaccard) >= 0.5
-  llm_self_check Qwen2.5-1.5B asked "is the claim supported? yes/no"
+  facts_only     structured fact matching only
+  llm_self_check the generator LLM (Qwen2.5-7B) asked "is the claim supported? yes/no"
+  ours_and_llm   ours AND the LLM judge must both accept
                  (the approach the examination says is not sufficient on its own)
 
 Run:  python -m evaluation.verifier_eval
@@ -130,13 +132,15 @@ def main():
                      "ours": result["label"] == "supported",
                      "nli_only": result["entailment"] >= config.SUPPORT_THRESHOLD,
                      "numbers_only": bool(result["numbers_grounded"]),
+                     "facts_only": result["fact_check"] == "match",
+                     "ours_and_llm": (result["label"] == "supported") and self_check,
                      "lexical": lexical_support(item["claim"], item["evidence"]),
                      "llm_self_check": self_check,
                      "entailment": result["entailment"], "ours_ms": ours_ms, "llm_ms": llm_ms})
     frame = pd.DataFrame(rows)
     output = config.EVAL_DIR / "results"
     frame.to_csv(output / "verifier_claims.csv", index=False)
-    summary = {name: scores(frame, name) for name in ["ours", "nli_only", "numbers_only", "lexical", "llm_self_check"]}
+    summary = {name: scores(frame, name) for name in ["ours", "nli_only", "numbers_only", "facts_only", "lexical", "llm_self_check", "ours_and_llm"]}
     summary["claims"] = len(frame)
     summary["mean_ms_per_claim"] = {"ours": round(frame["ours_ms"].mean(), 1), "llm_self_check": round(frame["llm_ms"].mean(), 1)}
     (output / "verifier_evaluation.json").write_text(json.dumps(summary, indent=2))

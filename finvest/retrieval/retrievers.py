@@ -42,6 +42,36 @@ def reciprocal_rank_fusion(rankings, weights, k=config.RRF_K):
     return sorted(fused.items(), key=lambda item: item[1], reverse=True)
 
 
+# Synonyms used for lexical query expansion (BM25 only matches exact tokens)
+METRIC_SYNONYMS = {
+    "r&d": "research and development",
+    "research and development": "r&d",
+    "eps": "earnings per share diluted",
+    "earnings per share": "eps diluted",
+    "net loss": "net income",
+    "profit": "net income",
+    "sales": "revenue",
+    "turnover": "revenue",
+}
+
+
+def expand_query(query):
+    """
+    Add the official company name for every company mentioned ("AMD" ->
+    "Advanced Micro Devices") and synonyms of financial metrics ("R&D" ->
+    "research and development"). Only BM25 uses the expansion: it needs the
+    exact words, while embeddings already capture synonyms.
+    """
+    additions = []
+    for ticker in query_analysis.find_companies(query):
+        additions.append(config.COMPANIES[ticker]["name"])
+    lowered = query.lower()
+    for word, synonym in METRIC_SYNONYMS.items():
+        if word in lowered:
+            additions.append(synonym)
+    return query + (" " + " ".join(additions) if additions else "")
+
+
 class Retriever:
     def __init__(self, knowledge_base, intent_classifier=None):
         self.kb = knowledge_base
@@ -78,7 +108,7 @@ class Retriever:
 
     # ------------------------------------------------------------ single approaches
     def bm25(self, query, top_k, allowed=None):
-        return self.kb.bm25.search(query, top_k, allowed)
+        return self.kb.bm25.search(expand_query(query), top_k, allowed)
 
     def dense(self, query, top_k, allowed=None):
         return self.kb.dense.search(self.kb.embedder.encode_query(query), top_k, allowed)
@@ -94,10 +124,6 @@ class Retriever:
         if allowed is not None and not allowed:
             allowed = self.metadata_filter(analysis, use_time=False)  # period not in corpus: relax
         results = self.hybrid(query, top_k, allowed, weights)
-        if analysis["years"]:
-            # Newer/older ordering matters for "trend" questions: keep relevance
-            # order but make sure several periods are represented.
-            pass
         return results
 
     def graph_facts(self, query, analysis=None, max_facts=15):

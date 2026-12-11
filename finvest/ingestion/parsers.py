@@ -106,7 +106,7 @@ def parse_json(path):
     for metric, record in data["metrics"].items():
         name = METRIC_NAMES.get(metric, metric)
         lines.append(
-            f"{company} {name} for fiscal {label} (fiscal year ending {record['period_end']}) was "
+            f"{company} ({data['ticker']}) {name} for fiscal {label} (fiscal year ending {record['period_end']}) was "
             f"{format_number(record['value'], record['unit'])}, as filed on {record['filed']}."
         )
     return "\n".join(lines)
