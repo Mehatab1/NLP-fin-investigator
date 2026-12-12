@@ -80,6 +80,8 @@ with tab_ask:
         verification = result["verification"]
         decision = verification["decision"]
         badge = {"accept": "✅ verified", "abstain": "⚠️ abstained", "retrieve_more": "⚠️ partly verified"}[decision]
+        if verification.get("system_computed"):
+            badge = "🧮 computed by the system from all extracted figures"
         st.subheader(f"Answer  {badge}")
         st.write(result["final_answer"])
         st.caption(f"Intent: {result['intent']} | rounds: {result['rounds']} | supported claims: "

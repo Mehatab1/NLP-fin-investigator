@@ -29,6 +29,17 @@ RELATIVE_TOLERANCE = 0.02
 # Known stock splits that change per-share figures (company, fiscal year of the split).
 # Values on different sides of a split are not comparable without adjustment.
 KNOWN_SPLITS = {"NVDA": [2022, 2025], "WMT": [2025], "AAPL": [2021]}
+# Effective dates of stock splits (public record). Per-share figures reported before and after
+# such a date are on different bases (NVIDIA 4:1 2021 and 10:1 2024, Walmart 3:1 2024).
+SPLIT_DATES = {"NVDA": ["2021-07-20", "2024-06-10"], "WMT": ["2024-02-26"]}
+
+
+def split_between(ticker, date_a, date_b):
+    """True if a stock split of the company took effect between two document dates."""
+    if not date_a or not date_b:
+        return False
+    low, high = sorted([date_a[:10], date_b[:10]])
+    return any(low < split <= high for split in SPLIT_DATES.get(ticker, []))
 
 
 def crosses_split(ticker, year_a, year_b, document_dates=("", "")):
@@ -41,6 +52,11 @@ def classify_pair(fact_a, fact_b):
     """Return (category, explanation) for two facts about the same metric."""
     if fact_a["ticker"] != fact_b["ticker"]:
         return "entity_difference", f"{fact_a['ticker']} vs {fact_b['ticker']}: different companies"
+    if fact_a.get("segment") != fact_b.get("segment"):
+        return "scope_difference", f"{fact_a.get('segment') or 'company total'} vs {fact_b.get('segment') or 'company total'}"
+    if fact_a["unit"] == "USD/share" and split_between(fact_a["ticker"], fact_a.get("document_date"), fact_b.get("document_date")):
+        return "scope_difference", ("a stock split took effect between the two documents: per-share values are on "
+                                    "different bases (split-adjusted vs original)")
     if fact_a["fiscal_year"] != fact_b["fiscal_year"] and None not in (fact_a["fiscal_year"], fact_b["fiscal_year"]):
         if fact_a["unit"] == "USD/share" and crosses_split(fact_a["ticker"], fact_a["fiscal_year"], fact_b["fiscal_year"]):
             return "scope_difference", ("different fiscal years AND a stock split lies between them: "
@@ -53,6 +69,9 @@ def classify_pair(fact_a, fact_b):
     reference = max(abs(fact_a["value"]), abs(fact_b["value"]), 1e-9)
     if abs(fact_a["value"] - fact_b["value"]) / reference <= RELATIVE_TOLERANCE:
         return "consistent", "same value within rounding"
+    if not (fact_a.get("period_explicit", True) and fact_b.get("period_explicit", True)):
+        return "uncertain_period", ("the period of at least one figure is not stated in its sentence, "
+                                    "so the figures cannot be shown to describe the same period")
     if fact_a["unit"] == "USD/share" and fact_a["ticker"] in KNOWN_SPLITS:
         dates = (fact_a.get("document_date") or "", fact_b.get("document_date") or "")
         if dates[0][:4] != dates[1][:4]:
@@ -83,8 +102,10 @@ def analyse_facts(facts):
             continue
         if fact_a["ticker"] != fact_b["ticker"]:
             continue   # different companies are not compared (entity difference)
-        if fact_a["file_name"] == fact_b["file_name"] and fact_a["sentence"] == fact_b["sentence"]:
-            continue
+        if fact_a.get("file_name") and fact_a.get("file_name") == fact_b.get("file_name"):
+            continue   # two figures in ONE document describe different things (segments, periods, outlook)
+        if fact_a.get("segment") != fact_b.get("segment"):
+            continue   # a business-segment figure is not comparable with a company total
         category, explanation = classify_pair(fact_a, fact_b)
         item = {"category": category, "explanation": explanation, "fact_a": fact_a, "fact_b": fact_b}
         if category == "genuine_contradiction":

@@ -48,7 +48,7 @@ def detect_company(text, file_name=""):
 def detect_fiscal_years(text):
     """All fiscal years mentioned, e.g. {2023, 2024}."""
     return sorted({normalise_year(match) for match in FISCAL_YEAR_PATTERN.findall(text)
-                   if 2000 <= normalise_year(match) <= 2030})
+                   if 2000 <= normalise_year(match) <= 2099})
 
 
 def detect_quarters(text):

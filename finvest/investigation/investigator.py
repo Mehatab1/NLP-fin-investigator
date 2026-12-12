@@ -23,6 +23,7 @@ import time
 from finvest import config
 from finvest.generation import generator, verifier
 from finvest.investigation import contradictions, decomposer, facts as fact_tools
+from finvest.investigation.fact_table import FactTable, scan_answer
 from finvest.retrieval import query_analysis
 
 OFFICIAL_TYPES = {"earnings_release", "financial_facts", "subsidiary_list"}
@@ -71,12 +72,68 @@ class Investigator:
             return results, {"strategy": "hybrid+filter", "intent": None}
         return self.retriever.retrieve(sub["question"], strategy, self.top_k)
 
+    @property
+    def fact_table(self):
+        if getattr(self, "_fact_table", None) is None:
+            self._fact_table = FactTable(self.retriever.kb)
+        return self._fact_table
+
+    def answer_from_fact_table(self, question, intent, started):
+        """
+        Dataset-wide questions are answered from the table of annual SEC figures (or the
+        dataset-wide contradiction scan) instead of top-k retrieval. Returns a result dict or None.
+        """
+        computed = self.fact_table.answer(question)
+        mode = "fact_table"
+        if computed is None:
+            computed = scan_answer(self.fact_table, question)
+            mode = "contradiction_scan"
+        if computed is None:
+            return None
+        text, rows = computed
+        context, seen = [], set()
+        for row in rows:
+            if row.get("chunk_id") and row["chunk_id"] not in seen:
+                seen.add(row["chunk_id"])
+                context.append(self.retriever.describe(row["chunk_id"], 1.0))
+        if mode == "fact_table" and context:
+            verification = verifier.verify_answer(text, context[:20], [row["sentence"] for row in rows])
+            # Sentences without figures (the computed order, fiscal-calendar notes) are produced by code
+            claims = []
+            for claim in verification["claims"]:
+                if claim["label"] != "supported" and not verifier.numbers_in(claim["claim"]):
+                    claim = {**claim, "label": "abstention", "reason": "computed by the system (no figures to verify)"}
+                claims.append(claim)
+            verification = verifier.summarise(claims)
+        else:
+            # Corpus statistics are computed by code, not generated; they are labelled as such.
+            verification = {"claims": [], "supported_ratio": 1.0, "decision": "accept", "system_computed": True}
+        if verification["decision"] != "accept":
+            verification["decision"] = "abstain"
+        analysis = query_analysis.analyse(question)
+        report = {"genuine_contradictions": [], "explained_differences": [], "consistent": []}
+        return {
+            "question": question, "intent": intent, "strategy": mode, "sub_questions": [
+                {"question": f"{mode.replace('_', ' ')} over the whole corpus", "retrieval": {"strategy": mode},
+                 "results": [c["chunk_id"] for c in context]}],
+            "evidence": context, "facts": rows, "graph_facts": [], "contradictions": report, "inferences": [],
+            "missing": self.find_missing(question, [], rows, context or [{}], []),
+            "answer": text, "context": context[:20], "verification": verification, "rounds": 1,
+            "final_answer": self.final_answer(text, verification) + self.coverage_note(analysis),
+            "generation": {"prompt_tokens": 0, "new_tokens": 0, "generation_seconds": 0.0, "model": f"{mode} (no LLM)"},
+            "timings": {"total": round(time.perf_counter() - started, 3)},
+        }
+
     # ------------------------------------------------------------------ main entry
     def investigate(self, question, strategy="adaptive", generate_answer=True):
         timings = {}
         started = time.perf_counter()
         intent = self.retriever.predict_intent(question)
         timings["intent"] = time.perf_counter() - started
+        if generate_answer and strategy == "adaptive":
+            dataset_result = self.answer_from_fact_table(question, intent, started)
+            if dataset_result is not None:
+                return dataset_result
 
         # 1) Decomposition
         step = time.perf_counter()
@@ -104,7 +161,10 @@ class Investigator:
             all_facts += fact_tools.extract_facts(item)
         asked_metrics = metrics_in(question)
         relevant_facts = [f for f in all_facts if not asked_metrics or f["metric"] in asked_metrics]
-        graph_facts = self.retriever.graph_facts(question) if intent in ("relationship", "multi_hop") else []
+        analysis = query_analysis.analyse(question)
+        # Relations are shown only for questions about people or companies (audit: noise otherwise)
+        graph_facts = self.retriever.graph_facts(question) if (
+            intent == "relationship" or analysis["has_relation_words"]) else []
 
         # 4) Contradictions, inferences and missing information
         contradiction_report = contradictions.analyse_facts(relevant_facts)
@@ -134,7 +194,9 @@ class Investigator:
         # (both were extracted from retrieved passages, so they are evidence-based)
         premises = [inference["text"] for inference in inferences]
         premises += [fact["sentence"] for fact in relevant_facts][:30]
+        verdict = self.system_verdict(question, contradiction_report, relevant_facts)
         verification = verifier.verify_answer(answer, context, premises) if self.use_verification else None
+        verification = verifier.apply_system_verdict(verification, verdict)
         rounds = 1
         if verification and verification["decision"] == "retrieve_more":
             # Additional retrieval: use the unsupported claims as new queries
@@ -153,15 +215,22 @@ class Investigator:
                 facts_text += self.conflicts_for_prompt(contradiction_report)
                 answer, generation_stats = generator.generate(question, context, facts_text, self.generator_model)
                 verification = verifier.verify_answer(answer, context, premises)
+                verification = verifier.apply_system_verdict(verification, verdict)
                 rounds = 2
             if verification["decision"] != "accept":
                 verification["decision"] = "abstain"
+        # Questions only about companies or years outside the corpus are always declined
+        out_of_scope = self.out_of_scope_reason(analysis)
+        if verification is not None and out_of_scope:
+            verification["decision"] = "abstain"
+            verification["out_of_scope"] = out_of_scope
         timings["verification"] = time.perf_counter() - step
         timings["total"] = time.perf_counter() - started
 
         result.update({
             "answer": answer, "context": context, "verification": verification, "rounds": rounds,
-            "final_answer": self.final_answer(answer, verification) + self.conflict_summary(question, contradiction_report),
+            "final_answer": self.final_answer(answer, verification) + self.conflict_summary(question, contradiction_report)
+            + self.coverage_note(analysis),
             "generation": generation_stats, "timings": {k: round(v, 3) for k, v in timings.items()},
         })
         return result
@@ -192,6 +261,69 @@ class Investigator:
         return "\n".join(lines[:25])
 
     @staticmethod
+    def system_verdict(question, report, facts):
+        """
+        The system's own answer to a yes/no-style question, used to check conclusion sentences:
+          consistency questions -> from the contradiction analysis
+          claims about a trend  -> from year-to-year changes of the annual SEC figures
+        Returns "negative", "positive" or None (no verdict possible).
+        """
+        import re
+        lowered = question.lower()
+        if decomposer.CONSISTENCY_WORDS.search(question):
+            if report["genuine_contradictions"]:
+                return "negative"
+            if report["consistent"]:
+                return "positive"
+            return None
+        up = re.search(r"\b(increas\w*|grew|grow\w*|rose|improv\w*|higher)\b", lowered)
+        down = re.search(r"\b(decreas\w*|declin\w*|fell|drop\w*|lower|worsen\w*)\b", lowered)
+        if not (re.search(r"\b(verify|claim|true|is it|did)\b", lowered) and (up or down)):
+            return None
+        analysis = query_analysis.analyse(question)
+        years = analysis["years"]
+        annual = {}
+        for fact in facts:
+            if fact["doc_type"] == "financial_facts" and not fact.get("segment") and fact["ticker"] in analysis["companies"]:
+                annual.setdefault((fact["ticker"], fact["fiscal_year"]), fact["value"])
+        if not annual or len(years) < 2:
+            return None
+        verdicts = []
+        for ticker in analysis["companies"]:
+            series = [annual.get((ticker, year)) for year in range(min(years), max(years) + 1)]
+            if None in series:
+                return None
+            changes = [b - a for a, b in zip(series, series[1:])]
+            if not re.search(r"\b(every|each)\b", lowered):
+                changes = [series[-1] - series[0]]
+            good = all(c > 0 for c in changes) if up else all(c < 0 for c in changes)
+            verdicts.append(good)
+        return "positive" if all(verdicts) else "negative"
+
+    @staticmethod
+    def out_of_scope_reason(analysis):
+        """A reason to decline if the question is only about companies or years the corpus does not cover."""
+        reasons = []
+        if analysis["unknown_companies"] and not analysis["companies"]:
+            reasons.append(f"{', '.join(analysis['unknown_companies'])} not covered")
+        if analysis["years"] and all(year > 2025 or year < 2020 for year in analysis["years"]):
+            reasons.append(f"year(s) {', '.join(map(str, analysis['years']))} outside the corpus")
+        return "; ".join(reasons)
+
+    @staticmethod
+    def coverage_note(analysis):
+        """Tell the user explicitly about companies or years that the corpus does not contain."""
+        notes = []
+        if analysis["unknown_companies"]:
+            notes.append(f"{', '.join(analysis['unknown_companies'])} is not in the corpus (covered: Apple, Microsoft, "
+                         f"NVIDIA, AMD, Intel, Qualcomm, Walmart, Target), so no statement about it can be made.")
+        outside = [y for y in analysis["years"] if y > 2025 or y < 2020]
+        if outside:
+            notes.append(f"The corpus covers filings from 2021 to 2024 (fiscal years up to 2025); "
+                         f"{', '.join(map(str, outside))} is not covered.")
+        return ("\n\nCoverage note: " + " ".join(notes)) if notes else ""
+
+    @staticmethod
     def conflicts_for_prompt(report):
         lines = []
         for pair in report["genuine_contradictions"][:4]:
@@ -211,13 +343,14 @@ class Investigator:
         differences between companies and changes between years. These are
         INFERENCES and are shown as such, with both sources.
         """
-        official = [f for f in facts if f["doc_type"] != "analyst_note" and f["fiscal_year"] and f["period_type"] == "full_year"
-                    and f["basis"] == "GAAP"]
+        # Only the annual SEC XBRL facts are used: their period and scope are exact. Press-release
+        # sentences can contain quarterly or segment figures whose period is only inferred, which
+        # produced wrong growth rates before the audit fix.
+        official = [f for f in facts if f["doc_type"] == "financial_facts" and f["fiscal_year"]
+                    and f["period_type"] == "full_year" and not f.get("segment")]
         best = {}
-        for fact in official:   # prefer the XBRL facts when available
-            key = (fact["ticker"], fact["metric"], fact["fiscal_year"])
-            if key not in best or fact["doc_type"] == "financial_facts":
-                best[key] = fact
+        for fact in official:
+            best.setdefault((fact["ticker"], fact["metric"], fact["fiscal_year"]), fact)
         inferences = []
         keys = sorted(best)
         for i, key_a in enumerate(keys):
@@ -262,8 +395,10 @@ class Investigator:
                     missing.append(f"No {metric.replace('_', ' ')} figure for {sub['ticker']}{period} was found{source}.")
         analysis = query_analysis.analyse(question)
         for year in analysis["years"]:
-            if year > 2024:
-                missing.append(f"The corpus covers filings from 2021 to 2024; {year} may be outside it.")
+            if year > 2025 or year < 2020:
+                missing.append(f"The corpus covers filings from 2021 to 2024 (fiscal years up to 2025); {year} is outside it.")
+        for name in analysis["unknown_companies"]:
+            missing.append(f"{name} is not part of the corpus (8 companies covered).")
         return sorted(set(missing))
 
     @staticmethod
@@ -296,6 +431,8 @@ class Investigator:
 
     @staticmethod
     def final_answer(answer, verification):
+        if verification is not None and verification.get("out_of_scope"):
+            return f"I cannot answer this question from the corpus: {verification['out_of_scope']}."
         if verification is None or verification["decision"] == "accept":
             return answer
         supported = [c["sentence"] for c in verification["claims"] if c["label"] == "supported"]

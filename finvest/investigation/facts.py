@@ -27,7 +27,7 @@ METRIC_PATTERNS = {
 }
 VALUE_PATTERN = re.compile(
     r"(?P<negative>-|\()?\$\s?(?P<number>\d[\d,]*(?:\.\d+)?)\s?(?P<scale>billion|million|thousand)?"
-    r"|(?P<plain>\d{1,3}(?:,\d{3}){2,}) USD", re.IGNORECASE)
+    r"|(?P<plain>-?\d{1,3}(?:,\d{3}){2,}) USD", re.IGNORECASE)
 SCALES = {"billion": 1e9, "million": 1e6, "thousand": 1e3}
 QUARTER_PATTERN = re.compile(r"\b(first|second|third|fourth) quarter\b|\bQ([1-4])\b", re.IGNORECASE)
 QUARTER_WORDS = {"first": 1, "second": 2, "third": 3, "fourth": 4}
@@ -35,10 +35,61 @@ FISCAL_YEAR_PATTERN = re.compile(r"\bfiscal(?: year)? (\d{4})\b|\bFY ?'?(\d{2,4}
 YEAR_END_PATTERN = re.compile(r"fiscal year ending (\d{4})-(\d{2})-(\d{2})")
 
 
+# Words that may stand before a metric without making it a business-segment figure
+NOT_SEGMENT_WORDS = {
+    "total", "net", "gaap", "non-gaap", "quarterly", "annual", "record", "first", "second", "third",
+    "fourth", "full-year", "full", "year", "fiscal", "consolidated", "the", "our", "its", "company",
+    "company's", "reported", "adjusted", "worldwide", "global", "q1", "q2", "q3", "q4", "and", "of", "in",
+}
+
+
+SKIP_WORDS = {"quarterly", "annual", "record", "reported", "gaap", "non-gaap", "adjusted", "worldwide", "global"}
+STOP_WORDS = {"total", "consolidated", "the", "our", "its", "company", "company's", "of", "in", "and", "fiscal", "year",
+              "full-year", "full", "first", "second", "third", "fourth", "q1", "q2", "q3", "q4", "with", "a", "an", "for"}
+
+
+def detect_segment(sentence, metric_start, ticker, metric_end=None):
+    """
+    Return the business segment a figure refers to, or None for a company total.
+      "Data Center revenue was $14.5 billion"            -> "Data Center"
+      "Microsoft Cloud quarterly revenue of $36.8 billion" -> "Microsoft Cloud"
+      "Revenue for the fourth quarter was $22.1 billion"  -> None
+      "Microsoft revenue was $64.7 billion"               -> None (company name only)
+    Segment figures must never be compared with company totals: doing so produced false
+    contradictions and wrong growth rates (found in the audit).
+    """
+    from finvest.retrieval.query_analysis import find_companies
+
+    words = re.findall(r"[A-Za-z][A-Za-z0-9&.'\-]*", sentence[:metric_start])[-5:]
+    segment_words = []
+    for word in reversed(words):
+        lowered = word.lower().strip(".")
+        if lowered in SKIP_WORDS:
+            continue
+        if lowered in STOP_WORDS:
+            break
+        is_company = bool(find_companies(word.removesuffix("'s")))
+        if is_company:
+            if segment_words:
+                segment_words.insert(0, word)   # "Microsoft Cloud", "Walmart U.S."
+            break
+        if word[0].isupper() or lowered in {"iphone", "ipad", "mac", "services", "gaming", "client"}:
+            segment_words.insert(0, word)
+        else:
+            break
+    if segment_words:
+        return " ".join(segment_words)
+    after = sentence[metric_end:metric_end + 60] if metric_end else ""
+    if re.search(r"\bsegment\b", sentence[max(0, metric_start - 60):metric_start + 40], re.I) or \
+            re.match(r"\s*(?:in|from|for) (?:the |our )?[A-Z][a-z]+", after):
+        return "segment"   # "Revenue in Productivity and Business Processes was ..."
+    return None
+
+
 def parse_value(match, sentence):
     """Return (value as float, unit) for a matched money expression."""
     if match.group("plain"):
-        return float(match.group("plain").replace(",", "")), "USD"
+        return float(match.group("plain").replace(",", "")), "USD"   # keeps a leading minus
     number = float(match.group("number").replace(",", ""))
     scale = (match.group("scale") or "").lower()
     value = number * SCALES.get(scale, 1.0)
@@ -68,7 +119,7 @@ def detect_period(sentence, chunk_meta):
         raw = fy_match.group(1) or fy_match.group(2)
         year = int(raw) + (2000 if len(raw) == 2 else 0)
     else:
-        calendar = re.search(r"\b(20[12]\d)\b", sentence)
+        calendar = re.search(r"\b(20\d\d)\b", sentence)
         year = int(calendar.group(1)) if calendar else chunk_meta.get("fiscal_year")
         if quarter is None and chunk_meta.get("doc_type") == "earnings_release" and chunk_meta.get("quarter"):
             quarter = chunk_meta.get("quarter")
@@ -76,7 +127,23 @@ def detect_period(sentence, chunk_meta):
     full_year = bool(re.search(r"full[- ]year|fiscal year|annual|for the year", sentence, re.I))
     if full_year and not quarter_match:
         quarter = None
+    # "quarterly revenue of ..." is a quarter even when the sentence also says "fiscal year"
+    if re.search(r"\bquarterly\b", sentence, re.I) or (re.search(r"\bquarter\b", sentence, re.I)
+                                                        and not re.search(r"full[- ]year|for the (?:fiscal )?year", sentence, re.I)):
+        return year, quarter, "quarter"
     return year, quarter, ("quarter" if quarter else "full_year")
+
+
+def period_is_explicit(sentence):
+    """
+    True if the sentence itself states the period (a fiscal year, a fiscal-year end date, or a
+    quarter together with a year). Figures whose period is only guessed from the document date
+    are never used to claim a genuine contradiction (audit: the corpus-wide scan otherwise
+    flagged >1,000 false contradictions between quarterly figures of different releases).
+    """
+    if YEAR_END_PATTERN.search(sentence) or FISCAL_YEAR_PATTERN.search(sentence):
+        return True
+    return bool(QUARTER_PATTERN.search(sentence) and re.search(r"\b20\d\d\b", sentence))
 
 
 def extract_facts(chunk):
@@ -86,7 +153,12 @@ def extract_facts(chunk):
         if len(sentence) > 400 or "|" in sentence:
             continue   # table rows are skipped: their units/periods are in the header (limitation)
         lowered = sentence.lower()
-        metric = next((name for name, pattern in METRIC_PATTERNS.items() if re.search(pattern, lowered)), None)
+        metric, metric_match = None, None
+        for name, pattern in METRIC_PATTERNS.items():
+            metric_match = re.search(pattern, lowered)
+            if metric_match:
+                metric = name
+                break
         if metric is None:
             continue
         value_match = VALUE_PATTERN.search(sentence)
@@ -106,7 +178,9 @@ def extract_facts(chunk):
             "ticker": mentioned[0] if mentioned else chunk.get("ticker"),
             "metric": metric, "fiscal_year": year, "quarter": quarter, "period_type": period_type,
             "basis": "non-GAAP" if re.search(r"non-gaap|adjusted", lowered) else "GAAP",
-            "value": value, "unit": unit, "precision": precision,
+            "value": value, "unit": unit, "precision": precision, "period_explicit": period_is_explicit(sentence),
+            "segment": detect_segment(sentence, metric_match.start(), mentioned[0] if mentioned else chunk.get("ticker"),
+                                      metric_match.end()),
             "sentence": sentence, "chunk_id": chunk.get("chunk_id"), "file_name": chunk.get("file_name"),
             "doc_type": chunk.get("doc_type"), "document_date": chunk.get("document_date"),
         })
@@ -114,13 +188,16 @@ def extract_facts(chunk):
 
 
 def format_value(value, unit):
+    """Human-readable amount; negative values are written as -$18.76 billion (a loss)."""
+    sign = "-" if value < 0 else ""
+    value = abs(value)
     if unit == "USD/share":
-        return f"${value:.2f} per share"
-    if abs(value) >= 1e9:
-        return f"${value / 1e9:,.2f} billion"
-    if abs(value) >= 1e6:
-        return f"${value / 1e6:,.1f} million"
-    return f"${value:,.0f}"
+        return f"{sign}${value:.2f} per share"
+    if value >= 1e9:
+        return f"{sign}${value / 1e9:,.2f} billion"
+    if value >= 1e6:
+        return f"{sign}${value / 1e6:,.1f} million"
+    return f"{sign}${value:,.0f}"
 
 
 def describe_period(fact):

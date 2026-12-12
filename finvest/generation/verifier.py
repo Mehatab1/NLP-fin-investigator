@@ -40,9 +40,21 @@ from finvest import config
 from finvest.nlp.nli import nli_scores
 from finvest.nlp.relations import split_sentences
 
-CITATION_PATTERN = re.compile(r"\[(\d+)\]")
+CITATION_PATTERN = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")   # [2], [1][3] and [3, 4]
 NUMBER_PATTERN = re.compile(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?")
-ABSTENTION_PATTERN = re.compile(r"(does not contain|not enough information|insufficient|no information|cannot be determined|not mentioned)", re.I)
+# A sentence is an abstention only if it talks about the EVIDENCE being insufficient.
+# "X was not mentioned in the 2022 filings" is a factual claim about documents and must be
+# verified like any other claim (audit finding: it used to bypass verification).
+ABSTENTION_PATTERN = re.compile(
+    r"(does not contain|not enough information|insufficient|no information|cannot be determined|not (?:mentioned|provided|available|specified))"
+    r".{0,60}\b(evidence|passages?|provided|context|information available)\b"
+    r"|\b(evidence|passages?|context)\b.{0,40}(does not|do not|doesn't|don't) (?:contain|mention|provide|include)", re.I)
+MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+               "October", "November", "December"]
+CONCLUSION_PATTERN = re.compile(r"\b(claim|consistent|inconsistent|contradict\w*|correct(?:ly)?|incorrect\w*|accurate|inaccurate|"
+                                r"supported|unsupported|conflict\w*|discrepanc\w*|matches|does not match|therefore)\b", re.I)
+NEGATIVE_PATTERN = re.compile(r"\b(not|no|inconsistent|contradict\w*|incorrect\w*|inaccurate|unsupported|partially|"
+                              r"discrepanc\w*|conflict\w*|decreas\w*|declin\w*|fell|lower|differ\w*)\b", re.I)
 
 
 def split_claims(answer):
@@ -52,11 +64,14 @@ def split_claims(answer):
         sentence = sentence.strip()
         if len(sentence) < 8:
             continue
-        citations = sorted({int(n) for n in CITATION_PATTERN.findall(sentence)})
+        citations = sorted({int(n) for group in CITATION_PATTERN.findall(sentence) for n in group.split(",")})
         text = CITATION_PATTERN.sub("", sentence).strip()
         if text:
             claims.append({"sentence": sentence, "claim": text, "citations": citations})
     return claims
+
+
+FORMULA_CONSTANT = re.compile(r"[*x×]\s*100\b|\b100\s*[*x×]")
 
 
 def numbers_in(text, with_precision=False):
@@ -66,7 +81,8 @@ def numbers_in(text, with_precision=False):
     decimal, so it may stand for anything that rounds to 0.9.
     """
     values = []
-    for raw in NUMBER_PATTERN.findall(CITATION_PATTERN.sub("", text)):
+    text = FORMULA_CONSTANT.sub(" ", CITATION_PATTERN.sub("", text))   # "* 100" in a formula is not a claim
+    for raw in NUMBER_PATTERN.findall(text):
         raw = raw.rstrip(",.")          # "2023," at the end of a clause
         if not raw:
             continue
@@ -131,9 +147,39 @@ def fact_status(claim_text, evidence_items):
     return status
 
 
+def normalise_dates(text):
+    """'2024-09-28' -> 'September 28, 2024' so that the NLI model can compare dates written differently."""
+    def replace(match):
+        year, month, day = int(match.group(1)), int(match.group(2)), int(match.group(3))
+        if 1 <= month <= 12:
+            return f"{MONTH_NAMES[month - 1]} {day}, {year}"
+        return match.group(0)
+    return re.sub(r"\b(\d{4})-(\d{2})-(\d{2})\b", replace, text)
+
+
+def derived_numbers_check(claim_numbers, grounded):
+    """
+    Numbers that are not in the evidence may be CALCULATED from numbers that are
+    (a margin, a growth rate, a difference). A number counts as verified if it equals
+    a/b*100, (a-b)/b*100, a-b or a/b for two grounded numbers a, b of the same claim,
+    within the rounding of the written value. A wrongly calculated value is rejected.
+    Returns the list of derived numbers that could be verified.
+    """
+    verified = []
+    for number, decimals in claim_numbers:
+        allowed = max(0.5 * 10 ** (-decimals), 0.001 * abs(number))
+        found = any(abs(abs(candidate) - abs(number)) <= allowed
+                    for a in grounded for b in grounded if a != b and b != 0 and number not in (a, b)
+                    for candidate in (a / b * 100, (a - b) / b * 100, a - b, a / b))
+        if found:
+            verified.append(number)
+    return verified
+
+
 def evidence_windows(texts):
     windows = []
     for text in texts:
+        text = normalise_dates(text)
         sentences = split_sentences(text)
         if len(sentences) == 1:
             windows.append(sentences[0])
@@ -171,21 +217,28 @@ def verify_answer(answer, evidence, extra_premises=()):
 
         evidence_numbers = numbers_in(" ".join(cited) + " " + " ".join(extra_premises))
         claim_numbers = numbers_in(claim["claim"], with_precision=True)
-        ungrounded = [n for n, d in claim_numbers if not number_is_grounded(n, evidence_numbers, d)]
+        grounded = [n for n, d in claim_numbers if number_is_grounded(n, evidence_numbers, d)]
+        derived = derived_numbers_check(claim_numbers, grounded)
+        ungrounded = [n for n, d in claim_numbers if n not in grounded and n not in derived]
         numbers_grounded = not ungrounded
 
         facts_check = fact_status(claim["claim"], cited_items + [{"text": p} for p in extra_premises])
         if numbers_grounded and facts_check != "mismatch" and (
-                entailment >= config.SUPPORT_THRESHOLD or facts_check == "match"):
+                entailment >= config.SUPPORT_THRESHOLD or facts_check == "match" or derived):
             label = "supported"
         elif contradiction >= 0.6 and entailment < 0.3:
             label = "contradicted"
         else:
             label = "unsupported"
         results.append({**claim, "label": label, "cited": has_citation, "entailment": round(entailment, 3),
-                        "contradiction": round(contradiction, 3), "numbers_grounded": numbers_grounded, "fact_check": facts_check,
+                        "contradiction": round(contradiction, 3), "numbers_grounded": numbers_grounded, "fact_check": facts_check, "derived_numbers": derived,
                         "ungrounded_numbers": ungrounded, "best_premise": best_premise[:300]})
 
+    return summarise(results)
+
+
+def summarise(results):
+    """Supported ratio and decision for a list of claim results."""
     factual = [r for r in results if r["label"] != "abstention"]
     supported = [r for r in factual if r["label"] == "supported"]
     ratio = len(supported) / len(factual) if factual else 0.0
@@ -196,6 +249,29 @@ def verify_answer(answer, evidence, extra_premises=()):
     else:
         decision = "retrieve_more"
     return {"claims": results, "supported_ratio": round(ratio, 3), "decision": decision}
+
+
+def apply_system_verdict(verification, verdict):
+    """
+    Conclusion sentences ("the note is therefore incorrect", "the claim is not supported")
+    cannot be entailed by any document. They are checked against the system's own analysis
+    instead: the contradiction module or the year-by-year changes computed from SEC figures.
+    verdict: "negative" (inconsistency / claim false), "positive" (consistent / claim true) or None.
+    Only sentences whose numbers are grounded are re-labelled.
+    """
+    if verdict is None or verification is None:
+        return verification
+    results = []
+    for claim in verification["claims"]:
+        text = claim["claim"]
+        if claim["label"] != "supported" and claim["label"] != "abstention" and CONCLUSION_PATTERN.search(text) \
+                and claim.get("numbers_grounded") is not False:
+            polarity = "negative" if NEGATIVE_PATTERN.search(text) else "positive"
+            claim = dict(claim)
+            claim["label"] = "supported" if polarity == verdict else "contradicted"
+            claim["reason"] = f"checked against the system analysis (verdict: {verdict})"
+        results.append(claim)
+    return summarise(results)
 
 
 def verify_claim(claim_text, premise_texts):
