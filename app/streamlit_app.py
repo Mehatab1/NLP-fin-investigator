@@ -258,12 +258,29 @@ with tab_verify:
     header, rows = sheet[0], sheet[1:]
     done = sum(1 for r in rows if r[4].strip())
     st.progress(done / len(rows), text=f"{done} of {len(rows)} verified")
-    pending = [r[0] for r in rows if not r[4].strip()]
-    choice = st.selectbox("Query", [r[0] for r in rows], index=[r[0] for r in rows].index(pending[0]) if pending else 0)
+    auto_path = config.EVAL_DIR / "results" / "reference_auto_check.csv"
+    auto = {}
+    if auto_path.exists():
+        with open(auto_path, newline="") as handle:
+            auto = {r["id"]: r for r in csv.DictReader(handle)}
+        n_review = sum(1 for r in auto.values() if r["status"] == "review")
+        st.caption(f"Automated cross-check against the raw source documents: {len(auto) - n_review} confirmed, "
+                   f"{n_review} need a person (python -m evaluation.auto_verify_references).")
+    only_review = st.checkbox("Show only queries the automated check could not confirm", value=bool(auto))
+    candidates = [r[0] for r in rows if not only_review or auto.get(r[0], {}).get("status") != "confirmed"]
+    pending = [c for c in candidates if not next(r for r in rows if r[0] == c)[4].strip()]
+    choice = st.selectbox("Query", candidates, index=candidates.index(pending[0]) if pending else 0)
     row = next(r for r in rows if r[0] == choice)
     query = queries[choice]
     st.markdown(f"**Question:** {query['question']}")
     st.markdown(f"**Reference answer to check:** {query['reference_answer']}")
+    if choice in auto:
+        check = auto[choice]
+        if check["status"] == "confirmed":
+            st.success("Automated check: every figure / key phrase was found in a source sentence of this company. "
+                       + check["evidence"][:600])
+        else:
+            st.warning(f"Automated check could not confirm: {check['notes']}")
     if query["expected"] == "abstain":
         st.info("This question should NOT be answerable from the corpus. Check that the top search results below "
                 "do not contain the answer (e.g. the company or year is not covered). If so, answer 'yes'.")
