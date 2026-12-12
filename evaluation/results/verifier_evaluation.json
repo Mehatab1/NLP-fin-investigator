@@ -1,26 +1,26 @@
 {
   "ours": {
-    "accuracy": 0.912,
+    "accuracy": 0.906,
     "precision_unsupported": 0.934,
-    "recall_unsupported": 0.95,
-    "f1_unsupported": 0.942,
+    "recall_unsupported": 0.942,
+    "f1_unsupported": 0.938,
     "accuracy_by_type": {
       "supported": 0.8,
       "wrong_entity": 1.0,
       "wrong_number": 1.0,
-      "wrong_period": 0.85
+      "wrong_period": 0.825
     }
   },
   "nli_only": {
-    "accuracy": 0.812,
-    "precision_unsupported": 0.821,
-    "recall_unsupported": 0.958,
-    "f1_unsupported": 0.885,
+    "accuracy": 0.806,
+    "precision_unsupported": 0.82,
+    "recall_unsupported": 0.95,
+    "f1_unsupported": 0.88,
     "accuracy_by_type": {
       "supported": 0.375,
       "wrong_entity": 1.0,
       "wrong_number": 1.0,
-      "wrong_period": 0.875
+      "wrong_period": 0.85
     }
   },
   "numbers_only": {
@@ -36,12 +36,12 @@
     }
   },
   "facts_only": {
-    "accuracy": 0.912,
-    "precision_unsupported": 0.934,
+    "accuracy": 0.906,
+    "precision_unsupported": 0.927,
     "recall_unsupported": 0.95,
-    "f1_unsupported": 0.942,
+    "f1_unsupported": 0.938,
     "accuracy_by_type": {
-      "supported": 0.8,
+      "supported": 0.775,
       "wrong_entity": 1.0,
       "wrong_number": 1.0,
       "wrong_period": 0.85
@@ -60,24 +60,24 @@
     }
   },
   "llm_self_check": {
-    "accuracy": 0.994,
-    "precision_unsupported": 0.992,
+    "accuracy": 1.0,
+    "precision_unsupported": 1.0,
     "recall_unsupported": 1.0,
-    "f1_unsupported": 0.996,
+    "f1_unsupported": 1.0,
     "accuracy_by_type": {
-      "supported": 0.975,
+      "supported": 1.0,
       "wrong_entity": 1.0,
       "wrong_number": 1.0,
       "wrong_period": 1.0
     }
   },
   "ours_and_llm": {
-    "accuracy": 0.944,
-    "precision_unsupported": 0.93,
+    "accuracy": 0.95,
+    "precision_unsupported": 0.938,
     "recall_unsupported": 1.0,
-    "f1_unsupported": 0.964,
+    "f1_unsupported": 0.968,
     "accuracy_by_type": {
-      "supported": 0.775,
+      "supported": 0.8,
       "wrong_entity": 1.0,
       "wrong_number": 1.0,
       "wrong_period": 1.0
@@ -85,7 +85,7 @@
   },
   "claims": 160,
   "mean_ms_per_claim": {
-    "ours": 48.3,
-    "llm_self_check": 177.9
+    "ours": 48.1,
+    "llm_self_check": 178.9
   }
 }

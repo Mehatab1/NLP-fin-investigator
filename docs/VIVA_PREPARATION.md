@@ -82,3 +82,18 @@ evaluation of answers, larger and more diverse corpus.
 * Verifier (160 claims): ours F1 0.942, NLI-only 0.885, LLM self-check 0.996 (3.7× slower).
 * G1: dev accuracy 0.17 / 0.57 / 1.00 for 0.5B / 1.5B / 7B; 7B median 0.89 s, 17 GB.
 * Latency: median 1.2 s end to end.
+
+## 5. After the audit (know these too)
+* Audit found: lost minus sign, segment/quarterly figures as totals, same-document conflicts,
+  1,374 false conflicts in a corpus-wide scan (now 5: 4 planted + 1 false positive), citation
+  "[3,4]" parsing, an abstention loophole, no risk module. All fixed with regression tests.
+* Re-evaluation: accuracy 0.656 → 0.688, unanswerable declined 5/6 → 6/6, precision of shown
+  answers 0.905 → 0.868 (T10 accepted because the planted wrong note entails it — source
+  reliability is not weighted in the verifier).
+* Verification ablation after audit: wrong answers 7.8 % with vs 18.8 % without.
+* Risk intelligence: 15 Item 1A sections, 406 risk factors; zero-shot 0.61 vs keyword 0.64 vs
+  majority 0.40 accuracy on 144 risk factors labelled by the companies' own section headers.
+* Stress test (18 questions): 5/5/8 → 12/3/3 (pass/partial/fail).
+* Demo questions that show the new features: "Which companies in the dataset reported a net
+  loss?", "How did Microsoft's risk disclosures change between its 2022 and 2024 annual
+  filings?", "Identify financial figures that appear inconsistent across reporting periods."

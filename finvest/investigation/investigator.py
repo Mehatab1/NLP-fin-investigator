@@ -24,6 +24,7 @@ from finvest import config
 from finvest.generation import generator, verifier
 from finvest.investigation import contradictions, decomposer, facts as fact_tools
 from finvest.investigation.fact_table import FactTable, scan_answer
+from finvest.investigation import risk_answers
 from finvest.retrieval import query_analysis
 
 OFFICIAL_TYPES = {"earnings_release", "financial_facts", "subsidiary_list"}
@@ -83,8 +84,16 @@ class Investigator:
         Dataset-wide questions are answered from the table of annual SEC figures (or the
         dataset-wide contradiction scan) instead of top-k retrieval. Returns a result dict or None.
         """
-        computed = self.fact_table.answer(question)
-        mode = "fact_table"
+        computed, mode = None, "risk_table"
+        import re as _re
+        disclosure_question = (_re.search(r"\bdisclos\w*|\bdiscuss\w*", question, _re.I)
+                               and _re.search(r"which compan|what compan|compan\w* (?:that|which)", question, _re.I)
+                               and any(_re.search(p, question, _re.I) for p in risk_answers.CATEGORY_WORDS.values()))
+        if risk_answers.is_risk_question(question) or disclosure_question:
+            computed = risk_answers.answer(self.retriever.kb.database, question)
+        if computed is None:
+            computed = self.fact_table.answer(question)
+            mode = "fact_table"
         if computed is None:
             computed = scan_answer(self.fact_table, question)
             mode = "contradiction_scan"

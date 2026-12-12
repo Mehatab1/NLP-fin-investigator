@@ -11,6 +11,7 @@
 | 6 | Decomposition, fact extraction, contradiction analysis, generation, verifier | ✅ | 11 Dec |
 | 7 | Evaluation v1 (kept), dev set, fixes, final evaluation, verifier evaluation, G1–G7 | ✅ | 11 Dec |
 | 8 | Streamlit app, documentation, report, AI declaration, viva preparation | ✅ | 11–12 Dec |
+| 8b | Audit, 18 stress questions, P0/P1/P2 fixes (risk intelligence, fact table, verifier), re-evaluation | ✅ | 12–13 Dec |
 | 9 | **Student:** verify reference answers (evaluation/verification_sheet.csv) | ⏳ | 12 Dec |
 | 10 | **Student:** test the app, read EXPLANATIONS.md, rehearse the demo | ⏳ | 12–13 Dec |
 | 11 | Submission | ⏳ | by 13 Dec 23:59 |

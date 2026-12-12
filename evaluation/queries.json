@@ -774,10 +774,15 @@
   "note": "",
   "relevant_chunks": [
    169,
-   212
+   212,
+   3097,
+   3162,
+   3164
   ],
   "relevant_files": [
+   "MSFT_2022-07-28_risk_factors.txt",
    "MSFT_2024-01-30_earnings_release.htm",
+   "MSFT_2024-07-30_risk_factors.txt",
    "MSFT_2024-07-30_subsidiary_list.htm"
   ]
  },
@@ -838,10 +843,13 @@
    760,
    762,
    764,
-   776
+   776,
+   3243,
+   3244
   ],
   "relevant_files": [
    "NVDA_2022-02-16_earnings_release.htm",
+   "NVDA_2022-03-18_risk_factors.txt",
    "NVDA_2022-05-25_earnings_release.htm",
    "NVDA_2022-08-24_earnings_release.htm",
    "NVDA_2022-11-16_earnings_release.htm",
@@ -885,7 +893,9 @@
    1160,
    1163,
    1164,
-   1190
+   1190,
+   3595,
+   3596
   ],
   "relevant_files": [
    "AMD_2022-05-03_earnings_release.htm",
@@ -895,6 +905,7 @@
    "AMD_2023-01-31_earnings_release.htm",
    "AMD_2023-02-27_subsidiary_list.htm",
    "AMD_2023-08-01_earnings_release.htm",
+   "AMD_2024-01-31_risk_factors.txt",
    "AMD_2024-01-31_subsidiary_list.htm",
    "AMD_2024-10-29_earnings_release.htm"
   ]
@@ -1490,7 +1501,9 @@
    2235,
    2242,
    2281,
-   2282
+   2282,
+   3934,
+   3938
   ],
   "relevant_files": [
    "QCOM_2021-11-03_earnings_release.htm",
@@ -1499,7 +1512,8 @@
    "QCOM_2022-11-02_earnings_release.htm",
    "QCOM_2023-02-02_earnings_release.htm",
    "QCOM_2023-05-03_earnings_release.htm",
-   "QCOM_2024-07-31_earnings_release.htm"
+   "QCOM_2024-07-31_earnings_release.htm",
+   "QCOM_2024-11-06_risk_factors.txt"
   ]
  },
  {
@@ -1517,10 +1531,14 @@
   "expected": "answer",
   "note": "",
   "relevant_chunks": [
-   1773
+   1773,
+   3626,
+   3709
   ],
   "relevant_files": [
-   "INTC_2022-01-26_earnings_release.htm"
+   "INTC_2022-01-26_earnings_release.htm",
+   "INTC_2022-01-27_risk_factors.txt",
+   "INTC_2024-01-26_risk_factors.txt"
   ]
  },
  {

@@ -1,0 +1,272 @@
+{
+  "risk_factors_total": 406,
+  "labelled_by_company_headers": 144,
+  "label_distribution": {
+    "regulatory_legal": 58,
+    "financial": 20,
+    "competition_market": 27,
+    "cybersecurity": 6,
+    "operational": 21,
+    "supply_chain": 12
+  },
+  "predicted_distribution_all": {
+    "supply_chain": 134,
+    "financial": 50,
+    "competition_market": 87,
+    "regulatory_legal": 88,
+    "cybersecurity": 29,
+    "operational": 13,
+    "macroeconomic_geopolitical": 5
+  },
+  "zero_shot_nli": {
+    "accuracy": 0.611,
+    "macro_f1": 0.541,
+    "per_class": {
+      "competition_market": {
+        "precision": 0.6923076923076923,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6792452830188679,
+        "support": 27.0
+      },
+      "cybersecurity": {
+        "precision": 0.4166666666666667,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.5555555555555556,
+        "support": 6.0
+      },
+      "financial": {
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1-score": 0.6,
+        "support": 20.0
+      },
+      "operational": {
+        "precision": 1.0,
+        "recall": 0.09523809523809523,
+        "f1-score": 0.17391304347826086,
+        "support": 21.0
+      },
+      "regulatory_legal": {
+        "precision": 0.8478260869565217,
+        "recall": 0.6724137931034483,
+        "f1-score": 0.75,
+        "support": 58.0
+      },
+      "supply_chain": {
+        "precision": 0.32432432432432434,
+        "recall": 1.0,
+        "f1-score": 0.4897959183673469,
+        "support": 12.0
+      },
+      "micro avg": {
+        "precision": 0.6153846153846154,
+        "recall": 0.6111111111111112,
+        "f1-score": 0.6132404181184669,
+        "support": 144.0
+      },
+      "macro avg": {
+        "precision": 0.6468541283758675,
+        "recall": 0.644608648056924,
+        "f1-score": 0.5414183000700052,
+        "support": 144.0
+      },
+      "weighted avg": {
+        "precision": 0.7448480043588739,
+        "recall": 0.6111111111111112,
+        "f1-score": 0.6021019507520445,
+        "support": 144.0
+      }
+    }
+  },
+  "keyword_baseline": {
+    "accuracy": 0.639,
+    "macro_f1": 0.59,
+    "per_class": {
+      "competition_market": {
+        "precision": 0.5882352941176471,
+        "recall": 0.7407407407407407,
+        "f1-score": 0.6557377049180327,
+        "support": 27.0
+      },
+      "cybersecurity": {
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.5,
+        "support": 6.0
+      },
+      "financial": {
+        "precision": 0.6538461538461539,
+        "recall": 0.85,
+        "f1-score": 0.7391304347826086,
+        "support": 20.0
+      },
+      "operational": {
+        "precision": 0.5454545454545454,
+        "recall": 0.2857142857142857,
+        "f1-score": 0.375,
+        "support": 21.0
+      },
+      "regulatory_legal": {
+        "precision": 0.8235294117647058,
+        "recall": 0.7241379310344828,
+        "f1-score": 0.7706422018348624,
+        "support": 58.0
+      },
+      "supply_chain": {
+        "precision": 0.625,
+        "recall": 0.4166666666666667,
+        "f1-score": 0.5,
+        "support": 12.0
+      },
+      "micro avg": {
+        "precision": 0.696969696969697,
+        "recall": 0.6388888888888888,
+        "f1-score": 0.6666666666666666,
+        "support": 144.0
+      },
+      "macro avg": {
+        "precision": 0.7060109008638421,
+        "recall": 0.5584321595815848,
+        "f1-score": 0.5900850569225838,
+        "support": 144.0
+      },
+      "weighted avg": {
+        "precision": 0.7061008844097079,
+        "recall": 0.6388888888888888,
+        "f1-score": 0.6531928780198686,
+        "support": 144.0
+      }
+    }
+  },
+  "majority_baseline": {
+    "accuracy": 0.403,
+    "macro_f1": 0.096,
+    "per_class": {
+      "competition_market": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 27.0
+      },
+      "cybersecurity": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 6.0
+      },
+      "financial": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 20.0
+      },
+      "operational": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 21.0
+      },
+      "regulatory_legal": {
+        "precision": 0.4027777777777778,
+        "recall": 1.0,
+        "f1-score": 0.5742574257425742,
+        "support": 58.0
+      },
+      "supply_chain": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 12.0
+      },
+      "accuracy": 0.4027777777777778,
+      "macro avg": {
+        "precision": 0.06712962962962964,
+        "recall": 0.16666666666666666,
+        "f1-score": 0.0957095709570957,
+        "support": 144.0
+      },
+      "weighted avg": {
+        "precision": 0.16222993827160492,
+        "recall": 0.4027777777777778,
+        "f1-score": 0.23129812981298128,
+        "support": 144.0
+      }
+    }
+  },
+  "confusion_zero_shot": {
+    "labels": [
+      "cybersecurity",
+      "supply_chain",
+      "regulatory_legal",
+      "macroeconomic_geopolitical",
+      "competition_market",
+      "operational",
+      "financial"
+    ],
+    "matrix": [
+      [
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        12,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        8,
+        39,
+        1,
+        4,
+        0,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        5,
+        0,
+        0,
+        18,
+        0,
+        1
+      ],
+      [
+        1,
+        7,
+        4,
+        0,
+        3,
+        2,
+        4
+      ],
+      [
+        0,
+        4,
+        3,
+        0,
+        1,
+        0,
+        12
+      ]
+    ]
+  }
+}

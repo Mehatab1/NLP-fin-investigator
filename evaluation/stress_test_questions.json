@@ -1,0 +1,92 @@
+[
+ {
+  "id": "ST01",
+  "capability": "exact",
+  "question": "What was Apple's total revenue in fiscal year 2024? Provide the exact value, currency, reporting period, and SEC source."
+ },
+ {
+  "id": "ST02",
+  "capability": "exact",
+  "question": "Which companies in the dataset reported a net loss? Retrieve the exact negative figures and preserve their minus signs."
+ },
+ {
+  "id": "ST03",
+  "capability": "semantic",
+  "question": "Which companies disclosed challenges related to supply-chain disruptions, component shortages, or supplier dependencies? Include relevant passages."
+ },
+ {
+  "id": "ST04",
+  "capability": "semantic",
+  "question": "Find companies discussing difficulties in obtaining raw materials, even if they do not explicitly use the phrase \"supply-chain challenges.\""
+ },
+ {
+  "id": "ST05",
+  "capability": "temporal",
+  "question": "How did Microsoft's risk disclosures change between its 2022 and 2024 annual filings?"
+ },
+ {
+  "id": "ST06",
+  "capability": "temporal",
+  "question": "Compare Apple's annual revenue growth between fiscal years 2022 and 2024. Use annual figures only."
+ },
+ {
+  "id": "ST07",
+  "capability": "cross_company",
+  "question": "Compare Apple's and Microsoft's operating margins for fiscal year 2024. Show revenue, operating income, calculated margin, and sources."
+ },
+ {
+  "id": "ST08",
+  "capability": "cross_company",
+  "question": "Compare the annual revenue of Amazon, Apple, and Microsoft for their respective 2024 fiscal years. Identify any differences in fiscal-year end dates."
+ },
+ {
+  "id": "ST09",
+  "capability": "risk",
+  "question": "Which companies in the dataset disclosed cybersecurity risks? Identify the companies, risk categories, reporting years, and supporting passages."
+ },
+ {
+  "id": "ST10",
+  "capability": "risk",
+  "question": "Identify companies that disclosed supply-chain, regulatory, and operational risks. Classify each disclosure by risk category."
+ },
+ {
+  "id": "ST11",
+  "capability": "relationship",
+  "question": "Which acquisitions involving Amazon are disclosed in the available SEC filings? Identify the acquired companies, acquisition dates, and source documents."
+ },
+ {
+  "id": "ST12",
+  "capability": "relationship",
+  "question": "Identify relationships between parent companies and subsidiaries disclosed in the filings. Provide evidence for each relationship."
+ },
+ {
+  "id": "ST13",
+  "capability": "multi_document",
+  "question": "Select an acquisition announced in an 8-K filing. Trace its subsequent disclosure in relevant 10-Q and 10-K filings. Explain how the information evolved."
+ },
+ {
+  "id": "ST14",
+  "capability": "multi_document",
+  "question": "Find an announced business event in one filing and investigate its subsequent financial impact using other filings. Show the intermediate evidence and explain how the documents connect."
+ },
+ {
+  "id": "ST15",
+  "capability": "contradiction",
+  "question": "Identify financial figures for the same company and metric that appear inconsistent across reporting periods. Explain whether each case is a genuine contradiction, restatement, or reporting-period difference."
+ },
+ {
+  "id": "ST16",
+  "capability": "contradiction",
+  "question": "Identify conflicting statements within the same document. Explain whether they represent genuine contradictions or differences in context."
+ },
+ {
+  "id": "ST17",
+  "capability": "verification",
+  "question": "Verify the claim: \"Tesla's profitability improved between 2023 and 2024.\" Use relevant financial figures and explain whether the evidence supports the claim."
+ },
+ {
+  "id": "ST18",
+  "capability": "verification",
+  "question": "Verify this claim: \"Apple's revenue increased every year between 2022 and 2024.\" Provide the supporting figures and identify any unsupported part of the claim."
+ }
+]

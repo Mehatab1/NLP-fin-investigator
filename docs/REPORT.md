@@ -422,6 +422,125 @@ for configuration contains only numeric fact questions.
 6. Keep the 7B generator on a ≥24 GB GPU; on smaller hardware the 1.5B model needs a more
    permissive prompt, because it abstains far too often.
 
+## 12. Post-audit changes (12–13 Dec 2026)
+
+After the evaluation in §8, a self-audit and 18 stress questions written by the author
+(`evaluation/stress_test_questions.json`) exposed defects that the test set had not revealed.
+They were fixed, the system was re-evaluated on the **same 70 test queries**, and both sets of
+numbers are reported. Because the fixes were motivated partly by test-set observations
+(e.g. the Intel net-loss question is test query T08), the post-audit numbers are **not** a clean
+held-out measurement; they are reported for transparency.
+
+### 12.1 Defects found and fixed
+| Defect (how found) | Effect before | Fix |
+|---|---|---|
+| Minus sign lost in "-18,756,000,000 USD" (audit spot check) | Intel's loss shown as +$18.76 bn; wrong inference "+1010.5 %" | Signed number parsing; loss written as -$18.76 billion |
+| Quarterly and business-segment figures treated as company totals (stress Q7/Q8) | False conflicts (Microsoft $245.1 bn vs $36.8 bn) and wrong inference "-84.1 %" | Segment detection, "quarterly" scope, inferences only from annual XBRL facts |
+| Figures within one document compared (audit probes) | False "genuine contradictions" inside one press release | Same-document pairs never compared |
+| Period guessed from the document date | Corpus-wide scan: **1,374** "genuine contradictions" | Contradictions require explicitly stated periods; split dates for per-share values → scan finds **5** (the 4 planted cases + 1 false positive) |
+| Citations "[3,4]" read as the number 34 (debugging) | Correct claims rejected | Citation parsing |
+| "…not mentioned in the 2022 filings" treated as an abstention (stress Q5) | Unverified sentence shown as verified | Abstention only for statements about the evidence |
+| Calculated margins/growth rates unverifiable (stress Q7) | Correct calculations rejected | Derived-number check (a/b·100, (a−b)/b·100, a−b) within written rounding; a wrong margin (44.5 % vs 44.6 %) is still rejected |
+| Conclusions ("the note is incorrect") rejected (your test, stress Q18) | Correct answers declined | Checked against the contradiction module / year-by-year SEC changes |
+| Companies/years outside the corpus silently ignored (stress Q8, Q11, Q17) | No warning | Named in "Missing information"; question declined if only uncovered companies/years |
+| No dataset-wide questions (stress Q2, Q15, Q16) | Abstention | Fact table of annual XBRL figures + corpus-wide contradiction scan |
+| **Risk intelligence not implemented** (audit) | No capability | 15 10-K Item 1A sections, 406 risk factors, zero-shot classification, evaluation (§12.3) |
+
+All fixes have regression tests (`tests/test_audit_fixes.py`, `tests/test_citations.py`,
+`tests/test_risk.py`; 39 unit tests in total, all passing).
+
+### 12.2 Re-evaluation on the 70 test queries
+The corpus now also contains the 15 risk-factor documents (203 indexed documents, 4,183 chunks).
+
+| System | Accuracy (answerable) | Abstention on unanswerable | Answered rate | Precision of given answers | Wrong answers shown | Claim support | Median latency |
+|---|---|---|---|---|---|---|---|
+| Full system — before audit (§8.3) | 0.656 | 0.833 (5/6) | 0.656 | **0.905** | **6.2 %** | 0.764 | 1.2 s |
+| **Full system — after audit** | **0.688** | **1.000 (6/6)** | 0.594 | 0.868 | 7.8 % | 0.732 | 1.6 s |
+| No verification — after audit | 0.781 | 0.500 | 0.953 | 0.803 | 18.8 % | — | 1.0 s |
+
+| Multi-hop subset (16) | Full | No decomposition |
+|---|---|---|
+| Accuracy — after audit | **0.750** | 0.562 |
+| Wrong answers shown | **1** | 3 |
+
+Retrieval after the corpus change: adaptive nDCG@10 0.601 (before 0.598), hybrid 0.576, BM25 0.475.
+
+*Interpretation.* Accuracy and abstention improved (all six unanswerable questions are now
+declined with an explicit reason). Precision of the shown answers fell slightly (0.905 → 0.868;
+5 instead of 4 wrong answers out of 64), mainly because the more lenient conclusion and
+calculation checks also let through one wrong answer: **T10** ("Qualcomm's revenue increased in
+fiscal 2023") was accepted because the sentence is entailed by the *planted wrong analyst note*,
+which was among the premises. The verifier checks support, not source reliability — a limitation
+that needs a source-priority rule (official filings over notes) inside the verifier. The
+verification ablation is now even clearer: without it, wrong answers rise from 7.8 % to 18.8 %.
+
+Independent verifier evaluation (160 claims) after the changes: accuracy 0.906, F1 0.938
+(before 0.912 / 0.942; the date normalisation slightly changed NLI scores for wrong-period claims).
+
+### 12.3 Risk intelligence (new)
+* **Data:** Item 1A of the 10-Ks filed in 2022 and 2024 for all 8 companies (15 sections; Walmart
+  2022 unavailable), 406 risk factors after segmentation.
+* **Method:** zero-shot NLI classification into 7 categories (cybersecurity, supply chain,
+  regulatory/legal, macroeconomic/geopolitical, competition/market, operational, financial);
+  keyword-lexicon baseline.
+* **Independent evaluation:** 144 risk factors under company section headers that map to exactly
+  one category (labels written by the companies).
+
+| Classifier | Accuracy | Macro-F1 |
+|---|---|---|
+| Zero-shot NLI (used) | 0.611 | 0.541 |
+| Keyword baseline | **0.639** | **0.590** |
+| Majority class | 0.403 | 0.096 |
+
+The zero-shot classifier is far above chance but **not better than the keyword baseline**; it
+over-assigns "supply chain" (134 of 406) and is weak on "operational" (F1 0.17; regulatory/legal
+0.75, competition/market 0.68, financial 0.60, cybersecurity 0.56, supply chain 0.49). Header labels are noisy (a header describes a group of risks). Recommended
+next step: train a classifier on the header-labelled risk factors (weak supervision) and validate
+it on held-out companies.
+* **Questions supported:** which companies disclosed <category> risks; classification by category;
+  change between the 2022 and 2024 filings (new/removed risk-factor titles, counts per category).
+  Answers are computed from the risk table and quote titles with their source document.
+
+### 12.4 Stress test (18 questions, two per capability)
+Before the fixes: 5 passed, 5 partial, 8 failed (`evaluation/results/stress_test_before.log`).
+After: see `evaluation/results/stress_test_after.json` and §12.5.
+
+| # | Capability | Before | After | After: what happens |
+|---|---|---|---|---|
+| 1 | Exact figure (Apple FY2024 revenue) | ✅ | ✅ | $391.04 billion, verified, cited |
+| 2 | Net losses with minus signs | ❌ | ✅ | Fact table: Intel -$18.76 billion (fiscal 2024), verified |
+| 3 | Supply-chain disclosures | ⚠️ | ✅ | Risk table: per company, counts and quoted risk-factor titles |
+| 4 | Raw-material difficulties (semantic) | ⚠️ | ⚠️ | Relevant passages found; answer generic |
+| 5 | Microsoft risk changes 2022→2024 | ❌ unsafe | ✅ | 26 vs 25 risk factors, category changes, new/removed titles from both 10-Ks |
+| 6 | Apple annual growth (annual figures only) | ✅ | ✅ | -2.8 % and -0.8 % from XBRL |
+| 7 | Operating margins | ❌ | ⚠️ | Model's 44.5 % (true 44.6 %) rejected → declined; inputs shown as verified |
+| 8 | Amazon/Apple/Microsoft revenue | ⚠️ | ✅ | Apple and Microsoft verified with year-end dates; Amazon explicitly not covered |
+| 9 | Cybersecurity risks | ❌ | ✅ | Risk table with categories, years and titles |
+| 10 | Risk classification | ⚠️ | ✅ | Per company counts by category with examples |
+| 11 | Amazon acquisitions | ✅ | ✅ | Declined with explicit reason |
+| 12 | Parent–subsidiary relations | ✅ | ❌ | Regression: generated list declined by the verifier (table rows as premises) |
+| 13 | 8-K → 10-Q/10-K trail | ❌ | ❌ | Safely declined; 10-Q/full 10-K not in corpus |
+| 14 | Event → later impact | ❌ | ❌ | Safely declined |
+| 15 | Inconsistent figures across periods | ❌ | ✅ | Corpus scan: 5 genuine contradictions (4 planted + 1 false positive), explained differences by category |
+| 16 | Conflicts within one document | ❌ | ✅ | 1,729 same-document pairs explained by category (segment, quarter, GAAP basis); none called genuine |
+| 17 | Tesla claim | ✅ | ✅ | Declined with explicit reason |
+| 18 | "Apple revenue increased every year" | ⚠️ | ⚠️ | Declined, but the verified conclusion states the claim is not supported (decline in FY2023) |
+| | **Total** | **5 / 5 / 8** | **12 / 3 / 3** | pass / partial / fail |
+
+
+### 12.5 Remaining limitations after the audit
+* Source reliability is not weighted inside the verifier (T10).
+* Demo readiness: models are now cached in the persistent vault (`start_app.sh` sets HF_HOME and
+  runs a warm-up), because a server restart cleared the cache and the first question took 131 s.
+* Non-numeric answers (subsidiaries, executives over time, quotations) are still often declined
+  (15 of 70 test queries declined although evidence was retrieved).
+* 10-Q filings and full 10-K text other than Item 1A are not in the corpus: tracing an 8-K event
+  through later 10-Q/10-K filings (stress Q13) remains unsupported.
+* Open-ended "find an event and its later impact" questions (stress Q14) are beyond the rule-based
+  decomposer.
+* One false positive remains in the corpus-wide contradiction scan (an AMD sentence listing several
+  metrics).
+
 ## 11. References
 * Robertson, S., Zaragoza, H. (2009). The Probabilistic Relevance Framework: BM25 and Beyond. *Foundations and Trends in IR* 3(4).
 * Broder, A. (1997). On the resemblance and containment of documents. *Compression and Complexity of Sequences*.

@@ -21,12 +21,16 @@
 | Lists of subsidiaries (10-K Exhibit 21) | SEC EDGAR | HTML | 29 |
 | Annual financial facts (XBRL companyfacts, one file per fiscal year) | SEC XBRL API, restructured | JSON | 32 |
 | Analyst notes with planted errors | **SYNTHETIC**, written for this project | DOCX | 8 |
-| **Total in manifest** | | 5 formats | **190** |
+| Risk Factors sections (10-K Item 1A) of the 10-Ks filed in 2022 and 2024 — added after the audit | SEC EDGAR, section extracted | TXT | 15 |
+| **Total in manifest** | | 5 formats | **205** |
 | Duplicate test files (3 exact copies, 3 edited copies) | derived | HTML / TXT | 6 |
 
 Every file, its source URL and origin are listed in `data/manifest.csv`.
-After de-duplication 188 documents are indexed (two consecutive Apple Exhibit 21
-lists are near-duplicates of an earlier one), giving 2,960 chunks and ~5,400 relations.
+After de-duplication 203 documents are indexed (two consecutive Apple Exhibit 21
+lists are near-duplicates of an earlier one), giving 4,183 chunks and 5,958 relations.
+The 15 risk-factor sections contain 406 individual risk factors (segmented and classified
+by `scripts/build_risks.py`). Before the audit the corpus had 188 indexed documents and 2,960
+chunks; the evaluation in the report states which corpus each result used.
 
 ## Preprocessing
 1. Parsing per format (finvest/ingestion/parsers.py); HTML tables become "cell | cell" lines.
@@ -52,6 +56,9 @@ The test queries are not generated from the intent templates and use no
 (company, metric, year) combination of the development set.
 
 ## Limitations
+* Risk factors: Walmart's 10-K filed in 2022 is not in EDGAR's recent-filings list, so Walmart
+  has a 2024 risk section only (15 of 16 sections). Item 1A is located with heading rules;
+  for Intel, whose 10-K has a non-standard layout, a stand-alone "Risk Factors" heading is used.
 * Walmart has only 6 earnings releases and 1 subsidiary list, and Target's Exhibit 21 uses a layout from which no subsidiary relations were extracted: EDGAR's "recent filings"
   list for Walmart is dominated by other filing types, so older 8-Ks are not in it.
 * Press-release tables are parsed as text rows; numbers inside tables are not used by
@@ -66,7 +73,9 @@ The test queries are not generated from the intent templates and use no
 cp .env.example .env                 # add your name + email (SEC requirement)
 python -m scripts.download_edgar     # ~10 min
 python -m scripts.prepare_corpus     # derived PDF/TXT, synthetic notes, duplicate tests
+python -m scripts.download_risk_factors   # 10-K Item 1A sections (added after the audit)
 python -m scripts.build_index --fresh
+python -m scripts.build_risks        # segment and classify the risk factors
 ```
 Filings can be re-downloaded at any time; amended filings published after
 11 Dec 2026 could change the XBRL values slightly.

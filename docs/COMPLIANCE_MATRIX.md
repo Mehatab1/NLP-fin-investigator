@@ -14,7 +14,7 @@ it is evidenced. Status: ✅ done · ⚠️ done with a documented limitation.
 ## 4A. Intelligent document processing
 | Requirement | Implementation | Evidence | Status |
 |---|---|---|---|
-| ≥3 formats / source types | HTML, PDF, TXT, DOCX, JSON (5) | finvest/ingestion/parsers.py | ✅ |
+| ≥3 formats / source types | HTML, PDF, TXT, DOCX, JSON (5); 10-K risk sections added after the audit | finvest/ingestion/parsers.py | ✅ |
 | Automatic document classification | TF-IDF + logistic regression (4 types) | finvest/nlp/document_classifier.py; results/ingestion_summary.json (CV macro-F1) | ✅ |
 | Duplicate detection | SHA-256 of normalised text | finvest/ingestion/deduplication.py; 3/3 test copies detected | ✅ |
 | Near-duplicate detection | MinHash (from scratch), threshold 0.8 | same file; 3/3 edited copies detected | ✅ |
@@ -51,7 +51,7 @@ it is evidenced. Status: ✅ done · ⚠️ done with a documented limitation.
 ## 4E. Contradiction and evidence intelligence
 | Requirement | Implementation | Evidence | Status |
 |---|---|---|---|
-| Identify conflicting statements | Structured fact comparison + NLI second opinion | finvest/investigation/contradictions.py | ✅ |
+| Identify conflicting statements | Structured fact comparison + NLI second opinion; corpus-wide scan (after audit: 5 flagged, 4 planted found, 1 false positive) | finvest/investigation/contradictions.py, fact_table.py | ✅ |
 | Distinguish period / entity / scope / terminology | Decision procedure, fiscal-year naming, stock splits, GAAP vs non-GAAP | same; planted cases C01–C08 | ✅ |
 | Separate facts / conflicts / inferences / missing / uncertainty | Five sections in the app and in the result object | app "Investigate" tab | ✅ |
 | Source references | Every fact, conflict and inference lists its files; claims cite [n] | app | ✅ |
@@ -97,3 +97,12 @@ it is evidenced. Status: ✅ done · ⚠️ done with a documented limitation.
 | Dataset access instructions, queries, ground truth, results | docs/DATASET.md, evaluation/ | ✅ |
 | Technical report | docs/REPORT.md | ✅ |
 | AI usage declaration | docs/AI_USAGE_DECLARATION.md | ✅ |
+
+## Post-audit additions (12–13 Dec 2026)
+| Item | Evidence | Status |
+|---|---|---|
+| Audit defects fixed with regression tests | tests/test_audit_fixes.py, test_citations.py, test_risk.py (39 tests pass) | ✅ |
+| Risk intelligence (10-K Item 1A, 406 risk factors, zero-shot classification, evaluation vs company headers) | finvest/nlp/risk.py, scripts/build_risks.py, evaluation/results/risk_classification.json | ✅ (classifier ≈ keyword baseline) |
+| Dataset-wide questions and contradiction scan | finvest/investigation/fact_table.py | ✅ |
+| Re-evaluation of the 70 test queries + 18 stress questions, before/after reported | REPORT §12, evaluation/results/pre_audit/, stress_test_after.json | ✅ |
+| Reference answers verified by the student | evaluation/verification_sheet.csv | ❌ open |

@@ -62,6 +62,20 @@ CREATE TABLE IF NOT EXISTS relations (
     detail    TEXT,
     evidence  TEXT
 );
+CREATE TABLE IF NOT EXISTS risk_factors (
+    risk_id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    doc_id            INTEGER,
+    chunk_id          INTEGER,
+    ticker            TEXT,
+    filing_year       INTEGER,
+    header            TEXT,      -- the company's own section header
+    header_category   TEXT,      -- category implied by that header (independent label, may be NULL)
+    title             TEXT,      -- the risk factor's one-sentence title
+    text              TEXT,
+    category          TEXT,      -- zero-shot NLI classification
+    score             REAL,
+    keyword_category  TEXT       -- keyword baseline
+);
 CREATE INDEX IF NOT EXISTS idx_chunks_doc ON chunks(doc_id);
 CREATE INDEX IF NOT EXISTS idx_entities_chunk ON entities(chunk_id);
 CREATE INDEX IF NOT EXISTS idx_relations_subject ON relations(subject);
@@ -152,6 +166,19 @@ class Database:
             [(doc_id, r["subject"], r["relation"], r["object"], r.get("detail", ""), r.get("evidence", ""))
              for r in relations])
         self.connection.commit()
+
+    def replace_risks(self, rows):
+        self.connection.execute("DELETE FROM risk_factors")
+        self.connection.executemany(
+            "INSERT INTO risk_factors (doc_id, chunk_id, ticker, filing_year, header, header_category, title, text, "
+            "category, score, keyword_category) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            [(r["doc_id"], r["chunk_id"], r["ticker"], r["filing_year"], r["header"], r["header_category"], r["title"],
+              r["text"], r["category"], r["score"], r["keyword_category"]) for r in rows])
+        self.connection.commit()
+
+    def risks(self):
+        return [dict(row) for row in self.connection.execute(
+            "SELECT r.*, d.file_name FROM risk_factors r JOIN documents d ON r.doc_id = d.doc_id")]
 
     def all_relations(self):
         return [dict(row) for row in self.connection.execute("SELECT * FROM relations")]

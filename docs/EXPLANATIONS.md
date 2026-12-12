@@ -229,3 +229,54 @@ See `docs/REPORT.md` section 7 for measured numbers. Key trade-offs: bigger LLM 
 better answers but more memory/latency; bigger chunks → more context per hit but
 blurrier embeddings; deeper retrieval → higher recall but longer prompts;
 HNSW → faster only at large scale, with slight recall loss.
+
+
+---
+
+## 10. Added after the audit (12 Dec 2026)
+
+### 10.1 Structured facts: sign, segment and period
+* Negative values ("-18,756,000,000 USD") keep their minus sign; a net loss is shown as -$18.76 billion.
+* **Segments:** "Data Center revenue was $14.5 billion" is a *segment* figure, not company revenue.
+  The extractor looks at the words before the metric (and "revenue in <Segment>" after it).
+  Segment figures are never compared with company totals.
+* **Explicit periods:** a figure only takes part in a "genuine contradiction" if its sentence states
+  the period itself (a fiscal year, a fiscal-year end date, or a quarter with a year). Guessing the
+  period from the document date produced over 1,000 false contradictions in a corpus-wide scan.
+* **Stock splits by date:** per-share figures from documents on different sides of a split date
+  (NVIDIA July 2021 and June 2024, Walmart February 2024) are on different bases.
+* **Two figures in one document are never a contradiction**: they describe different things
+  (segments, quarters, outlook).
+
+### 10.2 Dataset-wide questions: the fact table
+Top-k retrieval cannot answer "Which companies reported a net loss?". All annual XBRL facts
+are put in a table (company, metric, fiscal year, value) and such questions are answered by
+filtering, sorting and arithmetic. The corpus-wide contradiction scan compares every
+extracted figure of every document per company and metric.
+
+### 10.3 Verifier improvements
+* **Calculated numbers:** a margin or growth rate in a claim is accepted if it equals
+  a/b*100, (a-b)/b*100, a-b or a/b of two grounded numbers of the same claim, within the rounding
+  of the written value. A wrongly calculated margin (44.5 % instead of 44.6 %) is rejected.
+* **Citations like [3,4]** are parsed (they used to be read as the number 34).
+* **Abstention loophole closed:** "X was not mentioned in the 2022 filings" is a claim, not an
+  abstention; only sentences about the *evidence* being insufficient count as abstentions.
+* **Dates** in evidence are normalised ("2024-09-28" → "September 28, 2024") before NLI.
+* **Conclusions** ("the note is therefore incorrect", "the claim is not supported") are checked
+  against the system's own analysis: the contradiction module or the year-by-year changes of the
+  annual SEC figures.
+* **Coverage:** companies and years outside the corpus are named explicitly and the question is declined.
+
+### 10.4 Risk intelligence
+* Source: 10-K **Item 1A "Risk Factors"** (2022 and 2024 filings). Sections are located with
+  heading rules (longest span from an "Item 1A" heading to the next item).
+* **Segmentation:** company section headers (short lines with "Risks") and risk-factor titles
+  (one sentence of 6–40 words followed by a longer paragraph).
+* **Zero-shot classification:** the NLI cross-encoder scores "This risk is about <description>."
+  for 7 categories; the highest entailment wins. No training data needed.
+* **Evaluation without hand labels:** where a company's own section header maps to exactly one
+  category ("CYBERSECURITY, DATA PRIVACY, AND PLATFORM ABUSE RISKS"), that header is an
+  independent label. Result: zero-shot 0.61 accuracy, keyword baseline 0.64, majority class 0.40
+  — the zero-shot model is far better than chance but not better than simple keywords
+  (it over-predicts "supply chain"). Honest finding; a classifier trained on the header labels
+  would be the next step.

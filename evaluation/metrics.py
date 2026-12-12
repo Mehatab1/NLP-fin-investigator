@@ -91,7 +91,7 @@ def number_present(number, text, reference_decimals=2):
     return False
 
 
-ABSTENTION_PATTERN = re.compile(r"does not contain|not enough information|cannot fully answer|insufficient|"
+ABSTENTION_PATTERN = re.compile(r"does not contain|not enough information|cannot fully answer|cannot answer|insufficient|"
                                 r"no information|not available|cannot be determined")
 
 

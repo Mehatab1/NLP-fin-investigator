@@ -203,6 +203,20 @@ with tab_corpus:
         st.dataframe(documents[["doc_id", "file_name", "file_format", "doc_type", "predicted_type", "ticker",
                                 "document_date", "fiscal_year", "status", "duplicate_of", "similarity",
                                 "num_chunks", "origin"]], height=300)
+    risks = pd.DataFrame(knowledge_base.database.risks())
+    if not risks.empty:
+        st.markdown("Risk factors from 10-K Item 1A, classified (zero-shot NLI)")
+        st.dataframe(risks.pivot_table(index="ticker", columns="category", values="risk_id", aggfunc="count", fill_value=0))
+        st.dataframe(risks[["ticker", "filing_year", "category", "score", "header", "title"]], height=250)
+    if st.button("Scan the whole corpus for contradictions"):
+        from finvest.investigation.fact_table import FactTable
+        scan = FactTable(knowledge_base).scan_contradictions(max_items=20)
+        st.write(f"{scan['facts_compared']} figures compared; genuine contradictions: {scan['total_genuine']}; "
+                 f"explained differences: {scan['explained_counts']}")
+        for pair in scan["genuine_contradictions"]:
+            a, b = pair["fact_a"], pair["fact_b"]
+            st.error(f"{a['ticker']} {a['metric']} {fact_tools.describe_period(a)}: {a['file_name']} "
+                     f"{fact_tools.format_value(a['value'], a['unit'])} vs {b['file_name']} {fact_tools.format_value(b['value'], b['unit'])}")
     relations = pd.DataFrame(knowledge_base.database.all_relations())
     if not relations.empty:
         relation_type = st.selectbox("Relation type", sorted(relations["relation"].unique()))

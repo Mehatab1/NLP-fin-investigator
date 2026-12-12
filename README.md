@@ -11,7 +11,7 @@ in period, entity, scope or terminology, writes a cited answer with a local LLM 
 
 | | |
 |---|---|
-| Corpus | 190 SEC EDGAR documents of 8 companies (2021–2024) in **5 formats** (HTML, PDF, TXT, DOCX, JSON) + 8 synthetic analyst notes with planted errors |
+| Corpus | 205 documents of 8 companies (2021–2024) in **5 formats** (HTML, PDF, TXT, DOCX, JSON): SEC press releases, subsidiary lists, XBRL facts, 10-K risk-factor sections, + 8 synthetic analyst notes with planted errors |
 | Retrieval | BM25 (from scratch), dense (e5-small-v2 + FAISS), hybrid RRF, temporal, entity-graph, adaptive router |
 | Transformers | fine-tuned DeBERTa-v3-small intent classifier, NLI cross-encoder, sentence embeddings, Qwen2.5-7B-Instruct generator |
 | Evaluation | 70 test queries, retrieval + answer metrics, 3 ablations, verifier evaluation on 160 claims, 7 optimisation experiments |
@@ -62,20 +62,24 @@ python -m scripts.download_edgar            # 1. download SEC filings (~10 min)
 python -m scripts.prepare_corpus            # 2. derived formats, synthetic notes, duplicate tests
 python -m scripts.make_intent_data          # 3. intent training data
 python -m scripts.train_intent              # 4. fine-tune DeBERTa-v3-small (~1 min on GPU)
-python -m scripts.build_index --fresh       # 5. classifier, ingestion, indexes (~2 min)
+python -m scripts.download_risk_factors     # 4b. 10-K risk-factor sections (Item 1A)
+python -m scripts.build_index --fresh       # 5. classifier, ingestion, indexes (~3 min)
+python -m scripts.build_risks               # 5b. segment and classify risk factors
 python -m pytest -q                         # 6. unit tests
 
 python -m evaluation.build_queries          # test set relevance judgements
 python -m evaluation.build_dev_set          # development set
 python -m evaluation.run_evaluation         # retrieval, intent, end-to-end, ablations (~15 min)
 python -m evaluation.verifier_eval          # independent verifier evaluation
+python -m evaluation.risk_eval              # risk classification vs the companies' own section headers
+python -m evaluation.stress_test            # 18 post-audit stress questions
 python -m experiments.run_optimisation      # G1–G7 (~30 min)
 ```
 Models are downloaded from Hugging Face automatically on first use.
 
 ## Running the application
 ```bash
-streamlit run app/streamlit_app.py --server.port 8504
+bash start_app.sh        # caches models in the vault, warms them up, starts Streamlit on port 8504
 ```
 Open http://localhost:8504. On DataLab, which has no built-in web proxy, open a temporary
 tunnel in a second terminal: `cloudflared tunnel --url http://127.0.0.1:8504` and open the

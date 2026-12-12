@@ -61,6 +61,15 @@ documents how AI was used.
 | Evaluation script counted dates ("January 28, 2024") and form names ("10-K") in reference answers as required numbers | Metric fixed; all stored runs re-scored with the corrected metric (no system re-run needed) |
 | MiniLM embeddings weak on financial questions | Experiment G4 on the dev set → e5-small-v2; final test run repeated with e5, earlier run kept |
 
+## Post-audit work (12–13 Dec 2026)
+4. **Audit prompt** (student): act as a senior NLP engineer and software auditor; assess nine
+   capabilities and all mandatory requirements with evidence, without modifying files.
+5. **18 stress questions** written by the student (evaluation/stress_test_questions.json).
+6. **Instruction** to fix the findings in priority order (P0 correctness, P1 dataset-wide questions,
+   P2 risk intelligence). The AI implemented the fixes, regression tests and the risk module, re-ran
+   all evaluations and documented before/after results (REPORT §12). Fixes were partly motivated by
+   test-set observations; this is stated in the report.
+
 ## Responsibility
 The student has reviewed this declaration and the code and is responsible for the
 submission. External resources are cited in docs/REPORT.md (references).
