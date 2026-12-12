@@ -51,8 +51,8 @@ knowledge_base, retriever, investigator = load_system()
 st.title("Fin-Investigator: multi-document investigation of company filings")
 st.caption("SEC EDGAR filings of 8 companies (2021-2024) + synthetic analyst notes. All models run locally.")
 
-tab_ask, tab_compare, tab_upload, tab_corpus, tab_eval = st.tabs(
-    ["Investigate", "Compare strategies", "Upload documents", "Corpus", "Evaluation"])
+tab_ask, tab_compare, tab_upload, tab_corpus, tab_eval, tab_verify = st.tabs(
+    ["Investigate", "Compare strategies", "Upload documents", "Corpus", "Evaluation", "Verify references"])
 
 
 def show_evidence(items, key_prefix):
@@ -241,3 +241,68 @@ with tab_eval:
                 data = json.loads(file.read_text())
                 st.json({k: v for k, v in data.items() if k != "ingestion_log"} if isinstance(data, dict) else data,
                         expanded=False)
+
+
+# ------------------------------------------------------------------ Verify reference answers
+with tab_verify:
+    import csv
+    import re as _re
+
+    st.write("Check each **reference answer** of the test set against the **source documents** (not against the "
+             "system's answer). The passages below are taken directly from the source files listed for the query; "
+             "the answer keys are highlighted. Your decision is saved to evaluation/verification_sheet.csv.")
+    sheet_path = config.EVAL_DIR / "verification_sheet.csv"
+    queries = {q["id"]: q for q in json.loads((config.EVAL_DIR / "queries.json").read_text())}
+    with open(sheet_path, newline="") as handle:
+        sheet = list(csv.reader(handle))
+    header, rows = sheet[0], sheet[1:]
+    done = sum(1 for r in rows if r[4].strip())
+    st.progress(done / len(rows), text=f"{done} of {len(rows)} verified")
+    pending = [r[0] for r in rows if not r[4].strip()]
+    choice = st.selectbox("Query", [r[0] for r in rows], index=[r[0] for r in rows].index(pending[0]) if pending else 0)
+    row = next(r for r in rows if r[0] == choice)
+    query = queries[choice]
+    st.markdown(f"**Question:** {query['question']}")
+    st.markdown(f"**Reference answer to check:** {query['reference_answer']}")
+    if query["expected"] == "abstain":
+        st.info("This question should NOT be answerable from the corpus. Check that the top search results below "
+                "do not contain the answer (e.g. the company or year is not covered). If so, answer 'yes'.")
+        results, _ = retriever.retrieve(query["question"], "hybrid", 4)
+        passages = [(r["file_name"], r["text"]) for r in results]
+    else:
+        passages, seen_files = [], set()
+        for chunk_id in query["relevant_chunks"]:
+            chunk = knowledge_base.database.chunk(chunk_id)
+            if chunk is None or chunk["file_name"] in seen_files:
+                continue
+            seen_files.add(chunk["file_name"])
+            passages.append((chunk["file_name"], chunk["text"]))
+            if len(passages) == 4:
+                break
+    for file_name, text in passages:
+        shown = text
+        for key in sorted(query["answer_keys"], key=len, reverse=True):
+            shown = _re.sub(_re.escape(key), lambda m: f"**:green[{m.group(0)}]**", shown, flags=_re.I)
+        # show the part of the passage around the first highlighted key
+        position = shown.find("**:green[")
+        start = max(0, position - 400) if position >= 0 else 0
+        with st.expander(f"Source: {file_name}", expanded=True):
+            st.markdown(("... " if start else "") + shown[start:start + 1200] + " ...")
+    correction = st.text_input("Correction (only if the reference answer is wrong)", value=row[5], key=f"corr_{choice}")
+    col_yes, col_no, _ = st.columns([1, 1, 4])
+
+    def save(verdict):
+        for r in rows:
+            if r[0] == choice:
+                r[4], r[5] = verdict, correction.strip()
+        with open(sheet_path, "w", newline="") as handle:
+            csv.writer(handle).writerows([header] + rows)
+
+    if col_yes.button("✅ Correct", key=f"yes_{choice}"):
+        save("yes")
+        st.rerun()
+    if col_no.button("❌ Wrong", key=f"no_{choice}"):
+        save("no")
+        st.rerun()
+    if row[4].strip():
+        st.caption(f"Current verdict: {row[4]} {('- correction: ' + row[5]) if row[5] else ''}")
