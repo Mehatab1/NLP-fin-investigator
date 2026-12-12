@@ -7,6 +7,6 @@
 #   ~/vault/visionlab/cloudflared tunnel --url http://127.0.0.1:8504 --no-autoupdate
 cd "$(dirname "$0")"
 source venv/bin/activate
-export HF_HOME="$HOME/vault/hf_cache"
+export HF_HOME="$(pwd)/.hf_cache"
 python -m scripts.warm_up
 streamlit run app/streamlit_app.py --server.port 8504 --server.headless true

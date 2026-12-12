@@ -17,3 +17,6 @@ models/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Model cache (large, regenerable)
+.hf_cache/
