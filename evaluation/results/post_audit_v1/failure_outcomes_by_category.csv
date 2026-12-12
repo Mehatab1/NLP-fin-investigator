@@ -1,0 +1,14 @@
+category,abstained_with_evidence,answered_incorrectly,correct,retrieval_miss
+acquisition,1,0,3,0
+change,0,1,1,0
+combination,0,0,1,0
+commentary,5,1,2,2
+comparison,1,0,5,0
+contradiction,2,0,6,0
+executive,1,0,5,0
+executive_time,2,0,1,0
+fact,0,0,12,0
+subsidiary,3,0,5,0
+term,0,0,3,0
+trend,0,1,0,0
+unanswerable,0,0,6,0

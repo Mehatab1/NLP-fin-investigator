@@ -87,10 +87,11 @@ evaluation of answers, larger and more diverse corpus.
 * Audit found: lost minus sign, segment/quarterly figures as totals, same-document conflicts,
   1,374 false conflicts in a corpus-wide scan (now 5: 4 planted + 1 false positive), citation
   "[3,4]" parsing, an abstention loophole, no risk module. All fixed with regression tests.
-* Re-evaluation: accuracy 0.656 → 0.688, unanswerable declined 5/6 → 6/6, precision of shown
-  answers 0.905 → 0.868 (T10 accepted because the planted wrong note entails it — source
-  reliability is not weighted in the verifier).
-* Verification ablation after audit: wrong answers 7.8 % with vs 18.8 % without.
+* Final re-evaluation: accuracy 0.656 → 0.688, unanswerable declined 5/6 → 6/6, answered
+  questions 66 % → 73 %, precision of shown answers 0.905 → 0.851, wrong answers 6.2 % → 10.9 %
+  (filtered answers: more coverage, slightly more errors; T10 accepted because the planted wrong
+  note entails it — source reliability is not weighted in the verifier).
+* Verification ablation (final code): wrong answers 10.9 % with vs 18.8 % without.
 * Risk intelligence: 15 Item 1A sections, 406 risk factors; zero-shot 0.61 vs keyword 0.64 vs
   majority 0.40 accuracy on 144 risk factors labelled by the companies' own section headers.
 * Stress test (18 questions): 5/5/8 → 12/3/3 (pass/partial/fail).

@@ -1,0 +1,409 @@
+[
+  {
+    "id": "ST01",
+    "capability": "exact",
+    "question": "What was Apple's total revenue in fiscal year 2024? Provide the exact value, currency, reporting period, and SEC source.",
+    "route": "adaptive",
+    "intent": "exact",
+    "decision": "accept",
+    "supported_ratio": 1.0,
+    "final_answer": "Apple's total revenue in fiscal year 2024 was $391.04 billion USD [1].",
+    "missing": [],
+    "conflicts": [],
+    "evidence": [
+      "AAPL_FY2024_facts.json",
+      "NOTE_AAPL_2024-11-15_analyst_note.docx",
+      "AAPL_2024-10-31_earnings_release.htm",
+      "AAPL_FY2022_facts.json",
+      "AAPL_FY2023_facts.json"
+    ],
+    "latency_s": 7.424
+  },
+  {
+    "id": "ST02",
+    "capability": "exact",
+    "question": "Which companies in the dataset reported a net loss? Retrieve the exact negative figures and preserve their minus signs.",
+    "route": "fact_table",
+    "intent": "multi_hop",
+    "decision": "accept",
+    "supported_ratio": 1.0,
+    "final_answer": "Intel reported a net income of -$18.76 billion (a loss) for fiscal 2024.",
+    "missing": [],
+    "conflicts": [],
+    "evidence": [
+      "INTC_FY2024_facts.json"
+    ],
+    "latency_s": 0.255
+  },
+  {
+    "id": "ST03",
+    "capability": "semantic",
+    "question": "Which companies disclosed challenges related to supply-chain disruptions, component shortages, or supplier dependencies? Include relevant passages.",
+    "route": "risk_table",
+    "intent": "multi_hop",
+    "decision": "accept",
+    "supported_ratio": 1.0,
+    "final_answer": "Apple (2022 10-K: 8, 2024 10-K: 9 risk factors; by category: supply chain 17). Example [supply chain, 2022 10-K]: \"The Company expects its quarterly net sales and results of operations to fluctuate.\" (AAPL_2022-10-28_risk_factors.txt). Example [supply chain, 2024 10-K]: \"The Company expects its quarterly net sales and results of operations to fluctuate.\" (AAPL_2024-11-01_risk_factors.txt). AMD (2022 10-K: 15, 2024 10-K: 16 risk factors; by category: supply chain 31). Example [supply chain, 2024 10-K]: \"Our products may be subject to security vulnerabilities that could have a material adverse effect on us.\" (AMD_2024-01-31_risk_factors.txt). Example [supply chain, 2022 10-K]: \"Failure to achieve expected manufacturing yields for our products could negatively impact our financial results.\" (AMD_2022-02-03_risk_factors.txt). Intel (2022 10-K: 17, 2024 10-K: 14 risk factors; by category: supply chain 31). Example [supply chain, 2024 10-K]: \"We rely upon a complex global supply chain.\" (INTC_2024-01-26_risk_factors.txt). Example [supply chain, 2024 10-K]: \"Catastrophic events can have a material adverse effect on our operations and financial results.\" (INTC_2024-01-26_risk_factors.txt). Microsoft (2022 10-K: 4, 2024 10-K: 4 risk factors; by category: supply chain 8). Example [supply chain, 2024 10-K]: \"We may have excessive outages, data losses, and disruptions of our online services if we fail to maintain an adequate operations infrastructure.\" (MSFT_2024-07-30_risk_factors.txt). Example [supply chain, 2024 10-K]: \"We may experience quality or supply problems.\" (MSFT_2024-07-30_risk_factors.txt). NVIDIA (2022 10-K: 6, 2024 10-K: 12 risk factors; by category: supply chain 18). Example [supply chain, 2024 10-K]: \"Defects in our products have caused and could cause us to incur significant expenses to remediate, which can damage our reputation and cause us to lose market share.\" (NVDA_2024-02-21_risk_factors.txt). Example [supply chain, 2024 10-K]: \"Failure to estimate customer demand accurately has led and could lead to mismatches between supply and demand.\" (NVDA_2024-02-21_risk_factors.txt). Qualcomm (2022 10-K: 9, 2024 10-K: 8 risk factors; by category: supply chain 17). Example [supply chain, 2022 10-K]: \"any other reduction, interruption, delay or limitation in our product supply sources.\" (QCOM_2022-11-02_risk_factors.txt). Example [supply chain, 2022 10-K]: \"foundries that supply our products are primarily located in Asia, as are the primary warehouses where we store finished goods for fulfillment of customer orders.\" (QCOM_2022-11-02_risk_factors.txt). Target (2022 10-K: 4, 2024 10-K: 4 risk factors; by category: supply chain 8). Example [supply chain, 2024 10-K]: \"Changes in our relationships with our vendors or other companies, changes in tax or trade policy, interruptions in our operations or supply chain, and increased commodity or supply chain costs could adversely affect our reputation and results of operations.\" (TGT_2024-03-13_risk_factors.txt). Example [supply chain, 2022 10-K]: \"Changes in our relationships with our vendors, changes in tax or trade policy, interruptions in our operations or supply chain, or increased commodity or supply chain costs could adversely affect our results of operations.\" (TGT_2022-03-09_risk_factors.txt). Walmart (2024 10-K: 4 risk factors; by category: supply chain 4). Example [supply chain, 2024 10-K]: \"Global or regional health pandemics or epidemics, such as COVID-19, could negatively impact our business, financial position and results of operations.\" (WMT_2024-03-15_risk_factors.txt). Example [supply chain, 2024 10-K]: \"Natural disasters, climate change, geopolitical events, catastrophic and other events could materially adversely affect our financial performance.\" (WMT_2024-03-15_risk_factors.txt). Categories are assigned by a zero-shot NLI classifier (evaluated against the companies' own section headers, see the report).",
+    "missing": [],
+    "conflicts": [],
+    "evidence": [
+      "AAPL_2022-10-28_risk_factors.txt",
+      "AAPL_2024-11-01_risk_factors.txt",
+      "AMD_2024-01-31_risk_factors.txt",
+      "AMD_2022-02-03_risk_factors.txt",
+      "INTC_2024-01-26_risk_factors.txt",
+      "INTC_2024-01-26_risk_factors.txt",
+      "MSFT_2024-07-30_risk_factors.txt",
+      "MSFT_2024-07-30_risk_factors.txt",
+      "NVDA_2024-02-21_risk_factors.txt",
+      "QCOM_2022-11-02_risk_factors.txt",
+      "QCOM_2022-11-02_risk_factors.txt",
+      "TGT_2024-03-13_risk_factors.txt",
+      "TGT_2022-03-09_risk_factors.txt",
+      "WMT_2024-03-15_risk_factors.txt",
+      "WMT_2024-03-15_risk_factors.txt"
+    ],
+    "latency_s": 0.025
+  },
+  {
+    "id": "ST04",
+    "capability": "semantic",
+    "question": "Find companies discussing difficulties in obtaining raw materials, even if they do not explicitly use the phrase \"supply-chain challenges.\"",
+    "route": "adaptive",
+    "intent": "exact",
+    "decision": "accept",
+    "supported_ratio": 1.0,
+    "final_answer": "[1] [2] [4] discuss difficulties in obtaining raw materials, indicating potential disruptions in supply and increased costs due to various factors including government restrictions, capacity constraints, and trade policies. [3] also mentions challenges in finding qualified suppliers and accessing products efficiently, especially for suppliers outside the U.S., which can be related to broader supply chain issues.",
+    "missing": [],
+    "conflicts": [],
+    "evidence": [
+      "QCOM_2022-11-02_risk_factors.txt",
+      "QCOM_2024-11-06_risk_factors.txt",
+      "WMT_2024-03-15_risk_factors.txt",
+      "QCOM_2024-11-06_risk_factors.txt",
+      "AMD_2024-01-31_risk_factors.txt"
+    ],
+    "latency_s": 2.097
+  },
+  {
+    "id": "ST05",
+    "capability": "temporal",
+    "question": "How did Microsoft's risk disclosures change between its 2022 and 2024 annual filings?",
+    "route": "risk_table",
+    "intent": "temporal",
+    "decision": "accept",
+    "supported_ratio": 1.0,
+    "final_answer": "Microsoft's 10-K risk factors: 26 in the 2022 filing (MSFT_2022-07-28_risk_factors.txt) and 25 in the 2024 filing (MSFT_2024-07-30_risk_factors.txt). Changes by category (classified): cybersecurity 4->2, macroeconomic geopolitical 1->2, operational 2->1, regulatory legal 8->9. New in 2024: \"We will continue to make significant investments in research, development, and marketing for existing products, services, and technologies. In addition, we are focused on developing new AI platform services and incorporating AI into existing products and services.\" [competition market]. New in 2024: \"Our products and services, how they are used by customers, and how third-party products and services interact with them, may present security, privacy, and execution risks.\" [supply chain]. New in 2024: \"We may experience quality or supply problems.\" [supply chain]. No longer present in 2024: \"\u2022 | Continuing to bring to market compelling cloud-based experiences that generate increasing traffic and market share.\". No longer present in 2024: \"We make significant investments in products and services that may not achieve expected returns.\".",
+    "missing": [],
+    "conflicts": [],
+    "evidence": [
+      "MSFT_2024-07-30_risk_factors.txt",
+      "MSFT_2024-07-30_risk_factors.txt",
+      "MSFT_2024-07-30_risk_factors.txt",
+      "MSFT_2022-07-28_risk_factors.txt",
+      "MSFT_2022-07-28_risk_factors.txt"
+    ],
+    "latency_s": 0.031
+  },
+  {
+    "id": "ST06",
+    "capability": "temporal",
+    "question": "Compare Apple's annual revenue growth between fiscal years 2022 and 2024. Use annual figures only.",
+    "route": "adaptive",
+    "intent": "multi_hop",
+    "decision": "accept",
+    "supported_ratio": 1.0,
+    "final_answer": "Apple's annual revenue decreased by approximately 2.8% from fiscal year 2022 to fiscal year 2023 [1][4]. From fiscal year 2022 to fiscal year 2024, Apple's annual revenue changed by approximately -0.8% [2][5]. [2]",
+    "missing": [],
+    "conflicts": [],
+    "evidence": [
+      "AAPL_FY2022_facts.json",
+      "AAPL_FY2024_facts.json",
+      "WMT_2024-05-16_earnings_release.htm",
+      "AAPL_FY2023_facts.json",
+      "NOTE_AAPL_2024-11-15_analyst_note.docx",
+      "WMT_2024-02-20_earnings_release.htm"
+    ],
+    "latency_s": 4.62
+  },
+  {
+    "id": "ST07",
+    "capability": "cross_company",
+    "question": "Compare Apple's and Microsoft's operating margins for fiscal year 2024. Show revenue, operating income, calculated margin, and sources.",
+    "route": "adaptive",
+    "intent": "multi_hop",
+    "decision": "abstain",
+    "supported_ratio": 0.75,
+    "final_answer": "I cannot fully answer this question from the available evidence (verification failed). Verified statements: Apple's revenue for fiscal year 2024 was $391.04 billion, whereas Microsoft's was $245.12 billion [1, 2]. The operating income for Apple was $123.22 billion, and for Microsoft, it was $109.43 billion [1, 2]. There is a conflict between the official SEC figures and analyst notes for Microsoft's operating income, with the SEC figure being $109.43 billion and the analyst note suggesting $88.50 billion [1, 4].",
+    "missing": [],
+    "conflicts": [
+      [
+        "MSFT_FY2024_facts.json",
+        "NOTE_MSFT_2024-09-10_analyst_note.docx"
+      ]
+    ],
+    "evidence": [
+      "AAPL_FY2024_facts.json",
+      "MSFT_FY2024_facts.json",
+      "NOTE_AAPL_2024-11-15_analyst_note.docx",
+      "NOTE_MSFT_2024-09-10_analyst_note.docx",
+      "AAPL_2024-10-31_earnings_release.htm",
+      "MSFT_2024-07-30_earnings_release.htm"
+    ],
+    "latency_s": 5.748
+  },
+  {
+    "id": "ST08",
+    "capability": "cross_company",
+    "question": "Compare the annual revenue of Amazon, Apple, and Microsoft for their respective 2024 fiscal years. Identify any differences in fiscal-year end dates.",
+    "route": "adaptive",
+    "intent": "multi_hop",
+    "decision": "accept",
+    "supported_ratio": 1.0,
+    "final_answer": "Apple Inc. (AAPL) had an annual revenue of $391.04 billion for fiscal 2024, while Microsoft Corporation (MSFT) had an annual revenue of $245.12 billion for fiscal 2024. [1][2] Apple's fiscal year ended on September 28, 2024, whereas Microsoft's fiscal year ended on June 30, 2024. [1][2]\n\nCoverage note: Amazon is not in the corpus (covered: Apple, Microsoft, NVIDIA, AMD, Intel, Qualcomm, Walmart, Target), so no statement about it can be made.",
+    "missing": [
+      "Amazon is not part of the corpus (8 companies covered)."
+    ],
+    "conflicts": [],
+    "evidence": [
+      "AAPL_FY2024_facts.json",
+      "MSFT_FY2024_facts.json",
+      "NOTE_AAPL_2024-11-15_analyst_note.docx",
+      "NOTE_MSFT_2024-09-10_analyst_note.docx",
+      "AAPL_2024-10-31_earnings_release.htm",
+      "MSFT_2024-07-30_earnings_release.htm"
+    ],
+    "latency_s": 3.015
+  },
+  {
+    "id": "ST09",
+    "capability": "risk",
+    "question": "Which companies in the dataset disclosed cybersecurity risks? Identify the companies, risk categories, reporting years, and supporting passages.",
+    "route": "risk_table",
+    "intent": "multi_hop",
+    "decision": "accept",
+    "supported_ratio": 1.0,
+    "final_answer": "Apple (2022 10-K: 3, 2024 10-K: 2 risk factors; by category: cybersecurity 5). Example [cybersecurity, 2022 10-K]: \"The Company is subject to complex and changing laws and regulations worldwide, which exposes the Company to potential liabilities, increased costs and other adverse effects on the Company's business.\" (AAPL_2022-10-28_risk_factors.txt). Example [cybersecurity, 2022 10-K]: \"The Company's business and reputation are impacted by information technology system failures and network disruptions.\" (AAPL_2022-10-28_risk_factors.txt). AMD (2022 10-K: 3, 2024 10-K: 3 risk factors; by category: cybersecurity 6). Example [cybersecurity, 2024 10-K]: \"IT outages, data loss, data breaches and cyberattacks could disrupt operations and compromise our intellectual property or other sensitive information, be costly to remediate or cause significant damage to our business, reputation, financial condition and results of operations.\" (AMD_2024-01-31_risk_factors.txt). Example [cybersecurity, 2022 10-K]: \"IT outages, data loss, data breaches and cyber-attacks could compromise our intellectual property or other sensitive information, be costly to remediate or cause significant damage to our business, reputation and operations.\" (AMD_2022-02-03_risk_factors.txt). Intel (2022 10-K: 2, 2024 10-K: 2 risk factors; by category: cybersecurity 4). Example [cybersecurity, 2024 10-K]: \"We are subject to increasing and evolving cybersecurity threats and privacy risks.\" (INTC_2024-01-26_risk_factors.txt). Example [cybersecurity, 2022 10-K]: \"We face risks related to security vulnerabilities in our products.\" (INTC_2022-01-27_risk_factors.txt). Microsoft (2022 10-K: 4, 2024 10-K: 2 risk factors; by category: cybersecurity 6). Example [cybersecurity, 2022 10-K]: \"\u2022 | Data security breaches, compliance failures, or actions of partners or individual employees.\" (MSFT_2022-07-28_risk_factors.txt). Example [cybersecurity, 2022 10-K]: \"Disclosure and misuse of personal data could result in liability and harm our reputation.\" (MSFT_2022-07-28_risk_factors.txt). NVIDIA (2022 10-K: 2, 2024 10-K: 1 risk factors; by category: cybersecurity 3). Example [cybersecurity, 2022 10-K]: \"Our operations could be affected by the complex laws, rules and regulations to which our business is subject, and political and other actions may adversely impact our business.\" (NVDA_2022-03-18_risk_factors.txt). Example [cybersecurity, 2022 10-K]: \"System security and data protection breaches, as well as cyber-attacks, could disrupt our operations, reduce our expected revenue and increase our expenses, which could adversely affect our stock price and damage our reputation.\" (NVDA_2022-03-18_risk_factors.txt). Qualcomm (2022 10-K: 1, 2024 10-K: 2 risk factors; by category: cybersecurity 3). Example [cybersecurity, 2022 10-K]: \"Our business and operations could suffer in the event of security breaches of our IT systems, or other misappropriation of our technology, intellectual property or other proprietary or confidential information.\" (QCOM_2022-11-02_risk_factors.txt). Example [cybersecurity, 2024 10-K]: \"Our business and operations could suffer in the event of security breaches of our IT systems, or other misappropriation of our technology, intellectual property or other proprietary or confidential information.\" (QCOM_2024-11-06_risk_factors.txt). Target (2022 10-K: 1, 2024 10-K: 1 risk factors; by category: cybersecurity 2). Example [cybersecurity, 2024 10-K]: \"The long-term effects of the COVID-19 pandemic, or the effects of other similar public health crises, may amplify the risks and uncertainties facing our business.\" (TGT_2024-03-13_risk_factors.txt). Example [cybersecurity, 2022 10-K]: \"Our continued success is dependent on positive perceptions of Target which, if eroded, could adversely affect our business and our relationships with our guests and team members.\" (TGT_2022-03-09_risk_factors.txt). Categories are assigned by a zero-shot NLI classifier (evaluated against the companies' own section headers, see the report).",
+    "missing": [],
+    "conflicts": [],
+    "evidence": [
+      "AAPL_2022-10-28_risk_factors.txt",
+      "AAPL_2022-10-28_risk_factors.txt",
+      "AMD_2024-01-31_risk_factors.txt",
+      "AMD_2022-02-03_risk_factors.txt",
+      "INTC_2024-01-26_risk_factors.txt",
+      "INTC_2022-01-27_risk_factors.txt",
+      "MSFT_2022-07-28_risk_factors.txt",
+      "MSFT_2022-07-28_risk_factors.txt",
+      "NVDA_2022-03-18_risk_factors.txt",
+      "NVDA_2022-03-18_risk_factors.txt",
+      "QCOM_2022-11-02_risk_factors.txt",
+      "QCOM_2024-11-06_risk_factors.txt",
+      "TGT_2024-03-13_risk_factors.txt",
+      "TGT_2022-03-09_risk_factors.txt"
+    ],
+    "latency_s": 0.024
+  },
+  {
+    "id": "ST10",
+    "capability": "risk",
+    "question": "Identify companies that disclosed supply-chain, regulatory, and operational risks. Classify each disclosure by risk category.",
+    "route": "risk_table",
+    "intent": "multi_hop",
+    "decision": "accept",
+    "supported_ratio": 1.0,
+    "final_answer": "Apple (2022 10-K: 16, 2024 10-K: 17 risk factors; by category: supply chain 17, regulatory legal 15, operational 1). Example [supply chain, 2022 10-K]: \"The Company expects its quarterly net sales and results of operations to fluctuate.\" (AAPL_2022-10-28_risk_factors.txt). Example [supply chain, 2024 10-K]: \"The Company expects its quarterly net sales and results of operations to fluctuate.\" (AAPL_2024-11-01_risk_factors.txt). AMD (2022 10-K: 21, 2024 10-K: 23 risk factors; by category: supply chain 31, regulatory legal 12, operational 1). Example [regulatory legal, 2022 10-K]: \"Acquisitions, joint ventures and/or investments, including our previously announced acquisition of Xilinx, and the failure to integrate acquired businesses, could disrupt our business and/or dilute or adversely affect the price of our common stock.\" (AMD_2022-02-03_risk_factors.txt). Example [supply chain, 2024 10-K]: \"Our products may be subject to security vulnerabilities that could have a material adverse effect on us.\" (AMD_2024-01-31_risk_factors.txt). Intel (2022 10-K: 25, 2024 10-K: 21 risk factors; by category: supply chain 31, regulatory legal 13, operational 2). Example [supply chain, 2024 10-K]: \"We rely upon a complex global supply chain.\" (INTC_2024-01-26_risk_factors.txt). Example [regulatory legal, 2022 10-K]: \"We face risks related to transactions with government entities.\" (INTC_2022-01-27_risk_factors.txt). Microsoft (2022 10-K: 14, 2024 10-K: 14 risk factors; by category: regulatory legal 17, supply chain 8, operational 3). Example [supply chain, 2024 10-K]: \"We may have excessive outages, data losses, and disruptions of our online services if we fail to maintain an adequate operations infrastructure.\" (MSFT_2024-07-30_risk_factors.txt). Example [supply chain, 2024 10-K]: \"We may experience quality or supply problems.\" (MSFT_2024-07-30_risk_factors.txt). NVIDIA (2022 10-K: 14, 2024 10-K: 20 risk factors; by category: supply chain 18, regulatory legal 13, operational 3). Example [supply chain, 2024 10-K]: \"Defects in our products have caused and could cause us to incur significant expenses to remediate, which can damage our reputation and cause us to lose market share.\" (NVDA_2024-02-21_risk_factors.txt). Example [supply chain, 2024 10-K]: \"Failure to estimate customer demand accurately has led and could lead to mismatches between supply and demand.\" (NVDA_2024-02-21_risk_factors.txt). Qualcomm (2022 10-K: 15, 2024 10-K: 12 risk factors; by category: supply chain 17, regulatory legal 10). Example [supply chain, 2022 10-K]: \"any other reduction, interruption, delay or limitation in our product supply sources.\" (QCOM_2022-11-02_risk_factors.txt). Example [supply chain, 2022 10-K]: \"foundries that supply our products are primarily located in Asia, as are the primary warehouses where we store finished goods for fulfillment of customer orders.\" (QCOM_2022-11-02_risk_factors.txt). Target (2022 10-K: 7, 2024 10-K: 8 risk factors; by category: supply chain 8, regulatory legal 5, operational 2). Example [supply chain, 2024 10-K]: \"Changes in our relationships with our vendors or other companies, changes in tax or trade policy, interruptions in our operations or supply chain, and increased commodity or supply chain costs could adversely affect our reputation and results of operations.\" (TGT_2024-03-13_risk_factors.txt). Example [supply chain, 2022 10-K]: \"Changes in our relationships with our vendors, changes in tax or trade policy, interruptions in our operations or supply chain, or increased commodity or supply chain costs could adversely affect our results of operations.\" (TGT_2022-03-09_risk_factors.txt). Walmart (2024 10-K: 8 risk factors; by category: supply chain 4, regulatory legal 3, operational 1). Example [supply chain, 2024 10-K]: \"Global or regional health pandemics or epidemics, such as COVID-19, could negatively impact our business, financial position and results of operations.\" (WMT_2024-03-15_risk_factors.txt). Example [supply chain, 2024 10-K]: \"Natural disasters, climate change, geopolitical events, catastrophic and other events could materially adversely affect our financial performance.\" (WMT_2024-03-15_risk_factors.txt). Categories are assigned by a zero-shot NLI classifier (evaluated against the companies' own section headers, see the report).",
+    "missing": [],
+    "conflicts": [],
+    "evidence": [
+      "AAPL_2022-10-28_risk_factors.txt",
+      "AAPL_2024-11-01_risk_factors.txt",
+      "AMD_2022-02-03_risk_factors.txt",
+      "AMD_2024-01-31_risk_factors.txt",
+      "INTC_2024-01-26_risk_factors.txt",
+      "INTC_2022-01-27_risk_factors.txt",
+      "MSFT_2024-07-30_risk_factors.txt",
+      "MSFT_2024-07-30_risk_factors.txt",
+      "NVDA_2024-02-21_risk_factors.txt",
+      "QCOM_2022-11-02_risk_factors.txt",
+      "QCOM_2022-11-02_risk_factors.txt",
+      "TGT_2024-03-13_risk_factors.txt",
+      "TGT_2022-03-09_risk_factors.txt",
+      "WMT_2024-03-15_risk_factors.txt",
+      "WMT_2024-03-15_risk_factors.txt"
+    ],
+    "latency_s": 0.022
+  },
+  {
+    "id": "ST11",
+    "capability": "relationship",
+    "question": "Which acquisitions involving Amazon are disclosed in the available SEC filings? Identify the acquired companies, acquisition dates, and source documents.",
+    "route": "adaptive",
+    "intent": "relationship",
+    "decision": "abstain",
+    "supported_ratio": 0.0,
+    "final_answer": "I cannot answer this question from the corpus: Amazon not covered.\n\nCoverage note: Amazon is not in the corpus (covered: Apple, Microsoft, NVIDIA, AMD, Intel, Qualcomm, Walmart, Target), so no statement about it can be made.",
+    "missing": [
+      "Amazon is not part of the corpus (8 companies covered)."
+    ],
+    "conflicts": [],
+    "evidence": [
+      "INTC_2022-01-27_risk_factors.txt",
+      "AMD_2024-01-31_risk_factors.txt",
+      "NVDA_2022-03-18_risk_factors.txt",
+      "NVDA_2024-02-21_risk_factors.txt",
+      "NVDA_2022-03-18_risk_factors.txt"
+    ],
+    "latency_s": 0.597
+  },
+  {
+    "id": "ST12",
+    "capability": "relationship",
+    "question": "Identify relationships between parent companies and subsidiaries disclosed in the filings. Provide evidence for each relationship.",
+    "route": "adaptive",
+    "intent": "relationship",
+    "decision": "abstain",
+    "supported_ratio": 0.0,
+    "final_answer": "I cannot fully answer this question from the available evidence (verification failed).",
+    "missing": [],
+    "conflicts": [],
+    "evidence": [
+      "TGT_2024-03-13_risk_factors.txt",
+      "AMD_2024-01-31_risk_factors.txt",
+      "QCOM_2021-11-03_subsidiary_list.htm",
+      "AMD_2024-01-31_risk_factors.txt",
+      "AAPL_2024-11-01_risk_factors.txt"
+    ],
+    "latency_s": 0.59
+  },
+  {
+    "id": "ST13",
+    "capability": "multi_document",
+    "question": "Select an acquisition announced in an 8-K filing. Trace its subsequent disclosure in relevant 10-Q and 10-K filings. Explain how the information evolved.",
+    "route": "adaptive",
+    "intent": "exact",
+    "decision": "abstain",
+    "supported_ratio": 0.0,
+    "final_answer": "I cannot fully answer this question from the available evidence (verification failed).",
+    "missing": [],
+    "conflicts": [],
+    "evidence": [
+      "INTC_2022-07-28_earnings_release.htm",
+      "INTC_2022-07-28_earnings_release.htm",
+      "INTC_2021-07-22_earnings_release.htm",
+      "INTC_2024-01-25_earnings_release.htm",
+      "INTC_2023-01-26_earnings_release.htm",
+      "INTC_2022-01-27_risk_factors.txt"
+    ],
+    "latency_s": 7.187
+  },
+  {
+    "id": "ST14",
+    "capability": "multi_document",
+    "question": "Find an announced business event in one filing and investigate its subsequent financial impact using other filings. Show the intermediate evidence and explain how the documents connect.",
+    "route": "adaptive",
+    "intent": "multi_hop",
+    "decision": "abstain",
+    "supported_ratio": 0.333,
+    "final_answer": "I cannot fully answer this question from the available evidence (verification failed). Verified statements: An announced business event was the collaboration between Intel and Mobile World Congress 2023 to accelerate industry-scale open RAN [2].",
+    "missing": [],
+    "conflicts": [],
+    "evidence": [
+      "AMD_2024-01-31_risk_factors.txt",
+      "INTC_2023-07-27_earnings_release.htm",
+      "AMD_2024-01-31_risk_factors.txt",
+      "INTC_2023-01-26_earnings_release.htm",
+      "INTC_2023-10-26_earnings_release.htm",
+      "AMD_2022-02-03_risk_factors.txt"
+    ],
+    "latency_s": 5.99
+  },
+  {
+    "id": "ST15",
+    "capability": "contradiction",
+    "question": "Identify financial figures for the same company and metric that appear inconsistent across reporting periods. Explain whether each case is a genuine contradiction, restatement, or reporting-period difference.",
+    "route": "contradiction_scan",
+    "intent": "multi_hop",
+    "decision": "accept",
+    "supported_ratio": 1.0,
+    "final_answer": "834 extracted figures were compared per company and metric. Genuine contradictions (same company, metric, period, scope and basis): 5. Explained differences: consistent 125, period difference 323, scope difference 5974, terminology difference 393, uncertain period 1375. MSFT operating income fiscal 2024: MSFT_FY2024_facts.json reports $109.43 billion, NOTE_MSFT_2024-09-10_analyst_note.docx reports $88.50 billion. INTC net income fiscal 2024: INTC_FY2024_facts.json reports -$18.76 billion, NOTE_INTC_2025-02-05_analyst_note.docx reports $1.70 billion. QCOM revenue fiscal 2023: QCOM_FY2023_facts.json reports $35.82 billion, NOTE_QCOM_2023-12-01_analyst_note.docx reports $46.00 billion. AAPL net income fiscal 2024: AAPL_FY2024_facts.json reports $93.74 billion, NOTE_AAPL_2024-11-15_analyst_note.docx reports $101.20 billion. AMD revenue Q4 fiscal 2020: AMD_2022-02-01_earnings_release.htm reports $1.30 billion, AMD_2021-01-26_earnings_release.pdf reports $3.24 billion.",
+    "missing": [],
+    "conflicts": [],
+    "evidence": [
+      "MSFT_FY2024_facts.json",
+      "NOTE_MSFT_2024-09-10_analyst_note.docx",
+      "INTC_FY2024_facts.json",
+      "NOTE_INTC_2025-02-05_analyst_note.docx",
+      "QCOM_FY2023_facts.json",
+      "NOTE_QCOM_2023-12-01_analyst_note.docx",
+      "AAPL_FY2024_facts.json",
+      "NOTE_AAPL_2024-11-15_analyst_note.docx",
+      "AMD_2022-02-01_earnings_release.htm",
+      "AMD_2021-01-26_earnings_release.pdf"
+    ],
+    "latency_s": 0.539
+  },
+  {
+    "id": "ST16",
+    "capability": "contradiction",
+    "question": "Identify conflicting statements within the same document. Explain whether they represent genuine contradictions or differences in context.",
+    "route": "contradiction_scan",
+    "intent": "multi_hop",
+    "decision": "accept",
+    "supported_ratio": 1.0,
+    "final_answer": "Figures for the same metric inside one document were compared (1729 pairs). By category: consistent 41, entity difference 14, period difference 80, scope difference 1253, terminology difference 127, uncertain period 214. Differences inside one press release are explained by context (business segment vs company total, quarter vs full year, GAAP vs non-GAAP); pairs the system cannot explain are listed as 'needs review', never as genuine contradictions. Example (uncertain period): AAPL_2023-02-02_earnings_release.htm: $117.20 billion vs $20.80 billion - the period of at least one figure is not stated in its sentence, so the figures cannot be shown to describe the same period. Example (scope difference): AAPL_2022-10-27_earnings_release.htm: $90.10 billion vs $394.30 billion - Q4 fiscal 2022 vs fiscal 2022 (quarter vs full year). Example (uncertain period): AAPL_2022-10-27_earnings_release.htm: $90.10 billion vs $28.00 billion - the period of at least one figure is not stated in its sentence, so the figures cannot be shown to describe the same period. Example (scope difference): AAPL_2022-10-27_earnings_release.htm: $394.30 billion vs $28.00 billion - fiscal 2022 vs Q4 fiscal 2022 (quarter vs full year). Example (scope difference): MSFT_2024-10-30_earnings_release.htm: $38.90 billion vs $28.30 billion - Microsoft Cloud vs Business Highlights.",
+    "missing": [],
+    "conflicts": [],
+    "evidence": [
+      "AAPL_2023-02-02_earnings_release.htm",
+      "AAPL_2022-10-27_earnings_release.htm",
+      "MSFT_2024-10-30_earnings_release.htm",
+      "AAPL_2022-10-27_earnings_release.htm"
+    ],
+    "latency_s": 0.485
+  },
+  {
+    "id": "ST17",
+    "capability": "verification",
+    "question": "Verify the claim: \"Tesla's profitability improved between 2023 and 2024.\" Use relevant financial figures and explain whether the evidence supports the claim.",
+    "route": "adaptive",
+    "intent": "multi_hop",
+    "decision": "abstain",
+    "supported_ratio": 0.5,
+    "final_answer": "I cannot answer this question from the corpus: Tesla not covered.\n\nCoverage note: Tesla is not in the corpus (covered: Apple, Microsoft, NVIDIA, AMD, Intel, Qualcomm, Walmart, Target), so no statement about it can be made.",
+    "missing": [
+      "Tesla is not part of the corpus (8 companies covered)."
+    ],
+    "conflicts": [],
+    "evidence": [
+      "QCOM_2024-05-01_earnings_release.htm",
+      "QCOM_2024-05-01_earnings_release.htm",
+      "INTC_2024-10-31_earnings_release.htm",
+      "TGT_2024-03-05_earnings_release.htm",
+      "TGT_2024-08-21_earnings_release.htm",
+      "TGT_2024-05-22_earnings_release.htm"
+    ],
+    "latency_s": 5.918
+  },
+  {
+    "id": "ST18",
+    "capability": "verification",
+    "question": "Verify this claim: \"Apple's revenue increased every year between 2022 and 2024.\" Provide the supporting figures and identify any unsupported part of the claim.",
+    "route": "adaptive",
+    "intent": "multi_hop",
+    "decision": "abstain",
+    "supported_ratio": 0.5,
+    "final_answer": "I cannot fully answer this question from the available evidence (verification failed). Verified statements: Therefore, the claim that \"Apple's revenue increased every year between 2022 and 2024\" is not fully supported; while revenue did increase from 2022 to 2024, there was a decrease from 2022 to 2023. [1][2][4]",
+    "missing": [],
+    "conflicts": [],
+    "evidence": [
+      "AAPL_FY2022_facts.json",
+      "AAPL_FY2024_facts.json",
+      "AAPL_2023-02-02_earnings_release.htm",
+      "AAPL_FY2023_facts.json",
+      "NOTE_AAPL_2024-11-15_analyst_note.docx",
+      "AAPL_2022-04-28_earnings_release.htm"
+    ],
+    "latency_s": 7.594
+  }
+]

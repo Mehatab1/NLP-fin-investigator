@@ -455,24 +455,34 @@ The corpus now also contains the 15 risk-factor documents (203 indexed documents
 | System | Accuracy (answerable) | Abstention on unanswerable | Answered rate | Precision of given answers | Wrong answers shown | Claim support | Median latency |
 |---|---|---|---|---|---|---|---|
 | Full system — before audit (§8.3) | 0.656 | 0.833 (5/6) | 0.656 | **0.905** | **6.2 %** | 0.764 | 1.2 s |
-| **Full system — after audit** | **0.688** | **1.000 (6/6)** | 0.594 | 0.868 | 7.8 % | 0.732 | 1.6 s |
-| No verification — after audit | 0.781 | 0.500 | 0.953 | 0.803 | 18.8 % | — | 1.0 s |
+| Full system — after audit, first run | 0.688 | 1.000 (6/6) | 0.594 | 0.868 | 7.8 % | 0.732 | 1.6 s |
+| **Full system — final** (+ conflict-statement check, filtered answers) | **0.688** | **1.000 (6/6)** | **0.734** | 0.851 | 10.9 % | 0.734 | 1.6 s |
+| No verification (final code) | 0.781 | 0.500 | 0.953 | 0.803 | 18.8 % | — | 1.0 s |
 
-| Multi-hop subset (16) | Full | No decomposition |
+| Multi-hop subset (16), final code | Full | No decomposition |
 |---|---|---|
-| Accuracy — after audit | **0.750** | 0.562 |
-| Wrong answers shown | **1** | 3 |
+| Accuracy | **0.750** | 0.562 |
+| Wrong answers shown | **3** | 5 |
 
 Retrieval after the corpus change: adaptive nDCG@10 0.601 (before 0.598), hybrid 0.576, BM25 0.475.
 
 *Interpretation.* Accuracy and abstention improved (all six unanswerable questions are now
-declined with an explicit reason). Precision of the shown answers fell slightly (0.905 → 0.868;
-5 instead of 4 wrong answers out of 64), mainly because the more lenient conclusion and
-calculation checks also let through one wrong answer: **T10** ("Qualcomm's revenue increased in
+declined with an explicit reason). Two later changes were made after the author's own testing in
+the app: (1) sentences stating that sources conflict are checked against the contradiction module,
+and (2) when at least half of the sentences are verified, the answer is shown **without** the
+unverified sentences ("verified, unverified sentences removed") instead of being declined. This
+raised the share of answered questions from 59 % to 73 % and lowered false abstentions from 39 %
+to 25 %, at the cost of more wrong answers being shown (7.8 % → 10.9 % of answerable queries;
+precision of shown answers 0.868 → 0.851). The filtered answers contain only verified sentences,
+but a verified sentence can still be incomplete or misleading on its own. This is a deliberate
+coverage/precision trade-off; for high-stakes use the stricter setting (decline on any
+contradicted sentence) is one line in `verifier.summarise`. Compared with no verification, the
+final system still shows clearly fewer wrong answers (10.9 % vs 18.8 %).
+
+One wrong answer illustrates a remaining limitation: **T10** ("Qualcomm's revenue increased in
 fiscal 2023") was accepted because the sentence is entailed by the *planted wrong analyst note*,
-which was among the premises. The verifier checks support, not source reliability — a limitation
-that needs a source-priority rule (official filings over notes) inside the verifier. The
-verification ablation is now even clearer: without it, wrong answers rise from 7.8 % to 18.8 %.
+which was among the premises. The verifier checks support, not source reliability; a
+source-priority rule (official filings over notes) inside the verifier is the next step.
 
 Independent verifier evaluation (160 claims) after the changes: accuracy 0.906, F1 0.938
 (before 0.912 / 0.942; the date normalisation slightly changed NLI scores for wrong-period claims).
@@ -513,7 +523,7 @@ After: see `evaluation/results/stress_test_after.json` and §12.5.
 | 4 | Raw-material difficulties (semantic) | ⚠️ | ⚠️ | Relevant passages found; answer generic |
 | 5 | Microsoft risk changes 2022→2024 | ❌ unsafe | ✅ | 26 vs 25 risk factors, category changes, new/removed titles from both 10-Ks |
 | 6 | Apple annual growth (annual figures only) | ✅ | ✅ | -2.8 % and -0.8 % from XBRL |
-| 7 | Operating margins | ❌ | ⚠️ | Model's 44.5 % (true 44.6 %) rejected → declined; inputs shown as verified |
+| 7 | Operating margins | ❌ | ⚠️ | Model's 44.5 % (true 44.6 %) rejected and removed; revenue and operating income shown as verified |
 | 8 | Amazon/Apple/Microsoft revenue | ⚠️ | ✅ | Apple and Microsoft verified with year-end dates; Amazon explicitly not covered |
 | 9 | Cybersecurity risks | ❌ | ✅ | Risk table with categories, years and titles |
 | 10 | Risk classification | ⚠️ | ✅ | Per company counts by category with examples |
@@ -524,7 +534,7 @@ After: see `evaluation/results/stress_test_after.json` and §12.5.
 | 15 | Inconsistent figures across periods | ❌ | ✅ | Corpus scan: 5 genuine contradictions (4 planted + 1 false positive), explained differences by category |
 | 16 | Conflicts within one document | ❌ | ✅ | 1,729 same-document pairs explained by category (segment, quarter, GAAP basis); none called genuine |
 | 17 | Tesla claim | ✅ | ✅ | Declined with explicit reason |
-| 18 | "Apple revenue increased every year" | ⚠️ | ⚠️ | Declined, but the verified conclusion states the claim is not supported (decline in FY2023) |
+| 18 | "Apple revenue increased every year" | ⚠️ | ⚠️ | Verified conclusion: the claim is not fully supported (decline in FY2023); wording partly imprecise |
 | | **Total** | **5 / 5 / 8** | **12 / 3 / 3** | pass / partial / fail |
 
 
@@ -533,7 +543,7 @@ After: see `evaluation/results/stress_test_after.json` and §12.5.
 * Demo readiness: models are now cached in the persistent vault (`start_app.sh` sets HF_HOME and
   runs a warm-up), because a server restart cleared the cache and the first question took 131 s.
 * Non-numeric answers (subsidiaries, executives over time, quotations) are still often declined
-  (15 of 70 test queries declined although evidence was retrieved).
+  (13 of 70 test queries declined although evidence was retrieved).
 * 10-Q filings and full 10-K text other than Item 1A are not in the corpus: tracing an 8-K event
   through later 10-Q/10-K filings (stress Q13) remains unsupported.
 * Open-ended "find an event and its later impact" questions (stress Q14) are beyond the rule-based

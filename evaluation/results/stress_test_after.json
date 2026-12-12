@@ -17,7 +17,7 @@
       "AAPL_FY2022_facts.json",
       "AAPL_FY2023_facts.json"
     ],
-    "latency_s": 7.424
+    "latency_s": 7.401
   },
   {
     "id": "ST02",
@@ -33,7 +33,7 @@
     "evidence": [
       "INTC_FY2024_facts.json"
     ],
-    "latency_s": 0.255
+    "latency_s": 0.257
   },
   {
     "id": "ST03",
@@ -63,7 +63,7 @@
       "WMT_2024-03-15_risk_factors.txt",
       "WMT_2024-03-15_risk_factors.txt"
     ],
-    "latency_s": 0.025
+    "latency_s": 0.026
   },
   {
     "id": "ST04",
@@ -83,7 +83,7 @@
       "QCOM_2024-11-06_risk_factors.txt",
       "AMD_2024-01-31_risk_factors.txt"
     ],
-    "latency_s": 2.097
+    "latency_s": 2.1
   },
   {
     "id": "ST05",
@@ -111,20 +111,20 @@
     "question": "Compare Apple's annual revenue growth between fiscal years 2022 and 2024. Use annual figures only.",
     "route": "adaptive",
     "intent": "multi_hop",
-    "decision": "accept",
-    "supported_ratio": 1.0,
-    "final_answer": "Apple's annual revenue decreased by approximately 2.8% from fiscal year 2022 to fiscal year 2023 [1][4]. From fiscal year 2022 to fiscal year 2024, Apple's annual revenue changed by approximately -0.8% [2][5]. [2]",
+    "decision": "accept_filtered",
+    "supported_ratio": 0.5,
+    "final_answer": "Apple's annual revenue for fiscal 2022 was $394.33 billion [1], and for fiscal 2024 it was $391.04 billion [2]. (Note: 1 unverified sentence(s) removed from the generated answer.)",
     "missing": [],
     "conflicts": [],
     "evidence": [
       "AAPL_FY2022_facts.json",
       "AAPL_FY2024_facts.json",
-      "WMT_2024-05-16_earnings_release.htm",
       "AAPL_FY2023_facts.json",
       "NOTE_AAPL_2024-11-15_analyst_note.docx",
-      "WMT_2024-02-20_earnings_release.htm"
+      "AAPL_2022-04-28_earnings_release.htm",
+      "AAPL_2024-10-31_earnings_release.htm"
     ],
-    "latency_s": 4.62
+    "latency_s": 2.423
   },
   {
     "id": "ST07",
@@ -132,9 +132,9 @@
     "question": "Compare Apple's and Microsoft's operating margins for fiscal year 2024. Show revenue, operating income, calculated margin, and sources.",
     "route": "adaptive",
     "intent": "multi_hop",
-    "decision": "abstain",
+    "decision": "accept_filtered",
     "supported_ratio": 0.75,
-    "final_answer": "I cannot fully answer this question from the available evidence (verification failed). Verified statements: Apple's revenue for fiscal year 2024 was $391.04 billion, whereas Microsoft's was $245.12 billion [1, 2]. The operating income for Apple was $123.22 billion, and for Microsoft, it was $109.43 billion [1, 2]. There is a conflict between the official SEC figures and analyst notes for Microsoft's operating income, with the SEC figure being $109.43 billion and the analyst note suggesting $88.50 billion [1, 4].",
+    "final_answer": "Apple's revenue for fiscal year 2024 was $391.04 billion, whereas Microsoft's was $245.12 billion [1, 2]. The operating income for Apple was $123.22 billion, and for Microsoft, it was $109.43 billion [1, 2]. There is a conflict between the official SEC figures and analyst notes for Microsoft's operating income, with the SEC figure being $109.43 billion and the analyst note suggesting $88.50 billion [1, 4]. (Note: 1 unverified sentence(s) removed from the generated answer.)",
     "missing": [],
     "conflicts": [
       [
@@ -150,7 +150,7 @@
       "AAPL_2024-10-31_earnings_release.htm",
       "MSFT_2024-07-30_earnings_release.htm"
     ],
-    "latency_s": 5.748
+    "latency_s": 5.741
   },
   {
     "id": "ST08",
@@ -173,7 +173,7 @@
       "AAPL_2024-10-31_earnings_release.htm",
       "MSFT_2024-07-30_earnings_release.htm"
     ],
-    "latency_s": 3.015
+    "latency_s": 3.018
   },
   {
     "id": "ST09",
@@ -202,7 +202,7 @@
       "TGT_2024-03-13_risk_factors.txt",
       "TGT_2022-03-09_risk_factors.txt"
     ],
-    "latency_s": 0.024
+    "latency_s": 0.025
   },
   {
     "id": "ST10",
@@ -232,7 +232,7 @@
       "WMT_2024-03-15_risk_factors.txt",
       "WMT_2024-03-15_risk_factors.txt"
     ],
-    "latency_s": 0.022
+    "latency_s": 0.023
   },
   {
     "id": "ST11",
@@ -254,7 +254,7 @@
       "NVDA_2024-02-21_risk_factors.txt",
       "NVDA_2022-03-18_risk_factors.txt"
     ],
-    "latency_s": 0.597
+    "latency_s": 0.59
   },
   {
     "id": "ST12",
@@ -274,7 +274,7 @@
       "AMD_2024-01-31_risk_factors.txt",
       "AAPL_2024-11-01_risk_factors.txt"
     ],
-    "latency_s": 0.59
+    "latency_s": 0.597
   },
   {
     "id": "ST13",
@@ -282,20 +282,19 @@
     "question": "Select an acquisition announced in an 8-K filing. Trace its subsequent disclosure in relevant 10-Q and 10-K filings. Explain how the information evolved.",
     "route": "adaptive",
     "intent": "exact",
-    "decision": "abstain",
-    "supported_ratio": 0.0,
-    "final_answer": "I cannot fully answer this question from the available evidence (verification failed).",
+    "decision": "accept_filtered",
+    "supported_ratio": 0.5,
+    "final_answer": "The risks include unfavorable prices and terms, changes in market conditions, and regulatory or governmental approvals [2, 3]. The exact timing and execution of the acquisition were subject to fluctuations based on Intel's priorities and market conditions [2]. The evidence does not contain enough information about the specific outcome or completion date of the acquisition. (Note: 2 unverified sentence(s) removed from the generated answer.)",
     "missing": [],
     "conflicts": [],
     "evidence": [
       "INTC_2022-07-28_earnings_release.htm",
-      "INTC_2022-07-28_earnings_release.htm",
       "INTC_2021-07-22_earnings_release.htm",
-      "INTC_2024-01-25_earnings_release.htm",
       "INTC_2023-01-26_earnings_release.htm",
-      "INTC_2022-01-27_risk_factors.txt"
+      "INTC_2021-01-14_earnings_release.pdf",
+      "INTC_2023-10-26_earnings_release.htm"
     ],
-    "latency_s": 7.187
+    "latency_s": 4.167
   },
   {
     "id": "ST14",
@@ -316,7 +315,7 @@
       "INTC_2023-10-26_earnings_release.htm",
       "AMD_2022-02-03_risk_factors.txt"
     ],
-    "latency_s": 5.99
+    "latency_s": 5.965
   },
   {
     "id": "ST15",
@@ -341,7 +340,7 @@
       "AMD_2022-02-01_earnings_release.htm",
       "AMD_2021-01-26_earnings_release.pdf"
     ],
-    "latency_s": 0.539
+    "latency_s": 0.541
   },
   {
     "id": "ST16",
@@ -360,7 +359,7 @@
       "MSFT_2024-10-30_earnings_release.htm",
       "AAPL_2022-10-27_earnings_release.htm"
     ],
-    "latency_s": 0.485
+    "latency_s": 0.488
   },
   {
     "id": "ST17",
@@ -383,7 +382,7 @@
       "TGT_2024-08-21_earnings_release.htm",
       "TGT_2024-05-22_earnings_release.htm"
     ],
-    "latency_s": 5.918
+    "latency_s": 5.92
   },
   {
     "id": "ST18",
@@ -391,9 +390,9 @@
     "question": "Verify this claim: \"Apple's revenue increased every year between 2022 and 2024.\" Provide the supporting figures and identify any unsupported part of the claim.",
     "route": "adaptive",
     "intent": "multi_hop",
-    "decision": "abstain",
+    "decision": "accept_filtered",
     "supported_ratio": 0.5,
-    "final_answer": "I cannot fully answer this question from the available evidence (verification failed). Verified statements: Therefore, the claim that \"Apple's revenue increased every year between 2022 and 2024\" is not fully supported; while revenue did increase from 2022 to 2024, there was a decrease from 2022 to 2023. [1][2][4]",
+    "final_answer": "Therefore, the claim that \"Apple's revenue increased every year between 2022 and 2024\" is not fully supported; while revenue did increase from 2022 to 2024, there was a decrease from 2022 to 2023. [1][2][4] (Note: 1 unverified sentence(s) removed from the generated answer.)",
     "missing": [],
     "conflicts": [],
     "evidence": [
