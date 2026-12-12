@@ -369,10 +369,18 @@ class Investigator:
                     continue
                 if a["ticker"] == b["ticker"] and a["fiscal_year"] != b["fiscal_year"] and a["value"]:
                     old, new = (a, b) if a["fiscal_year"] < b["fiscal_year"] else (b, a)
-                    change = (new["value"] - old["value"]) / abs(old["value"]) * 100
-                    text = (f"{new['ticker']} {new['metric'].replace('_', ' ')} changed by {change:+.1f}% from fiscal "
-                            f"{old['fiscal_year']} ({fact_tools.format_value(old['value'], old['unit'])}) to fiscal "
-                            f"{new['fiscal_year']} ({fact_tools.format_value(new['value'], new['unit'])}).")
+                    name = new["metric"].replace("_", " ")
+                    if (old["value"] > 0) != (new["value"] > 0):
+                        # A percentage across a sign change (profit -> loss) is meaningless (e.g. "-12657 %")
+                        direction = "turned from a profit to a loss" if new["value"] < 0 else "turned from a loss to a profit"
+                        text = (f"{new['ticker']} {name} {direction}: {fact_tools.format_value(old['value'], old['unit'])} "
+                                f"in fiscal {old['fiscal_year']} vs {fact_tools.format_value(new['value'], new['unit'])} "
+                                f"in fiscal {new['fiscal_year']}.")
+                    else:
+                        change = (new["value"] - old["value"]) / abs(old["value"]) * 100
+                        text = (f"{new['ticker']} {name} changed by {change:+.1f}% from fiscal "
+                                f"{old['fiscal_year']} ({fact_tools.format_value(old['value'], old['unit'])}) to fiscal "
+                                f"{new['fiscal_year']} ({fact_tools.format_value(new['value'], new['unit'])}).")
                 elif a["ticker"] != b["ticker"] and a["fiscal_year"] == b["fiscal_year"]:
                     high, low = (a, b) if a["value"] >= b["value"] else (b, a)
                     difference = fact_tools.format_value(high["value"] - low["value"], high["unit"])
