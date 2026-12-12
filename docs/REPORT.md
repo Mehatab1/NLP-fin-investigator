@@ -250,8 +250,13 @@ exact FAISS, k = 5, 6 context passages, Qwen2.5-7B-Instruct (fallback 1.5B for s
   10 exact-term, 10 semantic, 8 multi-hop, 8 contradiction, 6 unanswerable). Reference
   answers were written from the source documents (figures from SEC XBRL); a document is
   relevant if it belongs to a query company and contains an answer key; relevance lists
-  are frozen in `evaluation/queries.json` and verified by the author
-  (`evaluation/verification_sheet.csv`).
+  are frozen in `evaluation/queries.json`. Verification of the reference answers has two parts:
+  (1) an automated cross-check (`evaluation/auto_verify_references.py`, AI-assisted) searches the
+  raw source documents for every figure and key phrase, counting a number only in a sentence that
+  also names the metric (e.g. "revenue") — 57 of 70 confirmed, with the source sentence stored in
+  `evaluation/results/reference_auto_check.csv`; (2) the remaining 13 (10 paraphrased commentary
+  answers, 2 "not in the corpus" questions, 1 rounded difference) need a person; the author's
+  verdicts are recorded in `evaluation/verification_sheet.csv` (app tab "Verify references").
 * **Separation:** the intent model never sees test queries; a separate 30-query
   **development set** (automatically generated from XBRL facts for other company/metric/year
   combinations) was used for debugging and all configuration choices.

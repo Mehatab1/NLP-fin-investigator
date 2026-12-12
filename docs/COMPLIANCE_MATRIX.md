@@ -105,4 +105,4 @@ it is evidenced. Status: ✅ done · ⚠️ done with a documented limitation.
 | Risk intelligence (10-K Item 1A, 406 risk factors, zero-shot classification, evaluation vs company headers) | finvest/nlp/risk.py, scripts/build_risks.py, evaluation/results/risk_classification.json | ✅ (classifier ≈ keyword baseline) |
 | Dataset-wide questions and contradiction scan | finvest/investigation/fact_table.py | ✅ |
 | Re-evaluation of the 70 test queries + 18 stress questions, before/after reported | REPORT §12, evaluation/results/pre_audit/, stress_test_after.json | ✅ |
-| Reference answers verified by the student | evaluation/verification_sheet.csv | ❌ open |
+| Reference answers verified | automated source cross-check 57/70 (evaluation/results/reference_auto_check.csv) + student verdicts for the rest (evaluation/verification_sheet.csv) | ⚠️ student part in progress |

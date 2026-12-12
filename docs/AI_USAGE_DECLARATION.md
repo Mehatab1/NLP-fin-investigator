@@ -70,6 +70,11 @@ documents how AI was used.
    all evaluations and documented before/after results (REPORT §12). Fixes were partly motivated by
    test-set observations; this is stated in the report.
 
+7. **Reference-answer verification:** at the student's request the AI wrote an automated
+   cross-check of the reference answers against the raw source documents
+   (evaluation/auto_verify_references.py; 57 of 70 confirmed) and an app tab that shows the source
+   passages. Verdicts in evaluation/verification_sheet.csv are the student's own.
+
 ## Responsibility
 The student has reviewed this declaration and the code and is responsible for the
 submission. External resources are cited in docs/REPORT.md (references).
