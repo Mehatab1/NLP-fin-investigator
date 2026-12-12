@@ -246,6 +246,10 @@ def summarise(results):
         decision = "abstain"
     elif ratio >= config.MIN_SUPPORTED_RATIO and not any(r["label"] == "contradicted" for r in factual):
         decision = "accept"
+    elif ratio >= config.MIN_SUPPORTED_RATIO:
+        # Most claims are verified but at least one is contradicted: show ONLY the verified
+        # sentences as the answer and list the removed ones under "uncertainty".
+        decision = "accept_filtered"
     else:
         decision = "retrieve_more"
     return {"claims": results, "supported_ratio": round(ratio, 3), "decision": decision}
@@ -270,6 +274,38 @@ def apply_system_verdict(verification, verdict):
             claim = dict(claim)
             claim["label"] = "supported" if polarity == verdict else "contradicted"
             claim["reason"] = f"checked against the system analysis (verdict: {verdict})"
+        results.append(claim)
+    return summarise(results)
+
+
+CONFLICT_CLAIM_PATTERN = re.compile(r"\b(conflict\w*|discrepanc\w*|contradict\w*|inconsisten\w*|disagree\w*|differs? from)\b", re.I)
+NO_CONFLICT_PATTERN = re.compile(r"\b(no|not|without)\b[^.]{0,40}\b(conflict|discrepanc|contradict|inconsisten)", re.I)
+
+
+def apply_conflict_check(verification, conflicts):
+    """
+    A sentence stating that sources conflict ("there is a conflict between the SEC figure and the
+    analyst note") cannot be entailed by either document; it is a statement ABOUT the documents.
+    It is checked against the contradiction module instead: supported if the module found a genuine
+    contradiction involving a company named in the sentence (or any, if none is named), contradicted
+    if it found none. Applied for every question, not only consistency questions.
+    conflicts: list of genuine-contradiction pairs from the contradiction module.
+    """
+    if verification is None:
+        return verification
+    from finvest.retrieval.query_analysis import find_companies
+
+    results = []
+    for claim in verification["claims"]:
+        text = claim["claim"]
+        if claim["label"] not in ("supported", "abstention") and CONFLICT_CLAIM_PATTERN.search(text) \
+                and claim.get("numbers_grounded") is not False:
+            named = set(find_companies(text))
+            relevant = [p for p in conflicts if not named or p["fact_a"]["ticker"] in named]
+            asserts_conflict = not NO_CONFLICT_PATTERN.search(text)
+            claim = dict(claim)
+            claim["label"] = "supported" if bool(relevant) == asserts_conflict else "contradicted"
+            claim["reason"] = "checked against the contradiction analysis"
         results.append(claim)
     return summarise(results)
 

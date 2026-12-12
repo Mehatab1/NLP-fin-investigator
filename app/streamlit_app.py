@@ -79,7 +79,8 @@ with tab_ask:
 
         verification = result["verification"]
         decision = verification["decision"]
-        badge = {"accept": "✅ verified", "abstain": "⚠️ abstained", "retrieve_more": "⚠️ partly verified"}[decision]
+        badge = {"accept": "✅ verified", "accept_filtered": "✅ verified (unverified sentences removed)",
+                 "abstain": "⚠️ abstained", "retrieve_more": "⚠️ partly verified"}[decision]
         if verification.get("system_computed"):
             badge = "🧮 computed by the system from all extracted figures"
         st.subheader(f"Answer  {badge}")
@@ -114,8 +115,10 @@ with tab_ask:
             if explained:
                 st.markdown("**Differences that are NOT contradictions**")
                 for pair in explained[:6]:
-                    st.info(f"{pair['category'].replace('_', ' ')}: {pair['explanation']} "
-                            f"({pair['fact_a']['file_name']} / {pair['fact_b']['file_name']})")
+                    a, b = pair["fact_a"], pair["fact_b"]
+                    st.info(f"{a['ticker']} {a['metric'].replace('_', ' ')}: {fact_tools.format_value(a['value'], a['unit'])} "
+                            f"({a['file_name']}) vs {fact_tools.format_value(b['value'], b['unit'])} ({b['file_name']}) - "
+                            f"{pair['category'].replace('_', ' ')}: {pair['explanation']}")
 
         with right:
             st.markdown("#### 🧮 Inferences (computed, not stated in any single document)")

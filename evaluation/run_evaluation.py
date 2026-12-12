@@ -169,6 +169,7 @@ def summarise(frame):
             "answer_accuracy_answerable": mean(answerable["answer_correct"].astype(float)),
             "abstention_accuracy_unanswerable": mean(unanswerable["answer_correct"].astype(float)),
             "false_abstention_rate": mean((answerable["decision"] == "abstain").astype(float)),
+            "filtered_answer_rate": mean((group["decision"] == "accept_filtered").astype(float)),
             "claim_support_rate": mean(group["claim_support_rate"]),
             "citation_precision": mean(group["citation_precision"]),
             "multi_hop_company_coverage": mean(multi["company_coverage"]),

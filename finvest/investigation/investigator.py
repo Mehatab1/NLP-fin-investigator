@@ -206,6 +206,7 @@ class Investigator:
         verdict = self.system_verdict(question, contradiction_report, relevant_facts)
         verification = verifier.verify_answer(answer, context, premises) if self.use_verification else None
         verification = verifier.apply_system_verdict(verification, verdict)
+        verification = verifier.apply_conflict_check(verification, contradiction_report["genuine_contradictions"])
         rounds = 1
         if verification and verification["decision"] == "retrieve_more":
             # Additional retrieval: use the unsupported claims as new queries
@@ -225,8 +226,9 @@ class Investigator:
                 answer, generation_stats = generator.generate(question, context, facts_text, self.generator_model)
                 verification = verifier.verify_answer(answer, context, premises)
                 verification = verifier.apply_system_verdict(verification, verdict)
+                verification = verifier.apply_conflict_check(verification, contradiction_report["genuine_contradictions"])
                 rounds = 2
-            if verification["decision"] != "accept":
+            if verification["decision"] not in ("accept", "accept_filtered"):
                 verification["decision"] = "abstain"
         # Questions only about companies or years outside the corpus are always declined
         out_of_scope = self.out_of_scope_reason(analysis)
@@ -452,6 +454,10 @@ class Investigator:
             return f"I cannot answer this question from the corpus: {verification['out_of_scope']}."
         if verification is None or verification["decision"] == "accept":
             return answer
+        if verification["decision"] == "accept_filtered":
+            kept = [c["sentence"] for c in verification["claims"] if c["label"] in ("supported", "abstention")]
+            removed = sum(1 for c in verification["claims"] if c["label"] not in ("supported", "abstention"))
+            return " ".join(kept) + f" (Note: {removed} unverified sentence(s) removed from the generated answer.)"
         supported = [c["sentence"] for c in verification["claims"] if c["label"] == "supported"]
         message = "I cannot fully answer this question from the available evidence (verification failed)."
         if supported:
