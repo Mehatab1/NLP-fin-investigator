@@ -1,8 +1,8 @@
 """
 Answer generation with a small local instruction-tuned LLM (no API calls).
 
-Default model: Qwen2.5-1.5B-Instruct (Apache-2.0), compared with the 0.5B
-version in experiment G1. The model only phrases the answer; the facts,
+Default model: Qwen2.5-7B-Instruct (Apache-2.0), chosen in experiment G1 over the
+0.5B and 1.5B versions (see config.GENERATOR_MODEL). The model only phrases the answer; the facts,
 contradictions and inferences are computed by the system before generation,
 and every generated sentence is checked afterwards by the verifier.
 

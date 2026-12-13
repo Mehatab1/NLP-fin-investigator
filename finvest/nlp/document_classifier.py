@@ -1,7 +1,7 @@
 """
 Automatic document classification (requirement A).
 
-Classes: earnings_release, subsidiary_list, financial_facts, analyst_note.
+Classes: earnings_release, subsidiary_list, financial_facts, analyst_note, risk_factors.
 
 Model: TF-IDF features (word 1-2 grams) + logistic regression.
 TF-IDF weighs a word by how often it appears in a document (TF) times how

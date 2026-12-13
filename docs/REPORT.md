@@ -27,7 +27,8 @@ NVIDIA, AMD, Intel, Qualcomm, Walmart, Target), filings 2021–2024.
 | Lists of subsidiaries (10-K Ex. 21) | HTML | 29 |
 | Annual XBRL facts (one file per company and fiscal year) | JSON | 32 |
 | Synthetic analyst notes with planted errors | DOCX | 8 |
-| **Total** | **5 formats** | **190** |
+| Risk Factors sections (10-K Item 1A), added after the audit (section 12.3) | TXT | 15 |
+| **Total** | **5 formats** | **205** |
 
 Source: SEC EDGAR (public US government records, downloaded with the SEC fair-access
 rules). The PDF and TXT files are conversions of real releases (they replace the HTML
@@ -427,6 +428,21 @@ for configuration contains only numeric fact questions.
 6. Keep the 7B generator on a ≥24 GB GPU; on smaller hardware the 1.5B model needs a more
    permissive prompt, because it abstains far too often.
 
+## 11. References
+* Robertson, S., Zaragoza, H. (2009). The Probabilistic Relevance Framework: BM25 and Beyond. *Foundations and Trends in IR* 3(4).
+* Broder, A. (1997). On the resemblance and containment of documents. *Compression and Complexity of Sequences*.
+* Cormack, G., Clarke, C., Büttcher, S. (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. *SIGIR*.
+* He, P., Gao, J., Chen, W. (2023). DeBERTaV3: Improving DeBERTa using ELECTRA-style pre-training with gradient-disentangled embedding sharing. *ICLR*.
+* Reimers, N., Gurevych, I. (2019). Sentence-BERT. *EMNLP*. (sentence-transformers, all-MiniLM-L6-v2, cross-encoder/nli-deberta-v3-small)
+* Malkov, Y., Yashunin, D. (2018). Efficient and robust approximate nearest neighbor search using HNSW graphs. *IEEE TPAMI*.
+* Johnson, J., Douze, M., Jégou, H. (2019). Billion-scale similarity search with GPUs (FAISS). *IEEE Trans. Big Data*.
+* Qwen Team (2024). Qwen2.5 Technical Report. arXiv:2412.15115.
+* Xiao, S. et al. (2023). C-Pack: Packaged resources to advance general Chinese embedding (BGE). arXiv:2309.07597.
+* Wang, L. et al. (2022). Text embeddings by weakly-supervised contrastive pre-training (E5). arXiv:2212.03533.
+* Honnibal, M., Montani, I. spaCy: Industrial-strength NLP. https://spacy.io
+* U.S. SEC. EDGAR full-text and XBRL APIs. https://www.sec.gov/edgar
+* Libraries: PyTorch, Hugging Face Transformers, scikit-learn, FAISS, NetworkX, BeautifulSoup, PyMuPDF, python-docx, Streamlit.
+
 ## 12. Post-audit changes (12–13 Dec 2026)
 
 After the evaluation in §8, a self-audit and 18 stress questions written by the author
@@ -638,21 +654,6 @@ guided the repairs. On new questions about one shown answer in five is still wro
 unusual wording, subsidiary-to-parent questions and risk-topic lists (known_issues_remaining.csv). Earlier numbers in
 this report (nDCG 0.598/0.601, verifier F1 0.942/0.938, 39/51 unit tests) are correct for the code version they
 describe; system_repair_summary.md reconciles them. Reproduction: reports/system_repairs/REPRODUCE.md.
-
-## 11. References
-* Robertson, S., Zaragoza, H. (2009). The Probabilistic Relevance Framework: BM25 and Beyond. *Foundations and Trends in IR* 3(4).
-* Broder, A. (1997). On the resemblance and containment of documents. *Compression and Complexity of Sequences*.
-* Cormack, G., Clarke, C., Büttcher, S. (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. *SIGIR*.
-* He, P., Gao, J., Chen, W. (2023). DeBERTaV3: Improving DeBERTa using ELECTRA-style pre-training with gradient-disentangled embedding sharing. *ICLR*.
-* Reimers, N., Gurevych, I. (2019). Sentence-BERT. *EMNLP*. (sentence-transformers, all-MiniLM-L6-v2, cross-encoder/nli-deberta-v3-small)
-* Malkov, Y., Yashunin, D. (2018). Efficient and robust approximate nearest neighbor search using HNSW graphs. *IEEE TPAMI*.
-* Johnson, J., Douze, M., Jégou, H. (2019). Billion-scale similarity search with GPUs (FAISS). *IEEE Trans. Big Data*.
-* Qwen Team (2024). Qwen2.5 Technical Report. arXiv:2412.15115.
-* Xiao, S. et al. (2023). C-Pack: Packaged resources to advance general Chinese embedding (BGE). arXiv:2309.07597.
-* Wang, L. et al. (2022). Text embeddings by weakly-supervised contrastive pre-training (E5). arXiv:2212.03533.
-* Honnibal, M., Montani, I. spaCy: Industrial-strength NLP. https://spacy.io
-* U.S. SEC. EDGAR full-text and XBRL APIs. https://www.sec.gov/edgar
-* Libraries: PyTorch, Hugging Face Transformers, scikit-learn, FAISS, NetworkX, BeautifulSoup, PyMuPDF, python-docx, Streamlit.
 
 ## Appendix: reproduction
 See README.md. One command per step; all random seeds are fixed (intent training 42, data

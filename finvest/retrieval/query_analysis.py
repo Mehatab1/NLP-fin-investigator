@@ -42,8 +42,7 @@ UNCOVERED_COMPANIES = ["Amazon", "Tesla", "Alphabet", "Google", "Meta", "Faceboo
 # Words spaCy tags as organisations that are metrics, roles or filing terms (e.g. "EPS" must not be
 # reported as a company outside the corpus)
 NOT_COMPANIES = {"sec", "gaap", "non-gaap", "edgar", "fiscal", "the sec", "sec edgar", "eps", "diluted eps", "r&d",
-                 "ceo",
-                 "cfo", "coo", "ai", "xbrl", "usd", "ebitda", "capex", "10-k", "10-q", "8-k", "fy"}
+                 "ceo", "cfo", "coo", "ai", "xbrl", "usd", "ebitda", "capex", "10-k", "10-q", "8-k", "fy"}
 
 
 def corpus_entity_names():

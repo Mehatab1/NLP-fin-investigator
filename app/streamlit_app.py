@@ -26,6 +26,7 @@ from finvest import config  # noqa: E402
 from finvest.investigation import facts as fact_tools  # noqa: E402
 from finvest.investigation.investigator import Investigator  # noqa: E402
 from finvest.nlp.intent import load_intent_classifier  # noqa: E402
+from finvest.retrieval.query_analysis import corpus_entity_names  # noqa: E402
 from finvest.retrieval.retrievers import STRATEGIES, Retriever  # noqa: E402
 from finvest.storage.knowledge_base import KnowledgeBase  # noqa: E402
 
@@ -185,7 +186,7 @@ with tab_upload:
         upload_dir = config.DATA_DIR / "uploads"
         upload_dir.mkdir(parents=True, exist_ok=True)
         for upload in uploads:
-            path = upload_dir / upload.name
+            path = upload_dir / Path(upload.name).name   # file name only, never a path from the browser
             path.write_bytes(upload.getbuffer())
             try:
                 status = knowledge_base.add_document(path, hints={"origin": "uploaded in app"})
@@ -193,7 +194,10 @@ with tab_upload:
                 status = {"file": upload.name, "status": f"error: {error}"}
             st.json(status)
         knowledge_base.save()
+        # Everything that was built from the old corpus is rebuilt on the next question
         retriever._chunk_cache = None
+        investigator._fact_table = None
+        corpus_entity_names.cache = None
         st.success("Indexes updated.")
 
 # ------------------------------------------------------------------ Corpus

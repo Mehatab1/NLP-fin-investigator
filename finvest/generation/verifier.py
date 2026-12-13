@@ -245,6 +245,11 @@ def check_claim(claim_text, items, extra_premises=()):
     """Verify one claim against the given evidence items; returns the measurement fields and the label."""
     cited = [item["text"] for item in items]
     premises = evidence_windows(cited) + list(extra_premises)
+    if not premises:
+        numbers = [n for n, _ in numbers_in(claim_text, with_precision=True)]
+        return {"label": "unsupported", "reason": "no evidence passages to check the claim against",
+                "entailment": 0.0, "contradiction": 0.0, "numbers_grounded": not numbers, "fact_check": "none",
+                "derived_numbers": [], "ungrounded_numbers": numbers, "best_premise": ""}
     scores = nli_scores([(premise, claim_text) for premise in premises])
     entailment = max(score["entailment"] for score in scores)
     contradiction = max(score["contradiction"] for score in scores)

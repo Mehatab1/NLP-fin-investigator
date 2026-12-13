@@ -99,7 +99,7 @@ class FactTable:
             return (" ".join(lines), used) if lines else None
 
         # Default: rank companies by the metric in one fiscal year
-        year = years[-1] if years else max(r["fiscal_year"] for r in self.rows if r["fiscal_year"] <= 2024)
+        year = years[-1] if years else max((r["fiscal_year"] for r in self.rows if r["fiscal_year"] <= 2024), default=None)
         rows = [self.lookup(ticker, metric, year) for ticker in companies]
         rows = sorted([r for r in rows if r], key=lambda r: r["value"], reverse=True)
         if not rows:
