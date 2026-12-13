@@ -91,7 +91,9 @@ for path in sorted(glob.glob("data/raw/html/*_subsidiary_list.htm")):
     cells = [c.strip() for c in re.split(r"\|+", re.sub(r"\s+", " ", text)) if c.strip()]
     for i, c in enumerate(cells[:-1]):
         if re.search(r"\b(Ltd|Limited|GmbH|B\.V\.|S\.A\.|Inc\.|LLC|K\.K\.|Pte|S\.r\.l|AB|Corporation)\b", c) and 4 < len(c) < 60 \
-                and not re.search(r"\b(Ltd|Limited|GmbH|Inc\.|LLC|Corporation)\b", cells[i + 1]) and len(cells[i + 1]) < 40:
+                and not re.search(r"\b(Ltd|Limited|GmbH|Inc\.|LLC|Corporation)\b", cells[i + 1]) and len(cells[i + 1]) < 40 \
+                and re.fullmatch(r"[A-Z][A-Za-z .,'-]+", cells[i + 1]) and not re.search(r"\(|\*|i\.L\.", c):
+            # the next cell must be a plain place name (footnote markers such as "(1)(**)" are skipped)
             subs.append((t, c, cells[i + 1], os.path.basename(path)))
 seen = set(); picked = []
 random.shuffle(subs)

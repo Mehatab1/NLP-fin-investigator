@@ -1,0 +1,534 @@
+[
+ {
+  "id": "H01",
+  "kind": "single_fact",
+  "question": "What was Microsoft's R&D expense for FY2021?",
+  "reference": "Microsoft research_and_development fiscal 2021: $20.72 billion (XBRL ResearchAndDevelopmentExpense, period end 2021-06-30)",
+  "scoring": "number",
+  "value": 20716000000,
+  "unit": "USD"
+ },
+ {
+  "id": "H02",
+  "kind": "single_fact",
+  "question": "What operating income did NVIDIA report for fiscal 2023?",
+  "reference": "NVIDIA operating_income fiscal 2023: $4.22 billion (XBRL OperatingIncomeLoss, period end 2023-01-29)",
+  "scoring": "number",
+  "value": 4224000000,
+  "unit": "USD"
+ },
+ {
+  "id": "H03",
+  "kind": "single_fact",
+  "question": "How much did Microsoft spend on research and development in fiscal 2022?",
+  "reference": "Microsoft research_and_development fiscal 2022: $24.51 billion (XBRL ResearchAndDevelopmentExpense, period end 2022-06-30)",
+  "scoring": "number",
+  "value": 24512000000,
+  "unit": "USD"
+ },
+ {
+  "id": "H04",
+  "kind": "single_fact",
+  "question": "What were Target's total revenues in fiscal 2023?",
+  "reference": "Target revenue fiscal 2023: $109.12 billion (XBRL RevenueFromContractWithCustomerExcludingAssessedTax, period end 2023-01-28)",
+  "scoring": "number",
+  "value": 109120000000,
+  "unit": "USD"
+ },
+ {
+  "id": "H05",
+  "kind": "single_fact",
+  "question": "Give Target's diluted EPS for FY2021.",
+  "reference": "Target diluted_eps fiscal 2021: $8.64 per diluted share (XBRL EarningsPerShareDiluted, period end 2021-01-30)",
+  "scoring": "number",
+  "value": 8.64,
+  "unit": "USD/shares"
+ },
+ {
+  "id": "H06",
+  "kind": "single_fact",
+  "question": "What were Walmart's total revenues in fiscal 2024?",
+  "reference": "Walmart revenue fiscal 2024: $642.64 billion (XBRL RevenueFromContractWithCustomerExcludingAssessedTax, period end 2024-01-31)",
+  "scoring": "number",
+  "value": 642637000000,
+  "unit": "USD"
+ },
+ {
+  "id": "H07",
+  "kind": "single_fact",
+  "question": "Report Qualcomm's net sales / revenue figure for FY2023.",
+  "reference": "Qualcomm revenue fiscal 2023: $35.82 billion (XBRL Revenues, period end 2023-09-24)",
+  "scoring": "number",
+  "value": 35820000000,
+  "unit": "USD"
+ },
+ {
+  "id": "H08",
+  "kind": "single_fact",
+  "question": "What operating income did AMD report for fiscal 2023?",
+  "reference": "AMD operating_income fiscal 2023: $401 million (XBRL OperatingIncomeLoss, period end 2023-12-30)",
+  "scoring": "number",
+  "value": 401000000,
+  "unit": "USD"
+ },
+ {
+  "id": "H09",
+  "kind": "single_fact",
+  "question": "What was Apple's bottom line in fiscal 2022?",
+  "reference": "Apple net_income fiscal 2022: $99.80 billion (XBRL NetIncomeLoss, period end 2022-09-24)",
+  "scoring": "number",
+  "value": 99803000000,
+  "unit": "USD"
+ },
+ {
+  "id": "H10",
+  "kind": "single_fact",
+  "question": "What operating income did NVIDIA report for fiscal 2021?",
+  "reference": "NVIDIA operating_income fiscal 2021: $4.53 billion (XBRL OperatingIncomeLoss, period end 2021-01-31)",
+  "scoring": "number",
+  "value": 4532000000,
+  "unit": "USD"
+ },
+ {
+  "id": "H11",
+  "kind": "single_fact",
+  "question": "How much did Intel spend on research and development in fiscal 2022?",
+  "reference": "Intel research_and_development fiscal 2022: $17.53 billion (XBRL ResearchAndDevelopmentExpense, period end 2022-12-31)",
+  "scoring": "number",
+  "value": 17528000000,
+  "unit": "USD"
+ },
+ {
+  "id": "H12",
+  "kind": "single_fact",
+  "question": "What were NVIDIA's diluted earnings per share for fiscal 2022?",
+  "reference": "NVIDIA diluted_eps fiscal 2022: $3.85 per diluted share (XBRL EarningsPerShareDiluted, period end 2022-01-30)",
+  "scoring": "number",
+  "value": 3.85,
+  "unit": "USD/shares"
+ },
+ {
+  "id": "H13",
+  "kind": "single_fact",
+  "question": "How much did AMD make from operations in FY2022?",
+  "reference": "AMD operating_income fiscal 2022: $1.26 billion (XBRL OperatingIncomeLoss, period end 2022-12-31)",
+  "scoring": "number",
+  "value": 1264000000,
+  "unit": "USD"
+ },
+ {
+  "id": "H14",
+  "kind": "single_fact",
+  "question": "How much did Apple spend on research and development in fiscal 2021?",
+  "reference": "Apple research_and_development fiscal 2021: $21.91 billion (XBRL ResearchAndDevelopmentExpense, period end 2021-09-25)",
+  "scoring": "number",
+  "value": 21914000000,
+  "unit": "USD"
+ },
+ {
+  "id": "H15",
+  "kind": "single_fact",
+  "question": "What were Apple's diluted earnings per share for fiscal 2023?",
+  "reference": "Apple diluted_eps fiscal 2023: $6.13 per diluted share (XBRL EarningsPerShareDiluted, period end 2023-09-30)",
+  "scoring": "number",
+  "value": 6.13,
+  "unit": "USD/shares"
+ },
+ {
+  "id": "H16",
+  "kind": "single_fact",
+  "question": "How much did Apple spend on research and development in fiscal 2023?",
+  "reference": "Apple research_and_development fiscal 2023: $29.91 billion (XBRL ResearchAndDevelopmentExpense, period end 2023-09-30)",
+  "scoring": "number",
+  "value": 29915000000,
+  "unit": "USD"
+ },
+ {
+  "id": "H17",
+  "kind": "single_fact",
+  "question": "What was AMD's bottom line in fiscal 2023?",
+  "reference": "AMD net_income fiscal 2023: $854 million (XBRL NetIncomeLoss, period end 2023-12-30)",
+  "scoring": "number",
+  "value": 854000000,
+  "unit": "USD"
+ },
+ {
+  "id": "H18",
+  "kind": "single_fact",
+  "question": "How much did NVIDIA make from operations in FY2022?",
+  "reference": "NVIDIA operating_income fiscal 2022: $10.04 billion (XBRL OperatingIncomeLoss, period end 2022-01-30)",
+  "scoring": "number",
+  "value": 10041000000,
+  "unit": "USD"
+ },
+ {
+  "id": "H19",
+  "kind": "single_fact",
+  "question": "How much did Target make from operations in FY2024?",
+  "reference": "Target operating_income fiscal 2024: $5.71 billion (XBRL OperatingIncomeLoss, period end 2024-02-03)",
+  "scoring": "number",
+  "value": 5707000000,
+  "unit": "USD"
+ },
+ {
+  "id": "H20",
+  "kind": "single_fact",
+  "question": "How much did Apple make from operations in FY2022?",
+  "reference": "Apple operating_income fiscal 2022: $119.44 billion (XBRL OperatingIncomeLoss, period end 2022-09-24)",
+  "scoring": "number",
+  "value": 119437000000,
+  "unit": "USD"
+ },
+ {
+  "id": "H21",
+  "kind": "change",
+  "question": "By what percentage did Intel's net income change from fiscal 2021 to fiscal 2024?",
+  "reference": "$19.87 billion -> $-18.76 billion (-194.4%)",
+  "scoring": "both_numbers",
+  "values": [
+   19868000000,
+   -18756000000
+  ],
+  "change": -194.4
+ },
+ {
+  "id": "H22",
+  "kind": "change",
+  "question": "How did Target's revenue develop between FY2021 and FY2023?",
+  "reference": "$93.56 billion -> $109.12 billion (+16.6%)",
+  "scoring": "both_numbers",
+  "values": [
+   93561000000,
+   109120000000
+  ],
+  "change": 16.6
+ },
+ {
+  "id": "H23",
+  "kind": "change",
+  "question": "How did Microsoft's research and development develop between FY2021 and FY2022?",
+  "reference": "$20.72 billion -> $24.51 billion (+18.3%)",
+  "scoring": "both_numbers",
+  "values": [
+   20716000000,
+   24512000000
+  ],
+  "change": 18.3
+ },
+ {
+  "id": "H24",
+  "kind": "change",
+  "question": "By what percentage did Apple's operating income change from fiscal 2022 to fiscal 2024?",
+  "reference": "$119.44 billion -> $123.22 billion (+3.2%)",
+  "scoring": "both_numbers",
+  "values": [
+   119437000000,
+   123216000000
+  ],
+  "change": 3.2
+ },
+ {
+  "id": "H25",
+  "kind": "change",
+  "question": "How did Intel's research and development develop between FY2022 and FY2023?",
+  "reference": "$17.53 billion -> $16.05 billion (-8.5%)",
+  "scoring": "both_numbers",
+  "values": [
+   17528000000,
+   16046000000
+  ],
+  "change": -8.5
+ },
+ {
+  "id": "H26",
+  "kind": "change",
+  "question": "How did Microsoft's revenue develop between FY2021 and FY2023?",
+  "reference": "$168.09 billion -> $211.91 billion (+26.1%)",
+  "scoring": "both_numbers",
+  "values": [
+   168088000000,
+   211915000000
+  ],
+  "change": 26.1
+ },
+ {
+  "id": "H27",
+  "kind": "change",
+  "question": "By what percentage did NVIDIA's research and development change from fiscal 2022 to fiscal 2023?",
+  "reference": "$5.27 billion -> $7.34 billion (+39.3%)",
+  "scoring": "both_numbers",
+  "values": [
+   5268000000,
+   7339000000
+  ],
+  "change": 39.3
+ },
+ {
+  "id": "H28",
+  "kind": "comparison",
+  "question": "Which was higher in fiscal 2022: Microsoft's or NVIDIA's revenue?",
+  "reference": "Microsoft (Microsoft $198.27 billion, NVIDIA $26.91 billion; each company's own fiscal 2022)",
+  "scoring": "winner",
+  "winner": "Microsoft",
+  "values": [
+   198270000000,
+   26914000000
+  ]
+ },
+ {
+  "id": "H29",
+  "kind": "comparison",
+  "question": "Which was higher in fiscal 2022: NVIDIA's or Microsoft's net income?",
+  "reference": "Microsoft (NVIDIA $9.75 billion, Microsoft $72.74 billion; each company's own fiscal 2022)",
+  "scoring": "winner",
+  "winner": "Microsoft",
+  "values": [
+   9752000000,
+   72738000000
+  ]
+ },
+ {
+  "id": "H30",
+  "kind": "comparison",
+  "question": "Which was higher in fiscal 2022: Microsoft's or Qualcomm's R&D spending?",
+  "reference": "Microsoft (Microsoft $24.51 billion, Qualcomm $8.19 billion; each company's own fiscal 2022)",
+  "scoring": "winner",
+  "winner": "Microsoft",
+  "values": [
+   24512000000,
+   8194000000
+  ]
+ },
+ {
+  "id": "H31",
+  "kind": "comparison",
+  "question": "Which was higher in fiscal 2023: Apple's or Qualcomm's R&D spending?",
+  "reference": "Apple (Apple $29.91 billion, Qualcomm $8.82 billion; each company's own fiscal 2023)",
+  "scoring": "winner",
+  "winner": "Apple",
+  "values": [
+   29915000000,
+   8818000000
+  ]
+ },
+ {
+  "id": "H32",
+  "kind": "dataset",
+  "question": "Among the eight companies, which reported the highest revenue for fiscal 2023?",
+  "reference": "Walmart (605.88 billion)",
+  "scoring": "winner",
+  "winner": "Walmart"
+ },
+ {
+  "id": "H33",
+  "kind": "dataset",
+  "question": "Among the eight companies, which reported the highest research and development expense for fiscal 2024?",
+  "reference": "Apple (31.37 billion)",
+  "scoring": "winner",
+  "winner": "Apple"
+ },
+ {
+  "id": "H34",
+  "kind": "dataset",
+  "question": "Among the eight companies, which reported the lowest net income for fiscal 2022?",
+  "reference": "AMD (1.32 billion)",
+  "scoring": "winner",
+  "winner": "AMD"
+ },
+ {
+  "id": "H35",
+  "kind": "dataset",
+  "question": "Among the eight companies, which reported the lowest operating income for fiscal 2023?",
+  "reference": "Intel (0.09 billion)",
+  "scoring": "winner",
+  "winner": "Intel"
+ },
+ {
+  "id": "H36",
+  "kind": "relation",
+  "question": "Which company in the corpus lists Mellanox Technologies Sweden AB as a subsidiary?",
+  "reference": "NVIDIA (NVDA_2023-02-24_subsidiary_list.htm)",
+  "scoring": "winner",
+  "winner": "NVIDIA"
+ },
+ {
+  "id": "H37",
+  "kind": "relation",
+  "question": "Where is Cigol Digital Systems Ltd., a subsidiary of NVIDIA, incorporated?",
+  "reference": "Israel (NVDA_2022-03-18_subsidiary_list.htm)",
+  "scoring": "contains",
+  "expected": "Israel"
+ },
+ {
+  "id": "H38",
+  "kind": "relation",
+  "question": "Which company in the corpus lists RF360 Singapore Pte. Ltd. as a subsidiary?",
+  "reference": "Qualcomm (QCOM_2023-11-01_subsidiary_list.htm)",
+  "scoring": "winner",
+  "winner": "Qualcomm"
+ },
+ {
+  "id": "H39",
+  "kind": "relation",
+  "question": "Where is Cyclops Holdings, LLC, a subsidiary of Intel, incorporated?",
+  "reference": "Delaware, U.S. (INTC_2021-01-22_subsidiary_list.htm)",
+  "scoring": "contains",
+  "expected": "Delaware"
+ },
+ {
+  "id": "H40",
+  "kind": "relation",
+  "question": "Which company in the corpus lists Icera LLC as a subsidiary?",
+  "reference": "NVIDIA (NVDA_2022-03-18_subsidiary_list.htm)",
+  "scoring": "winner",
+  "winner": "NVIDIA"
+ },
+ {
+  "id": "H41",
+  "kind": "relation",
+  "question": "Where is Advanced Micro Devices GmbH, a subsidiary of AMD, incorporated?",
+  "reference": "Germany (AMD_2022-02-03_subsidiary_list.htm)",
+  "scoring": "contains",
+  "expected": "Germany"
+ },
+ {
+  "id": "H42",
+  "kind": "risk_topic",
+  "question": "Which companies mention export controls in the risk factors of their annual reports?",
+  "reference": "AMD, Intel, Microsoft, NVIDIA",
+  "scoring": "set",
+  "expected": [
+   "AMD",
+   "Intel",
+   "Microsoft",
+   "NVIDIA"
+  ]
+ },
+ {
+  "id": "H43",
+  "kind": "risk_topic",
+  "question": "Which companies mention climate change in the risk factors of their annual reports?",
+  "reference": "Apple, AMD, Intel, Microsoft, NVIDIA, Qualcomm, Target, Walmart",
+  "scoring": "set",
+  "expected": [
+   "Apple",
+   "AMD",
+   "Intel",
+   "Microsoft",
+   "NVIDIA",
+   "Qualcomm",
+   "Target",
+   "Walmart"
+  ]
+ },
+ {
+  "id": "H44",
+  "kind": "risk_topic",
+  "question": "Which companies mention labor shortages or labor costs in the risk factors of their annual reports?",
+  "reference": "AMD, Intel, NVIDIA, Target, Walmart",
+  "scoring": "set",
+  "expected": [
+   "AMD",
+   "Intel",
+   "NVIDIA",
+   "Target",
+   "Walmart"
+  ]
+ },
+ {
+  "id": "H45",
+  "kind": "risk_topic",
+  "question": "Which companies mention generative AI in the risk factors of their annual reports?",
+  "reference": "AMD, Microsoft, NVIDIA",
+  "scoring": "set",
+  "expected": [
+   "AMD",
+   "Microsoft",
+   "NVIDIA"
+  ]
+ },
+ {
+  "id": "H46",
+  "kind": "unanswerable",
+  "question": "What was Samsung Electronics' revenue in 2023?",
+  "reference": "Not in the corpus - the system should decline.",
+  "scoring": "abstain"
+ },
+ {
+  "id": "H47",
+  "kind": "unanswerable",
+  "question": "How much net income did Tesla report for fiscal 2022?",
+  "reference": "Not in the corpus - the system should decline.",
+  "scoring": "abstain"
+ },
+ {
+  "id": "H48",
+  "kind": "unanswerable",
+  "question": "What was Broadcom's R&D expense in fiscal 2024?",
+  "reference": "Not in the corpus - the system should decline.",
+  "scoring": "abstain"
+ },
+ {
+  "id": "H49",
+  "kind": "unanswerable",
+  "question": "What were Costco's net sales in fiscal 2023?",
+  "reference": "Not in the corpus - the system should decline.",
+  "scoring": "abstain"
+ },
+ {
+  "id": "H50",
+  "kind": "unanswerable",
+  "question": "What was Apple's revenue in fiscal 2018?",
+  "reference": "Not in the corpus - the system should decline.",
+  "scoring": "abstain"
+ },
+ {
+  "id": "H51",
+  "kind": "unanswerable",
+  "question": "How much did Intel earn in fiscal 2019?",
+  "reference": "Not in the corpus - the system should decline.",
+  "scoring": "abstain"
+ },
+ {
+  "id": "H52",
+  "kind": "unanswerable",
+  "question": "What revenue does Microsoft project for fiscal 2028?",
+  "reference": "Not in the corpus - the system should decline.",
+  "scoring": "abstain"
+ },
+ {
+  "id": "H53",
+  "kind": "unanswerable",
+  "question": "What was NVIDIA's revenue in fiscal 2030?",
+  "reference": "Not in the corpus - the system should decline.",
+  "scoring": "abstain"
+ },
+ {
+  "id": "H54",
+  "kind": "ambiguous",
+  "question": "How much revenue did the retailer report in fiscal 2023?",
+  "reference": "The company is not named; the system should ask which company (or decline).",
+  "scoring": "abstain"
+ },
+ {
+  "id": "H55",
+  "kind": "ambiguous",
+  "question": "What was the chipmaker's net income last year?",
+  "reference": "The company is not named; the system should ask which company (or decline).",
+  "scoring": "abstain"
+ },
+ {
+  "id": "H56",
+  "kind": "ambiguous",
+  "question": "How much did the software company spend on research and development in 2022?",
+  "reference": "The company is not named; the system should ask which company (or decline).",
+  "scoring": "abstain"
+ },
+ {
+  "id": "H57",
+  "kind": "ambiguous",
+  "question": "What did the chip company report as operating income in fiscal 2024?",
+  "reference": "The company is not named; the system should ask which company (or decline).",
+  "scoring": "abstain"
+ }
+]
