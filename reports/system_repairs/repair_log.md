@@ -43,3 +43,23 @@
 - **Results:** pytest 97 passed. Corpus: exactly 32 diluted-EPS facts added (8 companies x 4 years), none removed; contradiction scan unchanged (5). Regression: 70-query test identical (0.688, 6/6, 10.9 %; 0 fixed, 0 regressions). 30 regression questions: **UQ01 now answered correctly and accepted** ("$11.37 for its fiscal year ended September 2022"); UQ02 keeps the correct $4.27 but its (true) "stated before the 2024 split" sentence is now removed as unverified (loss of a correct detail, no wrong statement); UQ03, UQ09, UQ10, UQ11, UQ14 wording changes only.
 - **Evaluation flaw found and fixed:** evaluation/verifier_eval.py regenerates its 160 claims from whatever facts the current extractor finds; after RC19, 138 of 160 claims were different, so the run's 0.988 was on a different test set. verifier_eval_frozen.py freezes the historical claim set (with evidence, asserted identical to evaluation/results/verifier_claims.csv) and reproduces the historical score exactly (main: accuracy 0.906, F1 0.938). On the frozen set: 3b 0.994 / F1 0.996; 3c 0.994 / F1 0.996.
 
+
+## Stage 4-5 - claim splitting, citation fallback, structured fact evidence, verifier checks, explained abstention (13 Dec 2026)
+- **Branch:** repair/stage4 (stacked on 3c). Code commit afc8368.
+- **Defects:** RC20 (claims merged when a sentence starts with "[n]"), RC9 (correct claim rejected because of a wrong citation number), structured per-year evidence (UQ09/UQ10: top-k retrieval returned only some years), RC8 (insufficiency sentences never checked), RC10 (conflict check skipped for claims labelled supported), RC11 (magnitude/threshold claims), RC15 (abstentions gave no reason), RC12 (metric acronyms and corpus subsidiaries reported as companies outside the corpus).
+- **Files (updated):**
+  - finvest/generation/verifier.py: split_claims attaches leading/lone citations to the previous sentence; check_claim() (the unchanged per-claim logic, now a function); verify_answer re-checks a claim its cited passages do not support against all retrieved passages and marks it citation_corrected (never accepted without supporting evidence); every claim gets a reason; apply_conflict_check also checks supported claims.
+  - finvest/investigation/investigator.py: structured_evidence() adds the annual XBRL fact passage for every (company, metric, fiscal year) named in the question (full-year facts only; skipped for quarter questions and for more than 6 pairs) and puts them first in the context; check_insufficiency_claims() (an "evidence does not contain X" sentence is contradicted when an annual fact for that company, metric and fiscal year is in the evidence); magnitude_verdict() (doubled/tripled/halved, more than / at least / nearly, exceeded $X) feeds system_verdict; final_answer explains an abstention (why, evidence consulted, what is missing).
+  - finvest/retrieval/query_analysis.py: NOT_COMPANIES (EPS, R&D, CEO, ...), is_corpus_entity() (names in the ACQUIRED / SUBSIDIARY_OF relations, word-start match) excluded from "unknown companies".
+- **Created:** tests/test_stage4.py (14 tests).
+- **Results (actual runs):**
+  1. pytest: **111 passed**, 1 deselected.
+  2. corpus_impact (repair/stage3c -> stage4): 0 facts added/removed; contradiction scan 5 -> 5.
+  3. Frozen verifier set: accuracy 0.994, F1 0.996 (unchanged).
+  4. 70-query regression: accuracy (answerable) **0.688 -> 0.719**, unanswerable declined 6/6, answered **0.734 -> 0.812**, wrong shown **10.9 % -> 9.4 %**; fixed S06, M07; **0 regressions**.
+  5. 30 regression questions (checked by hand against independent_reference_answers_30.csv):
+     - newly correct: UQ09 (Target lowest net income fiscal 2022, $2.78B), UQ10 (AMD diluted EPS 2.57 -> 0.84 -> 0.53 -> 1.00), UQ20 (Mellanox, NVIDIA subsidiary in Israel; no longer declined as "not covered"), UQ29 (now states the claim is incorrect), UQ27 (now "consistent"; before it claimed a conflict), UQ14 (adds the comparability caveat).
+     - new wrong answers shown: **UQ04** (Q1 fiscal 2025 guidance stated as full-year guidance; before: abstained) and **UQ13** (Microsoft "highest margin in fiscal 2024" from one net-income figure; the superlative is not checked; before: abstained).
+     - now abstaining: UQ23 (the generated "evidence does not contain" sentence was false and is now rejected; the earlier answer was wrong anyway), UQ26 (the generated answer claimed a contradiction between $9.75B and $9.8B; the conflict check rejected it - correct rejection, but no answer).
+- **Follow-up (Stage 6):** a full-year claim supported only by quarter evidence (UQ04) -> period-word check; superlative/ratio claims (UQ13) -> known issue.
+- **Rollback:** git checkout repair/stage3c.

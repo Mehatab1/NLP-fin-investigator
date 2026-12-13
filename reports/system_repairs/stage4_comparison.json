@@ -1,0 +1,43 @@
+{
+  "70_before": {
+    "accuracy_answerable": 0.688,
+    "unanswerable_declined": "6/6",
+    "answered_rate": 0.734,
+    "wrong_shown_rate": 0.109
+  },
+  "70_after": {
+    "accuracy_answerable": 0.719,
+    "unanswerable_declined": "6/6",
+    "answered_rate": 0.812,
+    "wrong_shown_rate": 0.094
+  },
+  "70_fixed": [
+    "S06",
+    "M07"
+  ],
+  "70_regressions": [],
+  "30_changed": [
+    "UQ01",
+    "UQ02",
+    "UQ03",
+    "UQ04",
+    "UQ07",
+    "UQ09",
+    "UQ10",
+    "UQ11",
+    "UQ13",
+    "UQ14",
+    "UQ17",
+    "UQ19",
+    "UQ20",
+    "UQ21",
+    "UQ22",
+    "UQ23",
+    "UQ25",
+    "UQ26",
+    "UQ27",
+    "UQ28",
+    "UQ29",
+    "UQ30"
+  ]
+}
