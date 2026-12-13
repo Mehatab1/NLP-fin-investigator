@@ -34,14 +34,16 @@ def detect_company(text, file_name=""):
     for ticker in config.COMPANIES:
         if upper_name.startswith(ticker + "_"):
             return ticker
-    # Otherwise: the company whose name appears most often in the first part
-    head = text[:5000].lower()
+    # Otherwise: the company named most often in the first part (whole words only, so that "intelligence"
+    # does not count as Intel and "a target" does not count as Target)
+    from finvest.nlp.entities import find_company_mentions
+    counts = {}
+    for _, ticker in find_company_mentions(text[:5000]):
+        counts[ticker] = counts.get(ticker, 0) + 1
     best_ticker, best_count = None, 0
-    for ticker, info in config.COMPANIES.items():
-        first_word = info["name"].split()[0].lower().strip(",.")
-        count = head.count(first_word)
-        if count > best_count:
-            best_ticker, best_count = ticker, count
+    for ticker in config.COMPANIES:
+        if counts.get(ticker, 0) > best_count:
+            best_ticker, best_count = ticker, counts[ticker]
     return best_ticker
 
 

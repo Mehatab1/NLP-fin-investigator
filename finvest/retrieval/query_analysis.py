@@ -7,7 +7,7 @@ query decomposer.
 import re
 
 from finvest import config
-from finvest.nlp.entities import company_aliases
+from finvest.nlp.entities import find_company_mentions
 
 YEAR_PATTERN = re.compile(r"(?<!\d)(20\d\d)(?!\d)")  # also finds the year in "FY2024"
 SHORT_FY_PATTERN = re.compile(r"\bFY ?'?(\d{2})\b", re.IGNORECASE)
@@ -23,13 +23,11 @@ RELATION_WORDS = re.compile(
 
 def find_companies(query):
     """Tickers of all known companies mentioned in the query, in order of appearance."""
-    lowered = query.lower()
     found = []
-    for alias, ticker in company_aliases().items():
-        match = re.search(rf"\b{re.escape(alias)}\b", lowered)
-        if match and ticker not in [t for _, t in found]:
-            found.append((match.start(), ticker))
-    return [ticker for _, ticker in sorted(found)]
+    for position, ticker in find_company_mentions(query):
+        if ticker not in [t for _, t in found]:
+            found.append((position, ticker))
+    return [ticker for _, ticker in found]
 
 
 # Well-known companies that are NOT in the corpus; used to say so explicitly instead of

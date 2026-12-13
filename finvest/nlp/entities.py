@@ -35,15 +35,36 @@ def load_spacy():
     return spacy.load(config.SPACY_MODEL, disable=["lemmatizer"])
 
 
+# Company names whose first word is also an ordinary English word ("advanced packaging", "a target margin").
+# They are recognised by their full name, and Target also by the capitalised word "Target".
+AMBIGUOUS_FIRST_WORDS = {"advanced", "target"}
+CASE_SENSITIVE_ALIASES = {"Target": "TGT"}
+
+
 def company_aliases():
-    """Map lower-case aliases ('nvidia', 'nvda') to tickers."""
+    """Map lower-case aliases ('nvidia', 'nvda') to tickers. Ambiguous first words are left out."""
     aliases = {}
     for ticker, info in config.COMPANIES.items():
         aliases[ticker.lower()] = ticker
         first_word = info["name"].split()[0].strip(",.").lower()
-        aliases[first_word] = ticker
+        if first_word not in AMBIGUOUS_FIRST_WORDS:
+            aliases[first_word] = ticker
     aliases["advanced micro devices"] = "AMD"
+    aliases["target corporation"] = "TGT"
     return aliases
+
+
+def find_company_mentions(text):
+    """(position, ticker) for every company mention in the text: whole words only, "Target" case-sensitive."""
+    mentions = []
+    lowered = text.lower()
+    for alias, ticker in company_aliases().items():
+        for match in re.finditer(rf"\b{re.escape(alias)}\b", lowered):
+            mentions.append((match.start(), ticker))
+    for alias, ticker in CASE_SENSITIVE_ALIASES.items():
+        for match in re.finditer(rf"\b{re.escape(alias)}\b", text):
+            mentions.append((match.start(), ticker))
+    return sorted(mentions)
 
 
 def rule_based_entities(text):
@@ -61,6 +82,9 @@ def normalise_org(name):
     lowered = name.lower()
     for alias, ticker in company_aliases().items():
         if re.search(rf"\b{re.escape(alias)}\b", lowered):
+            return ticker
+    for alias, ticker in CASE_SENSITIVE_ALIASES.items():
+        if re.search(rf"\b{re.escape(alias)}\b", name):
             return ticker
     return None
 
