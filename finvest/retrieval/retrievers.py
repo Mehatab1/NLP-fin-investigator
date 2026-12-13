@@ -154,14 +154,26 @@ class Retriever:
                     continue
                 if wanted and data["relation"] not in wanted:
                     continue
-                facts.append({"subject": subject, "relation": data["relation"], "object": obj,
-                              "detail": data["detail"], "doc_id": data["doc_id"], "evidence": data["evidence"]})
+                fact = {"subject": subject, "relation": data["relation"], "object": obj,
+                        "detail": data["detail"], "doc_id": data["doc_id"], "evidence": data["evidence"]}
+                if data["relation"] == "HAS_EXECUTIVE":
+                    from finvest.nlp.relations import role_scope
+                    short = {"AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "NVIDIA", "AMD": "AMD", "INTC": "Intel",
+                             "QCOM": "Qualcomm", "WMT": "Walmart", "TGT": "Target"}.get(subject, str(subject))
+                    scope = role_scope(data["evidence"], short)
+                    if scope:
+                        fact["scope"] = scope
+                        fact["detail"] = f"{data['detail']} of {scope} (business unit, not the whole company)"
+                facts.append(fact)
         # Most frequently confirmed facts first (the same fact found in many documents)
         counts = defaultdict(int)
         for fact in facts:
             counts[(fact["subject"], fact["relation"], fact["object"])] += 1
         unique, seen = [], set()
-        for fact in sorted(facts, key=lambda f: -counts[(f["subject"], f["relation"], f["object"])]):
+        # Facts about a business unit named in the question first ("led the Walmart U.S. segment"), audit RC13
+        def unit_named(fact):
+            return bool(fact.get("scope")) and fact["scope"].lower() in lowered
+        for fact in sorted(facts, key=lambda f: (not unit_named(f), -counts[(f["subject"], f["relation"], f["object"])])):
             key = (fact["subject"], fact["relation"], fact["object"])
             if key not in seen:
                 seen.add(key)

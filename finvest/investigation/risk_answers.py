@@ -36,7 +36,85 @@ def similar(a, b):
 
 
 def is_risk_question(question):
-    return bool(re.search(r"\brisks?\b", question, re.I))
+    # "Which companies warn that ..." is a risk question even without the word "risk" (audit RC2, UQ17)
+    return bool(re.search(r"\brisks?\b", question, re.I)
+                or (re.search(r"\bwarn\w*\b", question, re.I) and re.search(r"\bcompan\w*\b", question, re.I)))
+
+
+# Words of a risk question that do not describe its topic
+TOPIC_STOPWORDS = set("""which what who whose companies company corpus dataset devote devotes dedicated dedicate risk risks factor
+factors annual report reports filing filings warn warns warned that the a an of in to as and or for on by with from about
+any all do does did still include includes included stand alone standalone separate its their it they them could would
+may might can be is are was were has have had mention mentions mentioned disclose disclosed discuss discussed describe
+describes said say says year years fiscal k form section item its own still also both either stand-alone classify
+classified category categories how change changed changes evolve evolved between compare compared list show summarise
+summarize main key top biggest major new types kinds primary face faces facing disclosure disclosures identify number
+many count companys report's give provide""".split())
+# Multi-word topics and their usual written forms
+TOPIC_SYNONYMS = {
+    "artificial intelligence": r"artificial intelligence|\bAI\b",
+    "climate change": r"climate",
+    "covid-19": r"covid",
+    "reputation": r"reput",
+    "damage": r"damag|harm|hurt|adversely affect",
+}
+
+
+def topic_groups(question, companies):
+    """
+    The topic of a risk question as groups of patterns (audit RC2: the topic was ignored and every
+    question got the same category summary). Company names, years, category words and generic words are removed.
+    """
+    text = question
+    for ticker in companies:
+        for name in (SHORT.get(ticker, ticker), ticker):
+            text = re.sub(rf"\b{re.escape(name)}(?:'s)?\b", " ", text, flags=re.I)
+    text = re.sub(r"\b(?:19|20)\d\d\b", " ", text)
+    groups = []
+    lowered = text.lower()
+    for phrase, pattern in TOPIC_SYNONYMS.items():
+        if phrase in lowered:
+            groups.append(pattern)
+            lowered = lowered.replace(phrase, " ")
+    for word in re.findall(r"[a-z][a-z-]+", lowered):
+        if word in TOPIC_STOPWORDS or len(word) < 3:
+            continue
+        stem = word[:5] if len(word) > 5 else word
+        pattern = TOPIC_SYNONYMS.get(word, re.escape(stem))
+        if pattern not in groups:
+            groups.append(pattern)
+    return groups
+
+
+def topic_match(groups, text):
+    """A sentence of the text contains all topic groups (one may be missing when there are three or more)."""
+    needed = len(groups) - 1 if len(groups) >= 3 else len(groups)
+    for sentence in re.split(r"(?<=[.;])\s+", text or ""):
+        if sum(bool(re.search(g, sentence, re.I)) for g in groups) >= needed:
+            return True
+    return False
+
+
+def topic_answer(rows, groups, companies, years, dedicated):
+    """Which companies have a risk factor about the topic (in the title if 'dedicated', else anywhere in the text)."""
+    lines, used = [], []
+    hits = [r for r in rows if topic_match(groups, r["title"]) or (not dedicated and topic_match(groups, r["text"]))]
+    asked_years = years or sorted({r["filing_year"] for r in rows})
+    for ticker in companies:
+        for year in asked_years:
+            own = [r for r in hits if r["ticker"] == ticker and r["filing_year"] == year]
+            had_section = any(r["ticker"] == ticker and r["filing_year"] == year for r in rows)
+            if own:
+                titles = "; ".join(f"\"{r['title'][:160]}\"" for r in own[:2])
+                lines.append(f"{SHORT[ticker]} {year} 10-K: yes - {len(own)} risk factor(s), e.g. {titles} ({own[0]['file_name']}).")
+                used += own[:2]
+            elif had_section and (years or len(companies) <= 2):
+                lines.append(f"{SHORT[ticker]} {year} 10-K: no risk factor {'title' if dedicated else 'text'} on this topic was found.")
+    if not used:
+        return (f"No 10-K risk factor {'title' if dedicated else ''} in the corpus matches the topic of the question "
+                f"for {', '.join(SHORT[c] for c in companies)}.").replace("  ", " "), []
+    lines.append("Matching is by the topic words of the question in the risk-factor " + ("titles" if dedicated else "titles and texts") + ".")
+    return " ".join(lines), used
 
 
 def answer(database, question, max_titles=2):
@@ -50,6 +128,12 @@ def answer(database, question, max_titles=2):
     categories = [c for c, pattern in CATEGORY_WORDS.items() if re.search(pattern, question, re.I)]
     rows = [r for r in risks if r["ticker"] in companies]
     lines, used = [], []
+
+    category_free = re.sub("|".join(CATEGORY_WORDS.values()), " ", question, flags=re.I)
+    groups = topic_groups(category_free, analysis["companies"] or companies)
+    if groups:
+        dedicated = bool(re.search(r"\b(dedicated|stand-?alone|separate|own risk factor|devot\w*)\b", question, re.I))
+        return topic_answer(rows, groups, companies, years, dedicated)
 
     if re.search(r"\b(chang\w*|evolv\w*|differ\w*|compare\w*|new)\b", question, re.I) and len(years) >= 2:
         first, last = min(years), max(years)

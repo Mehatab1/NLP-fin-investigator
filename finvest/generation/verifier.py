@@ -132,6 +132,9 @@ def number_is_grounded(number, evidence_numbers, decimals=2):
     return False
 
 
+EARNINGS_VERBS = re.compile(r"\b(?:earned|made (?:a )?(?:net )?profit of|(?:net )?profits? of)\b(?!\s+per\b)", re.I)
+
+
 def fact_status(claim_text, evidence_items):
     """
     Compare structured facts in the claim with facts in the evidence.
@@ -140,7 +143,9 @@ def fact_status(claim_text, evidence_items):
     """
     from finvest.investigation.facts import extract_facts
 
-    claim_facts = extract_facts({"text": claim_text, "ticker": None, "fiscal_year": None, "quarter": None})
+    # "X earned $14.0 billion" is a claim about net income (audit RC17: a revenue figure was accepted for it)
+    claim_for_facts = EARNINGS_VERBS.sub("net income of", claim_text)
+    claim_facts = extract_facts({"text": claim_for_facts, "ticker": None, "fiscal_year": None, "quarter": None})
     claim_facts = [f for f in claim_facts if f["ticker"]]
     if not claim_facts:
         return "none"
@@ -214,6 +219,25 @@ def evidence_windows(texts):
     return windows
 
 
+FULL_YEAR_WORDS = re.compile(r"\b(full[- ]year|annual|for the (?:fiscal )?year|twelve months)\b", re.I)
+QUARTER_WORDS = re.compile(r"\b(quarter\w*|three months|Q[1-4])\b", re.I)
+
+
+def period_words_conflict(claim_text, premise):
+    """
+    Audit (Stage 6, UQ04): a claim about a FULL YEAR whose best evidence only talks about a QUARTER (or the other way
+    round) is not supported, even when NLI entails it ("guided full-year revenue of $10.5B-$11.3B" from a
+    first-quarter outlook). Returns a reason or "".
+    """
+    claim_year, claim_quarter = bool(FULL_YEAR_WORDS.search(claim_text)), bool(QUARTER_WORDS.search(claim_text))
+    premise_year, premise_quarter = bool(FULL_YEAR_WORDS.search(premise)), bool(QUARTER_WORDS.search(premise))
+    if claim_year and not claim_quarter and premise_quarter and not premise_year:
+        return "the claim is about a full year, the evidence about a quarter"
+    if claim_quarter and not claim_year and premise_year and not premise_quarter:
+        return "the claim is about a quarter, the evidence about a full year"
+    return ""
+
+
 def check_claim(claim_text, items, extra_premises=()):
     """Verify one claim against the given evidence items; returns the measurement fields and the label."""
     cited = [item["text"] for item in items]
@@ -232,7 +256,8 @@ def check_claim(claim_text, items, extra_premises=()):
     numbers_grounded = not ungrounded
 
     facts_check = fact_status(claim_text, items + [{"text": p} for p in extra_premises])
-    if numbers_grounded and facts_check != "mismatch" and (
+    period_conflict = period_words_conflict(claim_text, best_premise)
+    if numbers_grounded and facts_check != "mismatch" and not period_conflict and (
             entailment >= config.SUPPORT_THRESHOLD or facts_check == "match" or derived):
         label = "supported"
     elif contradiction >= 0.6 and entailment < 0.3:
@@ -243,7 +268,7 @@ def check_claim(claim_text, items, extra_premises=()):
               "contradicted": "the evidence contradicts the claim (NLI contradiction)",
               "unsupported": ("numbers not found in the evidence: " + ", ".join(map(str, ungrounded))) if ungrounded else
                              ("a figure for the same period differs, or the figure belongs to another period" if facts_check == "mismatch"
-                              else "not entailed by the evidence")}[label]
+                              else period_conflict or "not entailed by the evidence")}[label]
     return {"label": label, "reason": reason, "entailment": round(entailment, 3), "contradiction": round(contradiction, 3),
             "numbers_grounded": numbers_grounded, "fact_check": facts_check, "derived_numbers": derived,
             "ungrounded_numbers": ungrounded, "best_premise": best_premise[:300]}

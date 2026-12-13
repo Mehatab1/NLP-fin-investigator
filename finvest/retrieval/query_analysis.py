@@ -146,8 +146,45 @@ def find_quarters(query):
     return sorted(quarters)
 
 
+SECTOR_WORDS = {"semiconductor": r"chip\w*|semiconductor\w*", "retail": r"retail\w*|store chain|discounter",
+                "technology": r"tech|technology|software"}
+_SECTOR = "|".join(f"(?P<{name}>{pattern})" for name, pattern in SECTOR_WORDS.items())
+# "Which retailer ...", "which chip makers ..."
+SECTOR_QUESTION = re.compile(rf"\b(?:which|what)\s+(?:[a-z-]+\s+)?(?:{_SECTOR})(?:\s+(?:compan\w*|makers?|firms?|groups?))?\b", re.I)
+# "the chip company headquartered in Santa Clara", "the retailer": a company described but not named
+DESCRIBED_COMPANY = re.compile(rf"\bthe\s+(?:[a-z-]+\s+)?(?:(?:{_SECTOR})\s+(?:company|maker|firm|giant|group)|chipmaker|retailer)\b", re.I)
+RELATIVE_TIME = re.compile(r"\b(?:last|this|past|previous|current|most recent)\s+(?:fiscal\s+)?(?:year|quarter)\b|\brecently\b|\bcurrently\b", re.I)
+
+
+def sector_of(match):
+    return next(name for name, value in match.groupdict().items() if value) if match.groupdict() and any(match.groupdict().values()) \
+        else ("semiconductor" if "chip" in match.group(0).lower() else "retail")
+
+
+def find_ambiguity(query, companies, years):
+    """
+    Audit RC14: questions that do not say which company or which period they mean.
+      * described_company: "the chip company headquartered in Santa Clara" - several corpus companies fit, and the
+        corpus does not store headquarters, so the system asks for the name instead of guessing.
+      * relative_time: "last year" without a year - the corpus has no reference date; the latest fiscal year is
+        assumed and the answer says so.
+    """
+    notes = {}
+    described = DESCRIBED_COMPANY.search(query)
+    if described and not companies:
+        sector = sector_of(described)
+        notes["described_company"] = {"phrase": described.group(0), "candidates": list(config.SECTORS.get(sector, []))}
+    if RELATIVE_TIME.search(query) and not years:
+        notes["relative_time"] = RELATIVE_TIME.search(query).group(0)
+    return notes
+
+
 def analyse(query):
     companies = find_companies(query)
+    sector_question = SECTOR_QUESTION.search(query)
+    if sector_question and not companies:
+        # "Which retailer said ..." -> the answer can only be one of the corpus's retailers
+        companies = list(config.SECTORS.get(sector_of(sector_question), []))
     periods = resolve_periods(query, companies)
     years, quarters = find_years(query), find_quarters(query)
     if periods:
@@ -164,4 +201,5 @@ def analyse(query):
         "has_relation_words": bool(RELATION_WORDS.search(query)),
         "quoted_terms": re.findall(r'"([^"]+)"', query),
         "unknown_companies": find_unknown_companies(query),
+        "ambiguity": find_ambiguity(query, find_companies(query), years),
     }

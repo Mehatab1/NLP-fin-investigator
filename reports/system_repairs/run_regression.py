@@ -28,7 +28,8 @@ with open(OUT / f"{args.tag}_responses_30.jsonl", "w") as out:
         out.write(json.dumps({"id": q["id"], "final_answer": r.get("final_answer"), "raw_answer": r.get("answer"),
                               "decision": v.get("decision"), "strategy": r.get("strategy"),
                               "claims": [{"claim": c.get("claim"), "label": c.get("label"), "citations": c.get("citations"),
-                                          "fact_check": c.get("fact_check")} for c in v.get("claims", [])],
+                                          "fact_check": c.get("fact_check"), "reason": c.get("reason"),
+                                          "citation_corrected": c.get("citation_corrected")} for c in v.get("claims", [])],
                               "evidence": [e.get("file_name") for e in r.get("evidence", [])],
                               "latency_s": round(time.perf_counter() - started, 2)}, default=str) + "\n")
         print(q["id"], v.get("decision"), flush=True)

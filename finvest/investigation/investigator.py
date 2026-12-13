@@ -18,6 +18,7 @@ The output keeps SUPPORTED FACTS, CONFLICTS, INFERENCES, MISSING INFORMATION
 and UNCERTAINTY in separate sections, each with source references.
 """
 
+import re
 import time
 
 from finvest.retrieval.normalise import normalise_query
@@ -32,6 +33,10 @@ OFFICIAL_TYPES = {"earnings_release", "financial_facts", "subsidiary_list"}
 METRIC_KEYWORDS = {"revenue": "revenue", "sales": "revenue", "net income": "net_income", "net loss": "net_income",
                    "operating income": "operating_income", "eps": "diluted_eps", "earnings per share": "diluted_eps",
                    "r&d": "research_and_development", "research and development": "research_and_development"}
+
+
+SHORT_NAMES = {"AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "NVIDIA", "AMD": "AMD", "INTC": "Intel",
+               "QCOM": "Qualcomm", "WMT": "Walmart", "TGT": "Target"}
 
 
 def metrics_in(question):
@@ -250,13 +255,17 @@ class Investigator:
         if verification is not None and out_of_scope:
             verification["decision"] = "abstain"
             verification["out_of_scope"] = out_of_scope
+        ambiguity = analysis.get("ambiguity", {})
+        if verification is not None and ambiguity.get("described_company"):
+            verification["decision"] = "abstain"
+            verification["ambiguous"] = ambiguity["described_company"]["phrase"]
         timings["verification"] = time.perf_counter() - step
         timings["total"] = time.perf_counter() - started
 
         result.update({
             "answer": answer, "context": context, "verification": verification, "rounds": rounds,
             "final_answer": self.final_answer(answer, verification, evidence, missing) + self.conflict_summary(question, contradiction_report)
-            + self.coverage_note(analysis),
+            + self.coverage_note(analysis) + self.ambiguity_note(analysis),
             "generation": generation_stats, "timings": {k: round(v, 3) for k, v in timings.items()},
         })
         return result
@@ -408,6 +417,20 @@ class Investigator:
         return "; ".join(reasons)
 
     @staticmethod
+    def ambiguity_note(analysis):
+        """Audit RC14: say which reading of an ambiguous question was used, or ask for the missing detail."""
+        ambiguity, notes = analysis.get("ambiguity", {}), []
+        described = ambiguity.get("described_company")
+        if described:
+            names = ", ".join(SHORT_NAMES.get(t, t) for t in described["candidates"])
+            notes.append(f"The question does not name the company: \"{described['phrase']}\" could refer to several companies "
+                         f"in the corpus ({names}), and the corpus does not record headquarters. Please name the company.")
+        if ambiguity.get("relative_time"):
+            notes.append(f"\"{ambiguity['relative_time']}\" has no fixed date in the corpus (filings 2021-2024); figures "
+                         "refer to the fiscal years named in the answer, not to a period relative to today.")
+        return ("\n\nAmbiguity note: " + " ".join(notes)) if notes else ""
+
+    @staticmethod
     def coverage_note(analysis):
         """Tell the user explicitly about companies or years that the corpus does not contain."""
         notes = []
@@ -527,7 +550,8 @@ class Investigator:
         results = []
         for claim in verification["claims"]:
             text = claim["claim"]
-            if claim["label"] == "abstention" and not query_analysis.find_quarters(text):
+            if claim["label"] == "abstention" and not query_analysis.find_quarters(text) \
+                    and not re.search(r"\bquarter\w*|three months|interim", text, re.I):
                 companies = query_analysis.find_companies(text) or analysis["companies"]
                 periods = query_analysis.resolve_periods(text, companies)
                 years = sorted({p["fiscal_year"] for p in periods} | set(query_analysis.find_years(query_analysis.PERIOD_END_PATTERN.sub(" ", text)))) \
