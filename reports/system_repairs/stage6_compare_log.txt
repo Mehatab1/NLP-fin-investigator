@@ -1,0 +1,146 @@
+{
+ "70_before": {
+  "accuracy_answerable": 0.688,
+  "unanswerable_declined": "6/6",
+  "answered_rate": 0.734,
+  "wrong_shown_rate": 0.109
+ },
+ "70_after": {
+  "accuracy_answerable": 0.719,
+  "unanswerable_declined": "6/6",
+  "answered_rate": 0.812,
+  "wrong_shown_rate": 0.094
+ },
+ "70_fixed": [
+  "S06",
+  "M07"
+ ],
+ "70_regressions": [],
+ "30_changed": [
+  "UQ01",
+  "UQ02",
+  "UQ03",
+  "UQ04",
+  "UQ05",
+  "UQ07",
+  "UQ08",
+  "UQ09",
+  "UQ10",
+  "UQ11",
+  "UQ13",
+  "UQ14",
+  "UQ15",
+  "UQ16",
+  "UQ17",
+  "UQ18",
+  "UQ19",
+  "UQ20",
+  "UQ21",
+  "UQ22",
+  "UQ23",
+  "UQ24",
+  "UQ25",
+  "UQ26",
+  "UQ27",
+  "UQ28",
+  "UQ29",
+  "UQ30"
+ ]
+}
+== UQ01 accept_filtered -> accept
+  BEFORE: [4] Qualcomm reported a diluted earnings per share of $6.42 for its fiscal year ended September 2023. The evidence does not contain enough information about Qualcomm's fiscal year ended September 2022. (Note: 1 unverified sentence(s) removed from the generated
+  AFTER:  [1] Qualcomm reported a diluted earnings per share of $11.37 for its fiscal year ended September 2022.
+== UQ02 accept -> accept_filtered
+  BEFORE: Walmart reported a diluted EPS of 4.27 USD per share for the fiscal year that closed on 31 January 2023 [1]. This figure is stated before Walmart's 2024 stock split [2][4].
+
+Coverage note: EPS is not in the corpus (covered: Apple, Microsoft, NVIDIA, AMD, Intel
+  AFTER:  Walmart reported a diluted EPS of $4.27 per share for the fiscal year that closed on 31 January 2023 [1]. (Note: 1 unverified sentence(s) removed from the generated answer.)
+== UQ03 accept -> accept
+  BEFORE: Microsoft earned $9.65 on a diluted per-share basis in the year ended June 30, 2022 [1].
+  AFTER:  Microsoft earned $9.65 per share on a diluted per-share basis in the year ended June 30, 2022 [1].
+== UQ04 abstain -> accept
+  BEFORE: I cannot fully answer this question from the available evidence (verification failed).
+  AFTER:  [5] Qualcomm guided for a revenue range of $10.5B - $11.3B for the first quarter of fiscal 2025.
+== UQ05 accept -> abstain
+  BEFORE: Apple net income for fiscal 2024 was $93.74 billion. Microsoft net income for fiscal 2024 was $88.14 billion. NVIDIA net income for fiscal 2024 was $29.76 billion. Walmart net income for fiscal 2024 was $15.51 billion. Qualcomm net income for fiscal 2024 was $
+  AFTER:  I cannot fully answer this question from the available evidence (verification failed). Why: 2 generated statement(s) could not be verified (numbers not found in the evidence: 17.0; the evidence contradicts the claim (NLI contradiction)). Evidence consulted: WM
+== UQ07 abstain -> abstain
+  BEFORE: I cannot fully answer this question from the available evidence (verification failed).
+  AFTER:  I cannot fully answer this question from the available evidence (verification failed). Why: 1 generated statement(s) could not be verified (the evidence contradicts the claim (NLI contradiction)). Evidence consulted: AMD_2024-01-30_earnings_release.htm, AMD_20
+== UQ08 accept -> abstain
+  BEFORE: [2] The chip company headquartered in Santa Clara earned $14.0 billion last year. [2]
+  AFTER:  I cannot fully answer this question from the available evidence (verification failed). Verified statements: [2] The chip company headquartered in Santa Clara earned $14.0 billion last year. [2] Evidence consulted: INTC_2021-01-21_earnings_release.txt, INTC_202
+== UQ09 accept_filtered -> accept
+  BEFORE: [5] Target reported its lowest net income in fiscal year 2023, which was $4.14 billion. [1] and [5] both refer to fiscal 2023 but provide slightly different figures for net income, with [1] stating $4.1 billion and [5] stating $4.14 billion. (Note: 1 unverifie
+  AFTER:  Target reported its lowest net income in fiscal 2022, with a net income of $2.78 billion [2].
+== UQ10 abstain -> accept
+  BEFORE: I cannot fully answer this question from the available evidence (verification failed).
+  AFTER:  AMD's diluted earnings per share evolved from $2.57 per share in fiscal 2021 [1] to $0.84 per share in fiscal 2022 [2], then to $0.53 per share in fiscal 2023 [3], and finally to $1.00 per share in fiscal 2024 [4]. [4]
+== UQ11 accept -> accept
+  BEFORE: Qualcomm reported $44.20 billion in revenue for the quarter that ended in September 2022, which corresponds to the quarter ending in December 2022 fiscal year [2].
+  AFTER:  Qualcomm reported revenues of $9.5 billion for the quarter that ended in December 2022 [1].
+== UQ13 abstain -> accept
+  BEFORE: I cannot fully answer this question from the available evidence (verification failed).
+  AFTER:  [6] Microsoft Corporation had the highest net profit margin among the eight companies in fiscal 2024, with a net income of 88,136,000,000 USD. The evidence does not contain enough information about the net profit margins of the other companies for comparison.
+== UQ14 accept_filtered -> accept
+  BEFORE: Apple's diluted EPS for fiscal 2023 was 6.13 USD per share [1]. Microsoft's diluted EPS for fiscal 2023 was 9.68 USD per share [2]. (Note: 1 unverified sentence(s) removed from the generated answer.)
+
+Coverage note: EPS is not in the corpus (covered: Apple, Mi
+  AFTER:  Apple's diluted EPS for fiscal 2023 was $6.13 per share [1]. Microsoft's diluted EPS for fiscal 2023 was $9.68 per share [2]. Comparing EPS across two companies can be limited due to differences in business models, industries, and accounting practices [5].
+== UQ15 accept -> accept
+  BEFORE: Apple (2022 10-K: 30, 2024 10-K: 30 risk factors; by category: supply chain 17, competition market 15, regulatory legal 15, financial 7, cybersecurity 5, operational 1). Example [supply chain, 2022 10-K]: "The Company expects its quarterly net sales and result
+  AFTER:  AMD 2024 10-K: yes - 1 risk factor(s), e.g. "Climate change may have a long-term impact on our business." (AMD_2024-01-31_risk_factors.txt). NVIDIA 2022 10-K: yes - 1 risk factor(s), e.g. "Climate change may have a long-term impact on our business." (NVDA_2022
+== UQ16 accept -> accept
+  BEFORE: Apple (2022 10-K: 30, 2024 10-K: 30 risk factors; by category: supply chain 17, competition market 15, regulatory legal 15, financial 7, cybersecurity 5, operational 1). Example [supply chain, 2022 10-K]: "The Company expects its quarterly net sales and result
+  AFTER:  Apple 2022 10-K: yes - 1 risk factor(s), e.g. "The Company's business, results of operations, financial condition and stock price have been adversely affected and could in the future be materially adversely " (AAPL_2022-10-28_risk_factors.txt). Apple 2024 10-K
+== UQ17 abstain -> accept
+  BEFORE: I cannot fully answer this question from the available evidence (verification failed).
+  AFTER:  AMD 2024 10-K: yes - 2 risk factor(s), e.g. "We are party to litigation and may become a party to other claims or litigation."; "Issues related to the responsible use of AI may result in reputational, competitive and financial harm and liability." (AMD_2024-01
+== UQ18 accept -> accept
+  BEFORE: [2] Doug McMillon led the Walmart U.S. segment during the period covered by the corpus, serving as President and CEO of Walmart. [2]
+  AFTER:  [1] John Furner led the Walmart U.S. segment as Executive Vice President, President, and Chief Executive Officer, effective November 2019. [1]
+== UQ19 abstain -> abstain
+  BEFORE: I cannot fully answer this question from the available evidence (verification failed).
+  AFTER:  I cannot fully answer this question from the available evidence (verification failed). Why: 1 generated statement(s) could not be verified (not entailed by the evidence). Evidence consulted: MSFT_2024-01-30_earnings_release.htm, MSFT_2024-07-30_subsidiary_list
+== UQ20 abstain -> accept
+  BEFORE: I cannot answer this question from the corpus: Mellanox not covered.
+
+Coverage note: Mellanox is not in the corpus (covered: Apple, Microsoft, NVIDIA, AMD, Intel, Qualcomm, Walmart, Target), so no statement about it can be made.
+  AFTER:  Mellanox belongs to NVIDIA Corporation [4]. The Mellanox entity is incorporated in Israel [1][4].
+== UQ21 accept -> accept
+  BEFORE: AMD's revenue increased by 43.6% from fiscal 2021 ($16.43 billion) to fiscal 2022 ($23.60 billion) [2]. The analyst note states that AMD's revenue for 2023 was $22.7 billion, compared with $23.6 billion in 2022, which indicates a decrease of 3.9% [4]. However,
+  AFTER:  AMD's revenue increased by 43.6% from fiscal 2021 ($16.43 billion) to fiscal 2022 ($23.60 billion) [2]. According to AMD's own filings, the acquisition of Xilinx was completed in 2022, which aligns with the analyst note stating the acquisition was completed in
+== UQ22 accept -> accept
+  BEFORE: Walmart completed a three-for-one stock split in February 2024, so per-share figures reported afterwards are split-adjusted [3]. This means that when comparing Walmart's diluted EPS across years, the figures will be adjusted to reflect the stock split, making 
+  AFTER:  Walmart's own filings indicate that the diluted earnings per share for fiscal 2024 was $1.91 per share [1]. This figure reflects the impact of the stock split that occurred in February 2024 [2,4].
+== UQ23 accept_filtered -> abstain
+  BEFORE: Intel first reported a GAAP net loss in the first quarter of 2023 [5]. (Note: 1 unverified sentence(s) removed from the generated answer.)
+  AFTER:  I cannot fully answer this question from the available evidence (verification failed). Evidence consulted: INTC_2022-01-26_earnings_release.htm, INTC_2022-04-28_earnings_release.htm, INTC_2023-04-27_earnings_release.htm, INTC_2022-10-27_earnings_release.htm an
+== UQ24 accept -> abstain
+  BEFORE: Walmart revenue for fiscal 2021 was $555.23 billion. Apple revenue for fiscal 2021 was $365.82 billion. Microsoft revenue for fiscal 2021 was $168.09 billion. Target revenue for fiscal 2021 was $106.00 billion. Intel revenue for fiscal 2021 was $79.02 billion.
+  AFTER:  I cannot fully answer this question from the available evidence (verification failed). Evidence consulted: MSFT_2021-04-27_earnings_release.txt, MSFT_2022-04-26_earnings_release.htm, MSFT_2021-01-26_earnings_release.pdf, MSFT_2022-07-26_earnings_release.htm an
+== UQ25 accept -> accept_filtered
+  BEFORE: The AMD analyst note states that 2023 revenue was $22.7 billion, which is consistent with the official figure of $22.68 billion [6]. [2]
+
+Contradiction analysis (system-generated from extracted facts):
+NOT a contradiction (scope difference): fiscal 2022 vs Q2 
+  AFTER:  [2] The official SEC figure for AMD's 2023 revenue is $22.68 billion [2], which is consistent with the $22.7 billion stated in the AMD analyst note [4]. (Note: 1 unverified sentence(s) removed from the generated answer.)
+
+Contradiction analysis (system-generat
+== UQ26 accept_filtered -> abstain
+  BEFORE: [4] NVIDIA's net income for fiscal 2022 was $9.75 billion, which is an increase from $4.33 billion in fiscal 2021 [1]. Therefore, NVIDIA's filings do not contradict the analyst note. [2] (Note: 1 unverified sentence(s) removed from the generated answer.)
+
+Cont
+  AFTER:  I cannot fully answer this question from the available evidence (verification failed). Why: 1 generated statement(s) could not be verified (checked against the contradiction analysis). Evidence consulted: NVDA_FY2021_facts.json, NVDA_FY2022_facts.json, NVDA_20
+== UQ27 accept -> accept
+  BEFORE: [4] The Target analyst note states that fiscal 2023 ended on February 3, 2024 and contained 53 weeks, which conflicts with the information provided in [4], where it is stated that "the fourth quarter and full year 2023 consisted of 14 weeks and 53 weeks, respe
+  AFTER:  [2] The Target analyst note states that fiscal 2023 ended on February 3, 2024 and contained 53 weeks. This is consistent with the information provided in [1], where it explicitly mentions "the fourth quarter and full year 2023 consisted of 14 weeks and 53 week
+== UQ28 accept -> accept
+  BEFORE: [1] [3] Apple's operating income declined in fiscal 2023 compared with fiscal 2022, as the operating income for fiscal 2023 was $114.30 billion, down from $119.44 billion in fiscal 2022.
+  AFTER:  [2] Apple's operating income in fiscal 2023 was $114.30 billion, which is lower than the $119.44 billion reported in fiscal 2022 [1]. Therefore, the statement is correct; Apple's operating income declined in fiscal 2023 compared with fiscal 2022. [2][1]
+== UQ29 accept_filtered -> accept
+  BEFORE: [2] Target's net income for fiscal 2023 was $4.14 billion, which represents a 48.8% increase from fiscal 2022 when it was $2.78 billion. (Note: 1 unverified sentence(s) removed from the generated answer.)
+  AFTER:  [2] Target's net income for fiscal 2023 was $4.14 billion, which represents a 48.8% increase from fiscal 2022 when it was $2.78 billion. Therefore, the claim that 'Target's net income more than doubled from fiscal 2022 to fiscal 2023' is incorrect. [2]
+== UQ30 abstain -> abstain
+  BEFORE: I cannot fully answer this question from the available evidence (verification failed).
+  AFTER:  I cannot fully answer this question from the available evidence (verification failed). Evidence consulted: QCOM_2023-02-02_earnings_release.htm, QCOM_2022-07-27_earnings_release.htm, QCOM_2022-11-02_earnings_release.htm, QCOM_2022-04-27_earnings_release.htm an

@@ -1,0 +1,12 @@
+{
+  "base": "repair/stage4",
+  "facts_before": 866,
+  "facts_after": 866,
+  "added": 0,
+  "removed": 0,
+  "added_by_metric": {},
+  "genuine_before": 5,
+  "genuine_after": 5,
+  "new_genuine": [],
+  "gone_genuine": []
+}

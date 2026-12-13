@@ -63,3 +63,33 @@
      - now abstaining: UQ23 (the generated "evidence does not contain" sentence was false and is now rejected; the earlier answer was wrong anyway), UQ26 (the generated answer claimed a contradiction between $9.75B and $9.8B; the conflict check rejected it - correct rejection, but no answer).
 - **Follow-up (Stage 6):** a full-year claim supported only by quarter evidence (UQ04) -> period-word check; superlative/ratio claims (UQ13) -> known issue.
 - **Rollback:** git checkout repair/stage3c.
+
+## Stage 6-8 - shortcut gating, ambiguity, topic-specific risk answers, executive role scope (13 Dec 2026)
+- **Branch:** repair/stage6 (stacked on stage4). Commits 2cf8ebc, 0bb9e34. Developed in a separate git worktree so that the Stage 4 GPU run used unchanged code.
+- **Defects:** RC1 (dataset shortcut answered other questions: "profit" matched "profitability"; "which company ... changed its chief executive" answered from the revenue table), RC14 (no ambiguity handling), RC2 (risk answers ignored the topic; "warn that ..." never routed), RC13 (segment CEO reported as company CEO), RC17 (claims with "earned $X" not checked as net income), UQ04 follow-up (full-year claim supported by quarter-only evidence).
+- **Files (updated):**
+  - finvest/investigation/fact_table.py: TEXT_CONDITIONS (said, warn, CEO/executive, acquired, theft, ...) keep text questions away from the figure table; metric words matched as whole words.
+  - finvest/config.py: SECTORS (industry of each corpus company).
+  - finvest/retrieval/query_analysis.py: "which retailer ..." restricts the companies to that industry; find_ambiguity() flags a described but unnamed company ("the chip company") and relative dates ("last year") without a year.
+  - finvest/investigation/investigator.py: a described-company question is declined with a clarification request listing the candidate companies; relative dates get an explanatory note.
+  - finvest/investigation/risk_answers.py: topic_groups()/topic_match()/topic_answer(): the topic words of the question (company names, years, category and generic words removed) are matched in risk-factor titles ("dedicated", "stand-alone") or texts; per company and filing year; "warn ... companies" counts as a risk question.
+  - finvest/nlp/relations.py + finvest/retrieval/retrievers.py: role_scope() reads the business unit of an executive role from the stored evidence sentence ("... Chief Executive Officer, Walmart U.S."); graph facts carry it and facts about a unit named in the question come first (no database rebuild).
+  - finvest/generation/verifier.py: "earned / profit of $X" is checked as net income; period_words_conflict() (full-year claim vs quarter-only evidence and the reverse).
+  - reports/system_repairs/run_regression.py: also stores each claim's reason and citation_corrected flag.
+- **Created:** tests/test_stage6.py (9 tests).
+- **Results (actual runs, tag stage6b = final code of this stage):**
+  1. pytest: **120 passed**, 1 deselected.
+  2. corpus_impact (stage4 -> stage6): facts unchanged; contradiction scan 5 -> 5.
+  3. Frozen verifier set: accuracy 0.994, F1 0.996 (unchanged).
+  4. 70-query regression: identical to Stage 4 (0.719, 6/6, answered 0.812, wrong shown 9.4 %), **0 regressions**.
+  5. 30 regression questions (against the independent references):
+     - UQ04 now correct (Q1 fiscal 2025 guidance, not full-year).
+     - UQ05 and UQ24 no longer show the wrong ranking answers from the figure table; both now abstain (UQ05 should name Target - still not answered).
+     - UQ08 now declined with a clarification request (candidates NVIDIA, AMD, Intel, Qualcomm) and a note on "last year" - matches the reference.
+     - UQ15 correct (NVIDIA 2022/2024, AMD 2024, plus Target and Walmart 2024 combined headings).
+     - UQ16 correct (2022: stand-alone COVID-19 risk factor; 2024: none).
+     - UQ17 mostly correct (AMD, NVIDIA, Microsoft found; Intel included as an extra; Microsoft's examples are not the AI title).
+     - UQ18 correct (John Furner, Walmart U.S.).
+     - UQ13 still wrong (superlative "highest margin" not verified) - known issue.
+- **Not done in this stage (time):** relation benchmark with AI-labelled gold relations; multi-document tracking beyond the existing contradiction module. Listed in known_issues_remaining.csv.
+- **Repairs frozen after this stage** (tag repairs-frozen). Nothing below this line changes system code before the holdout run.
