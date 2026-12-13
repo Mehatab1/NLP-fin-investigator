@@ -36,9 +36,9 @@ FISCAL_YEAR_PATTERN = re.compile(r"\bfiscal(?: year)? (\d{4})\b|\bFY ?'?(\d{2,4}
 YEAR_END_PATTERN = re.compile(r"fiscal year ending (\d{4})-(\d{2})-(\d{2})")
 MONTH_NAMES = ["january", "february", "march", "april", "may", "june", "july", "august", "september",
                "october", "november", "december"]
-# "fiscal first quarter ended December 25, 2022", "three months ended July 1, 2023", "year ended September 24, 2023"
-ENDED_PATTERN = re.compile(r"\b(quarter|period|three months|twelve months|year|weeks?)\s+ended\s+"
-                           r"(" + "|".join(MONTH_NAMES) + r")\s+(\d{1,2}),\s+(\d{4})", re.IGNORECASE)
+# "fiscal first quarter ended December 25, 2022", "the quarter that ended in December 2022", "year ended September 2022":
+# the same pattern as for questions (query_analysis), so claims and questions resolve periods identically
+from finvest.retrieval.query_analysis import PERIOD_END_PATTERN as ENDED_PATTERN  # noqa: E402
 
 
 @lru_cache(maxsize=1)
@@ -61,6 +61,41 @@ def fiscal_year_ends():
     return {ticker: sorted(values) for ticker, values in ends.items()}
 
 
+def fiscal_year_end_dates(ticker, calendar=None):
+    """
+    The company's fiscal-year end dates from the XBRL files, extended by one year either side and with
+    missing years filled in 52-week steps; [] when the company's fiscal calendar is unknown.
+    """
+    known = (fiscal_year_ends() if calendar is None else calendar).get(ticker)
+    if not known:
+        return []
+    ends = [known[0] - timedelta(days=364)]
+    for end in list(known) + [known[-1] + timedelta(days=364)]:
+        while (end - ends[-1]).days > 400:          # a year missing from the data: step 52 weeks
+            ends.append(ends[-1] + timedelta(days=364))
+        ends.append(end)
+    return ends
+
+
+def resolve_period_end(ticker, kind, year, month, day=None, calendar=None):
+    """
+    (fiscal-year label, quarter or None for a full year) of a period described by its end:
+    kind = "quarter" / "year" / "three months" ..., day may be missing ("ended in December 2022").
+    Month only: a fiscal-year end inside that month if the company has one, otherwise late in the month.
+    None when the company's fiscal calendar is unknown (nothing is guessed).
+    """
+    is_year = kind.lower() in ("year", "twelve months")
+    if day:
+        period_end = date(year, month, int(day))
+    else:
+        in_month = [end for end in fiscal_year_end_dates(ticker, calendar) if (end.year, end.month) == (year, month)]
+        period_end = in_month[0] if (is_year and in_month) else date(year, month, 28)
+    resolved = fiscal_period_of_date(ticker, period_end, calendar)
+    if resolved is None:
+        return None
+    return resolved[0], (None if is_year else resolved[1])
+
+
 def fiscal_period_of_date(ticker, period_end, calendar=None):
     """
     (fiscal-year label, fiscal quarter) of a reporting period that ends on 'period_end', or None
@@ -68,14 +103,9 @@ def fiscal_period_of_date(ticker, period_end, calendar=None):
     after the date (52/53-week years end on slightly different days, hence the 3-day tolerance);
     known ends are extended by one year either side for dates just outside the data.
     """
-    known = (fiscal_year_ends() if calendar is None else calendar).get(ticker)
-    if not known:
+    ends = fiscal_year_end_dates(ticker, calendar)
+    if not ends:
         return None
-    ends = [known[0] - timedelta(days=364)]
-    for end in list(known) + [known[-1] + timedelta(days=364)]:
-        while (end - ends[-1]).days > 400:          # a year missing from the data: step 52 weeks
-            ends.append(ends[-1] + timedelta(days=364))
-        ends.append(end)
     year_end = next((end for end in ends if end >= period_end - timedelta(days=3)), None)
     if year_end is None:
         return None
@@ -168,12 +198,11 @@ def detect_period(sentence, chunk_meta):
     # (audit RC4: the calendar year of the date was used, e.g. FY2022 for Qualcomm's fiscal Q1 2023).
     ended = ENDED_PATTERN.search(sentence)
     if ended:
-        period_end = date(int(ended.group(4)), MONTH_NAMES.index(ended.group(2).lower()) + 1, int(ended.group(3)))
-        resolved = fiscal_period_of_date(chunk_meta.get("ticker"), period_end)
+        resolved = resolve_period_end(chunk_meta.get("ticker"), ended.group(1), int(ended.group(4)),
+                                      MONTH_NAMES.index(ended.group(2).lower()) + 1, ended.group(3))
         if resolved:
             fiscal_year, date_quarter = resolved
-            kind = ended.group(1).lower()
-            if kind in ("year", "twelve months") and not quarter_match:
+            if date_quarter is None and not quarter_match:
                 return fiscal_year, None, "full_year"
             return fiscal_year, quarter or date_quarter, "quarter"
 

@@ -151,7 +151,11 @@ def fact_status(claim_text, evidence_items):
             same_value = difference <= allowed + 1e-9
             if same_period and same_value:
                 return "match"
-        status = "mismatch"
+            # Mismatch only when the evidence speaks about THIS claim: the same period with another value,
+            # or the same value taken from another period (audit RC3). Figures of other periods with other
+            # values say nothing about the claim (audit RC21: they used to reject correct claims).
+            if same_period != same_value:
+                status = "mismatch"
     return status
 
 

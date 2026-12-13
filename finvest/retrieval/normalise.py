@@ -55,12 +55,30 @@ def rewrite_fiscal_years(text):
     return FISCAL_YEAR.sub(replace, text)
 
 
+ORDINALS = {1: "first", 2: "second", 3: "third", 4: "fourth"}
+
+
+def period_terms(text):
+    """'quarter that ended in December 2022' (Qualcomm) -> 'fiscal 2023 first quarter' (Stage 3b, RC5)."""
+    from finvest.retrieval.query_analysis import resolve_periods
+
+    terms = []
+    for period in resolve_periods(text):
+        term = f"fiscal {period['fiscal_year']}" + (f" {ORDINALS[period['quarter']]} quarter" if period["quarter"] else "")
+        if term not in terms:
+            terms.append(term)
+    return terms
+
+
 def official_terms(text):
     """Official terms for the everyday phrases found in the text (not already present)."""
     lowered = text.lower()
     terms = []
     for pattern, term in COMPILED:
         if pattern.search(text) and term.lower() not in lowered and term not in terms:
+            terms.append(term)
+    for term in period_terms(text):
+        if term.lower() not in lowered and term not in terms:
             terms.append(term)
     return terms
 

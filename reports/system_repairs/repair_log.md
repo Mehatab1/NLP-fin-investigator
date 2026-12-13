@@ -14,3 +14,23 @@
 - **Outcome:** passed regression. Wrong-period acceptance reduced; no question gained a correct answer yet.
 - **Limitations:** quarterly figures in release tables are still not extracted (RC16), so UQ11 cannot yet be answered correctly; questions are not yet resolved to periods (RC5, RC6); the verifier does not yet compare the claim period with the requested period (RC3 part 2).
 - **Rollback:** git checkout main (the branch leaves main untouched).
+
+
+## Stage 3(b) - resolving the periods a question asks about; claim side; verifier mismatch rule (13 Dec 2026)
+- **Branch:** repair/stage3b (stacked on repair/stage3a). Not merged, not pushed.
+- **Defects:** RC6 (year ranges not expanded), RC5 (periods defined by an end date not mapped to the fiscal calendar; question side AND claim side), RC21 (new, found during this stage: any same-company/metric fact of ANOTHER period made fact_status "mismatch", so correct claims were rejected).
+- **Files (updated):**
+  - finvest/retrieval/query_analysis.py: RANGE_PATTERN + find_year_ranges (max span 6 years), find_years expands ranges; PERIOD_END_PATTERN (day optional, "that ended in"); resolve_periods(); analyse() replaces the calendar year of a date phrase by the resolved fiscal year/quarter and returns "periods".
+  - finvest/investigation/facts.py: fiscal_year_end_dates() (shared), resolve_period_end() (shared by questions and claims), detect_period uses the same pattern/helper (claims such as "the quarter that ended in December 2022" now resolve like questions).
+  - finvest/retrieval/normalise.py: period_terms() appends the resolved period ("fiscal 2023 first quarter") to the normalised question; idempotent; user_wording unchanged.
+  - finvest/generation/verifier.py (fact_status): mismatch only for the same period with another value, or the same value from another period; figures of other periods with other values are "no information".
+- **Files (created):** tests/test_period_resolution.py (20 tests), 3 tests added to tests/test_period_alignment.py, reports/system_repairs/stage3b_impact.py, stage3b_corpus_impact.py.
+- **Tests and actual results:**
+  1. python -m pytest -q -> **91 passed, 1 deselected**.
+  2. stage3b_impact.py: 7 of 100 regression questions analysed differently (R14, M07, UQ09, UQ10: ranges expanded; UQ11 -> fiscal 2023 Q1; UQ01, UQ03 -> same year, explicit period). UQ02 ("closed on 31 January 2023") is NOT covered (known gap, not widened to fit a regression question).
+  3. stage3b_corpus_impact.py: same as 3(a) - 12 of 834 facts with changed period; contradiction scan unchanged (5).
+  4. Verifier evaluation (160 synthetic claims; original result file restored, new results in stage3b_verifier_evaluation.json): ours accuracy 0.906 -> 0.994, F1 0.938 -> 0.996, supported kept 0.80 -> 1.00, wrong period caught 0.825 -> 0.975; NLI-only control unchanged (0.806). In-distribution synthetic claims - not evidence of real-world gains.
+  5. Regression (tag stage3b; earlier intermediate runs kept as stage3b_v1_*, stage3b_v2_*): 70-query test identical (0.688, 6/6, answered 0.734, wrong shown 10.9 %; 0 fixed, 0 regressions). 30 regression questions: **UQ11 now answered correctly** ("$9.5 billion for the quarter that ended in December 2022", reference $9,463M) and accepted; UQ01 wrong-period answer no longer shown (abstains); UQ03 unchanged in content; UQ09 still wrong.
+- **Root causes still blocking (new findings):** RC19 - XBRL per-share values are stored as "11.37 USD per share" and VALUE_PATTERN only accepts "$..." or >= 1,000,000 "... USD", so no XBRL diluted-EPS fact is ever extracted (UQ01, UQ10, every EPS check). RC20 - split_claims does not split before a sentence that starts with a citation "[4] ...", merging two claims (UQ01). UQ09 needs structured per-year fact retrieval (Stage 4): the temporal route makes one top-5 retrieval, so most years' facts never reach the generator.
+- **Rollback:** git checkout repair/stage3a (or main).
+

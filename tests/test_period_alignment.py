@@ -110,3 +110,25 @@ def test_quarterly_claim_matches_same_quarter():
 def test_quarterly_figure_does_not_support_annual_claim():
     claim = "Qualcomm's total revenue for fiscal 2023 was $9.5 billion."
     assert verifier.fact_status(claim, [QUARTER_RELEASE]) == "mismatch"
+
+
+# ---------------------------------------------------------------- RC21: other periods are no evidence against a claim
+ANNUAL_2023 = {"text": "Qualcomm (QCOM) total revenue for fiscal 2023 (fiscal year ending 2023-09-24) was "
+                       "35,820,000,000 USD (about 35.82 billion USD), as filed on 2023-11-01.",
+               "ticker": "QCOM", "fiscal_year": 2023, "doc_type": "financial_facts"}
+
+
+def test_figure_of_another_period_with_another_value_is_no_evidence():
+    claim = "Qualcomm's revenue for the first quarter of fiscal 2023 was $9.5 billion."
+    assert verifier.fact_status(claim, [ANNUAL_2023]) == "none"
+
+
+def test_same_period_different_value_is_mismatch():
+    claim = "Qualcomm's total revenue for fiscal 2023 was $38.2 billion."
+    assert verifier.fact_status(claim, [ANNUAL_2023]) == "mismatch"
+
+
+def test_number_borrowed_from_another_period_is_still_mismatch():
+    claim = "Qualcomm's revenue for the first quarter of fiscal 2023 was $35.82 billion."
+    assert verifier.fact_status(claim, [ANNUAL_2023]) == "mismatch"
+

@@ -1,0 +1,161 @@
+type,label,claim,ours,nli_only,numbers_only,facts_only,ours_and_llm,lexical,llm_self_check,entailment,ours_ms,llm_ms
+supported,supported,"In fiscal 2023, AMD's net income amounted to $0.9 billion.",True,False,True,True,True,False,True,0.002,5315.470794972498,4054.736068996135
+wrong_number,unsupported,"In fiscal 2023, AMD's net income amounted to $1.0 billion.",False,False,False,False,False,False,False,0.004,82.99811399774626,160.25863197864965
+wrong_period,unsupported,"In fiscal 2024, AMD's net income amounted to $0.9 billion.",False,False,True,False,False,False,False,0.004,13.44353798776865,159.91349099203944
+wrong_entity,unsupported,"In fiscal 2023, NVIDIA's net income amounted to $0.9 billion.",False,False,True,False,False,False,False,0.003,13.628357031848282,159.53196201007813
+supported,supported,"In fiscal 2020, Target's operating income amounted to $6.5 billion.",True,True,True,True,True,False,True,0.919,11.773495003581047,133.19657696411014
+wrong_number,unsupported,"In fiscal 2020, Target's operating income amounted to $8.1 billion.",False,False,False,False,False,False,False,0.007,70.67694002762437,134.06388001749292
+wrong_period,unsupported,"In fiscal 2021, Target's operating income amounted to $6.5 billion.",False,True,True,False,False,False,False,0.9,12.011553975753486,134.972799976822
+wrong_entity,unsupported,"In fiscal 2020, AMD's operating income amounted to $6.5 billion.",False,False,True,False,False,False,False,0.02,11.274513963144273,132.9211089760065
+supported,supported,"In fiscal 2022, Intel's research and development expense amounted to $17.5 billion.",True,True,True,True,True,False,True,0.983,14.336268010083586,158.2066200207919
+wrong_number,unsupported,"In fiscal 2022, Intel's research and development expense amounted to $13.6 billion.",False,False,False,False,False,False,False,0.002,175.7114109932445,159.25883303862065
+wrong_period,unsupported,"In fiscal 2023, Intel's research and development expense amounted to $17.5 billion.",False,True,True,False,False,False,False,0.951,13.600806007161736,160.3758730343543
+wrong_entity,unsupported,"In fiscal 2022, Qualcomm's research and development expense amounted to $17.5 billion.",False,False,True,False,False,False,False,0.001,13.916826981585473,158.2425719825551
+supported,supported,"In fiscal 2020, Target's net income amounted to $4.4 billion.",True,False,True,True,True,False,True,0.006,11.532514996360987,133.09191801818088
+wrong_number,unsupported,"In fiscal 2020, Target's net income amounted to $5.6 billion.",False,False,False,False,False,False,False,0.006,11.973863991443068,133.3276510122232
+wrong_period,unsupported,"In fiscal 2021, Target's net income amounted to $4.4 billion.",False,False,True,False,False,False,False,0.008,11.348245025146753,133.30753799527884
+wrong_entity,unsupported,"In fiscal 2020, Apple's net income amounted to $4.4 billion.",False,False,True,False,False,False,False,0.002,11.295675009023398,133.58737801900133
+supported,supported,"In fiscal 2022, Walmart's total revenue amounted to $567.8 billion.",True,True,True,True,True,False,True,0.988,12.351286015473306,134.55518998671323
+wrong_number,unsupported,"In fiscal 2022, Walmart's total revenue amounted to $699.5 billion.",False,False,False,False,False,False,False,0.004,11.838284961413592,134.2980920453556
+wrong_period,unsupported,"In fiscal 2023, Walmart's total revenue amounted to $567.8 billion.",False,False,True,False,False,False,False,0.011,11.571425013244152,134.92762099485844
+wrong_entity,unsupported,"In fiscal 2022, AMD's total revenue amounted to $567.8 billion.",False,False,True,False,False,False,False,0.054,11.61162497010082,133.8304799865
+supported,supported,"In fiscal 2023, AMD's research and development expense amounted to $5.9 billion.",True,False,True,True,True,False,True,0.002,24.94422299787402,171.0433869739063
+wrong_number,unsupported,"In fiscal 2023, AMD's research and development expense amounted to $7.9 billion.",False,False,False,False,False,False,False,0.001,14.330069010611624,171.60353797953576
+wrong_period,unsupported,"In fiscal 2022, AMD's research and development expense amounted to $5.9 billion.",False,False,True,False,False,False,False,0.002,14.029807993210852,171.1931680329144
+wrong_entity,unsupported,"In fiscal 2023, Microsoft's research and development expense amounted to $5.9 billion.",False,False,True,False,False,False,False,0.001,14.338137989398092,171.9297890085727
+supported,supported,"In fiscal 2023, Target's operating income amounted to $5.7 billion.",True,False,True,True,True,False,True,0.062,11.424485011957586,133.09539103647694
+wrong_number,unsupported,"In fiscal 2023, Target's operating income amounted to $5.2 billion.",False,False,False,False,False,False,False,0.009,11.509775009471923,132.99060001736507
+wrong_period,unsupported,"In fiscal 2024, Target's operating income amounted to $5.7 billion.",False,False,True,False,False,False,False,0.056,11.378962954040617,133.35911999456584
+wrong_entity,unsupported,"In fiscal 2023, Apple's operating income amounted to $5.7 billion.",False,False,True,False,False,False,False,0.003,11.236634978558868,134.1472600470297
+supported,supported,"In fiscal 2021, Intel's net income amounted to $19.9 billion.",True,False,True,True,True,False,True,0.009,14.03436902910471,158.7651520385407
+wrong_number,unsupported,"In fiscal 2021, Intel's net income amounted to $17.1 billion.",False,False,False,False,False,False,False,0.008,13.413618027698249,158.66619301959872
+wrong_period,unsupported,"In fiscal 2022, Intel's net income amounted to $19.9 billion.",False,False,True,False,False,False,False,0.011,13.389396015554667,158.51165301864967
+wrong_entity,unsupported,"In fiscal 2021, Apple's net income amounted to $19.9 billion.",False,False,True,False,False,False,False,0.001,13.267507019918412,158.4975720033981
+supported,supported,"In fiscal 2022, Target's operating income amounted to $3.8 billion.",True,False,True,True,True,False,True,0.035,11.499013984575868,133.39642097707838
+wrong_number,unsupported,"In fiscal 2022, Target's operating income amounted to $4.5 billion.",False,False,False,False,False,False,False,0.003,11.309644032735378,134.20361297903582
+wrong_period,unsupported,"In fiscal 2021, Target's operating income amounted to $3.8 billion.",False,False,True,False,False,False,False,0.015,11.400863993912935,133.67641100194305
+wrong_entity,unsupported,"In fiscal 2022, Microsoft's operating income amounted to $3.8 billion.",False,False,True,False,False,False,False,0.003,11.380844982340932,133.62085103290156
+supported,supported,"In fiscal 2023, Intel's research and development expense amounted to $16.0 billion.",True,False,True,True,True,False,True,0.068,13.486296986229718,158.99100399110466
+wrong_number,unsupported,"In fiscal 2023, Intel's research and development expense amounted to $10.7 billion.",False,False,False,False,False,False,False,0.002,13.682727003470063,158.29398296773434
+wrong_period,unsupported,"In fiscal 2022, Intel's research and development expense amounted to $16.0 billion.",False,False,True,False,False,False,False,0.01,13.478278007823974,158.64800399867818
+wrong_entity,unsupported,"In fiscal 2023, Walmart's research and development expense amounted to $16.0 billion.",False,False,True,False,False,False,False,0.001,13.544927001930773,158.32928399322554
+supported,supported,"In fiscal 2023, Microsoft's total revenue amounted to $211.9 billion.",True,True,True,True,True,False,True,0.979,13.285527005791664,159.08758499426767
+wrong_number,unsupported,"In fiscal 2023, Microsoft's total revenue amounted to $239.6 billion.",False,False,False,False,False,False,False,0.066,13.248196977656335,159.59980501793325
+wrong_period,unsupported,"In fiscal 2024, Microsoft's total revenue amounted to $211.9 billion.",False,False,True,False,False,False,False,0.008,13.84073798544705,159.34052504599094
+wrong_entity,unsupported,"In fiscal 2023, Walmart's total revenue amounted to $211.9 billion.",False,False,True,False,False,False,False,0.001,13.205686991568655,158.95074396394193
+supported,supported,"In fiscal 2022, Microsoft's research and development expense amounted to $24.5 billion.",True,True,True,True,True,False,True,0.937,13.777699030470103,159.8939549876377
+wrong_number,unsupported,"In fiscal 2022, Microsoft's research and development expense amounted to $27.2 billion.",False,False,True,False,False,False,False,0.003,13.322805985808372,159.137345966883
+wrong_period,unsupported,"In fiscal 2021, Microsoft's research and development expense amounted to $24.5 billion.",False,False,True,False,False,False,False,0.026,13.112667016685009,158.92853500554338
+wrong_entity,unsupported,"In fiscal 2022, AMD's research and development expense amounted to $24.5 billion.",False,False,True,False,False,False,False,0.002,13.042078004218638,159.34704599203542
+supported,supported,"In fiscal 2023, Walmart's total revenue amounted to $605.9 billion.",True,True,True,True,True,False,True,0.793,11.741234979126602,134.60087397834286
+wrong_number,unsupported,"In fiscal 2023, Walmart's total revenue amounted to $817.6 billion.",False,False,False,False,False,False,False,0.019,11.598705023061484,135.01312397420406
+wrong_period,unsupported,"In fiscal 2024, Walmart's total revenue amounted to $605.9 billion.",False,False,True,False,False,False,False,0.004,12.121365987695754,135.10901399422437
+wrong_entity,unsupported,"In fiscal 2023, Target's total revenue amounted to $605.9 billion.",False,False,True,False,False,False,False,0.088,12.447256012819707,134.8595040035434
+supported,supported,"In fiscal 2021, Target's net income amounted to $6.9 billion.",True,False,True,True,True,False,True,0.026,11.250375013332814,134.20743198366836
+wrong_number,unsupported,"In fiscal 2021, Target's net income amounted to $4.8 billion.",False,False,False,False,False,False,False,0.004,11.861945036798716,134.01426404016092
+wrong_period,unsupported,"In fiscal 2022, Target's net income amounted to $6.9 billion.",False,False,True,False,False,False,False,0.023,11.434604995884001,133.769862994086
+wrong_entity,unsupported,"In fiscal 2021, Apple's net income amounted to $6.9 billion.",False,False,True,False,False,False,False,0.003,11.403325013816357,133.92675400245935
+supported,supported,"In fiscal 2024, AMD's total revenue amounted to $25.8 billion.",True,False,True,True,True,False,True,0.486,13.561867002863437,159.94088700972497
+wrong_number,unsupported,"In fiscal 2024, AMD's total revenue amounted to $30.1 billion.",False,False,True,False,False,False,False,0.007,13.620577985420823,159.83256697654724
+wrong_period,unsupported,"In fiscal 2023, AMD's total revenue amounted to $25.8 billion.",False,False,True,False,False,False,False,0.011,14.226859027985483,160.02203698735684
+wrong_entity,unsupported,"In fiscal 2024, Apple's total revenue amounted to $25.8 billion.",False,False,True,False,False,False,False,0.004,14.32655705139041,159.56135600572452
+supported,supported,"In fiscal 2021, Qualcomm's total revenue amounted to $33.6 billion.",True,True,True,True,True,False,True,0.96,14.06523899640888,160.32535897102207
+wrong_number,unsupported,"In fiscal 2021, Qualcomm's total revenue amounted to $24.0 billion.",False,False,False,False,False,False,False,0.006,13.96699802717194,159.76792701985687
+wrong_period,unsupported,"In fiscal 2022, Qualcomm's total revenue amounted to $33.6 billion.",False,False,True,False,False,False,False,0.008,13.924877974204719,159.38919701147825
+wrong_entity,unsupported,"In fiscal 2021, Intel's total revenue amounted to $33.6 billion.",False,False,True,False,False,False,False,0.015,13.90676898881793,160.18637700472027
+supported,supported,"In fiscal 2024, Intel's operating income amounted to $-11.7 billion.",True,True,True,False,True,False,True,0.844,13.203537033405155,159.2683470225893
+wrong_number,unsupported,"In fiscal 2024, Intel's operating income amounted to $-13.0 billion.",False,False,False,False,False,False,False,0.008,13.184977986384183,158.84096699301153
+wrong_period,unsupported,"In fiscal 2025, Intel's operating income amounted to $-11.7 billion.",True,True,True,False,False,False,False,0.843,12.461067002732307,159.15875701466575
+wrong_entity,unsupported,"In fiscal 2024, Microsoft's operating income amounted to $-11.7 billion.",False,False,True,False,False,False,False,0.001,13.35760799702257,159.54737702850252
+supported,supported,"In fiscal 2022, Walmart's operating income amounted to $25.9 billion.",True,False,True,True,True,False,True,0.005,12.217205949127674,134.94193501537666
+wrong_number,unsupported,"In fiscal 2022, Walmart's operating income amounted to $30.2 billion.",False,False,False,False,False,False,False,0.003,11.847875954117626,134.62667498970404
+wrong_period,unsupported,"In fiscal 2021, Walmart's operating income amounted to $25.9 billion.",False,False,True,False,False,False,False,0.003,11.48357498459518,135.0687260273844
+wrong_entity,unsupported,"In fiscal 2022, Microsoft's operating income amounted to $25.9 billion.",False,False,True,False,False,False,False,0.001,11.609775014221668,134.6230460330844
+supported,supported,"In fiscal 2020, Target's total revenue amounted to $93.6 billion.",True,True,True,True,True,False,True,0.983,12.00843503465876,133.97406600415707
+wrong_number,unsupported,"In fiscal 2020, Target's total revenue amounted to $84.8 billion.",False,False,False,False,False,False,False,0.001,11.848916008602828,134.4714259612374
+wrong_period,unsupported,"In fiscal 2019, Target's total revenue amounted to $93.6 billion.",False,False,True,False,False,False,False,0.006,11.272054980508983,133.9616950135678
+wrong_entity,unsupported,"In fiscal 2020, AMD's total revenue amounted to $93.6 billion.",False,False,True,False,False,False,False,0.014,11.369974003173411,133.77838500309736
+supported,supported,"In fiscal 2024, Apple's total revenue amounted to $391.0 billion.",True,True,True,True,True,False,True,0.949,13.133417989593,172.00300400145352
+wrong_number,unsupported,"In fiscal 2024, Apple's total revenue amounted to $258.3 billion.",False,False,False,False,False,False,False,0.011,13.523058034479618,172.3447649856098
+wrong_period,unsupported,"In fiscal 2023, Apple's total revenue amounted to $391.0 billion.",False,False,True,False,False,False,False,0.029,13.586738030426204,171.71836300985888
+wrong_entity,unsupported,"In fiscal 2024, Walmart's total revenue amounted to $391.0 billion.",False,False,True,False,False,False,False,0.001,13.058467011433095,171.7142749694176
+supported,supported,"In fiscal 2021, Target's operating income amounted to $8.9 billion.",True,False,True,True,True,False,True,0.029,12.09875603672117,134.72990598529577
+wrong_number,unsupported,"In fiscal 2021, Target's operating income amounted to $7.8 billion.",False,False,False,False,False,False,False,0.009,11.468174983747303,134.15463600540534
+wrong_period,unsupported,"In fiscal 2022, Target's operating income amounted to $8.9 billion.",False,False,True,False,False,False,False,0.037,22.285488958004862,134.26227599848062
+wrong_entity,unsupported,"In fiscal 2021, Intel's operating income amounted to $8.9 billion.",False,False,True,False,False,False,False,0.002,11.547754984349012,133.8508459739387
+supported,supported,"In fiscal 2022, NVIDIA's operating income amounted to $10.0 billion.",True,False,True,True,True,False,True,0.294,13.746638025622815,158.98170799482614
+wrong_number,unsupported,"In fiscal 2022, NVIDIA's operating income amounted to $13.4 billion.",False,False,False,False,False,False,False,0.004,13.367447012569755,158.5880679776892
+wrong_period,unsupported,"In fiscal 2021, NVIDIA's operating income amounted to $10.0 billion.",False,False,True,False,False,False,False,0.01,13.076547998934984,159.02929799631238
+wrong_entity,unsupported,"In fiscal 2022, Intel's operating income amounted to $10.0 billion.",False,False,True,False,False,False,False,0.001,13.646166946273297,159.05743796611205
+supported,supported,"In fiscal 2021, Microsoft's operating income amounted to $69.9 billion.",True,False,True,True,True,False,True,0.425,13.075507013127208,159.55423895502463
+wrong_number,unsupported,"In fiscal 2021, Microsoft's operating income amounted to $87.8 billion.",False,False,True,False,False,False,False,0.002,13.417677953839302,159.60428095422685
+wrong_period,unsupported,"In fiscal 2022, Microsoft's operating income amounted to $69.9 billion.",False,False,True,False,False,False,False,0.004,13.36144603556022,159.31760997045785
+wrong_entity,unsupported,"In fiscal 2021, NVIDIA's operating income amounted to $69.9 billion.",False,False,True,False,False,False,False,0.001,13.230167038273066,159.43636099109426
+supported,supported,"In fiscal 2023, Apple's research and development expense amounted to $29.9 billion.",True,False,True,True,True,False,True,0.257,13.263607048429549,172.69535799277946
+wrong_number,unsupported,"In fiscal 2023, Apple's research and development expense amounted to $20.0 billion.",False,False,False,False,False,False,False,0.002,13.397848000749946,172.07427497487515
+wrong_period,unsupported,"In fiscal 2024, Apple's research and development expense amounted to $29.9 billion.",False,False,True,False,False,False,False,0.017,14.142049010843039,172.84591804491356
+wrong_entity,unsupported,"In fiscal 2023, NVIDIA's research and development expense amounted to $29.9 billion.",False,False,True,False,False,False,False,0.001,13.621608028188348,172.18866699840873
+supported,supported,"In fiscal 2022, Intel's total revenue amounted to $63.1 billion.",True,False,True,True,True,False,True,0.441,13.269616989418864,159.3622209620662
+wrong_number,unsupported,"In fiscal 2022, Intel's total revenue amounted to $68.9 billion.",False,False,False,False,False,False,False,0.006,13.788937998469919,159.30063097039238
+wrong_period,unsupported,"In fiscal 2021, Intel's total revenue amounted to $63.1 billion.",False,False,True,False,False,False,False,0.007,12.886837008409202,158.6766589898616
+wrong_entity,unsupported,"In fiscal 2022, NVIDIA's total revenue amounted to $63.1 billion.",False,False,True,False,False,False,False,0.001,12.993778043892235,159.31754000484943
+supported,supported,"In fiscal 2023, Qualcomm's total revenue amounted to $35.8 billion.",True,True,True,True,True,False,True,0.934,13.526109047234058,159.10839999560267
+wrong_number,unsupported,"In fiscal 2023, Qualcomm's total revenue amounted to $47.3 billion.",False,False,False,False,False,False,False,0.003,13.460477988701314,158.84521004045382
+wrong_period,unsupported,"In fiscal 2022, Qualcomm's total revenue amounted to $35.8 billion.",False,False,True,False,False,False,False,0.003,13.3197579998523,156.37479699216783
+wrong_entity,unsupported,"In fiscal 2023, Apple's total revenue amounted to $35.8 billion.",False,False,True,False,False,False,False,0.003,13.909989036619663,159.12375098560005
+supported,supported,"In fiscal 2021, Qualcomm's net income amounted to $9.0 billion.",True,False,True,True,True,False,True,0.017,13.252076983917505,158.69360999204218
+wrong_number,unsupported,"In fiscal 2021, Qualcomm's net income amounted to $12.0 billion.",False,False,False,False,False,False,False,0.001,13.318578014150262,159.01046997169033
+wrong_period,unsupported,"In fiscal 2020, Qualcomm's net income amounted to $9.0 billion.",False,False,True,False,False,False,False,0.016,13.221967034041882,158.151779032778
+wrong_entity,unsupported,"In fiscal 2021, Intel's net income amounted to $9.0 billion.",False,False,True,False,False,False,False,0.001,13.76717898529023,159.47124100057408
+supported,supported,"In fiscal 2022, Apple's net income amounted to $99.8 billion.",True,False,True,True,True,False,True,0.197,13.139319024048746,159.75671098567545
+wrong_number,unsupported,"In fiscal 2022, Apple's net income amounted to $66.7 billion.",False,False,False,False,False,False,False,0.006,13.105126970913261,159.85733299748972
+wrong_period,unsupported,"In fiscal 2023, Apple's net income amounted to $99.8 billion.",False,False,True,False,False,False,False,0.011,13.045525993220508,160.09454400045797
+wrong_entity,unsupported,"In fiscal 2022, NVIDIA's net income amounted to $99.8 billion.",False,False,True,False,False,False,False,0.002,13.234666956122965,159.70878198277205
+supported,supported,"In fiscal 2024, Intel's total revenue amounted to $53.1 billion.",True,False,True,True,True,False,True,0.034,13.417908980045468,159.08101201057434
+wrong_number,unsupported,"In fiscal 2024, Intel's total revenue amounted to $58.4 billion.",False,False,False,False,False,False,False,0.002,13.51836702087894,159.0888809878379
+wrong_period,unsupported,"In fiscal 2023, Intel's total revenue amounted to $53.1 billion.",False,False,True,False,False,False,False,0.007,14.18005902087316,159.74571200786158
+wrong_entity,unsupported,"In fiscal 2024, Target's total revenue amounted to $53.1 billion.",False,False,True,False,False,False,False,0.005,13.575929042417556,159.3179320334457
+supported,supported,"In fiscal 2021, AMD's operating income amounted to $3.6 billion.",True,True,True,True,True,False,True,0.826,14.107777969911695,161.29258699947968
+wrong_number,unsupported,"In fiscal 2021, AMD's operating income amounted to $4.3 billion.",False,False,False,False,False,False,False,0.002,13.888906978536397,161.01665399037302
+wrong_period,unsupported,"In fiscal 2022, AMD's operating income amounted to $3.6 billion.",False,True,True,False,False,False,False,0.751,13.778097985778004,160.55968403816223
+wrong_entity,unsupported,"In fiscal 2021, Target's operating income amounted to $3.6 billion.",False,False,True,False,False,False,False,0.057,13.842377986293286,160.44983500614762
+supported,supported,"In fiscal 2022, Target's net income amounted to $2.8 billion.",True,True,True,True,True,False,True,0.654,11.989924998488277,134.77694103494287
+wrong_number,unsupported,"In fiscal 2022, Target's net income amounted to $2.2 billion.",False,False,False,False,False,False,False,0.003,11.747395968995988,134.85601003048941
+wrong_period,unsupported,"In fiscal 2023, Target's net income amounted to $2.8 billion.",False,True,True,False,False,False,False,0.798,12.064456008374691,134.61050996556878
+wrong_entity,unsupported,"In fiscal 2022, Intel's net income amounted to $2.8 billion.",False,False,True,False,False,False,False,0.003,11.923416052013636,134.8468890064396
+supported,supported,"In fiscal 2021, Qualcomm's research and development expense amounted to $7.2 billion.",True,False,True,True,True,False,True,0.005,14.028669975232333,159.93152500595897
+wrong_number,unsupported,"In fiscal 2021, Qualcomm's research and development expense amounted to $8.9 billion.",False,False,False,False,False,False,False,0.004,14.058298023883253,160.60344502329826
+wrong_period,unsupported,"In fiscal 2022, Qualcomm's research and development expense amounted to $7.2 billion.",False,False,True,False,False,False,False,0.002,13.442028022836894,159.32399197481573
+wrong_entity,unsupported,"In fiscal 2021, AMD's research and development expense amounted to $7.2 billion.",False,False,True,False,False,False,False,0.002,13.432078005280346,158.92820298904553
+supported,supported,"In fiscal 2023, Walmart's net income amounted to $11.7 billion.",True,False,True,True,True,False,True,0.135,12.330006982665509,135.3465499705635
+wrong_number,unsupported,"In fiscal 2023, Walmart's net income amounted to $9.9 billion.",False,False,True,False,False,False,False,0.002,11.536035046447068,134.47524001821876
+wrong_period,unsupported,"In fiscal 2024, Walmart's net income amounted to $11.7 billion.",False,False,True,False,False,False,False,0.005,11.652426037471741,134.5832400256768
+wrong_entity,unsupported,"In fiscal 2023, AMD's net income amounted to $11.7 billion.",False,False,True,False,False,False,False,0.008,11.602557031437755,135.00674098031595
+supported,supported,"In fiscal 2024, Qualcomm's operating income amounted to $10.1 billion.",True,False,True,True,True,False,True,0.01,13.405357021838427,158.93032297026366
+wrong_number,unsupported,"In fiscal 2024, Qualcomm's operating income amounted to $11.1 billion.",False,False,True,False,False,False,False,0.015,13.439897971693426,159.60137400543317
+wrong_period,unsupported,"In fiscal 2025, Qualcomm's operating income amounted to $10.1 billion.",False,False,True,False,False,False,False,0.01,13.52151797618717,159.5592540106736
+wrong_entity,unsupported,"In fiscal 2024, Intel's operating income amounted to $10.1 billion.",False,False,True,False,False,False,False,0.003,13.851989002432674,159.4875929877162
+supported,supported,"In fiscal 2022, Microsoft's total revenue amounted to $198.3 billion.",True,False,True,True,True,False,True,0.033,13.076418021228164,159.9386140005663
+wrong_number,unsupported,"In fiscal 2022, Microsoft's total revenue amounted to $239.9 billion.",False,False,False,False,False,False,False,0.012,13.349208980798721,159.2693039565347
+wrong_period,unsupported,"In fiscal 2023, Microsoft's total revenue amounted to $198.3 billion.",False,False,True,False,False,False,False,0.004,13.078118034172803,159.12702301284298
+wrong_entity,unsupported,"In fiscal 2022, Target's total revenue amounted to $198.3 billion.",False,False,True,False,False,False,False,0.005,13.036438031122088,159.7323160385713
+supported,supported,"In fiscal 2024, Intel's research and development expense amounted to $16.5 billion.",True,True,True,True,True,False,True,0.995,13.863199041225016,158.99333398556337
+wrong_number,unsupported,"In fiscal 2024, Intel's research and development expense amounted to $20.8 billion.",False,False,False,False,False,False,False,0.002,14.080688008107245,159.0957450098358
+wrong_period,unsupported,"In fiscal 2025, Intel's research and development expense amounted to $16.5 billion.",False,True,True,False,False,False,False,0.994,13.413268025033176,159.16110400576144
+wrong_entity,unsupported,"In fiscal 2024, NVIDIA's research and development expense amounted to $16.5 billion.",False,False,True,False,False,False,False,0.005,14.11124801961705,159.12002499680966
+supported,supported,"In fiscal 2021, Apple's net income amounted to $94.7 billion.",True,False,True,True,True,False,True,0.335,13.626777974423021,159.94952601613477
+wrong_number,unsupported,"In fiscal 2021, Apple's net income amounted to $119.6 billion.",False,False,True,False,False,False,False,0.109,13.080367003567517,173.20845398353413
+wrong_period,unsupported,"In fiscal 2022, Apple's net income amounted to $94.7 billion.",False,False,True,False,False,False,False,0.006,14.030348043888807,161.19858802994713
+wrong_entity,unsupported,"In fiscal 2021, Walmart's net income amounted to $94.7 billion.",False,False,True,False,False,False,False,0.001,13.790639990475029,161.11201798776165
+supported,supported,"In fiscal 2021, Intel's research and development expense amounted to $15.2 billion.",True,False,True,True,True,False,True,0.02,14.56624799175188,160.79967701807618
+wrong_number,unsupported,"In fiscal 2021, Intel's research and development expense amounted to $10.9 billion.",False,False,False,False,False,False,False,0.001,13.924180006142706,159.70249695237726
+wrong_period,unsupported,"In fiscal 2022, Intel's research and development expense amounted to $15.2 billion.",False,False,True,False,False,False,False,0.017,13.982308970298618,158.97134400438517
+wrong_entity,unsupported,"In fiscal 2021, Microsoft's research and development expense amounted to $15.2 billion.",False,False,True,False,False,False,False,0.001,14.427419984713197,160.43734701815993
+supported,supported,"In fiscal 2023, Apple's total revenue amounted to $383.3 billion.",True,True,True,True,True,False,True,0.625,13.688837992958724,172.29550302727148
+wrong_number,unsupported,"In fiscal 2023, Apple's total revenue amounted to $458.5 billion.",False,False,False,False,False,False,False,0.014,13.06661794660613,172.21815302036703
+wrong_period,unsupported,"In fiscal 2022, Apple's total revenue amounted to $383.3 billion.",False,False,True,False,False,False,False,0.008,13.442968018352985,172.14675300056115
+wrong_entity,unsupported,"In fiscal 2023, Intel's total revenue amounted to $383.3 billion.",False,False,True,False,False,False,False,0.002,12.947478971909732,171.81673203594983
+supported,supported,"In fiscal 2022, Apple's research and development expense amounted to $26.3 billion.",True,False,True,True,True,False,True,0.011,14.284219010733068,173.23665600270033
+wrong_number,unsupported,"In fiscal 2022, Apple's research and development expense amounted to $32.5 billion.",False,False,False,False,False,False,False,0.001,14.131438976619393,173.11061400687322
+wrong_period,unsupported,"In fiscal 2021, Apple's research and development expense amounted to $26.3 billion.",False,False,True,False,False,False,False,0.003,14.465389016550034,173.0288849794306
+wrong_entity,unsupported,"In fiscal 2022, Intel's research and development expense amounted to $26.3 billion.",False,False,True,False,False,False,False,0.0,13.80016899202019,174.08113600686193

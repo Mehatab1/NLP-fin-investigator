@@ -54,10 +54,59 @@ def find_unknown_companies(query):
     return unknown
 
 
+_FY_PREFIX = r"(?:fiscal\s+(?:years?\s+)?|FY\s?)?"
+# "2021 to 2024", "from fiscal 2021 through fiscal 2024", "FY2021-FY2024", "between 2022 and 2024"
+RANGE_PATTERN = re.compile(rf"{_FY_PREFIX}(20\d\d)\s*(?:to|through|thru|until|-|\u2013)\s*{_FY_PREFIX}(20\d\d)(?![\d-])"
+                           rf"|between\s+{_FY_PREFIX}(20\d\d)\s+and\s+{_FY_PREFIX}(20\d\d)", re.IGNORECASE)
+MAX_RANGE_YEARS = 6
+MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september",
+          "october", "november", "december"]
+# "fiscal year ended September 2022", "the quarter that ended in December 2022", "quarter ended April 30, 2023"
+PERIOD_END_PATTERN = re.compile(
+    r"\b(?:fiscal\s+)?(year|quarter|three months|twelve months|period|weeks?)\s+(?:that\s+)?(?:ended|ending|ends)\s+"
+    r"(?:in\s+|on\s+)?(" + "|".join(MONTHS) + r")\s+(?:(\d{1,2}),?\s+)?(20\d\d)", re.IGNORECASE)
+
+
+def find_year_ranges(query):
+    """Year ranges written in the question, expanded: '2021 to 2024' -> [2021, 2022, 2023, 2024]."""
+    years = set()
+    for match in RANGE_PATTERN.finditer(query):
+        first, last = (match.group(1), match.group(2)) if match.group(1) else (match.group(3), match.group(4))
+        first, last = int(first), int(last)
+        if 0 < last - first <= MAX_RANGE_YEARS:      # implausible spans keep only their end points
+            years |= set(range(first, last + 1))
+    return years
+
+
 def find_years(query):
+    """
+    Years mentioned in the question, with written ranges expanded (audit RC6: "2021 to 2024" used to
+    give only 2021 and 2024, so the middle years were never retrieved).
+    """
     years = {int(year) for year in YEAR_PATTERN.findall(query)}
     years |= {2000 + int(short) for short in SHORT_FY_PATTERN.findall(query)}
+    years |= find_year_ranges(query)
     return sorted(years)
+
+
+def resolve_periods(query, companies=None):
+    """
+    Periods the question defines by an END DATE, mapped onto each named company's fiscal calendar
+    (audit RC5). "Qualcomm ... quarter that ended in December 2022" -> fiscal 2023, Q1.
+    Returns [{"ticker", "fiscal_year", "quarter" (None for a year), "phrase"}]; [] when the question
+    defines no such period or the company's fiscal calendar is unknown (nothing is guessed).
+    """
+    from finvest.investigation.facts import resolve_period_end
+
+    companies = find_companies(query) if companies is None else companies
+    periods = []
+    for match in PERIOD_END_PATTERN.finditer(query):
+        month = MONTHS.index(match.group(2).lower()) + 1
+        for ticker in companies:
+            resolved = resolve_period_end(ticker, match.group(1), int(match.group(4)), month, match.group(3))
+            if resolved:
+                periods.append({"ticker": ticker, "fiscal_year": resolved[0], "quarter": resolved[1], "phrase": match.group(0)})
+    return periods
 
 
 def find_quarters(query):
@@ -68,10 +117,19 @@ def find_quarters(query):
 
 
 def analyse(query):
+    companies = find_companies(query)
+    periods = resolve_periods(query, companies)
+    years, quarters = find_years(query), find_quarters(query)
+    if periods:
+        # the calendar year inside "quarter ended December 2022" is not the fiscal year asked about
+        text_without_dates = PERIOD_END_PATTERN.sub(" ", query)
+        years = sorted(set(find_years(text_without_dates)) | {p["fiscal_year"] for p in periods})
+        quarters = sorted(set(quarters) | {p["quarter"] for p in periods if p["quarter"]})
     return {
-        "companies": find_companies(query),
-        "years": find_years(query),
-        "quarters": find_quarters(query),
+        "companies": companies,
+        "years": years,
+        "quarters": quarters,
+        "periods": periods,
         "has_temporal_words": bool(TEMPORAL_WORDS.search(query)),
         "has_relation_words": bool(RELATION_WORDS.search(query)),
         "quoted_terms": re.findall(r'"([^"]+)"', query),
