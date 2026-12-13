@@ -34,3 +34,12 @@
 - **Root causes still blocking (new findings):** RC19 - XBRL per-share values are stored as "11.37 USD per share" and VALUE_PATTERN only accepts "$..." or >= 1,000,000 "... USD", so no XBRL diluted-EPS fact is ever extracted (UQ01, UQ10, every EPS check). RC20 - split_claims does not split before a sentence that starts with a citation "[4] ...", merging two claims (UQ01). UQ09 needs structured per-year fact retrieval (Stage 4): the temporal route makes one top-5 retrieval, so most years' facts never reach the generator.
 - **Rollback:** git checkout repair/stage3a (or main).
 
+
+
+## Stage 3(c)/(d) - per-share values (13 Dec 2026)
+- **Branch:** repair/stage3c (stacked on 3b).
+- **Defects:** RC19 (XBRL per-share values "11.37 USD per share" never extracted), RC7 (per-share change across a stock split reported as a real change).
+- **Files (updated):** finvest/investigation/facts.py (VALUE_PATTERN alternative "<n> USD per share", parse_value, precision); finvest/investigation/investigator.py (compute_inferences: no percentage across a split, reuses contradictions.split_between); finvest/investigation/fact_table.py (growth answers: same rule). **Created:** tests/test_per_share.py (6 tests), reports/system_repairs/corpus_impact.py, run_stage_checks.sh, verifier_eval_frozen.py.
+- **Results:** pytest 97 passed. Corpus: exactly 32 diluted-EPS facts added (8 companies x 4 years), none removed; contradiction scan unchanged (5). Regression: 70-query test identical (0.688, 6/6, 10.9 %; 0 fixed, 0 regressions). 30 regression questions: **UQ01 now answered correctly and accepted** ("$11.37 for its fiscal year ended September 2022"); UQ02 keeps the correct $4.27 but its (true) "stated before the 2024 split" sentence is now removed as unverified (loss of a correct detail, no wrong statement); UQ03, UQ09, UQ10, UQ11, UQ14 wording changes only.
+- **Evaluation flaw found and fixed:** evaluation/verifier_eval.py regenerates its 160 claims from whatever facts the current extractor finds; after RC19, 138 of 160 claims were different, so the run's 0.988 was on a different test set. verifier_eval_frozen.py freezes the historical claim set (with evidence, asserted identical to evaluation/results/verifier_claims.csv) and reproduces the historical score exactly (main: accuracy 0.906, F1 0.938). On the frozen set: 3b 0.994 / F1 0.996; 3c 0.994 / F1 0.996.
+

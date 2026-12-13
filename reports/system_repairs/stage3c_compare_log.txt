@@ -1,0 +1,54 @@
+{
+ "70_before": {
+  "accuracy_answerable": 0.688,
+  "unanswerable_declined": "6/6",
+  "answered_rate": 0.734,
+  "wrong_shown_rate": 0.109
+ },
+ "70_after": {
+  "accuracy_answerable": 0.688,
+  "unanswerable_declined": "6/6",
+  "answered_rate": 0.734,
+  "wrong_shown_rate": 0.109
+ },
+ "70_fixed": [],
+ "70_regressions": [],
+ "30_changed": [
+  "UQ01",
+  "UQ02",
+  "UQ03",
+  "UQ09",
+  "UQ10",
+  "UQ11",
+  "UQ14"
+ ]
+}
+== UQ01 accept_filtered -> accept
+  BEFORE: [4] Qualcomm reported a diluted earnings per share of $6.42 for its fiscal year ended September 2023. The evidence does not contain enough information about Qualcomm's fiscal year ended September 2022. (Note: 1 unverified sentence(s) removed from the generated
+  AFTER:  [1] Qualcomm reported a diluted earnings per share of $11.37 for its fiscal year ended September 2022.
+== UQ02 accept -> accept_filtered
+  BEFORE: Walmart reported a diluted EPS of 4.27 USD per share for the fiscal year that closed on 31 January 2023 [1]. This figure is stated before Walmart's 2024 stock split [2][4].
+
+Coverage note: EPS is not in the corpus (covered: Apple, Microsoft, NVIDIA, AMD, Intel
+  AFTER:  [1] Walmart reported a diluted EPS of $4.27 per share for the fiscal year that closed on 31 January 2023. (Note: 1 unverified sentence(s) removed from the generated answer.)
+
+Coverage note: EPS is not in the corpus (covered: Apple, Microsoft, NVIDIA, AMD, Inte
+== UQ03 accept -> accept
+  BEFORE: Microsoft earned $9.65 on a diluted per-share basis in the year ended June 30, 2022 [1].
+  AFTER:  Microsoft earned $9.65 per share on a diluted per-share basis in the year ended June 30, 2022 [1].
+== UQ09 accept_filtered -> accept
+  BEFORE: [5] Target reported its lowest net income in fiscal year 2023, which was $4.14 billion. [1] and [5] both refer to fiscal 2023 but provide slightly different figures for net income, with [1] stating $4.1 billion and [5] stating $4.14 billion. (Note: 1 unverifie
+  AFTER:  [5] Target reported its lowest net income in fiscal year 2023, which was $4.14 billion. [1] and [5] both mention the net income for fiscal 2023 but present slightly different figures; however, since the official SEC figure takes precedence, we use $4.14 billio
+== UQ10 abstain -> accept
+  BEFORE: I cannot fully answer this question from the available evidence (verification failed).
+  AFTER:  AMD's diluted earnings per share decreased from $2.57 per share in fiscal 2021 [5] to $0.53 per share in fiscal 2023 [3], a change of -79.4%. From fiscal 2023 to fiscal 2024, AMD's diluted earnings per share increased to $1.00 per share [1], representing an 88
+== UQ11 accept -> accept
+  BEFORE: Qualcomm reported $44.20 billion in revenue for the quarter that ended in September 2022, which corresponds to the quarter ending in December 2022 fiscal year [2].
+  AFTER:  Qualcomm reported revenues of $9.5 billion for the quarter that ended in December 2022 [1].
+== UQ14 accept_filtered -> accept_filtered
+  BEFORE: Apple's diluted EPS for fiscal 2023 was 6.13 USD per share [1]. Microsoft's diluted EPS for fiscal 2023 was 9.68 USD per share [2]. (Note: 1 unverified sentence(s) removed from the generated answer.)
+
+Coverage note: EPS is not in the corpus (covered: Apple, Mi
+  AFTER:  Apple's diluted EPS for fiscal 2023 was $6.13 per share [1]. Microsoft's diluted EPS for fiscal 2023 was $9.68 per share [2]. (Note: 1 unverified sentence(s) removed from the generated answer.)
+
+Coverage note: EPS is not in the corpus (covered: Apple, Microsof
