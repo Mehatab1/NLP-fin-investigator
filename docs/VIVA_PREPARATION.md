@@ -98,3 +98,8 @@ evaluation of answers, larger and more diverse corpus.
 * Demo questions that show the new features: "Which companies in the dataset reported a net
   loss?", "How did Microsoft's risk disclosures change between its 2022 and 2024 annual
   filings?", "Identify financial figures that appear inconsistent across reporting periods."
+* Rephrased questions (report §12.6): paraphrase test found a year-regex bug ("FY2024" not read)
+  and a vocabulary gap ("profit" vs "net income"). Rule-based query normaliser added.
+  Held-out paraphrases: accuracy 0.672 -> 0.719, Hit@5 0.891 -> 0.938, wrong 9.4 % -> 7.8 %,
+  originals unchanged at 0.688. Why rules and not an LLM rewrite? Transparent, instant, testable,
+  and it cannot invent a company or year. Demo: "What were Microsoft's profits in FY2024?"

@@ -57,11 +57,16 @@ NEGATIVE_PATTERN = re.compile(r"\b(not|no|inconsistent|contradict\w*|incorrect\w
                               r"discrepanc\w*|conflict\w*|decreas\w*|declin\w*|fell|lower|differ\w*)\b", re.I)
 
 
+ABBREVIATIONS = re.compile(r"\b(?:Dr|Mr|Mrs|Ms|Prof|Inc|Corp|Co|Ltd|Jr|Sr|St|No|vs|U\.S)\. ")
+
+
 def split_claims(answer):
     """Split the answer into sentences and read their citation numbers."""
     claims = []
-    for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z])|\n+", answer):
-        sentence = sentence.strip()
+    # Protect abbreviations so that "Dr. Lisa Su" is not cut into "AMD has Dr." + "Lisa Su ..."
+    protected = ABBREVIATIONS.sub(lambda m: m.group(0)[:-2] + "\u00a7 ", answer)   # "Dr. " -> "Dr§ "
+    for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z])|\n+", protected):
+        sentence = sentence.replace("\u00a7", ".").strip()
         if len(sentence) < 8:
             continue
         citations = sorted({int(n) for group in CITATION_PATTERN.findall(sentence) for n in group.split(",")})

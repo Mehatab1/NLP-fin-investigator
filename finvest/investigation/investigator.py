@@ -20,6 +20,7 @@ and UNCERTAINTY in separate sections, each with source references.
 
 import time
 
+from finvest.retrieval.normalise import normalise_query
 from finvest import config
 from finvest.generation import generator, verifier
 from finvest.investigation import contradictions, decomposer, facts as fact_tools
@@ -137,6 +138,12 @@ class Investigator:
     def investigate(self, question, strategy="adaptive", generate_answer=True):
         timings = {}
         started = time.perf_counter()
+        # Rephrased questions ("profits in FY24") are mapped onto the filing vocabulary
+        # ("net income in fiscal 2024") so analysis, retrieval and the fact table understand them.
+        # The generator also gets the official terms, so its answer uses the vocabulary the
+        # verifier checks against (tested: with the user's words only, correct answers such as
+        # 'AMD bought Mipsology' failed verification). The router ignores them (user_wording).
+        question = normalise_query(question)
         intent = self.retriever.predict_intent(question)
         timings["intent"] = time.perf_counter() - started
         if generate_answer and strategy == "adaptive":

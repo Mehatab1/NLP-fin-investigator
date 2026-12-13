@@ -9,7 +9,7 @@ import re
 from finvest import config
 from finvest.nlp.entities import company_aliases
 
-YEAR_PATTERN = re.compile(r"\b(20\d\d)\b")
+YEAR_PATTERN = re.compile(r"(?<!\d)(20\d\d)(?!\d)")  # also finds the year in "FY2024"
 SHORT_FY_PATTERN = re.compile(r"\bFY ?'?(\d{2})\b", re.IGNORECASE)
 QUARTER_PATTERN = re.compile(r"\b(?:Q([1-4])|(first|second|third|fourth) quarter)\b", re.IGNORECASE)
 QUARTER_WORDS = {"first": 1, "second": 2, "third": 3, "fourth": 4}

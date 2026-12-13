@@ -12,11 +12,12 @@
 | 7 | Evaluation v1 (kept), dev set, fixes, final evaluation, verifier evaluation, G1–G7 | ✅ | 11 Dec |
 | 8 | Streamlit app, documentation, report, AI declaration, viva preparation | ✅ | 11–12 Dec |
 | 8b | Audit, 18 stress questions, P0/P1/P2 fixes (risk intelligence, fact table, verifier), re-evaluation | ✅ | 12–13 Dec |
+| 8c | Rephrased questions: paraphrase test, query normaliser, FY-year bug, held-out check | ✅ | 13 Dec |
 | 9 | **Student:** verify reference answers (evaluation/verification_sheet.csv) | ⏳ | 12 Dec |
 | 10 | **Student:** test the app, read EXPLANATIONS.md, rehearse the demo | ⏳ | 12–13 Dec |
 | 11 | Submission | ⏳ | by 13 Dec 23:59 |
 
 ## Open issues / possible improvements
-* Intent classifier generalises poorly from templates to real questions (see report §5).
+* Intent classifier generalises poorly from templates to real questions (see report §5, §12.6).
 * Fact extraction ignores numbers inside tables.
 * Relation extraction is rule-based; no relations from Target's Exhibit 21 layout.

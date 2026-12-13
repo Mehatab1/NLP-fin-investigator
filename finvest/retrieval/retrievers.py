@@ -19,6 +19,7 @@ from collections import defaultdict
 
 from finvest import config
 from finvest.retrieval import query_analysis
+from finvest.retrieval.normalise import normalise_query, user_wording
 
 STRATEGIES = ["bm25", "dense", "hybrid", "temporal", "graph", "adaptive"]
 
@@ -186,6 +187,7 @@ class Retriever:
 
     # ------------------------------------------------------------ the router
     def predict_intent(self, query):
+        query = user_wording(query)   # classify the user's words, not the added official terms
         if self.intent_classifier is not None:
             return self.intent_classifier.predict(query)
         return rule_based_intent(query)
@@ -212,7 +214,8 @@ class Retriever:
     # ------------------------------------------------------------ public API
     def retrieve(self, query, strategy="adaptive", top_k=config.TOP_K):
         """Return (list of result dicts, info dict)."""
-        info = {"strategy": strategy}
+        query = normalise_query(query)   # everyday wording -> filing vocabulary
+        info = {"strategy": strategy, "normalised_query": query}
         if strategy == "bm25":
             ranking = self.bm25(query, top_k)
         elif strategy == "dense":

@@ -1,0 +1,101 @@
+{
+  "retrieval": {
+    "bm25": {
+      "original": {
+        "Hit@5": 0.797,
+        "nDCG@10": 0.475
+      },
+      "paraphrase": {
+        "Hit@5": 0.641,
+        "nDCG@10": 0.374
+      }
+    },
+    "dense": {
+      "original": {
+        "Hit@5": 0.891,
+        "nDCG@10": 0.487
+      },
+      "paraphrase": {
+        "Hit@5": 0.672,
+        "nDCG@10": 0.37
+      }
+    },
+    "hybrid": {
+      "original": {
+        "Hit@5": 0.906,
+        "nDCG@10": 0.576
+      },
+      "paraphrase": {
+        "Hit@5": 0.781,
+        "nDCG@10": 0.435
+      }
+    },
+    "adaptive": {
+      "original": {
+        "Hit@5": 0.953,
+        "nDCG@10": 0.601
+      },
+      "paraphrase": {
+        "Hit@5": 0.875,
+        "nDCG@10": 0.481
+      }
+    }
+  },
+  "lost_by_paraphrase": [
+    "M03",
+    "M04",
+    "M05",
+    "R04",
+    "T06",
+    "T14"
+  ],
+  "answers": {
+    "accuracy_answerable": 0.453,
+    "abstention_unanswerable": 1.0,
+    "wrong": [
+      "T03",
+      "T07",
+      "T09",
+      "R01",
+      "S05",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "M04",
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C06"
+    ],
+    "abstained": [
+      "T01",
+      "T06",
+      "T10",
+      "T13",
+      "T14",
+      "R04",
+      "R05",
+      "R06",
+      "R10",
+      "R13",
+      "R14",
+      "E01",
+      "E02",
+      "E03",
+      "E05",
+      "E06",
+      "E09",
+      "E10",
+      "S02",
+      "S03",
+      "S06",
+      "M01",
+      "M03",
+      "M05",
+      "M07",
+      "C08"
+    ]
+  }
+}

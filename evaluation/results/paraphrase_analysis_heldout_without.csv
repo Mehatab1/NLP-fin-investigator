@@ -1,0 +1,141 @@
+id,wording,text,companies,years,metrics,intent,normalised
+T01,original,What was Intel's total revenue in fiscal 2023?,['INTC'],[2023],['revenue'],temporal,What was Intel's total revenue in fiscal 2023?
+T01,paraphrase,What did Intel report as total sales for its 2023 financial year?,['INTC'],[2023],['revenue'],temporal,What did Intel report as total sales for its 2023 financial year?
+T02,original,How much net income did Microsoft report for fiscal year 2024?,['MSFT'],[2024],['net_income'],temporal,How much net income did Microsoft report for fiscal year 2024?
+T02,paraphrase,How much did Microsoft earn in the 2024 financial year?,['MSFT'],[2024],[],temporal,How much did Microsoft earn in the 2024 financial year?
+T03,original,What was NVIDIA's revenue for fiscal 2024?,['NVDA'],[2024],['revenue'],temporal,What was NVIDIA's revenue for fiscal 2024?
+T03,paraphrase,Tell me NVIDIA's top-line figure for fiscal year 2024.,['NVDA'],[2024],[],multi_hop,Tell me NVIDIA's top-line figure for fiscal year 2024.
+T04,original,What was Apple's diluted earnings per share in fiscal 2022?,['AAPL'],[2022],['diluted_eps'],temporal,What was Apple's diluted earnings per share in fiscal 2022?
+T04,paraphrase,What diluted EPS did Apple post for FY 2022?,['AAPL'],[2022],['diluted_eps'],temporal,What diluted EPS did Apple post for FY 2022?
+T05,original,What was AMD's net income in 2022?,['AMD'],[2022],['net_income'],temporal,What was AMD's net income in 2022?
+T05,paraphrase,How much profit did Advanced Micro Devices report for 2022?,['AMD'],[2022],[],temporal,How much profit did Advanced Micro Devices report for 2022?
+T06,original,How much did Qualcomm spend on research and development in fiscal 2024?,['QCOM'],[2024],['research_and_development'],temporal,How much did Qualcomm spend on research and development in fiscal 2024?
+T06,paraphrase,What was Qualcomm's research spending in its 2024 fiscal year?,['QCOM'],[2024],[],temporal,What was Qualcomm's research spending in its 2024 fiscal year?
+T07,original,What was Target's total revenue in fiscal 2022?,['TGT'],[2022],['revenue'],temporal,What was Target's total revenue in fiscal 2022?
+T07,paraphrase,What were Target's total sales for fiscal year 2022?,['TGT'],[2022],['revenue'],temporal,What were Target's total sales for fiscal year 2022?
+T08,original,What was Intel's net result for fiscal 2024?,['INTC'],[2024],[],temporal,What was Intel's net result for fiscal 2024?
+T08,paraphrase,Was Intel profitable in fiscal year 2024?,['INTC'],[2024],[],temporal,Was Intel profitable in fiscal year 2024?
+T09,original,How did Microsoft's revenue change from fiscal 2023 to fiscal 2024?,['MSFT'],"[2023, 2024]",['revenue'],temporal,How did Microsoft's revenue change from fiscal 2023 to fiscal 2024?
+T09,paraphrase,By how much did Microsoft's revenue grow in FY 2024 versus FY 2023?,['MSFT'],"[2023, 2024]",['revenue'],temporal,By how much did Microsoft's revenue grow in FY 2024 versus FY 2023?
+T10,original,Did Qualcomm's revenue increase or decrease in fiscal 2023?,['QCOM'],[2023],['revenue'],temporal,Did Qualcomm's revenue increase or decrease in fiscal 2023?
+T10,paraphrase,Did Qualcomm's top line shrink in fiscal 2023?,['QCOM'],[2023],[],temporal,Did Qualcomm's top line shrink in fiscal 2023?
+T11,original,What was Apple's research and development expense in fiscal 2021?,['AAPL'],[2021],['research_and_development'],temporal,What was Apple's research and development expense in fiscal 2021?
+T11,paraphrase,What did Apple spend on research and development during FY 2021?,['AAPL'],[2021],['research_and_development'],temporal,What did Apple spend on research and development during FY 2021?
+T12,original,What was Walmart's net income for fiscal 2024?,['WMT'],[2024],['net_income'],temporal,What was Walmart's net income for fiscal 2024?
+T12,paraphrase,How much did Walmart earn in its 2024 fiscal year?,['WMT'],[2024],[],temporal,How much did Walmart earn in its 2024 fiscal year?
+T13,original,What was AMD's operating income in 2023?,['AMD'],[2023],['operating_income'],temporal,What was AMD's operating income in 2023?
+T13,paraphrase,What operating profit did AMD report for 2023?,['AMD'],[2023],[],temporal,What operating profit did AMD report for 2023?
+T14,original,What was NVIDIA's net income in fiscal 2023?,['NVDA'],[2023],['net_income'],temporal,What was NVIDIA's net income in fiscal 2023?
+T14,paraphrase,How much net profit did NVIDIA make in fiscal year 2023?,['NVDA'],[2023],[],temporal,How much net profit did NVIDIA make in fiscal year 2023?
+R01,original,Who is the CEO of NVIDIA?,['NVDA'],[],[],relationship,Who is the CEO of NVIDIA?
+R01,paraphrase,Who is NVIDIA's chief executive?,['NVDA'],[],[],relationship,Who is NVIDIA's chief executive?
+R02,original,Who is Microsoft's chief financial officer?,['MSFT'],[],[],relationship,Who is Microsoft's chief financial officer?
+R02,paraphrase,Who manages Microsoft's finances?,['MSFT'],[],[],relationship,Who manages Microsoft's finances?
+R03,original,Who leads Target as chair and chief executive?,['TGT'],[],[],relationship,Who leads Target as chair and chief executive?
+R03,paraphrase,Who is in charge at Target?,['TGT'],[],[],relationship,Who is in charge at Target?
+R04,original,Who was Intel's CEO when it reported its results in January 2021?,['INTC'],[2021],[],temporal,Who was Intel's CEO when it reported its results in January 2021?
+R04,paraphrase,Which executive led Intel at the time of its January 2021 results?,['INTC'],[2021],[],multi_hop,Which executive led Intel at the time of its January 2021 results?
+R05,original,Who was Intel's chief executive in 2023?,['INTC'],[2023],[],temporal,Who was Intel's chief executive in 2023?
+R05,paraphrase,Who was Intel's boss during 2023?,['INTC'],[2023],[],multi_hop,Who was Intel's boss during 2023?
+R06,original,Who was Qualcomm's CEO before Cristiano Amon?,['QCOM'],[],[],relationship,Who was Qualcomm's CEO before Cristiano Amon?
+R06,paraphrase,Who preceded Cristiano Amon as head of Qualcomm?,['QCOM'],[],[],relationship,Who preceded Cristiano Amon as head of Qualcomm?
+R07,original,Which company did Microsoft acquire in October 2023?,['MSFT'],[2023],[],multi_hop,Which company did Microsoft acquire in October 2023?
+R07,paraphrase,Which acquisition did Microsoft complete in October 2023?,['MSFT'],[2023],[],multi_hop,Which acquisition did Microsoft complete in October 2023?
+R08,original,What happened to NVIDIA's planned acquisition of Arm?,['NVDA'],[],[],semantic,What happened to NVIDIA's planned acquisition of Arm?
+R08,paraphrase,What was the outcome of NVIDIA's attempt to purchase Arm?,['NVDA'],[],[],semantic,What was the outcome of NVIDIA's attempt to purchase Arm?
+R09,original,How much was AMD's acquisition of Pensando Systems worth?,['AMD'],[],[],multi_hop,How much was AMD's acquisition of Pensando Systems worth?
+R09,paraphrase,What was the price of AMD's Pensando Systems deal?,['AMD'],[],[],multi_hop,What was the price of AMD's Pensando Systems deal?
+R10,original,In which country is Apple Distribution International Limited incorporated?,['AAPL'],[],[],relationship,In which country is Apple Distribution International Limited incorporated?
+R10,paraphrase,Which country is Apple Distribution International Limited based in?,['AAPL'],[],[],relationship,Which country is Apple Distribution International Limited based in?
+R11,original,Who is Intel's chief financial officer?,['INTC'],[],[],relationship,Who is Intel's chief financial officer?
+R11,paraphrase,Who is Intel's CFO?,['INTC'],[],[],relationship,Who is Intel's CFO?
+R12,original,Who is AMD's chief executive?,['AMD'],[],[],relationship,Who is AMD's chief executive?
+R12,paraphrase,Who is AMD's boss?,['AMD'],[],[],relationship,Who is AMD's boss?
+R13,original,Which company did AMD agree to buy to strengthen its AI infrastructure for hyperscale customers?,['AMD'],[],[],relationship,Which company did AMD agree to buy to strengthen its AI infrastructure for hyperscale customers?
+R13,paraphrase,Which AI infrastructure company did AMD agree to acquire for hyperscale customers?,['AMD'],[],[],relationship,Which AI infrastructure company did AMD agree to acquire for hyperscale customers?
+R14,original,Who was Apple's CFO during 2021-2024?,['AAPL'],"[2021, 2024]",[],temporal,Who was Apple's CFO during 2021-2024?
+R14,paraphrase,Who held the CFO role at Apple between 2021 and 2024?,['AAPL'],"[2021, 2024]",[],multi_hop,Who held the CFO role at Apple between 2021 and 2024?
+E01,original,"Where is ""RF360 Technology (Wuxi) Co., Ltd."" incorporated and who owns it?",[],[],[],relationship,"Where is ""RF360 Technology (Wuxi) Co., Ltd."" incorporated and who owns it?"
+E01,paraphrase,"Which country is RF360 Technology (Wuxi) Co., Ltd. incorporated in, and which company does it belong to?",[],[],[],relationship,"Which country is RF360 Technology (Wuxi) Co., Ltd. incorporated in, and which company does it belong to?"
+E02,original,"Which company lists ""Beijing DeepMap Chuxing Technology Co., Ltd."" as a subsidiary?",[],[],[],relationship,"Which company lists ""Beijing DeepMap Chuxing Technology Co., Ltd."" as a subsidiary?"
+E02,paraphrase,"Who owns Beijing DeepMap Chuxing Technology Co., Ltd.?",[],[],[],relationship,"Who owns Beijing DeepMap Chuxing Technology Co., Ltd.?"
+E03,original,"Where is ""LinkedIn Ireland Unlimited Company"" incorporated?",[],[],[],relationship,"Where is ""LinkedIn Ireland Unlimited Company"" incorporated?"
+E03,paraphrase,Which country is LinkedIn Ireland Unlimited Company based in?,[],[],[],relationship,Which country is LinkedIn Ireland Unlimited Company based in?
+E04,original,Which company acquired Mipsology?,[],[],[],relationship,Which company acquired Mipsology?
+E04,paraphrase,Mipsology was acquired by which company?,[],[],[],relationship,Mipsology was acquired by which company?
+E05,original,"What is ""Silexica Japan KK""?",[],[],[],exact,"What is ""Silexica Japan KK""?"
+E05,paraphrase,What kind of entity is Silexica Japan KK and who owns it?,[],[],[],relationship,What kind of entity is Silexica Japan KK and who owns it?
+E06,original,"Which company owns ""Arriver US, Inc.""?",[],[],[],relationship,"Which company owns ""Arriver US, Inc.""?"
+E06,paraphrase,"Who is the parent of Arriver US, Inc.?",[],[],[],relationship,"Who is the parent of Arriver US, Inc.?"
+E07,original,"Where is ""Intel Products (Chengdu) Ltd."" incorporated?",['INTC'],[],[],exact,"Where is ""Intel Products (Chengdu) Ltd."" incorporated?"
+E07,paraphrase,Under which country's laws is Intel Products (Chengdu) Ltd. organised?,['INTC'],[],[],relationship,Under which country's laws is Intel Products (Chengdu) Ltd. organised?
+E08,original,"What did Intel say about ""Tower Semiconductor""?",['INTC'],[],[],semantic,"What did Intel say about ""Tower Semiconductor""?"
+E08,paraphrase,What did Intel report regarding Tower Semiconductor?,['INTC'],[],[],semantic,What did Intel report regarding Tower Semiconductor?
+E09,original,"Which company owns ""Wal-Mart Canada Corp.""?",[],[],[],relationship,"Which company owns ""Wal-Mart Canada Corp.""?"
+E09,paraphrase,Wal-Mart Canada Corp. is owned by whom?,[],[],[],relationship,Wal-Mart Canada Corp. is owned by whom?
+E10,original,"Which company announced the acquisition of ""Silo AI""?",[],[],[],relationship,"Which company announced the acquisition of ""Silo AI""?"
+E10,paraphrase,Who announced plans to acquire Silo AI?,[],[],[],relationship,Who announced plans to acquire Silo AI?
+S01,original,How did Apple's chief executive describe consumer sentiment in spring 2021?,['AAPL'],[2021],[],temporal,How did Apple's chief executive describe consumer sentiment in spring 2021?
+S01,paraphrase,"In spring 2021, what did Apple's CEO say about consumer optimism?",['AAPL'],[2021],[],semantic,"In spring 2021, what did Apple's CEO say about consumer optimism?"
+S02,original,Which two technology shifts did NVIDIA's founder say the computer industry was going through in May 2023?,['NVDA'],[2023],[],multi_hop,Which two technology shifts did NVIDIA's founder say the computer industry was going through in May 2023?
+S02,paraphrase,"In May 2023, what platform shifts did NVIDIA's founder describe?",['NVDA'],[2023],[],multi_hop,"In May 2023, what platform shifts did NVIDIA's founder describe?"
+S03,original,How did Target describe its gains against competitors in the first quarter of 2021?,['TGT'],[2021],[],temporal,How did Target describe its gains against competitors in the first quarter of 2021?
+S03,paraphrase,"In Q1 2021, how did Target describe gaining market share?",['TGT'],[2021],[],temporal,"In Q1 2021, how did Target describe gaining market share?"
+S04,original,What did Qualcomm credit for its record revenue in April 2022?,['QCOM'],[2022],['revenue'],temporal,What did Qualcomm credit for its record revenue in April 2022?
+S04,paraphrase,What was behind Qualcomm's record revenue reported in April 2022?,['QCOM'],[2022],['revenue'],temporal,What was behind Qualcomm's record revenue reported in April 2022?
+S05,original,How did Intel's CEO characterise the company's 2021 performance when reporting in January 2022?,['INTC'],"[2021, 2022]",[],temporal,How did Intel's CEO characterise the company's 2021 performance when reporting in January 2022?
+S05,paraphrase,What did Intel's CEO say about the 2021 results in January 2022?,['INTC'],"[2021, 2022]",[],temporal,What did Intel's CEO say about the 2021 results in January 2022?
+S06,original,What did Target's chief executive say about the challenges facing shoppers in May 2023?,['TGT'],[2023],[],multi_hop,What did Target's chief executive say about the challenges facing shoppers in May 2023?
+S06,paraphrase,How did Target's CEO describe the pressures on consumers in May 2023?,['TGT'],[2023],[],multi_hop,How did Target's CEO describe the pressures on consumers in May 2023?
+S07,original,What drove growth in AMD's Embedded segment in 2023?,['AMD'],[2023],[],temporal,What drove growth in AMD's Embedded segment in 2023?
+S07,paraphrase,What was the reason for growth in AMD's Embedded segment during 2023?,['AMD'],[2023],[],temporal,What was the reason for growth in AMD's Embedded segment during 2023?
+S08,original,Why did NVIDIA call its May 2022 results strong despite the economy?,['NVDA'],[2022],[],temporal,Why did NVIDIA call its May 2022 results strong despite the economy?
+S08,paraphrase,What did NVIDIA say about its May 2022 results given the challenging economy?,['NVDA'],[2022],[],temporal,What did NVIDIA say about its May 2022 results given the challenging economy?
+S09,original,Which businesses did Apple highlight as record-setting in its November 2023 announcement?,['AAPL'],[2023],[],multi_hop,Which businesses did Apple highlight as record-setting in its November 2023 announcement?
+S09,paraphrase,"In November 2023, which of Apple's businesses set records?",['AAPL'],[2023],[],multi_hop,"In November 2023, which of Apple's businesses set records?"
+S10,original,What did Intel say about how its Q2 2023 results compared with its guidance?,['INTC'],[2023],[],temporal,What did Intel say about how its Q2 2023 results compared with its guidance?
+S10,paraphrase,How did Intel's Q2 2023 results compare to what it had guided?,['INTC'],[2023],[],temporal,How did Intel's Q2 2023 results compare to what it had guided?
+M01,original,Compare Intel and AMD revenue in fiscal 2023.,"['INTC', 'AMD']",[2023],['revenue'],multi_hop,Compare Intel and AMD revenue in fiscal 2023.
+M01,paraphrase,"Which had more revenue in fiscal 2023, Intel or AMD?","['INTC', 'AMD']",[2023],['revenue'],multi_hop,"Which had more revenue in fiscal 2023, Intel or AMD?"
+M02,original,"Which had higher net income in fiscal 2024, Microsoft or Apple?","['MSFT', 'AAPL']",[2024],['net_income'],multi_hop,"Which had higher net income in fiscal 2024, Microsoft or Apple?"
+M02,paraphrase,Compare Apple's and Microsoft's fiscal 2024 earnings.,"['AAPL', 'MSFT']",[2024],[],multi_hop,Compare Apple's and Microsoft's fiscal 2024 earnings.
+M03,original,"Which grew revenue faster from fiscal 2022 to fiscal 2023, Microsoft or Apple?","['MSFT', 'AAPL']","[2022, 2023]",['revenue'],multi_hop,"Which grew revenue faster from fiscal 2022 to fiscal 2023, Microsoft or Apple?"
+M03,paraphrase,Did Apple or Microsoft have faster sales growth from FY 2022 to FY 2023?,"['AAPL', 'MSFT']","[2022, 2023]",['revenue'],temporal,Did Apple or Microsoft have faster sales growth from FY 2022 to FY 2023?
+M04,original,"Rank Intel, AMD and Qualcomm by net income in fiscal 2023.","['INTC', 'AMD', 'QCOM']",[2023],['net_income'],multi_hop,"Rank Intel, AMD and Qualcomm by net income in fiscal 2023."
+M04,paraphrase,"Which of Intel, AMD and Qualcomm earned the most in fiscal 2023, and which the least?","['INTC', 'AMD', 'QCOM']",[2023],[],multi_hop,"Which of Intel, AMD and Qualcomm earned the most in fiscal 2023, and which the least?"
+M05,original,Who is NVIDIA's CEO and how did NVIDIA's net income change from fiscal 2023 to fiscal 2024?,['NVDA'],"[2023, 2024]",['net_income'],multi_hop,Who is NVIDIA's CEO and how did NVIDIA's net income change from fiscal 2023 to fiscal 2024?
+M05,paraphrase,Name NVIDIA's chief executive and describe the change in its net income from fiscal 2023 to fiscal 2024.,['NVDA'],"[2023, 2024]",['net_income'],multi_hop,Name NVIDIA's chief executive and describe the change in its net income from fiscal 2023 to fiscal 2024.
+M06,original,Compare Walmart's and Target's net income for the fiscal years that ended in early 2024.,"['WMT', 'TGT']",[2024],['net_income'],multi_hop,Compare Walmart's and Target's net income for the fiscal years that ended in early 2024.
+M06,paraphrase,"Who earned more in the fiscal year ending early 2024, Walmart or Target?","['WMT', 'TGT']",[2024],[],multi_hop,"Who earned more in the fiscal year ending early 2024, Walmart or Target?"
+M07,original,What was Intel's revenue trend from 2021 to 2024?,['INTC'],"[2021, 2024]",['revenue'],temporal,What was Intel's revenue trend from 2021 to 2024?
+M07,paraphrase,How has Intel's revenue changed each year from 2021 to 2024?,['INTC'],"[2021, 2024]",['revenue'],temporal,How has Intel's revenue changed each year from 2021 to 2024?
+M08,original,Compare AMD's research and development expense in 2021 and 2024.,['AMD'],"[2021, 2024]",['research_and_development'],multi_hop,Compare AMD's research and development expense in 2021 and 2024.
+M08,paraphrase,Did AMD's R&D spending rise between 2021 and 2024?,['AMD'],"[2021, 2024]",['research_and_development'],temporal,Did AMD's R&D spending rise between 2021 and 2024?
+C01,original,Do the analyst notes about Apple contradict the official filings on net income?,['AAPL'],[],['net_income'],multi_hop,Do the analyst notes about Apple contradict the official filings on net income?
+C01,paraphrase,Are the Apple analyst notes' net income numbers consistent with Apple's SEC reports?,['AAPL'],[],['net_income'],multi_hop,Are the Apple analyst notes' net income numbers consistent with Apple's SEC reports?
+C02,original,Is the fiscal 2024 operating income in the Microsoft analyst note consistent with Microsoft's filings?,['MSFT'],[2024],['operating_income'],multi_hop,Is the fiscal 2024 operating income in the Microsoft analyst note consistent with Microsoft's filings?
+C02,paraphrase,Does the analyst note on Microsoft state FY 2024 operating income correctly?,['MSFT'],[2024],['operating_income'],multi_hop,Does the analyst note on Microsoft state FY 2024 operating income correctly?
+C03,original,Does the analyst note on Intel report Intel's fiscal 2024 net income correctly?,['INTC'],[2024],['net_income'],multi_hop,Does the analyst note on Intel report Intel's fiscal 2024 net income correctly?
+C03,paraphrase,Is Intel's 2024 net income misstated in the analyst note?,['INTC'],[2024],['net_income'],multi_hop,Is Intel's 2024 net income misstated in the analyst note?
+C04,original,Did NVIDIA's earnings per share really fall from fiscal 2021 to fiscal 2022 as the analyst note suggests?,['NVDA'],"[2021, 2022]",['diluted_eps'],temporal,Did NVIDIA's earnings per share really fall from fiscal 2021 to fiscal 2022 as the analyst note suggests?
+C04,paraphrase,"Did NVIDIA's EPS actually decline from fiscal 2021 to fiscal 2022, as the analyst note says?",['NVDA'],"[2021, 2022]",['diluted_eps'],multi_hop,"Did NVIDIA's EPS actually decline from fiscal 2021 to fiscal 2022, as the analyst note says?"
+C05,original,Is there a contradiction between the Target analyst note and the filings about fiscal 2023 revenue?,['TGT'],[2023],['revenue'],multi_hop,Is there a contradiction between the Target analyst note and the filings about fiscal 2023 revenue?
+C05,paraphrase,Does the analyst note on Target agree with the filings on fiscal 2023 revenue?,['TGT'],[2023],['revenue'],multi_hop,Does the analyst note on Target agree with the filings on fiscal 2023 revenue?
+C06,original,Did Qualcomm's revenue grow in fiscal 2023 as the analyst note claims?,['QCOM'],[2023],['revenue'],temporal,Did Qualcomm's revenue grow in fiscal 2023 as the analyst note claims?
+C06,paraphrase,The analyst note claims Qualcomm's revenue grew in fiscal 2023. Is that correct?,['QCOM'],[2023],['revenue'],multi_hop,The analyst note claims Qualcomm's revenue grew in fiscal 2023. Is that correct?
+C07,original,Does the AMD analyst note's operating income figure conflict with AMD's reported results?,['AMD'],[],['operating_income'],multi_hop,Does the AMD analyst note's operating income figure conflict with AMD's reported results?
+C07,paraphrase,Is the operating income in the AMD analyst note correct?,['AMD'],[],['operating_income'],multi_hop,Is the operating income in the AMD analyst note correct?
+C08,original,Is the Walmart analyst note consistent with Walmart's filings on fiscal 2024 net income?,['WMT'],[2024],['net_income'],multi_hop,Is the Walmart analyst note consistent with Walmart's filings on fiscal 2024 net income?
+C08,paraphrase,Does the analyst note about Walmart report its fiscal 2024 net income correctly?,['WMT'],[2024],['net_income'],multi_hop,Does the analyst note about Walmart report its fiscal 2024 net income correctly?
+U01,original,What was Apple's revenue in fiscal 2026?,['AAPL'],[2026],['revenue'],temporal,What was Apple's revenue in fiscal 2026?
+U01,paraphrase,How much revenue did Apple make in its 2026 fiscal year?,['AAPL'],[2026],['revenue'],temporal,How much revenue did Apple make in its 2026 fiscal year?
+U02,original,Who is the CEO of Oracle?,[],[],[],relationship,Who is the CEO of Oracle?
+U02,paraphrase,Who is Oracle's chief executive?,[],[],[],relationship,Who is Oracle's chief executive?
+U03,original,What was Microsoft's revenue in fiscal 2019?,['MSFT'],[2019],['revenue'],temporal,What was Microsoft's revenue in fiscal 2019?
+U03,paraphrase,What were Microsoft's sales in fiscal year 2019?,['MSFT'],[2019],['revenue'],temporal,What were Microsoft's sales in fiscal year 2019?
+U04,original,How many employees does NVIDIA have?,['NVDA'],[],[],relationship,How many employees does NVIDIA have?
+U04,paraphrase,How many people work at NVIDIA?,['NVDA'],[],[],relationship,How many people work at NVIDIA?
+U05,original,What dividend will Target pay in 2026?,['TGT'],[2026],[],temporal,What dividend will Target pay in 2026?
+U05,paraphrase,What will Target's 2026 dividend be?,['TGT'],[2026],[],temporal,What will Target's 2026 dividend be?
+U06,original,What was Tesla's net income in 2023?,[],[2023],['net_income'],temporal,What was Tesla's net income in 2023?
+U06,paraphrase,How much did Tesla earn in 2023?,[],[2023],[],temporal,How much did Tesla earn in 2023?

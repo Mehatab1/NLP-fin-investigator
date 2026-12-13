@@ -280,3 +280,35 @@ extracted figure of every document per company and metric.
   — the zero-shot model is far better than chance but not better than simple keywords
   (it over-predicts "supply chain"). Honest finding; a classifier trained on the header labels
   would be the next step.
+
+
+## 11. Rephrased questions: the query normaliser (13 Dec 2026)
+**What was wrong?** The system understood "What was Microsoft's net income in fiscal 2024?" but
+often not "What were Microsoft's profits in FY2024?". Two reasons:
+1. A small bug in a regular expression. The year finder looked for 20xx between *word
+   boundaries*. In "FY2024" there is no boundary between "Y" and "2" (both are word characters),
+   so no year was found and the year filter was skipped.
+2. Different words. BM25 only matches identical words, and the part that decides which metric is
+   asked for (net income, revenue, ...) only knew the official names. "Profit" or "bottom line"
+   were not recognised.
+
+**What does the normaliser do?** (finvest/retrieval/normalise.py) Before anything else, the
+question is rewritten:
+    "What were Microsoft's profits in FY2024?"
+ -> "What were Microsoft's profits in fiscal 2024? (net income)"
+"FY2024" becomes "fiscal 2024", and for every everyday phrase in a small list the official term is
+added in brackets. Nothing the user wrote is removed. It is a list of regular expressions — no
+model — so every decision can be explained. Running it twice changes nothing (idempotent).
+
+**Who sees what?**
+* Retrieval, year/company filters, metric detection, fact table: the normalised question.
+* Intent classifier (router): the user's words without the bracket (the bracket confused it).
+* Generator: the normalised question, so its answer uses the words the verifier checks.
+
+**How do we know it helps?** evaluation/paraphrase_test.py runs every test question in two
+wordings. On a second set of paraphrases written after the rules (so the rules could not be
+tuned to it), answer accuracy rose from 0.672 to 0.719 and retrieval Hit@5 from 0.891 to 0.938,
+with no question getting worse. On the original wording nothing changed (0.688).
+
+**Limits.** Only phrases in the list are mapped; other wordings rely on dense retrieval. A
+re-ranker or a larger embedding model would be the next step.

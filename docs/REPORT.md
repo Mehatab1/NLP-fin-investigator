@@ -556,6 +556,66 @@ After: see `evaluation/results/stress_test_after.json` and §12.5.
 * One false positive remains in the corpus-wide contradiction scan (an AMD sentence listing several
   metrics).
 
+### 12.6 Robustness to rephrased questions (13 Dec 2026)
+**Problem (found by the author while testing the app):** a question worded differently from the
+filings ("What were Microsoft's profits in FY2024?") could fail although the original wording
+("net income ... fiscal 2024") was answered correctly.
+
+**Measurement.** Every test question received a hand-written paraphrase with the same meaning
+(evaluation/paraphrase_queries.json: synonyms, "FY24", "who runs", "bottom line").
+evaluation/paraphrase_test.py compares the original and paraphrased wording.
+
+| Paraphrase set 1 (70 questions) | Before | After |
+|---|---|---|
+| Adaptive retrieval Hit@5 / nDCG@10 | 0.875 / 0.481 | 0.984 / 0.577 |
+| Dense / BM25 / hybrid Hit@5 | 0.672 / 0.641 / 0.781 | 0.781 / 0.750 / 0.875 |
+| Answer accuracy (64 answerable) | 0.453 | 0.656 |
+| Wrong answers shown | 23.4 % | 12.5 % |
+| Unanswerable declined | 6/6 | 6/6 |
+| Original wording: accuracy (regression check) | 0.688 | 0.688 (no question changed) |
+
+**Causes.** (1) Bug: the year pattern \b(20\d\d)\b did not match "FY2024" (no word boundary
+between "Y" and "2"), so the period filter was silently switched off. (2) Vocabulary gap: "profit",
+"bottom line", "earnings", "sales", "who runs", "bought", "registered" never reached the terms used
+by BM25, the metric detector and the fact table ("net income", "CEO", "acquisition",
+"incorporated"). Dense retrieval (e5-small) captures some synonyms but not reliably.
+
+**Fix.** finvest/retrieval/normalise.py, a transparent rule-based query normaliser applied before
+analysis and retrieval: "FY24" -> "fiscal 2024", and for each recognised everyday phrase the
+official term is appended in brackets ("profits" -> "(net income)"); the user's own words are kept.
+The year pattern was also corrected. Two design decisions were tested, not assumed:
+* The intent classifier sees the user's words without the bracket (the bracket sent one question
+  to the multi-hop route).
+* The generator does see the bracket: a variant that gave it only the user's words scored lower
+  (0.609), because the model then answered "AMD bought Mipsology" and the verifier, whose fact
+  matching uses the filing vocabulary, rejected correct answers.
+A verifier defect found on the way was fixed too: "Dr. Lisa Su" was split into two claims at "Dr.".
+Tests: tests/test_normalise.py (9 tests); suite 51 passed.
+
+**Held-out check.** Because the rules were written after seeing paraphrase set 1, its "after"
+number is optimistic. A second paraphrase set (evaluation/paraphrase_queries_heldout.json) was
+written afterwards and evaluated once, with the normaliser switched on and off (--no-normalise),
+without changing any rule:
+
+| Held-out paraphrases (70) | Without normaliser | With normaliser |
+|---|---|---|
+| Adaptive retrieval Hit@5 / nDCG@10 | 0.891 / 0.504 | 0.938 / 0.539 |
+| Answer accuracy (64 answerable) | 0.672 | 0.719 |
+| Wrong answers shown | 9.4 % | 7.8 % |
+| Unanswerable declined | 6/6 | 6/6 |
+
+Three questions were fixed and none broken. The held-out gain (+4.7 points) is smaller than on
+set 1 (+20 points) because set 1 deliberately used more colloquial wording. Honest reading: the
+normaliser removes the failure for the vocabulary it knows; wording outside its list (e.g. "earn"
+alone, "financial year") still depends on dense retrieval.
+
+**Remaining.** The DeBERTa intent classifier changes its prediction for 16 of 70 paraphrases
+(e.g. temporal -> multi_hop); it was fine-tuned on templated questions and generalises poorly to new
+wording. Three set-1 paraphrases (R07, R09, S01) are answered correctly by the generator but rejected
+by the verifier because the passage that contains the support is not among the cited passages.
+Next steps: a cross-encoder re-ranker and a larger embedding model (e5-base) for wording the rules
+do not cover, and intent training data with paraphrases.
+
 ## 11. References
 * Robertson, S., Zaragoza, H. (2009). The Probabilistic Relevance Framework: BM25 and Beyond. *Foundations and Trends in IR* 3(4).
 * Broder, A. (1997). On the resemblance and containment of documents. *Compression and Complexity of Sequences*.

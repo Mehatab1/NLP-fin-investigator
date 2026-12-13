@@ -1,0 +1,85 @@
+{
+  "retrieval": {
+    "bm25": {
+      "original": {
+        "Hit@5": 0.797,
+        "nDCG@10": 0.473
+      },
+      "paraphrase": {
+        "Hit@5": 0.75,
+        "nDCG@10": 0.445
+      }
+    },
+    "dense": {
+      "original": {
+        "Hit@5": 0.891,
+        "nDCG@10": 0.485
+      },
+      "paraphrase": {
+        "Hit@5": 0.781,
+        "nDCG@10": 0.446
+      }
+    },
+    "hybrid": {
+      "original": {
+        "Hit@5": 0.906,
+        "nDCG@10": 0.572
+      },
+      "paraphrase": {
+        "Hit@5": 0.875,
+        "nDCG@10": 0.524
+      }
+    },
+    "adaptive": {
+      "original": {
+        "Hit@5": 0.969,
+        "nDCG@10": 0.607
+      },
+      "paraphrase": {
+        "Hit@5": 0.984,
+        "nDCG@10": 0.577
+      }
+    }
+  },
+  "lost_by_paraphrase": [],
+  "answers": {
+    "accuracy_answerable": 0.656,
+    "abstention_unanswerable": 1.0,
+    "wrong": [
+      "T10",
+      "S05",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "C04",
+      "C06"
+    ],
+    "abstained": [
+      "T09",
+      "R04",
+      "R05",
+      "R07",
+      "R09",
+      "R10",
+      "R14",
+      "E01",
+      "E02",
+      "E03",
+      "E05",
+      "E06",
+      "E09",
+      "E10",
+      "S01",
+      "S02",
+      "S03",
+      "S06",
+      "M03",
+      "M07"
+    ]
+  },
+  "original_answers": {
+    "accuracy_answerable": 0.688,
+    "abstention_unanswerable": 1.0
+  }
+}
