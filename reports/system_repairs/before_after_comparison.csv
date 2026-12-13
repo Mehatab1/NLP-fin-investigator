@@ -1,0 +1,18 @@
+evaluation,measure,before (main),after (repairs-frozen)
+70-query test,accuracy on answerable queries,0.688,0.719
+70-query test,unanswerable queries declined,6/6,6/6
+70-query test,answered rate,0.734,0.812
+70-query test,wrong answers shown (share of all),0.109,0.094
+70-query test,"regressions (correct before, not after)",,0
+30 regression questions,"correct (manual, vs independent references)",10,20
+30 regression questions,partially correct,1,2
+30 regression questions,wrong answers shown,11,1
+30 regression questions,abstained,8,7
+frozen verifier set (160 claims),accuracy,0.906,0.994
+frozen verifier set (160 claims),F1 unsupported,0.938,0.996
+"holdout 57 (new, blind; corrected references)",correct,37,42
+"holdout 57 (new, blind; corrected references)",wrong answers shown,12,11
+"holdout 57 (new, blind; corrected references)",abstained,8,4
+"retrieval, 64 answerable test queries (same run setup)",adaptive nDCG@10,0.607,0.607
+"retrieval, 64 answerable test queries (same run setup)",adaptive Hit@5,0.969,0.969
+unit tests,pytest passed,51,120

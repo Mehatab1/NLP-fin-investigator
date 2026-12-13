@@ -616,6 +616,29 @@ by the verifier because the passage that contains the support is not among the c
 Next steps: a cross-encoder re-ranker and a larger embedding model (e5-base) for wording the rules
 do not cover, and intent training data with paraphrases.
 
+## 13. Systematic audit, repairs and independent holdout (13 Dec 2026)
+
+A full audit traced every wrong or missing answer of the two question sets to its root cause in the code
+(reports/system_repairs/root_cause_analysis.md); 21 root causes were found and 19 repaired in staged, separately
+tested branches (repair_log.md), keeping the architecture, the models and the stored data unchanged. The 70 test
+queries and the 30 former "unseen" questions are now **regression sets**. A new **holdout of 57 questions** was built
+from the raw files and hashed after the repairs were frozen, then run blind on the code before and after the repairs
+(reports/system_repairs/independent_evaluation_report.md).
+
+| Evaluation | Before | After |
+|---|---|---|
+| 70 test queries: accuracy (answerable) / answered / wrong shown | 0.688 / 0.734 / 10.9 % | 0.719 / 0.812 / 9.4 % |
+| 30 regression questions: correct / wrong shown | 10 / 11 | 20 / 1 |
+| Verifier, frozen 160 claims: accuracy / F1 | 0.906 / 0.938 | 0.994 / 0.996 |
+| **Holdout 57 (blind): correct / wrong shown / abstained** | **37 / 12 / 8** | **42 / 11 / 4** |
+| Retrieval, adaptive nDCG@10 | 0.607 | 0.607 |
+
+The holdout gain (+5 of 57) is the fair estimate; the regression-set gains are optimistic because those questions
+guided the repairs. On new questions about one shown answer in five is still wrong, mainly dataset questions with
+unusual wording, subsidiary-to-parent questions and risk-topic lists (known_issues_remaining.csv). Earlier numbers in
+this report (nDCG 0.598/0.601, verifier F1 0.942/0.938, 39/51 unit tests) are correct for the code version they
+describe; system_repair_summary.md reconciles them. Reproduction: reports/system_repairs/REPRODUCE.md.
+
 ## 11. References
 * Robertson, S., Zaragoza, H. (2009). The Probabilistic Relevance Framework: BM25 and Beyond. *Foundations and Trends in IR* 3(4).
 * Broder, A. (1997). On the resemblance and containment of documents. *Compression and Complexity of Sequences*.

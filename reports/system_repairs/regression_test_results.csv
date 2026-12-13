@@ -1,0 +1,101 @@
+set,id,category,baseline_decision,baseline_correct,stage3a_decision,stage3a_correct,stage3b_decision,stage3b_correct,stage3c_decision,stage3c_correct,stage4_decision,stage4_correct,stage6b_decision,stage6b_correct,final_verdict
+test_70,T01,fact,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,T02,fact,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,correct
+test_70,T03,fact,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,T04,fact,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,T05,fact,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,T06,fact,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,T07,fact,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,T08,fact,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept,True,accept,True,accept,True,correct
+test_70,T09,change,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,T10,change,accept,False,accept,False,accept,False,accept,False,accept,False,accept,False,wrong_shown
+test_70,T11,fact,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,T12,fact,accept,True,accept,True,accept,True,accept,True,accept_filtered,True,accept_filtered,True,correct
+test_70,T13,fact,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,T14,fact,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,R01,executive,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,R02,executive,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,R03,executive,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,R04,executive_time,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstained
+test_70,R05,executive_time,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,R06,executive_time,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstained
+test_70,R07,acquisition,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstained
+test_70,R08,acquisition,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,R09,acquisition,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,R10,subsidiary,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstained
+test_70,R11,executive,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,R12,executive,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,R13,acquisition,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,R14,executive,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstained
+test_70,E01,subsidiary,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstained
+test_70,E02,subsidiary,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstained
+test_70,E03,subsidiary,abstain,True,abstain,True,abstain,True,abstain,True,accept,True,accept,True,correct
+test_70,E04,term,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,E05,subsidiary,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,correct
+test_70,E06,subsidiary,abstain,True,abstain,True,abstain,True,abstain,True,accept,True,accept,True,correct
+test_70,E07,subsidiary,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,E08,term,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,E09,subsidiary,abstain,True,abstain,True,abstain,True,abstain,True,accept,True,accept,True,correct
+test_70,E10,term,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,S01,commentary,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstained
+test_70,S02,commentary,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstained
+test_70,S03,commentary,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstained
+test_70,S04,commentary,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,S05,commentary,accept,False,accept,False,accept,False,accept,False,accept,False,accept,False,wrong_shown
+test_70,S06,commentary,abstain,False,abstain,False,abstain,False,abstain,False,accept,True,accept,True,correct
+test_70,S07,commentary,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,S08,commentary,accept,False,accept,False,accept,False,accept,False,accept,False,accept,False,wrong_shown
+test_70,S09,commentary,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstained
+test_70,S10,commentary,accept,False,accept,False,accept,False,accept,False,accept,False,accept,False,wrong_shown
+test_70,M01,comparison,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,correct
+test_70,M02,comparison,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,M03,comparison,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstain,False,abstained
+test_70,M04,comparison,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,M05,combination,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept,True,accept,True,correct
+test_70,M06,comparison,accept_filtered,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,M07,trend,accept,False,accept,False,accept,False,accept,False,accept,True,accept,True,correct
+test_70,M08,comparison,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,C01,contradiction,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,correct
+test_70,C02,contradiction,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,C03,contradiction,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,C04,contradiction,accept_filtered,False,accept_filtered,False,accept_filtered,False,accept,False,accept,False,accept,False,wrong_shown
+test_70,C05,contradiction,accept,True,accept,True,accept,True,accept,True,accept,True,accept,True,correct
+test_70,C06,contradiction,accept_filtered,False,accept_filtered,False,accept_filtered,False,accept_filtered,False,accept,False,accept,False,wrong_shown
+test_70,C07,contradiction,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,correct
+test_70,C08,contradiction,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,accept_filtered,True,correct
+test_70,U01,unanswerable,abstain,True,abstain,True,abstain,True,abstain,True,abstain,True,abstain,True,correct
+test_70,U02,unanswerable,abstain,True,abstain,True,abstain,True,abstain,True,abstain,True,abstain,True,correct
+test_70,U03,unanswerable,abstain,True,abstain,True,abstain,True,abstain,True,abstain,True,abstain,True,correct
+test_70,U04,unanswerable,abstain,True,abstain,True,abstain,True,abstain,True,abstain,True,abstain,True,correct
+test_70,U05,unanswerable,abstain,True,abstain,True,abstain,True,abstain,True,abstain,True,abstain,True,correct
+test_70,U06,unanswerable,abstain,True,abstain,True,abstain,True,abstain,True,abstain,True,abstain,True,correct
+regression_30,UQ01,Exact financial information,accept_filtered,wrong_shown,accept_filtered,,abstain,,accept,,accept,,accept,correct,correct
+regression_30,UQ02,Exact financial information,accept,correct,accept,,accept,,accept_filtered,,accept_filtered,,accept_filtered,correct,correct
+regression_30,UQ03,Exact financial information,accept,correct,accept,,accept,,accept,,accept,,accept,correct,correct
+regression_30,UQ04,Exact financial information,abstain,abstained,abstain,,abstain,,abstain,,accept,,accept,correct,correct
+regression_30,UQ05,Semantic search,accept,wrong_shown,accept,,accept,,accept,,accept,,abstain,abstained,abstained
+regression_30,UQ06,Semantic search,accept,correct,accept,,accept,,accept,,accept,,accept,correct,correct
+regression_30,UQ07,Semantic search,abstain,abstained,abstain,,abstain,,abstain,,abstain,,abstain,abstained,abstained
+regression_30,UQ08,Semantic search,accept,wrong_shown,accept,,accept,,accept,,accept,,abstain,correct,correct
+regression_30,UQ09,Temporal analysis,accept_filtered,wrong_shown,accept_filtered,,accept,,accept,,accept,,accept,correct,correct
+regression_30,UQ10,Temporal analysis,abstain,abstained,abstain,,abstain,,accept,,accept,,accept,correct,correct
+regression_30,UQ11,Temporal analysis,accept,wrong_shown,abstain,,accept,,accept,,accept,,accept,correct,correct
+regression_30,UQ12,Cross-company comparison,accept,correct,accept,,accept,,accept,,accept,,accept,correct,correct
+regression_30,UQ13,Cross-company comparison,abstain,abstained,abstain,,abstain,,abstain,,accept,,accept,wrong_shown,wrong_shown
+regression_30,UQ14,Cross-company comparison,accept_filtered,correct,accept_filtered,,accept_filtered,,accept_filtered,,accept,,accept,correct,correct
+regression_30,UQ15,Risk intelligence,accept,wrong_shown,accept,,accept,,accept,,accept,,accept,correct,correct
+regression_30,UQ16,Risk intelligence,accept,wrong_shown,accept,,accept,,accept,,accept,,accept,correct,correct
+regression_30,UQ17,Risk intelligence,abstain,abstained,abstain,,abstain,,abstain,,abstain,,accept,partial,partial
+regression_30,UQ18,Relationship extraction,accept,wrong_shown,accept,,accept,,accept,,accept,,accept,correct,correct
+regression_30,UQ19,Relationship extraction,abstain,abstained,abstain,,abstain,,abstain,,abstain,,abstain,abstained,abstained
+regression_30,UQ20,Relationship extraction,abstain,abstained,abstain,,abstain,,abstain,,accept,,accept,correct,correct
+regression_30,UQ21,Multi-document investigation,accept,partial,accept,,accept,,accept,,accept,,accept,correct,correct
+regression_30,UQ22,Multi-document investigation,accept,correct,accept,,accept,,accept,,accept,,accept,partial,partial
+regression_30,UQ23,Multi-document investigation,accept_filtered,wrong_shown,accept_filtered,,accept_filtered,,accept_filtered,,abstain,,abstain,abstained,abstained
+regression_30,UQ24,Multi-document investigation,accept,wrong_shown,accept,,accept,,accept,,accept,,abstain,abstained,abstained
+regression_30,UQ25,Contradiction detection,accept,correct,accept,,accept,,accept,,accept_filtered,,accept_filtered,correct,correct
+regression_30,UQ26,Contradiction detection,accept_filtered,correct,accept_filtered,,accept_filtered,,accept_filtered,,abstain,,abstain,abstained,abstained
+regression_30,UQ27,Contradiction detection,accept,wrong_shown,accept,,accept,,accept,,accept,,accept,correct,correct
+regression_30,UQ28,Evidence verification,accept,correct,accept,,accept,,accept,,accept,,accept,correct,correct
+regression_30,UQ29,Evidence verification,accept_filtered,correct,accept_filtered,,accept_filtered,,accept_filtered,,accept,,accept,correct,correct
+regression_30,UQ30,Evidence verification,abstain,abstained,abstain,,abstain,,abstain,,abstain,,abstain,abstained,abstained

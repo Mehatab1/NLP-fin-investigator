@@ -8,9 +8,18 @@ Score the holdout run against the frozen references (rules fixed in questions_fr
   abstain       system declines or asks for clarification (decision not accept/accept_filtered, or a clarification note)
 A shown answer (accept / accept_filtered) that is not correct counts as "wrong shown".
 """
-import csv, json, re
+import csv, json, re, sys
 D = "reports/holdout_evaluation/"
 Q = {q["id"]: q for q in json.load(open(D + "questions_frozen.json"))}
+# --corrected: apply reference_corrections.json (reference errors found after the run; documented there)
+# --baseline: score raw_responses_baseline.jsonl (the same frozen questions run on the main branch, before the repairs)
+RESPONSES = "raw_responses_baseline.jsonl" if "--baseline" in sys.argv else "raw_responses.jsonl"
+SUFFIX = "_baseline" if "--baseline" in sys.argv else ""
+if "--corrected" in sys.argv:
+    SUFFIX += "_corrected"
+    for qid, fix in json.load(open(D + "reference_corrections.json")).items():
+        if not qid.startswith("_"):
+            Q[qid] = {**Q[qid], **fix}
 NAMES = ["Apple", "Microsoft", "NVIDIA", "AMD", "Intel", "Qualcomm", "Walmart", "Target"]
 SCALE = {"billion": 1e9, "million": 1e6, "thousand": 1e3}
 
@@ -36,7 +45,7 @@ def first_company(text):
     return min(positions)[1] if positions else None
 
 rows = []
-for line in open(D + "raw_responses.jsonl"):
+for line in open(D + RESPONSES):
     r = json.loads(line); q = Q[r["id"]]
     answer = r.get("final_answer") or ""
     shown = r.get("decision") in ("accept", "accept_filtered")
@@ -63,7 +72,7 @@ for line in open(D + "raw_responses.jsonl"):
     outcome = "correct" if correct else ("wrong_shown" if shown else "abstained")
     rows.append({"id": r["id"], "kind": q["kind"], "question": q["question"], "reference": q["reference"], "decision": r.get("decision"),
                  "outcome": outcome, "final_answer": answer[:600], "latency_s": r.get("latency_s"), "error": r.get("error")})
-with open(D + "holdout_scored.csv", "w", newline="") as f:
+with open(D + f"holdout_scored{SUFFIX}.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 summary = {"n": len(rows), "correct": sum(r["outcome"] == "correct" for r in rows),
            "wrong_shown": sum(r["outcome"] == "wrong_shown" for r in rows), "abstained": sum(r["outcome"] == "abstained" for r in rows)}
@@ -72,5 +81,5 @@ for r in rows:
     k = by_kind.setdefault(r["kind"], {"n": 0, "correct": 0, "wrong_shown": 0, "abstained": 0})
     k["n"] += 1; k[r["outcome"]] += 1
 summary["by_kind"] = by_kind
-json.dump(summary, open(D + "holdout_summary.json", "w"), indent=1)
+json.dump(summary, open(D + f"holdout_summary{SUFFIX}.json", "w"), indent=1)
 print(json.dumps(summary, indent=1))
