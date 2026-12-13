@@ -1,0 +1,3 @@
+Frozen before execution: 2026-12-13T01:52:14
+SHA-256 of the 30 question texts (joined by newlines): 6b10cd3892b24a4b0e90cac6676bc2b85caf28b330ddfcc1d3f9d785dec04be3
+Recorded banks checked: 1,446 questions (eval 70, paraphrases 140, stress 18, dev 30, planted 7, intent train/validation, chat/demo 8).

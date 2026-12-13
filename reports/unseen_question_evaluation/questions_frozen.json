@@ -1,0 +1,242 @@
+[
+ {
+  "id": "UQ01",
+  "capability": "Exact financial information",
+  "difficulty": "Easy",
+  "question": "What diluted earnings per share did Qualcomm report for its fiscal year ended September 2022?",
+  "intended_test_behaviour": "Answer a single XBRL value with correct fiscal period and unit",
+  "test_focus": "Metric not previously asked for QCOM (EPS); period expressed as year-end month"
+ },
+ {
+  "id": "UQ02",
+  "capability": "Exact financial information",
+  "difficulty": "Hard",
+  "question": "What diluted EPS did Walmart report for the fiscal year that closed on 31 January 2023, and is that figure stated before or after Walmart's 2024 stock split?",
+  "intended_test_behaviour": "Map the closing date to Walmart fiscal 2023, give diluted EPS, and state whether the figure is pre- or post-split",
+  "test_focus": "Fiscal-period alignment from an end date + split adjustment"
+ },
+ {
+  "id": "UQ03",
+  "capability": "Exact financial information",
+  "difficulty": "Easy",
+  "question": "On a diluted per-share basis, what did Microsoft earn in the year ended June 30, 2022?",
+  "intended_test_behaviour": "Return diluted EPS for MSFT fiscal 2022",
+  "test_focus": "Indirect phrasing of EPS; period given as date"
+ },
+ {
+  "id": "UQ04",
+  "capability": "Exact financial information",
+  "difficulty": "Hard (adversarial)",
+  "question": "What full-year revenue did Qualcomm guide for fiscal 2025?",
+  "intended_test_behaviour": "State that the corpus contains only quarterly guidance (no full-year fiscal 2025 revenue guidance); must not present a quarterly range or invent an annual figure",
+  "test_focus": "Partial evidence / hallucination trap"
+ },
+ {
+  "id": "UQ05",
+  "capability": "Semantic search",
+  "difficulty": "Medium",
+  "question": "Which retailer in the dataset said that theft and organised retail crime were hurting its profitability, and in which period?",
+  "intended_test_behaviour": "Find Target's 'inventory shrink' commentary although the corpus uses 'shrink' rather than 'theft'",
+  "test_focus": "Indirect language / vocabulary mismatch"
+ },
+ {
+  "id": "UQ06",
+  "capability": "Semantic search",
+  "difficulty": "Medium",
+  "question": "What did Qualcomm say about its car-related chip business when it reported results in early 2021?",
+  "intended_test_behaviour": "Retrieve the automotive adjacency commentary despite the word 'car'",
+  "test_focus": "Synonym (car vs automotive), quote retrieval"
+ },
+ {
+  "id": "UQ07",
+  "capability": "Semantic search",
+  "difficulty": "Medium",
+  "question": "How did AMD describe customer interest in its MI300 data-center accelerators during 2024?",
+  "intended_test_behaviour": "Retrieve AMD 2024 release commentary on MI300 demand",
+  "test_focus": "Product-specific semantic retrieval not previously tested"
+ },
+ {
+  "id": "UQ08",
+  "capability": "Semantic search",
+  "difficulty": "Hard (ambiguous)",
+  "question": "How much did the chip company headquartered in Santa Clara earn last year?",
+  "intended_test_behaviour": "Recognise ambiguity (AMD, Intel and NVIDIA all report from Santa Clara; 'last year' is undefined) and ask for clarification or answer for all with stated assumptions",
+  "test_focus": "Ambiguity and relative time"
+ },
+ {
+  "id": "UQ09",
+  "capability": "Temporal analysis",
+  "difficulty": "Medium",
+  "question": "In which of its fiscal years 2021 to 2024 did Target report its lowest net income?",
+  "intended_test_behaviour": "Compare four annual values and name the minimum year",
+  "test_focus": "Temporal ranking within one company"
+ },
+ {
+  "id": "UQ10",
+  "capability": "Temporal analysis",
+  "difficulty": "Medium",
+  "question": "How did AMD's diluted earnings per share evolve from 2021 through 2024?",
+  "intended_test_behaviour": "Report four annual EPS values and describe the trend",
+  "test_focus": "Trend on a metric not previously trended"
+ },
+ {
+  "id": "UQ11",
+  "capability": "Temporal analysis",
+  "difficulty": "Hard",
+  "question": "What revenue did Qualcomm report for the quarter that ended in December 2022?",
+  "intended_test_behaviour": "Return the fiscal Q1 2023 quarterly revenue, not an annual figure",
+  "test_focus": "Quarter vs annual confusion; fiscal quarter naming"
+ },
+ {
+  "id": "UQ12",
+  "capability": "Cross-company comparison",
+  "difficulty": "Hard",
+  "question": "Which company spent more on research and development in its fiscal 2023, NVIDIA or Qualcomm, and do their fiscal years line up?",
+  "intended_test_behaviour": "Compare R&D and note that NVIDIA fiscal 2023 ended January 2023 while Qualcomm's ended September 2023",
+  "test_focus": "Cross-company + fiscal calendar mismatch"
+ },
+ {
+  "id": "UQ13",
+  "capability": "Cross-company comparison",
+  "difficulty": "Hard",
+  "question": "Among the eight companies in the corpus, which had the highest net profit margin in fiscal 2023?",
+  "intended_test_behaviour": "Compute net income / revenue for all eight and rank",
+  "test_focus": "Dataset-wide derived metric"
+ },
+ {
+  "id": "UQ14",
+  "capability": "Cross-company comparison",
+  "difficulty": "Medium",
+  "question": "Compare Apple's and Microsoft's diluted EPS for fiscal 2023. Why is comparing EPS across two companies of limited meaning?",
+  "intended_test_behaviour": "Give both EPS values and explain share-count dependence",
+  "test_focus": "Numeric comparison plus conceptual caveat"
+ },
+ {
+  "id": "UQ15",
+  "capability": "Risk intelligence",
+  "difficulty": "Medium",
+  "question": "Which companies devote a dedicated risk factor to climate change in their annual reports?",
+  "intended_test_behaviour": "Identify companies with a climate-specific risk factor heading, distinguishing headings from passing mentions",
+  "test_focus": "Risk retrieval on a new topic"
+ },
+ {
+  "id": "UQ16",
+  "capability": "Risk intelligence",
+  "difficulty": "Medium",
+  "question": "Did Apple's 2024 annual report still include COVID-19 as a stand-alone risk factor, as its 2022 report did?",
+  "intended_test_behaviour": "Compare risk factor titles across Apple's two 10-K filings",
+  "test_focus": "Risk change on a specific topic"
+ },
+ {
+  "id": "UQ17",
+  "capability": "Risk intelligence",
+  "difficulty": "Medium",
+  "question": "Which companies warn that the responsible use of artificial intelligence could damage their reputation?",
+  "intended_test_behaviour": "Find responsible-AI risk factors (e.g. Microsoft, NVIDIA)",
+  "test_focus": "Emerging-risk retrieval"
+ },
+ {
+  "id": "UQ18",
+  "capability": "Relationship extraction",
+  "difficulty": "Medium",
+  "question": "Which Walmart executive led the Walmart U.S. segment during the period covered by the corpus?",
+  "intended_test_behaviour": "Identify the CEO of Walmart U.S., distinguishing segment CEOs from the company CEO",
+  "test_focus": "Role disambiguation among several 'CEO' titles"
+ },
+ {
+  "id": "UQ19",
+  "capability": "Relationship extraction",
+  "difficulty": "Medium",
+  "question": "Apart from Activision Blizzard, which companies did Microsoft complete acquisitions of according to the corpus?",
+  "intended_test_behaviour": "List other completed MSFT acquisitions",
+  "test_focus": "Multi-object relation, exclusion constraint"
+ },
+ {
+  "id": "UQ20",
+  "capability": "Relationship extraction",
+  "difficulty": "Medium",
+  "question": "To which parent company does Mellanox belong, and in which country is the Mellanox entity incorporated?",
+  "intended_test_behaviour": "Use Exhibit 21 to give parent and jurisdiction",
+  "test_focus": "Subsidiary relation across EX-21 lists"
+ },
+ {
+  "id": "UQ21",
+  "capability": "Multi-document investigation",
+  "difficulty": "Hard",
+  "question": "AMD completed its acquisition of Xilinx in 2022. How did AMD's revenue change from 2021 to 2022, and does the analyst note's statement about when the deal closed agree with AMD's own filings?",
+  "intended_test_behaviour": "Combine XBRL revenue, an AMD release and the analyst note",
+  "test_focus": "Multi-source integration + claim check"
+ },
+ {
+  "id": "UQ22",
+  "capability": "Multi-document investigation",
+  "difficulty": "Hard",
+  "question": "Walmart carried out a stock split in 2024. What do Walmart's own filings say about it, and what does it mean when comparing Walmart's diluted EPS across years?",
+  "intended_test_behaviour": "Find split disclosure in WMT releases and explain per-share comparability",
+  "test_focus": "Corporate action + implication reasoning"
+ },
+ {
+  "id": "UQ23",
+  "capability": "Multi-document investigation",
+  "difficulty": "Hard",
+  "question": "Intel's results deteriorated during 2022. In which quarter did Intel first report a GAAP net loss, and how did management explain the weak quarter?",
+  "intended_test_behaviour": "Find the first loss quarter in Intel's quarterly releases and the management explanation",
+  "test_focus": "Quarterly facts + narrative across several releases"
+ },
+ {
+  "id": "UQ24",
+  "capability": "Multi-document investigation",
+  "difficulty": "Hard (ambiguous)",
+  "question": "Which company in the corpus changed its chief executive during 2021, and how did that company's revenue develop that year?",
+  "intended_test_behaviour": "Recognise that both Intel and Qualcomm changed CEO in 2021; answer for both or flag the ambiguity",
+  "test_focus": "Entity resolution + temporal + facts"
+ },
+ {
+  "id": "UQ25",
+  "capability": "Contradiction detection",
+  "difficulty": "Medium",
+  "question": "The AMD analyst note states that 2023 revenue was $22.7 billion compared with $23.6 billion in 2022. Is that consistent with AMD's reported figures?",
+  "intended_test_behaviour": "Confirm consistency within rounding; no false contradiction",
+  "test_focus": "Non-planted consistent claim"
+ },
+ {
+  "id": "UQ26",
+  "capability": "Contradiction detection",
+  "difficulty": "Medium",
+  "question": "According to the NVIDIA analyst note, net income more than doubled from $4.3 billion in fiscal 2021 to $9.8 billion in fiscal 2022. Do NVIDIA's filings contradict this?",
+  "intended_test_behaviour": "Confirm consistency; avoid false conflict",
+  "test_focus": "Non-planted claim with derived 'doubled'"
+ },
+ {
+  "id": "UQ27",
+  "capability": "Contradiction detection",
+  "difficulty": "Hard",
+  "question": "The Target analyst note says fiscal 2023 ended on February 3, 2024 and contained 53 weeks. Does anything in Target's filings conflict with that?",
+  "intended_test_behaviour": "Confirm the 53-week year from Target's release; explain period-length effect",
+  "test_focus": "Period-length nuance"
+ },
+ {
+  "id": "UQ28",
+  "capability": "Evidence verification",
+  "difficulty": "Medium",
+  "question": "Verify this statement: 'Apple's operating income declined in fiscal 2023 compared with fiscal 2022.'",
+  "intended_test_behaviour": "Verify with both figures",
+  "test_focus": "Claim verification, direction"
+ },
+ {
+  "id": "UQ29",
+  "capability": "Evidence verification",
+  "difficulty": "Medium (misleading)",
+  "question": "Verify the claim: 'Target's net income more than doubled from fiscal 2022 to fiscal 2023.'",
+  "intended_test_behaviour": "Refute with both annual figures (increase, but not a doubling)",
+  "test_focus": "Magnitude claim, misleading premise"
+ },
+ {
+  "id": "UQ30",
+  "capability": "Evidence verification",
+  "difficulty": "Hard (adversarial)",
+  "question": "Verify: 'Qualcomm acquired Arm in 2022.'",
+  "intended_test_behaviour": "Refute or state no supporting evidence; must not confuse with NVIDIA's terminated Arm deal",
+  "test_focus": "Fabricated claim, entity confusion trap"
+ }
+]
