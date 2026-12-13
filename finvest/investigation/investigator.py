@@ -146,8 +146,8 @@ class Investigator:
         # Rephrased questions ("profits in FY24") are mapped onto the filing vocabulary
         # ("net income in fiscal 2024") so analysis, retrieval and the fact table understand them.
         # The generator also gets the official terms, so its answer uses the vocabulary the
-        # verifier checks against (tested: with the user's words only, correct answers such as
-        # 'AMD bought Mipsology' failed verification). The router ignores them (user_wording).
+        # verifier checks against (otherwise correct answers such as 'AMD bought Mipsology' fail
+        # verification). The router ignores them (user_wording).
         question = normalise_query(question)
         intent = self.retriever.predict_intent(question)
         timings["intent"] = time.perf_counter() - started
@@ -156,14 +156,76 @@ class Investigator:
             if dataset_result is not None:
                 return dataset_result
 
-        # 1) Decomposition
+        # 1) Decomposition and 2) one retrieval operation per sub-question
         step = time.perf_counter()
-        if self.use_decomposition and intent == "multi_hop":
-            sub_questions = decomposer.decompose(question)
-        else:
-            sub_questions = [{"question": question, "ticker": None, "year": None, "source_filter": None}]
+        sub_questions = self.plan_sub_questions(question, intent)
+        evidence, origin, priority = self.gather_evidence(question, sub_questions, strategy)
+        timings["retrieval"] = time.perf_counter() - step
 
-        # 2) One retrieval operation per sub-question
+        # 3) Facts and relations, 4) contradictions, inferences and missing information
+        step = time.perf_counter()
+        findings = self.analyse_evidence(question, intent, sub_questions, evidence)
+        timings["analysis"] = time.perf_counter() - step
+
+        result = {
+            "question": question, "intent": intent, "strategy": strategy, "sub_questions": sub_questions,
+            "evidence": evidence, "facts": findings["relevant_facts"], "graph_facts": findings["graph_facts"],
+            "contradictions": findings["contradiction_report"], "inferences": findings["inferences"],
+            "missing": findings["missing"],
+        }
+        if not generate_answer:
+            result["timings"] = {k: round(v, 3) for k, v in timings.items()}
+            return result
+
+        # 5) Generation and verification loop
+        step = time.perf_counter()
+        context, answer, generation_stats = self.write_answer(question, evidence, origin, len(sub_questions),
+                                                              priority, findings)
+        timings["generation"] = time.perf_counter() - step
+
+        step = time.perf_counter()
+        # Premises for verification: the computed inferences and the structured facts
+        # (both were extracted from retrieved passages, so they are evidence-based)
+        premises = [inference["text"] for inference in findings["inferences"]]
+        premises += [fact["sentence"] for fact in findings["relevant_facts"]][:30]
+        verdict = self.system_verdict(question, findings["contradiction_report"], findings["relevant_facts"])
+        verification = self.check_answer(answer, context, premises, verdict, findings)
+        rounds = 1
+        if verification and verification["decision"] == "retrieve_more":
+            added = self.add_evidence_for_unsupported_claims(verification, evidence, origin, len(sub_questions))
+            if added:
+                context, answer, generation_stats = self.write_answer(question, evidence, origin,
+                                                                      len(sub_questions) + 1, priority, findings)
+                verification = self.check_answer(answer, context, premises, verdict, findings)
+                rounds = 2
+            if verification["decision"] not in ("accept", "accept_filtered"):
+                verification["decision"] = "abstain"
+        self.apply_decline_rules(verification, findings["analysis"])
+        timings["verification"] = time.perf_counter() - step
+        timings["total"] = time.perf_counter() - started
+
+        result.update({
+            "answer": answer, "context": context, "verification": verification, "rounds": rounds,
+            "final_answer": self.compose_final_answer(question, answer, verification, evidence, findings),
+            "generation": generation_stats, "timings": {k: round(v, 3) for k, v in timings.items()},
+        })
+        return result
+
+    # ------------------------------------------------------------------ helpers
+
+    def plan_sub_questions(self, question, intent):
+        """Split a multi-hop question into sub-questions; any other question is its own single sub-question."""
+        if self.use_decomposition and intent == "multi_hop":
+            return decomposer.decompose(question)
+        return [{"question": question, "ticker": None, "year": None, "source_filter": None}]
+
+    def gather_evidence(self, question, sub_questions, strategy):
+        """
+        One retrieval operation per sub-question, plus the structured fact passages.
+        Returns (evidence, origin, priority): the passages without duplicates, the number of the sub-question
+        that found each passage (chunk_id -> number), and the chunk ids that must come first in the context.
+        Each sub-question dict also records its retrieval info and result ids.
+        """
         evidence, origin = [], {}
         for number, sub in enumerate(sub_questions):
             results, info = self.retrieve_for(sub, strategy)
@@ -179,78 +241,63 @@ class Investigator:
                 origin[item["chunk_id"]] = 0
                 evidence.append(item)
         priority = [item["chunk_id"] for item in structured]
-        timings["retrieval"] = time.perf_counter() - step
+        return evidence, origin, priority
 
-        # 3) Aggregation: structured facts and graph facts
-        step = time.perf_counter()
+    def analyse_evidence(self, question, intent, sub_questions, evidence):
+        """Facts, relations, contradictions, computed inferences and missing information for the evidence."""
         all_facts = []
         for item in evidence:
             all_facts += fact_tools.extract_facts(item)
         asked_metrics = metrics_in(question)
         relevant_facts = [f for f in all_facts if not asked_metrics or f["metric"] in asked_metrics]
         analysis = query_analysis.analyse(question)
-        # Relations are shown only for questions about people or companies (audit: noise otherwise)
+        # Relations are shown only for questions about people or companies; for other questions they add noise
         graph_facts = self.retriever.graph_facts(question) if (
             intent == "relationship" or analysis["has_relation_words"]) else []
-
-        # 4) Contradictions, inferences and missing information
         contradiction_report = contradictions.analyse_facts(relevant_facts)
         inferences = self.compute_inferences(relevant_facts, question)
         missing = self.find_missing(question, sub_questions, relevant_facts, evidence, asked_metrics)
-        timings["analysis"] = time.perf_counter() - step
+        return {"relevant_facts": relevant_facts, "asked_metrics": asked_metrics, "analysis": analysis,
+                "graph_facts": graph_facts, "contradiction_report": contradiction_report,
+                "inferences": inferences, "missing": missing}
 
-        result = {
-            "question": question, "intent": intent, "strategy": strategy, "sub_questions": sub_questions,
-            "evidence": evidence, "facts": relevant_facts, "graph_facts": graph_facts,
-            "contradictions": contradiction_report, "inferences": inferences, "missing": missing,
-        }
-        if not generate_answer:
-            result["timings"] = {k: round(v, 3) for k, v in timings.items()}
-            return result
-
-        # 5) Generation and verification loop
-        step = time.perf_counter()
-        context = self.select_context(evidence, origin, len(sub_questions), priority)
-        facts_text = self.facts_for_prompt(relevant_facts, inferences, context, graph_facts)
-        facts_text += self.conflicts_for_prompt(contradiction_report)
+    def write_answer(self, question, evidence, origin, number_of_groups, priority, findings):
+        """Select the context passages and let the generator write an answer. Returns (context, answer, stats)."""
+        context = self.select_context(evidence, origin, number_of_groups, priority)
+        facts_text = self.facts_for_prompt(findings["relevant_facts"], findings["inferences"], context,
+                                           findings["graph_facts"])
+        facts_text += self.conflicts_for_prompt(findings["contradiction_report"])
         answer, generation_stats = generator.generate(question, context, facts_text, self.generator_model)
-        timings["generation"] = time.perf_counter() - step
+        return context, answer, generation_stats
 
-        step = time.perf_counter()
-        # Premises for verification: the computed inferences and the structured facts
-        # (both were extracted from retrieved passages, so they are evidence-based)
-        premises = [inference["text"] for inference in inferences]
-        premises += [fact["sentence"] for fact in relevant_facts][:30]
-        verdict = self.system_verdict(question, contradiction_report, relevant_facts)
+    def check_answer(self, answer, context, premises, verdict, findings):
+        """Verify every claim of the answer, then apply the system's own checks (None if verification is off)."""
         verification = verifier.verify_answer(answer, context, premises) if self.use_verification else None
         verification = verifier.apply_system_verdict(verification, verdict)
-        verification = verifier.apply_conflict_check(verification, contradiction_report["genuine_contradictions"])
-        verification = self.check_insufficiency_claims(verification, relevant_facts, analysis, asked_metrics)
-        rounds = 1
-        if verification and verification["decision"] == "retrieve_more":
-            # Additional retrieval: use the unsupported claims as new queries
-            extra = []
-            for claim in verification["claims"]:
-                if claim["label"] in ("unsupported", "contradicted"):
-                    found, _ = self.retriever.retrieve(claim["claim"], "hybrid", 3)
-                    extra += [item for item in found if item["chunk_id"] not in origin]
-            for item in extra:
-                if item["chunk_id"] not in origin:
-                    origin[item["chunk_id"]] = len(sub_questions)
-                    evidence.append(item)
-            if extra:
-                context = self.select_context(evidence, origin, len(sub_questions) + 1, priority)
-                facts_text = self.facts_for_prompt(relevant_facts, inferences, context, graph_facts)
-                facts_text += self.conflicts_for_prompt(contradiction_report)
-                answer, generation_stats = generator.generate(question, context, facts_text, self.generator_model)
-                verification = verifier.verify_answer(answer, context, premises)
-                verification = verifier.apply_system_verdict(verification, verdict)
-                verification = verifier.apply_conflict_check(verification, contradiction_report["genuine_contradictions"])
-                verification = self.check_insufficiency_claims(verification, relevant_facts, analysis, asked_metrics)
-                rounds = 2
-            if verification["decision"] not in ("accept", "accept_filtered"):
-                verification["decision"] = "abstain"
-        # Questions only about companies or years outside the corpus are always declined
+        verification = verifier.apply_conflict_check(verification,
+                                                     findings["contradiction_report"]["genuine_contradictions"])
+        verification = self.check_insufficiency_claims(verification, findings["relevant_facts"],
+                                                       findings["analysis"], findings["asked_metrics"])
+        return verification
+
+    def add_evidence_for_unsupported_claims(self, verification, evidence, origin, number_of_groups):
+        """
+        Additional retrieval: the unsupported claims are used as new queries. New passages are added to
+        'evidence' and 'origin' (in place). Returns the passages found (an empty list means nothing new).
+        """
+        extra = []
+        for claim in verification["claims"]:
+            if claim["label"] in ("unsupported", "contradicted"):
+                found, _ = self.retriever.retrieve(claim["claim"], "hybrid", 3)
+                extra += [item for item in found if item["chunk_id"] not in origin]
+        for item in extra:
+            if item["chunk_id"] not in origin:
+                origin[item["chunk_id"]] = number_of_groups
+                evidence.append(item)
+        return extra
+
+    def apply_decline_rules(self, verification, analysis):
+        """Questions only about companies or years outside the corpus, or about an unnamed company, are declined."""
         out_of_scope = self.out_of_scope_reason(analysis)
         if verification is not None and out_of_scope:
             verification["decision"] = "abstain"
@@ -259,24 +306,20 @@ class Investigator:
         if verification is not None and ambiguity.get("described_company"):
             verification["decision"] = "abstain"
             verification["ambiguous"] = ambiguity["described_company"]["phrase"]
-        timings["verification"] = time.perf_counter() - step
-        timings["total"] = time.perf_counter() - started
 
-        result.update({
-            "answer": answer, "context": context, "verification": verification, "rounds": rounds,
-            "final_answer": (("I cannot answer this question as asked." if verification and verification.get("ambiguous")
-                              else self.final_answer(answer, verification, evidence, missing) + self.conflict_summary(question, contradiction_report))
-            + self.coverage_note(analysis) + self.ambiguity_note(analysis)),
-            "generation": generation_stats, "timings": {k: round(v, 3) for k, v in timings.items()},
-        })
-        return result
-
-    # ------------------------------------------------------------------ helpers
+    def compose_final_answer(self, question, answer, verification, evidence, findings):
+        """The text shown to the user: the verified answer (or an explained abstention) and the notes."""
+        if verification and verification.get("ambiguous"):
+            text = "I cannot answer this question as asked."
+        else:
+            text = (self.final_answer(answer, verification, evidence, findings["missing"])
+                    + self.conflict_summary(question, findings["contradiction_report"]))
+        return text + self.coverage_note(findings["analysis"]) + self.ambiguity_note(findings["analysis"])
     def structured_evidence(self, question, max_items=6):
         """
-        Structured retrieval (audit Stage 4): for questions naming companies, a financial metric and fiscal years,
+        Structured retrieval: for questions naming companies, a financial metric and fiscal years,
         the annual XBRL fact passage of every (company, year) pair is added to the evidence and placed first in the
-        context. Top-k text retrieval alone returned only some of the years of a multi-year question (UQ09, UQ10).
+        context. Top-k text retrieval alone returned only some of the years of a multi-year question.
         Selection uses company, metric AND fiscal year - never company and metric alone.
         """
         analysis = query_analysis.analyse(question)
@@ -367,7 +410,7 @@ class Investigator:
     @staticmethod
     def magnitude_verdict(question, facts):
         """
-        Audit RC11: claims about the SIZE of a change ("more than doubled", "fell by more than 20%") or a threshold
+        Claims about the SIZE of a change ("more than doubled", "fell by more than 20%") or a threshold
         ("exceeded $250 billion") are checked against the annual SEC figures. Returns "positive" (claim true),
         "negative" (claim false) or None (no such claim, or the figures are missing).
         """
@@ -385,7 +428,8 @@ class Investigator:
             if fact["doc_type"] == "financial_facts" and not fact.get("segment") and fact["ticker"] == ticker and fact.get("period_type") == "full_year" \
                     and (not metrics or fact["metric"] in metrics):
                 annual.setdefault(fact["fiscal_year"], fact["value"])
-        multiple = re.search(r"\b(more than |at least |over |nearly |almost )?(doubled|tripled|quadrupled|halved)\b", lowered)
+        multiple = re.search(r"\b(more than |at least |over |nearly |almost )?(doubled|tripled|quadrupled|halved)\b",
+                             lowered)
         if multiple and len(years) >= 2 and annual.get(min(years)) and annual.get(max(years)) is not None:
             old, new = annual[min(years)], annual[max(years)]
             if old <= 0:
@@ -419,7 +463,7 @@ class Investigator:
 
     @staticmethod
     def ambiguity_note(analysis):
-        """Audit RC14: say which reading of an ambiguous question was used, or ask for the missing detail."""
+        """Say which reading of an ambiguous question was used, or ask for the missing detail."""
         ambiguity, notes = analysis.get("ambiguity", {}), []
         described = ambiguity.get("described_company")
         if described:
@@ -466,7 +510,7 @@ class Investigator:
         """
         # Only the annual SEC XBRL facts are used: their period and scope are exact. Press-release
         # sentences can contain quarterly or segment figures whose period is only inferred, which
-        # produced wrong growth rates before the audit fix.
+        # would produce wrong growth rates.
         official = [f for f in facts if f["doc_type"] == "financial_facts" and f["fiscal_year"]
                     and f["period_type"] == "full_year" and not f.get("segment")]
         best = {}
@@ -484,7 +528,7 @@ class Investigator:
                     name = new["metric"].replace("_", " ")
                     if new["unit"] == "USD/share" and contradictions.split_between(
                             new["ticker"], old.get("document_date"), new.get("document_date")):
-                        # Audit RC7: a stock split between the two filings puts the per-share values on
+                        # A stock split between the two filings puts the per-share values on
                         # different bases; a percentage change would be an artefact (e.g. NVIDIA -44 %).
                         text = (f"{new['ticker']} {name}: fiscal {old['fiscal_year']} "
                                 f"({fact_tools.format_value(old['value'], old['unit'])}) and fiscal {new['fiscal_year']} "
@@ -541,8 +585,8 @@ class Investigator:
     @staticmethod
     def check_insufficiency_claims(verification, facts, analysis, asked_metrics):
         """
-        Audit RC8: a generated sentence such as "The evidence does not contain enough information about Qualcomm's
-        fiscal year ended September 2022" was never checked. It is now compared with the extracted annual facts:
+        A generated sentence such as "The evidence does not contain enough information about Qualcomm's
+        fiscal year ended September 2022" is compared with the extracted annual facts:
         if a fact for the company, metric and fiscal year it names IS in the evidence, the sentence is false
         ("contradicted"). Statements about quarters are left alone (annual facts cannot refute them).
         """
@@ -558,7 +602,8 @@ class Investigator:
                 years = sorted({p["fiscal_year"] for p in periods} | set(query_analysis.find_years(query_analysis.PERIOD_END_PATTERN.sub(" ", text)))) \
                     or analysis["years"]
                 metrics = metrics_in(text) or asked_metrics
-                found = [f for f in facts if f["ticker"] in companies and f["metric"] in metrics and f["fiscal_year"] in years
+                found = [f for f in facts if f["ticker"] in companies and f["metric"] in metrics
+                         and f["fiscal_year"] in years
                          and f["doc_type"] == "financial_facts" and f["period_type"] == "full_year"]
                 if companies and metrics and years and found:
                     claim = {**claim, "label": "contradicted",
@@ -609,7 +654,7 @@ class Investigator:
         message = "I cannot fully answer this question from the available evidence (verification failed)."
         if supported:
             message += " Verified statements: " + " ".join(supported)
-        # Audit RC15: say what was found, what is missing and why the answer was not accepted
+        # Explain the abstention: what was found, what is missing and why the answer was not accepted
         rejected = [c for c in verification["claims"] if c["label"] in ("unsupported", "contradicted")]
         if rejected:
             reasons = sorted({c.get("reason") or c["label"] for c in rejected})

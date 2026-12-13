@@ -51,7 +51,8 @@ def rule_based_entities(text):
     for match in MONEY_PATTERN.finditer(text):
         entities.append({"text": match.group(0).strip(), "label": "MONEY", "start": match.start(), "end": match.end()})
     for match in PERIOD_PATTERN.finditer(text):
-        entities.append({"text": match.group(0).strip(), "label": "FISCAL_PERIOD", "start": match.start(), "end": match.end()})
+        entities.append({"text": match.group(0).strip(), "label": "FISCAL_PERIOD", "start": match.start(),
+                         "end": match.end()})
     return entities
 
 

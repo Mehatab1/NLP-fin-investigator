@@ -1,5 +1,5 @@
 """
-Risk intelligence: extraction and classification of disclosed risks (audit fix P2).
+Risk intelligence: extraction and classification of disclosed risks.
 
 Source: the "Risk Factors" section (Item 1A) of 10-K annual reports
 (scripts/download_risk_factors.py).
@@ -35,13 +35,18 @@ CATEGORIES = {
 }
 
 KEYWORDS = {
-    "cybersecurity": ["cyber", "security breach", "hack", "malware", "ransomware", "data privacy", "personal data", "breach"],
-    "supply_chain": ["supplier", "supply chain", "manufactur", "component", "foundry", "sourcing", "shortage", "logistics"],
+    "cybersecurity": ["cyber", "security breach", "hack", "malware", "ransomware", "data privacy", "personal data",
+                      "breach"],
+    "supply_chain": ["supplier", "supply chain", "manufactur", "component", "foundry", "sourcing", "shortage",
+                     "logistics"],
     "regulatory_legal": ["regulat", "law", "litigation", "legal", "government", "compliance", "antitrust", "patent"],
-    "macroeconomic_geopolitical": ["economic", "inflation", "interest rate", "pandemic", "covid", "geopolitical", "war", "tariff", "recession"],
+    "macroeconomic_geopolitical": ["economic", "inflation", "interest rate", "pandemic", "covid", "geopolitical",
+                                   "war", "tariff", "recession"],
     "competition_market": ["compet", "demand", "pricing", "market share", "customer", "technolog", "innovation"],
-    "operational": ["employee", "personnel", "talent", "facilit", "outage", "acquisition", "integration", "execution", "operations"],
-    "financial": ["tax", "currency", "exchange rate", "debt", "liquidity", "stock price", "accounting", "impairment", "credit"],
+    "operational": ["employee", "personnel", "talent", "facilit", "outage", "acquisition", "integration", "execution",
+                    "operations"],
+    "financial": ["tax", "currency", "exchange rate", "debt", "liquidity", "stock price", "accounting", "impairment",
+                  "credit"],
 }
 
 # Mapping of company section headers to categories (checked in this order)
@@ -72,7 +77,8 @@ def header_category(header):
 def is_section_header(line):
     words = line.split()
     return (1 <= len(words) <= 14 and re.search(r"\brisks?\b", line, re.I) and not line.rstrip().endswith(".")
-            and line[0].isupper() and '"' not in line and "|" not in line and not line.lower().startswith(("see ", "risk factors")))
+            and line[0].isupper() and '"' not in line and "|" not in line
+            and not line.lower().startswith(("see ", "risk factors")))
 
 
 CONTINUATION_STARTS = ("therefore", "however", "in addition", "additionally", "for example", "also", "moreover",

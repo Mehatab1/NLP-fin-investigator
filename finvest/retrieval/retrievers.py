@@ -170,10 +170,11 @@ class Retriever:
         for fact in facts:
             counts[(fact["subject"], fact["relation"], fact["object"])] += 1
         unique, seen = [], set()
-        # Facts about a business unit named in the question first ("led the Walmart U.S. segment"), audit RC13
+        # Facts about a business unit named in the question come first ("led the Walmart U.S. segment")
         def unit_named(fact):
             return bool(fact.get("scope")) and fact["scope"].lower() in lowered
-        for fact in sorted(facts, key=lambda f: (not unit_named(f), -counts[(f["subject"], f["relation"], f["object"])])):
+        for fact in sorted(facts,
+                           key=lambda f: (not unit_named(f), -counts[(f["subject"], f["relation"], f["object"])])):
             key = (fact["subject"], fact["relation"], fact["object"])
             if key not in seen:
                 seen.add(key)
@@ -257,7 +258,8 @@ def rule_based_intent(query):
     """Fallback router used before the transformer intent model is trained (and as an ablation)."""
     analysis = query_analysis.analyse(query)
     lowered = query.lower()
-    if len(analysis["companies"]) >= 2 or any(w in lowered for w in ["compare", " and how", "both", "contradict", "conflict", "consistent"]):
+    if len(analysis["companies"]) >= 2 or any(w in lowered for w in ["compare", " and how", "both", "contradict",
+                                                                     "conflict", "consistent"]):
         return "multi_hop"
     if analysis["has_relation_words"]:
         return "relationship"

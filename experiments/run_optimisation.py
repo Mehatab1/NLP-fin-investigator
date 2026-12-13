@@ -32,7 +32,6 @@ from evaluation import metrics
 from finvest import config
 from finvest.investigation.investigator import Investigator
 from finvest.nlp.intent import load_intent_classifier
-from finvest.retrieval.dense import DenseIndex, Embedder
 from finvest.retrieval.retrievers import Retriever
 from finvest.storage.knowledge_base import KnowledgeBase
 

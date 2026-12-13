@@ -1,5 +1,5 @@
 """
-Dataset-wide questions answered from a table of all annual SEC figures (audit fix P1).
+Dataset-wide questions answered from a table of all annual SEC figures.
 
 Retrieval returns the top-k passages for ONE question, so questions about the whole
 dataset ("Which companies reported a net loss?", "Rank the companies by revenue in
@@ -17,7 +17,6 @@ facts (press releases, XBRL facts and analyst notes), used for questions such as
 import re
 from collections import defaultdict
 
-from finvest import config
 from finvest.investigation import facts as fact_tools
 from finvest.investigation.contradictions import analyse_facts, classify_pair, split_between
 from finvest.retrieval import query_analysis
@@ -32,9 +31,8 @@ SHORT = {"AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "NVIDIA", "AMD": "AMD", "
          "QCOM": "Qualcomm", "WMT": "Walmart", "TGT": "Target"}
 DATASET_WORDS = re.compile(r"\b(which compan\w*|what compan\w*|all compan\w*|any compan\w*|in the dataset|"
                            r"rank\w*|list (?:all|the) compan\w*|across (?:all|the) compan\w*|each company)\b", re.I)
-# Conditions that only the filing TEXT can answer ("said that theft hurt profitability", "changed its chief
-# executive"): such questions are not dataset ranking questions even if they contain "which company" and a
-# metric word (audit RC1)
+# Questions with a condition that only the filing text can answer ("which retailer said theft hurt profits")
+# are not dataset ranking questions, even when they contain "which company" and a metric word.
 TEXT_CONDITIONS = re.compile(r"\b(said|says|stat(?:e|ed|es)|warn\w*|mention\w*|describ\w*|blam\w*|attribut\w*|cit(?:e|ed|es)|"
                              r"explain\w*|why|because|chief executive|ceo|cfo|executive|appoint\w*|resign\w*|hired|"
                              r"acqui\w*|headquarter\w*|theft|lawsuit\w*|litigation)\b", re.I)
@@ -64,7 +62,7 @@ class FactTable:
         lowered = question.lower()
         if not DATASET_WORDS.search(question) or SCAN_WORDS.search(question) or TEXT_CONDITIONS.search(question):
             return None
-        # whole words only: "profit" must not match "profitability" (audit RC1)
+        # whole words only: "profit" must not match "profitability"
         metric = next((m for word, m in METRIC_WORDS.items() if re.search(rf"\b{re.escape(word)}\b", lowered)), None)
         if metric is None:
             return None
@@ -86,7 +84,8 @@ class FactTable:
             lines, used = [], []
             for ticker in companies:
                 a, b = self.lookup(ticker, metric, first), self.lookup(ticker, metric, last)
-                if a and b and a["unit"] == "USD/share" and split_between(ticker, a.get("document_date"), b.get("document_date")):
+                if a and b and a["unit"] == "USD/share" and split_between(ticker, a.get("document_date"),
+                                                                          b.get("document_date")):
                     lines.append(f"{SHORT[ticker]} {metric.replace('_', ' ')}: fiscal {first} and fiscal {last} are not directly "
                                  f"comparable because a stock split took effect between the filings.")
                     used += [a, b]

@@ -18,7 +18,7 @@ precision of a sample of extracted relations (see docs/REPORT.md).
 
 import re
 
-from finvest.nlp.entities import extract_entities, normalise_org
+from finvest.nlp.entities import extract_entities
 
 ROLE_PATTERN = re.compile(
     r"\b(chief executive officer|ceo|chief financial officer|cfo|president|chair(?:man|woman)?|"
@@ -27,7 +27,8 @@ ROLE_PATTERN = re.compile(
 )
 # When several roles are named ("chairman and chief executive officer") we keep the most specific
 ROLE_PRIORITY = ["CEO", "CFO", "COO", "President", "Chairman", "Chair", "Executive Vice President", "Founder"]
-TITLE_WORDS = {"treasurer", "chair", "chairman", "ceo", "cfo", "president", "executive", "vice", "founder", "dr.", "mr.", "ms."}
+TITLE_WORDS = {"treasurer", "chair", "chairman", "ceo", "cfo", "president", "executive", "vice", "founder", "dr.",
+               "mr.", "ms."}
 ROLE_NORMALISATION = {
     "chief executive officer": "CEO", "ceo": "CEO",
     "chief financial officer": "CFO", "cfo": "CFO",
@@ -75,7 +76,7 @@ ROLE_SCOPE = re.compile(r"(?:Chief Executive Officer|CEO|President)\s*,\s*((?:[A
 
 def role_scope(evidence, company_name):
     """
-    The business unit a role belongs to, read from the relation's evidence sentence (audit RC13):
+    The business unit a role belongs to, read from the relation's evidence sentence:
     "John Furner | ... President and Chief Executive Officer, Walmart U.S. effective ..." -> "Walmart U.S."
     Returns "" for a company-wide role ("President and CEO, Walmart").
     """

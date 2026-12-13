@@ -59,7 +59,7 @@ ORDINALS = {1: "first", 2: "second", 3: "third", 4: "fourth"}
 
 
 def period_terms(text):
-    """'quarter that ended in December 2022' (Qualcomm) -> 'fiscal 2023 first quarter' (Stage 3b, RC5)."""
+    """'quarter that ended in December 2022' (Qualcomm) -> 'fiscal 2023 first quarter'."""
     from finvest.retrieval.query_analysis import resolve_periods
 
     terms = []

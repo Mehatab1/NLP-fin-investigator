@@ -37,7 +37,7 @@ COMPANIES = {
 }
 
 # Industry of each company (used to resolve "which retailer ..." and to detect ambiguous references such as
-# "the chip company"; audit RC14)
+# "the chip company")
 SECTORS = {
     "semiconductor": ["NVDA", "AMD", "INTC", "QCOM"],
     "retail": ["WMT", "TGT"],

@@ -1,5 +1,5 @@
 """
-Download the "Risk Factors" section (Item 1A) of 10-K annual reports (audit fix P2).
+Download the "Risk Factors" section (Item 1A) of 10-K annual reports.
 
 For every company, the 10-K filed in 2022 and the 10-K filed in 2024 are fetched from
 SEC EDGAR and the text between the "Item 1A. Risk Factors" heading and the next item

@@ -54,11 +54,13 @@ def classify_pair(fact_a, fact_b):
         return "entity_difference", f"{fact_a['ticker']} vs {fact_b['ticker']}: different companies"
     if fact_a.get("segment") != fact_b.get("segment"):
         return "scope_difference", f"{fact_a.get('segment') or 'company total'} vs {fact_b.get('segment') or 'company total'}"
-    if fact_a["unit"] == "USD/share" and split_between(fact_a["ticker"], fact_a.get("document_date"), fact_b.get("document_date")):
+    if fact_a["unit"] == "USD/share" and split_between(fact_a["ticker"], fact_a.get("document_date"),
+                                                       fact_b.get("document_date")):
         return "scope_difference", ("a stock split took effect between the two documents: per-share values are on "
                                     "different bases (split-adjusted vs original)")
     if fact_a["fiscal_year"] != fact_b["fiscal_year"] and None not in (fact_a["fiscal_year"], fact_b["fiscal_year"]):
-        if fact_a["unit"] == "USD/share" and crosses_split(fact_a["ticker"], fact_a["fiscal_year"], fact_b["fiscal_year"]):
+        if fact_a["unit"] == "USD/share" and crosses_split(fact_a["ticker"], fact_a["fiscal_year"],
+                                                           fact_b["fiscal_year"]):
             return "scope_difference", ("different fiscal years AND a stock split lies between them: "
                                         "per-share values are not directly comparable")
         return "period_difference", f"{describe_period(fact_a)} vs {describe_period(fact_b)}"

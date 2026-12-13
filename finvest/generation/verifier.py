@@ -44,15 +44,17 @@ CITATION_PATTERN = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")   # [2], [1][3] and [
 NUMBER_PATTERN = re.compile(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?")
 # A sentence is an abstention only if it talks about the EVIDENCE being insufficient.
 # "X was not mentioned in the 2022 filings" is a factual claim about documents and must be
-# verified like any other claim (audit finding: it used to bypass verification).
+# verified like any other claim.
 ABSTENTION_PATTERN = re.compile(
     r"(does not contain|not enough information|insufficient|no information|cannot be determined|not (?:mentioned|provided|available|specified))"
     r".{0,60}\b(evidence|passages?|provided|context|information available)\b"
-    r"|\b(evidence|passages?|context)\b.{0,40}(does not|do not|doesn't|don't) (?:contain|mention|provide|include)", re.I)
+    r"|\b(evidence|passages?|context)\b.{0,40}(does not|do not|doesn't|don't) (?:contain|mention|provide|include)",
+                                re.I)
 MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
                "October", "November", "December"]
 CONCLUSION_PATTERN = re.compile(r"\b(claim|consistent|inconsistent|contradict\w*|correct(?:ly)?|incorrect\w*|accurate|inaccurate|"
-                                r"supported|unsupported|conflict\w*|discrepanc\w*|matches|does not match|therefore)\b", re.I)
+                                r"supported|unsupported|conflict\w*|discrepanc\w*|matches|does not match|therefore)\b",
+                                re.I)
 NEGATIVE_PATTERN = re.compile(r"\b(not|no|inconsistent|contradict\w*|incorrect\w*|inaccurate|unsupported|partially|"
                               r"discrepanc\w*|conflict\w*|decreas\w*|declin\w*|fell|lower|differ\w*)\b", re.I)
 
@@ -73,7 +75,7 @@ def split_claims(answer):
         segment = segment.replace("\u00a7", ".").strip()
         leading = CITATION_ONLY.match(segment)
         if leading and segments and segment[leading.end():].strip():
-            # "...in 2023. [1] Net income was ..." -> "[1]" closes the previous sentence (audit RC20)
+            # "...in 2023. [1] Net income was ..." -> "[1]" closes the previous sentence
             segments[-1] += " " + leading.group(0).strip()
             segment = segment[leading.end():].strip()
         if CITATION_ONLY.fullmatch(segment) and segments:
@@ -143,7 +145,7 @@ def fact_status(claim_text, evidence_items):
     """
     from finvest.investigation.facts import extract_facts
 
-    # "X earned $14.0 billion" is a claim about net income (audit RC17: a revenue figure was accepted for it)
+    # "X earned $14.0 billion" is a claim about net income, not revenue
     claim_for_facts = EARNINGS_VERBS.sub("net income of", claim_text)
     claim_facts = extract_facts({"text": claim_for_facts, "ticker": None, "fiscal_year": None, "quarter": None})
     claim_facts = [f for f in claim_facts if f["ticker"]]
@@ -156,12 +158,13 @@ def fact_status(claim_text, evidence_items):
                                          "doc_type": item.get("doc_type")})
     status = "none"
     for claim_fact in claim_facts:
-        comparable = [f for f in evidence_facts if f["ticker"] == claim_fact["ticker"] and f["metric"] == claim_fact["metric"]]
+        comparable = [f for f in evidence_facts if f["ticker"] == claim_fact["ticker"]
+                      and f["metric"] == claim_fact["metric"]]
         if not comparable:
             continue
         for fact in comparable:
-            # A quarterly figure never supports an annual claim and vice versa (audit RC3: Qualcomm's
-            # fiscal-2022 ANNUAL revenue was accepted as the revenue of a quarter).
+            # A quarterly figure never supports an annual claim and vice versa (e.g. Qualcomm's
+            # fiscal-2022 annual revenue must not support a claim about one quarter).
             same_period = (claim_fact["fiscal_year"] in (None, fact["fiscal_year"])
                            and claim_fact["quarter"] == fact["quarter"]
                            and claim_fact["period_type"] == fact["period_type"])
@@ -171,8 +174,8 @@ def fact_status(claim_text, evidence_items):
             if same_period and same_value:
                 return "match"
             # Mismatch only when the evidence speaks about THIS claim: the same period with another value,
-            # or the same value taken from another period (audit RC3). Figures of other periods with other
-            # values say nothing about the claim (audit RC21: they used to reject correct claims).
+            # or the same value taken from another period. Figures of other periods with other
+            # values say nothing about the claim and must not reject it.
             if same_period != same_value:
                 status = "mismatch"
     return status
@@ -225,7 +228,7 @@ QUARTER_WORDS = re.compile(r"\b(quarter\w*|three months|Q[1-4])\b", re.I)
 
 def period_words_conflict(claim_text, premise):
     """
-    Audit (Stage 6, UQ04): a claim about a FULL YEAR whose best evidence only talks about a QUARTER (or the other way
+    A claim about a FULL YEAR whose best evidence only talks about a QUARTER (or the other way
     round) is not supported, even when NLI entails it ("guided full-year revenue of $10.5B-$11.3B" from a
     first-quarter outlook). Returns a reason or "".
     """
@@ -269,7 +272,8 @@ def check_claim(claim_text, items, extra_premises=()):
               "unsupported": ("numbers not found in the evidence: " + ", ".join(map(str, ungrounded))) if ungrounded else
                              ("a figure for the same period differs, or the figure belongs to another period" if facts_check == "mismatch"
                               else period_conflict or "not entailed by the evidence")}[label]
-    return {"label": label, "reason": reason, "entailment": round(entailment, 3), "contradiction": round(contradiction, 3),
+    return {"label": label, "reason": reason, "entailment": round(entailment, 3),
+            "contradiction": round(contradiction, 3),
             "numbers_grounded": numbers_grounded, "fact_check": facts_check, "derived_numbers": derived,
             "ungrounded_numbers": ungrounded, "best_premise": best_premise[:300]}
 
@@ -279,7 +283,7 @@ def verify_answer(answer, evidence, extra_premises=()):
     answer: generated text with [n] citations; evidence: list of passages (dicts with "text").
     extra_premises: system-computed fact/inference sentences that may also support claims.
     A claim that its cited passages do not support is checked once more against ALL retrieved passages
-    (audit RC9: a wrong citation number used to reject a correct claim); if that supports it, the claim
+    (so that a wrong citation number does not reject a correct claim); if that supports it, the claim
     is kept and marked "citation_corrected". A claim is never accepted without supporting evidence.
     Returns {"claims": [...], "supported_ratio": float, "decision": str}.
     """
@@ -287,7 +291,8 @@ def verify_answer(answer, evidence, extra_premises=()):
     results = []
     for claim in claims:
         if ABSTENTION_PATTERN.search(claim["claim"]):
-            results.append({**claim, "label": "abstention", "reason": "statement about the evidence", "entailment": None,
+            results.append({**claim, "label": "abstention", "reason": "statement about the evidence",
+                            "entailment": None,
                             "contradiction": None, "numbers_grounded": None})
             continue
         cited_items = [evidence[n - 1] for n in claim["citations"] if 1 <= n <= len(evidence)]

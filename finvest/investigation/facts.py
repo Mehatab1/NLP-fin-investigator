@@ -29,7 +29,7 @@ METRIC_PATTERNS = {
 VALUE_PATTERN = re.compile(
     r"(?P<negative>-|\()?\$\s?(?P<number>\d[\d,]*(?:\.\d+)?)\s?(?P<scale>billion|million|thousand)?"
     r"|(?P<plain>-?\d{1,3}(?:,\d{3}){2,}) USD"
-    # XBRL per-share values are written "11.37 USD per share" (audit RC19: never extracted before)
+    # XBRL per-share values are written "11.37 USD per share"
     r"|(?P<pershare>-?\d+(?:\.\d+)?) USD per (?:diluted )?share", re.IGNORECASE)
 SCALES = {"billion": 1e9, "million": 1e6, "thousand": 1e3}
 QUARTER_PATTERN = re.compile(r"\b(first|second|third|fourth) quarter\b|\bQ([1-4])\b", re.IGNORECASE)
@@ -127,7 +127,8 @@ NOT_SEGMENT_WORDS = {
 
 SKIP_WORDS = {"quarterly", "annual", "record", "reported", "gaap", "non-gaap", "adjusted", "worldwide", "global"}
 STOP_WORDS = {"total", "consolidated", "the", "our", "its", "company", "company's", "of", "in", "and", "fiscal", "year",
-              "full-year", "full", "first", "second", "third", "fourth", "q1", "q2", "q3", "q4", "with", "a", "an", "for"}
+              "full-year", "full", "first", "second", "third", "fourth", "q1", "q2", "q3", "q4", "with", "a", "an",
+              "for"}
 
 
 def detect_segment(sentence, metric_start, ticker, metric_end=None):
@@ -138,7 +139,7 @@ def detect_segment(sentence, metric_start, ticker, metric_end=None):
       "Revenue for the fourth quarter was $22.1 billion"  -> None
       "Microsoft revenue was $64.7 billion"               -> None (company name only)
     Segment figures must never be compared with company totals: doing so produced false
-    contradictions and wrong growth rates (found in the audit).
+    contradictions and wrong growth rates.
     """
     from finvest.retrieval.query_analysis import find_companies
 
@@ -199,7 +200,7 @@ def detect_period(sentence, chunk_meta):
         return fiscal_year_label(chunk_meta.get("ticker"), end), None, "full_year"
 
     # A reporting period identified by its END DATE: map the date onto the company's fiscal calendar
-    # (audit RC4: the calendar year of the date was used, e.g. FY2022 for Qualcomm's fiscal Q1 2023).
+    # (e.g. the quarter ended December 25, 2022 is Qualcomm's fiscal 2023 Q1, not fiscal 2022).
     ended = ENDED_PATTERN.search(sentence)
     if ended:
         resolved = resolve_period_end(chunk_meta.get("ticker"), ended.group(1), int(ended.group(4)),
@@ -225,7 +226,8 @@ def detect_period(sentence, chunk_meta):
         quarter = None
     # "quarterly revenue of ..." is a quarter even when the sentence also says "fiscal year"
     if re.search(r"\bquarterly\b", sentence, re.I) or (re.search(r"\bquarter\b", sentence, re.I)
-                                                        and not re.search(r"full[- ]year|for the (?:fiscal )?year", sentence, re.I)):
+                                                        and not re.search(r"full[- ]year|for the (?:fiscal )?year",
+                                                                          sentence, re.I)):
         return year, quarter, "quarter"
     return year, quarter, ("quarter" if quarter else "full_year")
 
@@ -234,8 +236,8 @@ def period_is_explicit(sentence):
     """
     True if the sentence itself states the period (a fiscal year, a fiscal-year end date, or a
     quarter together with a year). Figures whose period is only guessed from the document date
-    are never used to claim a genuine contradiction (audit: the corpus-wide scan otherwise
-    flagged >1,000 false contradictions between quarterly figures of different releases).
+    are never used to claim a genuine contradiction (otherwise the corpus-wide scan
+    flags more than 1,000 false contradictions between quarterly figures of different releases).
     """
     if YEAR_END_PATTERN.search(sentence) or FISCAL_YEAR_PATTERN.search(sentence):
         return True
@@ -277,7 +279,8 @@ def extract_facts(chunk):
             "metric": metric, "fiscal_year": year, "quarter": quarter, "period_type": period_type,
             "basis": "non-GAAP" if re.search(r"non-gaap|adjusted", lowered) else "GAAP",
             "value": value, "unit": unit, "precision": precision, "period_explicit": period_is_explicit(sentence),
-            "segment": detect_segment(sentence, metric_match.start(), mentioned[0] if mentioned else chunk.get("ticker"),
+            "segment": detect_segment(sentence, metric_match.start(),
+                                      mentioned[0] if mentioned else chunk.get("ticker"),
                                       metric_match.end()),
             "sentence": sentence, "chunk_id": chunk.get("chunk_id"), "file_name": chunk.get("file_name"),
             "doc_type": chunk.get("doc_type"), "document_date": chunk.get("document_date"),

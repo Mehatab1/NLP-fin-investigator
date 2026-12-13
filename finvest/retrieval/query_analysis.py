@@ -33,15 +33,16 @@ def find_companies(query):
 
 
 # Well-known companies that are NOT in the corpus; used to say so explicitly instead of
-# silently ignoring them (audit finding). spaCy ORG entities are checked as well.
+# silently ignoring them. spaCy ORG entities are checked as well.
 UNCOVERED_COMPANIES = ["Amazon", "Tesla", "Alphabet", "Google", "Meta", "Facebook", "Oracle", "IBM", "Netflix",
                        "Cisco", "Adobe", "Salesforce", "Samsung", "TSMC", "Broadcom", "Costco", "Nike", "Micron",
                        "Texas Instruments", "Sony", "Dell", "HP", "Uber", "Coca-Cola", "Pfizer", "JPMorgan"]
 
 
-# Words spaCy tags as organisations that are metrics, roles or filing terms (audit RC12: "EPS" was reported
-# as a company outside the corpus)
-NOT_COMPANIES = {"sec", "gaap", "non-gaap", "edgar", "fiscal", "the sec", "sec edgar", "eps", "diluted eps", "r&d", "ceo",
+# Words spaCy tags as organisations that are metrics, roles or filing terms (e.g. "EPS" must not be
+# reported as a company outside the corpus)
+NOT_COMPANIES = {"sec", "gaap", "non-gaap", "edgar", "fiscal", "the sec", "sec edgar", "eps", "diluted eps", "r&d",
+                 "ceo",
                  "cfo", "coo", "ai", "xbrl", "usd", "ebitda", "capex", "10-k", "10-q", "8-k", "fy"}
 
 
@@ -61,7 +62,7 @@ def corpus_entity_names():
 
 
 def is_corpus_entity(name):
-    """True if the name occurs in the corpus's relation table (e.g. 'Mellanox' -> 'Mellanox Technologies, Ltd'); audit RC12."""
+    """True if the name occurs in the corpus's relation table (e.g. 'Mellanox' -> 'Mellanox Technologies, Ltd')."""
     lowered = name.lower()
     if len(lowered) < 4:
         return False
@@ -110,8 +111,8 @@ def find_year_ranges(query):
 
 def find_years(query):
     """
-    Years mentioned in the question, with written ranges expanded (audit RC6: "2021 to 2024" used to
-    give only 2021 and 2024, so the middle years were never retrieved).
+    Years mentioned in the question, with written ranges expanded ("2021 to 2024" gives
+    2021, 2022, 2023 and 2024, so the middle years are retrieved too).
     """
     years = {int(year) for year in YEAR_PATTERN.findall(query)}
     years |= {2000 + int(short) for short in SHORT_FY_PATTERN.findall(query)}
@@ -121,8 +122,8 @@ def find_years(query):
 
 def resolve_periods(query, companies=None):
     """
-    Periods the question defines by an END DATE, mapped onto each named company's fiscal calendar
-    (audit RC5). "Qualcomm ... quarter that ended in December 2022" -> fiscal 2023, Q1.
+    Periods the question defines by an END DATE, mapped onto each named company's fiscal calendar.
+    "Qualcomm ... quarter that ended in December 2022" -> fiscal 2023, Q1.
     Returns [{"ticker", "fiscal_year", "quarter" (None for a year), "phrase"}]; [] when the question
     defines no such period or the company's fiscal calendar is unknown (nothing is guessed).
     """
@@ -135,7 +136,8 @@ def resolve_periods(query, companies=None):
         for ticker in companies:
             resolved = resolve_period_end(ticker, match.group(1), int(match.group(4)), month, match.group(3))
             if resolved:
-                periods.append({"ticker": ticker, "fiscal_year": resolved[0], "quarter": resolved[1], "phrase": match.group(0)})
+                periods.append({"ticker": ticker, "fiscal_year": resolved[0], "quarter": resolved[1],
+                                "phrase": match.group(0)})
     return periods
 
 
@@ -163,7 +165,7 @@ def sector_of(match):
 
 def find_ambiguity(query, companies, years):
     """
-    Audit RC14: questions that do not say which company or which period they mean.
+    Questions that do not say which company or which period they mean.
       * described_company: "the chip company headquartered in Santa Clara" - several corpus companies fit, and the
         corpus does not store headquarters, so the system asks for the name instead of guessing.
       * relative_time: "last year" without a year - the corpus has no reference date; the latest fiscal year is

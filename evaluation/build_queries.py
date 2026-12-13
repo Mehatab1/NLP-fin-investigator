@@ -23,7 +23,6 @@ Run:  python -m evaluation.build_queries
 
 import csv
 import json
-import re
 
 from finvest import config
 from finvest.storage.database import Database

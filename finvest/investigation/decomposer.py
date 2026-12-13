@@ -87,7 +87,8 @@ def decompose(question, _depth=0):
         expanded = []
         for sub in sub_questions:
             if metric and sub["ticker"]:
-                sub = {**sub, "question": f"{company_name(sub['ticker'])} {metric}" + (f" fiscal {sub['year']}" if sub["year"] else "")}
+                sub = {**sub,
+                       "question": f"{company_name(sub['ticker'])} {metric}" + (f" fiscal {sub['year']}" if sub["year"] else "")}
             expanded.append({**sub, "source_filter": "official"})
             expanded.append({**sub, "source_filter": "analyst_note"})
         sub_questions = expanded

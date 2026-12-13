@@ -7,6 +7,7 @@ Tabs
   Upload documents    add new PDF / HTML / TXT / DOCX / JSON files (incremental indexing)
   Corpus              documents, metadata, duplicates, entities and relations
   Evaluation          results of the evaluation and experiments
+  Verify references   check each reference answer against its source passage and record yes / no
 
 Start from the project root:
     streamlit run app/streamlit_app.py
@@ -111,13 +112,15 @@ with tab_ask:
                          f"NLI contradiction: {pair.get('nli_contradiction')}")
             if not conflicts:
                 st.write("No genuine contradiction among the retrieved facts.")
-            explained = [p for p in result["contradictions"]["explained_differences"] if p["category"] != "period_difference"]
+            explained = [p for p in result["contradictions"]["explained_differences"]
+                         if p["category"] != "period_difference"]
             if explained:
                 st.markdown("**Differences that are NOT contradictions**")
                 for pair in explained[:6]:
                     a, b = pair["fact_a"], pair["fact_b"]
-                    st.info(f"{a['ticker']} {a['metric'].replace('_', ' ')}: {fact_tools.format_value(a['value'], a['unit'])} "
-                            f"({a['file_name']}) vs {fact_tools.format_value(b['value'], b['unit'])} ({b['file_name']}) - "
+                    st.info(f"{a['ticker']} {a['metric'].replace('_', ' ')}: "
+                            f"{fact_tools.format_value(a['value'], a['unit'])} ({a['file_name']}) vs "
+                            f"{fact_tools.format_value(b['value'], b['unit'])} ({b['file_name']}) - "
                             f"{pair['category'].replace('_', ' ')}: {pair['explanation']}")
 
         with right:
@@ -133,7 +136,8 @@ with tab_ask:
             st.markdown("#### ⚠️ Uncertainty")
             uncertain = [c for c in verification["claims"] if c["label"] != "supported"]
             for claim in uncertain:
-                reason = "numbers not found in evidence" if claim.get("numbers_grounded") is False else "not entailed by evidence"
+                reason = ("numbers not found in evidence" if claim.get("numbers_grounded") is False
+                          else "not entailed by evidence")
                 if claim["label"] == "abstention":
                     reason = "model said the evidence is insufficient"
                 st.warning(f"{claim['label']}: {claim['sentence']} ({reason})")
@@ -209,7 +213,8 @@ with tab_corpus:
     risks = pd.DataFrame(knowledge_base.database.risks())
     if not risks.empty:
         st.markdown("Risk factors from 10-K Item 1A, classified (zero-shot NLI)")
-        st.dataframe(risks.pivot_table(index="ticker", columns="category", values="risk_id", aggfunc="count", fill_value=0))
+        st.dataframe(risks.pivot_table(index="ticker", columns="category", values="risk_id",
+                                       aggfunc="count", fill_value=0))
         st.dataframe(risks[["ticker", "filing_year", "category", "score", "header", "title"]], height=250)
     if st.button("Scan the whole corpus for contradictions"):
         from finvest.investigation.fact_table import FactTable
@@ -218,8 +223,9 @@ with tab_corpus:
                  f"explained differences: {scan['explained_counts']}")
         for pair in scan["genuine_contradictions"]:
             a, b = pair["fact_a"], pair["fact_b"]
-            st.error(f"{a['ticker']} {a['metric']} {fact_tools.describe_period(a)}: {a['file_name']} "
-                     f"{fact_tools.format_value(a['value'], a['unit'])} vs {b['file_name']} {fact_tools.format_value(b['value'], b['unit'])}")
+            st.error(f"{a['ticker']} {a['metric']} {fact_tools.describe_period(a)}: "
+                     f"{a['file_name']} {fact_tools.format_value(a['value'], a['unit'])} vs "
+                     f"{b['file_name']} {fact_tools.format_value(b['value'], b['unit'])}")
     relations = pd.DataFrame(knowledge_base.database.all_relations())
     if not relations.empty:
         relation_type = st.selectbox("Relation type", sorted(relations["relation"].unique()))

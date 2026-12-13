@@ -106,6 +106,19 @@ class KnowledgeBase:
         doc_id = self.database.insert_document(record)
 
         # 4) Chunking and indexing
+        chunk_rows = self.index_chunks(text, doc_id, meta)
+
+        # 5) Entities and relations
+        relation_count = 0
+        if self.run_nlp:
+            relation_count = self.store_entities_and_relations(text, doc_id, record, chunk_rows)
+
+        return {"file": path.name, "status": "indexed", "doc_id": doc_id, "doc_type": record["doc_type"],
+                "predicted_type": predicted_type, "ticker": record["ticker"], "chunks": len(chunk_rows),
+                "relations": relation_count, "seconds": round(time.perf_counter() - started, 2)}
+
+    def index_chunks(self, text, doc_id, meta):
+        """Split the text into chunks, store them and add them to the BM25 and dense indexes. Returns the chunk rows."""
         chunk_texts = preprocessing.split_into_chunks(text, self.chunk_size, self.chunk_overlap)
         first_id = self.database.next_chunk_id()
         chunk_rows = []
@@ -120,27 +133,23 @@ class KnowledgeBase:
         vectors = self.embedder.encode_passages([row["text"] for row in chunk_rows])
         self.dense.add([row["chunk_id"] for row in chunk_rows], vectors)
         self.database.update_document(doc_id, num_chunks=len(chunk_rows))
+        return chunk_rows
 
-        # 5) Entities and relations
-        relation_count = 0
-        if self.run_nlp:
-            from finvest.nlp.entities import extract_entities
-            from finvest.nlp.relations import extract_relations
-            all_entities, entity_rows = [], []
-            for row in chunk_rows:
-                entities = extract_entities(row["text"])
-                all_entities.extend(entities)
-                for entity in entities:
-                    entity_rows.append({"doc_id": doc_id, "chunk_id": row["chunk_id"], **entity})
-            self.database.insert_entities(entity_rows)
-            relations = extract_relations(text, record["ticker"], record["doc_type"], all_entities)
-            self.database.insert_relations(doc_id, relations)
-            relation_count = len(relations)
-            self._graph = None  # rebuild lazily with the new relations
-
-        return {"file": path.name, "status": "indexed", "doc_id": doc_id, "doc_type": record["doc_type"],
-                "predicted_type": predicted_type, "ticker": record["ticker"], "chunks": len(chunk_rows),
-                "relations": relation_count, "seconds": round(time.perf_counter() - started, 2)}
+    def store_entities_and_relations(self, text, doc_id, record, chunk_rows):
+        """Extract named entities per chunk and relations for the document, and store both. Returns the relation count."""
+        from finvest.nlp.entities import extract_entities
+        from finvest.nlp.relations import extract_relations
+        all_entities, entity_rows = [], []
+        for row in chunk_rows:
+            entities = extract_entities(row["text"])
+            all_entities.extend(entities)
+            for entity in entities:
+                entity_rows.append({"doc_id": doc_id, "chunk_id": row["chunk_id"], **entity})
+        self.database.insert_entities(entity_rows)
+        relations = extract_relations(text, record["ticker"], record["doc_type"], all_entities)
+        self.database.insert_relations(doc_id, relations)
+        self._graph = None  # rebuild lazily with the new relations
+        return len(relations)
 
     def save(self):
         self.bm25.save(self.index_dir / "bm25.pkl")

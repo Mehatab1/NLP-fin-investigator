@@ -36,7 +36,7 @@ def similar(a, b):
 
 
 def is_risk_question(question):
-    # "Which companies warn that ..." is a risk question even without the word "risk" (audit RC2, UQ17)
+    # "Which companies warn that ..." is a risk question even without the word "risk"
     return bool(re.search(r"\brisks?\b", question, re.I)
                 or (re.search(r"\bwarn\w*\b", question, re.I) and re.search(r"\bcompan\w*\b", question, re.I)))
 
@@ -62,8 +62,8 @@ TOPIC_SYNONYMS = {
 
 def topic_groups(question, companies):
     """
-    The topic of a risk question as groups of patterns (audit RC2: the topic was ignored and every
-    question got the same category summary). Company names, years, category words and generic words are removed.
+    The topic of a risk question as groups of patterns (without it, every risk
+    question would get the same category summary). Company names, years, category words and generic words are removed.
     """
     text = question
     for ticker in companies:
@@ -135,7 +135,6 @@ def answer(database, question, max_titles=2):
     years = analysis["years"]
     categories = [c for c, pattern in CATEGORY_WORDS.items() if re.search(pattern, question, re.I)]
     rows = [r for r in risks if r["ticker"] in companies]
-    lines, used = [], []
 
     category_free = re.sub("|".join(CATEGORY_WORDS.values()), " ", question, flags=re.I)
     groups = topic_groups(category_free, analysis["companies"] or companies)
@@ -144,29 +143,40 @@ def answer(database, question, max_titles=2):
         return topic_answer(rows, groups, companies, years, dedicated)
 
     if re.search(r"\b(chang\w*|evolv\w*|differ\w*|compare\w*|new)\b", question, re.I) and len(years) >= 2:
-        first, last = min(years), max(years)
-        for ticker in companies:
-            old = [r for r in rows if r["ticker"] == ticker and r["filing_year"] == first]
-            new = [r for r in rows if r["ticker"] == ticker and r["filing_year"] == last]
-            if not old or not new:
-                lines.append(f"{SHORT[ticker]}: no risk-factor section for both {first} and {last} is in the corpus.")
-                continue
-            added = [r for r in new if max(similar(r["title"], o["title"]) for o in old) < 0.5]
-            removed = [r for r in old if max(similar(r["title"], n["title"]) for n in new) < 0.5]
-            count_old, count_new = Counter(r["category"] for r in old), Counter(r["category"] for r in new)
-            changes = [f"{c.replace('_', ' ')} {count_old[c]}->{count_new[c]}" for c in sorted(set(count_old) | set(count_new))
-                       if count_old[c] != count_new[c]]
-            lines.append(f"{SHORT[ticker]}'s 10-K risk factors: {len(old)} in the {first} filing ({old[0]['file_name']}) and "
-                         f"{len(new)} in the {last} filing ({new[0]['file_name']}). Changes by category (classified): "
-                         f"{', '.join(changes) if changes else 'none'}.")
-            for r in added[:max_titles + 1]:
-                lines.append(f"New in {last}: \"{r['title']}\" [{r['category'].replace('_', ' ')}].")
-                used.append(r)
-            for r in removed[:max_titles]:
-                lines.append(f"No longer present in {last}: \"{r['title']}\".")
-                used.append(r)
-        return " ".join(lines), used
+        return change_answer(rows, companies, years, max_titles)
+    return category_answer(rows, companies, years, categories, max_titles)
 
+
+def change_answer(rows, companies, years, max_titles):
+    """How the risk factors of each company changed between the first and the last year asked about."""
+    lines, used = [], []
+    first, last = min(years), max(years)
+    for ticker in companies:
+        old = [r for r in rows if r["ticker"] == ticker and r["filing_year"] == first]
+        new = [r for r in rows if r["ticker"] == ticker and r["filing_year"] == last]
+        if not old or not new:
+            lines.append(f"{SHORT[ticker]}: no risk-factor section for both {first} and {last} is in the corpus.")
+            continue
+        added = [r for r in new if max(similar(r["title"], o["title"]) for o in old) < 0.5]
+        removed = [r for r in old if max(similar(r["title"], n["title"]) for n in new) < 0.5]
+        count_old, count_new = Counter(r["category"] for r in old), Counter(r["category"] for r in new)
+        changes = [f"{c.replace('_', ' ')} {count_old[c]}->{count_new[c]}" for c in sorted(set(count_old) | set(count_new))
+                   if count_old[c] != count_new[c]]
+        lines.append(f"{SHORT[ticker]}'s 10-K risk factors: {len(old)} in the {first} filing ({old[0]['file_name']}) and "
+                     f"{len(new)} in the {last} filing ({new[0]['file_name']}). Changes by category (classified): "
+                     f"{', '.join(changes) if changes else 'none'}.")
+        for r in added[:max_titles + 1]:
+            lines.append(f"New in {last}: \"{r['title']}\" [{r['category'].replace('_', ' ')}].")
+            used.append(r)
+        for r in removed[:max_titles]:
+            lines.append(f"No longer present in {last}: \"{r['title']}\".")
+            used.append(r)
+    return " ".join(lines), used
+
+
+def category_answer(rows, companies, years, categories, max_titles):
+    """Risk factors per company, counted by filing year and category, with the highest-scoring examples."""
+    lines, used = [], []
     if years:
         rows = [r for r in rows if r["filing_year"] in years] or rows
     if categories:
