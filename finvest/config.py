@@ -36,6 +36,14 @@ COMPANIES = {
     "TGT": {"cik": "0000027419", "name": "Target Corporation"},
 }
 
+# Industry of each company (used to resolve "which retailer ..." and to detect ambiguous references such as
+# "the chip company"; audit RC14)
+SECTORS = {
+    "semiconductor": ["NVDA", "AMD", "INTC", "QCOM"],
+    "retail": ["WMT", "TGT"],
+    "technology": ["AAPL", "MSFT", "NVDA", "AMD", "INTC", "QCOM"],
+}
+
 # Filing dates we download (inclusive)
 START_DATE = "2021-01-01"
 END_DATE = "2024-12-31"

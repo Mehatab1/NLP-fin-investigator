@@ -1,0 +1,8 @@
+id,years_before,years_after,quarters_before,quarters_after,periods,normalised
+R14,"[2021, 2024]","[2021, 2022, 2023, 2024]",[],[],[],Who was Apple's CFO during 2021-2024?
+M07,"[2021, 2024]","[2021, 2022, 2023, 2024]",[],[],[],What was Intel's revenue trend from 2021 to 2024?
+UQ01,[2022],[2022],[],[],"[('QCOM', 2022, None)]",What diluted earnings per share did Qualcomm report for its fiscal year ended September 2022? (fiscal 2022)
+UQ03,[2022],[2022],[],[],"[('MSFT', 2022, None)]","On a diluted per-share basis, what did Microsoft earn in the year ended June 30, 2022? (fiscal 2022)"
+UQ09,"[2021, 2024]","[2021, 2022, 2023, 2024]",[],[],[],In which of its fiscal years 2021 to 2024 did Target report its lowest net income?
+UQ10,"[2021, 2024]","[2021, 2022, 2023, 2024]",[],[],[],How did AMD's diluted earnings per share evolve from 2021 through 2024?
+UQ11,[2022],[2023],[],[1],"[('QCOM', 2023, 1)]",What revenue did Qualcomm report for the quarter that ended in December 2022? (fiscal 2023 first quarter)

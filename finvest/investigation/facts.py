@@ -12,7 +12,8 @@ terminology (requirement E).
 """
 
 import re
-from datetime import date
+from datetime import date, timedelta
+from functools import lru_cache
 
 from finvest.ingestion.metadata import fiscal_year_label
 from finvest.nlp.relations import split_sentences
@@ -27,12 +28,93 @@ METRIC_PATTERNS = {
 }
 VALUE_PATTERN = re.compile(
     r"(?P<negative>-|\()?\$\s?(?P<number>\d[\d,]*(?:\.\d+)?)\s?(?P<scale>billion|million|thousand)?"
-    r"|(?P<plain>-?\d{1,3}(?:,\d{3}){2,}) USD", re.IGNORECASE)
+    r"|(?P<plain>-?\d{1,3}(?:,\d{3}){2,}) USD"
+    # XBRL per-share values are written "11.37 USD per share" (audit RC19: never extracted before)
+    r"|(?P<pershare>-?\d+(?:\.\d+)?) USD per (?:diluted )?share", re.IGNORECASE)
 SCALES = {"billion": 1e9, "million": 1e6, "thousand": 1e3}
 QUARTER_PATTERN = re.compile(r"\b(first|second|third|fourth) quarter\b|\bQ([1-4])\b", re.IGNORECASE)
 QUARTER_WORDS = {"first": 1, "second": 2, "third": 3, "fourth": 4}
 FISCAL_YEAR_PATTERN = re.compile(r"\bfiscal(?: year)? (\d{4})\b|\bFY ?'?(\d{2,4})\b", re.IGNORECASE)
 YEAR_END_PATTERN = re.compile(r"fiscal year ending (\d{4})-(\d{2})-(\d{2})")
+MONTH_NAMES = ["january", "february", "march", "april", "may", "june", "july", "august", "september",
+               "october", "november", "december"]
+# "fiscal first quarter ended December 25, 2022", "the quarter that ended in December 2022", "year ended September 2022":
+# the same pattern as for questions (query_analysis), so claims and questions resolve periods identically
+from finvest.retrieval.query_analysis import PERIOD_END_PATTERN as ENDED_PATTERN  # noqa: E402
+
+
+@lru_cache(maxsize=1)
+def fiscal_year_ends():
+    """
+    ticker -> sorted fiscal-year END dates, read from the XBRL fact files (data, not hard-coded).
+    Used to turn the end date of a reporting period into the company's fiscal year and quarter:
+    Qualcomm's quarter ended 25 Dec 2022 belongs to fiscal 2023, not to calendar 2022.
+    """
+    import json
+    from finvest import config
+
+    ends = {}
+    for path in (config.RAW_DIR / "json").glob("*_facts.json"):
+        try:
+            data = json.loads(path.read_text())
+            ends.setdefault(data["ticker"], set()).add(date.fromisoformat(data["fiscal_year_end"]))
+        except (KeyError, ValueError, OSError):
+            continue
+    return {ticker: sorted(values) for ticker, values in ends.items()}
+
+
+def fiscal_year_end_dates(ticker, calendar=None):
+    """
+    The company's fiscal-year end dates from the XBRL files, extended by one year either side and with
+    missing years filled in 52-week steps; [] when the company's fiscal calendar is unknown.
+    """
+    known = (fiscal_year_ends() if calendar is None else calendar).get(ticker)
+    if not known:
+        return []
+    ends = [known[0] - timedelta(days=364)]
+    for end in list(known) + [known[-1] + timedelta(days=364)]:
+        while (end - ends[-1]).days > 400:          # a year missing from the data: step 52 weeks
+            ends.append(ends[-1] + timedelta(days=364))
+        ends.append(end)
+    return ends
+
+
+def resolve_period_end(ticker, kind, year, month, day=None, calendar=None):
+    """
+    (fiscal-year label, quarter or None for a full year) of a period described by its end:
+    kind = "quarter" / "year" / "three months" ..., day may be missing ("ended in December 2022").
+    Month only: a fiscal-year end inside that month if the company has one, otherwise late in the month.
+    None when the company's fiscal calendar is unknown (nothing is guessed).
+    """
+    is_year = kind.lower() in ("year", "twelve months")
+    if day:
+        period_end = date(year, month, int(day))
+    else:
+        in_month = [end for end in fiscal_year_end_dates(ticker, calendar) if (end.year, end.month) == (year, month)]
+        period_end = in_month[0] if (is_year and in_month) else date(year, month, 28)
+    resolved = fiscal_period_of_date(ticker, period_end, calendar)
+    if resolved is None:
+        return None
+    return resolved[0], (None if is_year else resolved[1])
+
+
+def fiscal_period_of_date(ticker, period_end, calendar=None):
+    """
+    (fiscal-year label, fiscal quarter) of a reporting period that ends on 'period_end', or None
+    when the company's fiscal calendar is unknown. The fiscal year is the first fiscal-year end on or
+    after the date (52/53-week years end on slightly different days, hence the 3-day tolerance);
+    known ends are extended by one year either side for dates just outside the data.
+    """
+    ends = fiscal_year_end_dates(ticker, calendar)
+    if not ends:
+        return None
+    year_end = next((end for end in ends if end >= period_end - timedelta(days=3)), None)
+    if year_end is None:
+        return None
+    previous = [end for end in ends if end < year_end - timedelta(days=300)]
+    start = previous[-1] if previous else year_end - timedelta(days=364)
+    quarter = min(4, max(1, round((period_end - start).days / 91)))
+    return fiscal_year_label(ticker, year_end), quarter
 
 
 # Words that may stand before a metric without making it a business-segment figure
@@ -90,6 +172,8 @@ def parse_value(match, sentence):
     """Return (value as float, unit) for a matched money expression."""
     if match.group("plain"):
         return float(match.group("plain").replace(",", "")), "USD"   # keeps a leading minus
+    if match.group("pershare"):
+        return float(match.group("pershare")), "USD/share"            # keeps a leading minus
     number = float(match.group("number").replace(",", ""))
     scale = (match.group("scale") or "").lower()
     value = number * SCALES.get(scale, 1.0)
@@ -113,6 +197,18 @@ def detect_period(sentence, chunk_meta):
     if end_match:
         end = date(int(end_match.group(1)), int(end_match.group(2)), int(end_match.group(3)))
         return fiscal_year_label(chunk_meta.get("ticker"), end), None, "full_year"
+
+    # A reporting period identified by its END DATE: map the date onto the company's fiscal calendar
+    # (audit RC4: the calendar year of the date was used, e.g. FY2022 for Qualcomm's fiscal Q1 2023).
+    ended = ENDED_PATTERN.search(sentence)
+    if ended:
+        resolved = resolve_period_end(chunk_meta.get("ticker"), ended.group(1), int(ended.group(4)),
+                                      MONTH_NAMES.index(ended.group(2).lower()) + 1, ended.group(3))
+        if resolved:
+            fiscal_year, date_quarter = resolved
+            if date_quarter is None and not quarter_match:
+                return fiscal_year, None, "full_year"
+            return fiscal_year, quarter or date_quarter, "quarter"
 
     fy_match = FISCAL_YEAR_PATTERN.search(sentence)
     if fy_match:
@@ -166,14 +262,16 @@ def extract_facts(chunk):
             continue
         value, unit = parse_value(value_match, sentence)
         # Precision of the written number: "$0.9 billion" means 0.85-0.95 billion
-        written = value_match.group("number") or value_match.group("plain") or ""
+        written = value_match.group("number") or value_match.group("plain") or value_match.group("pershare") or ""
         decimals = len(written.split(".")[1]) if "." in written else 0
-        scale = SCALES.get((value_match.group("scale") or "").lower(), 1.0) if not value_match.group("plain") else 1.0
+        scale = 1.0 if (value_match.group("plain") or value_match.group("pershare")) else \
+            SCALES.get((value_match.group("scale") or "").lower(), 1.0)
         precision = 0.5 * 10 ** (-decimals) * scale
         if (metric == "diluted_eps") != (unit == "USD/share"):
             continue   # e.g. a dollar amount in billions next to the word EPS
         mentioned = find_companies(sentence)
-        year, quarter, period_type = detect_period(sentence, chunk)
+        ticker = mentioned[0] if mentioned else chunk.get("ticker")
+        year, quarter, period_type = detect_period(sentence, {**chunk, "ticker": ticker})
         facts.append({
             "ticker": mentioned[0] if mentioned else chunk.get("ticker"),
             "metric": metric, "fiscal_year": year, "quarter": quarter, "period_type": period_type,

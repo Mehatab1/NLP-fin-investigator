@@ -1,0 +1,106 @@
+The tokenizer you are loading from '/home/jovyan/fi-wt/models/intent-deberta-v3-small' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|                         | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|████▎            | 1/4 [00:00<00:02,  1.47it/s]Loading checkpoint shards:  50%|████████▌        | 2/4 [00:01<00:01,  1.48it/s]Loading checkpoint shards:  75%|████████████▊    | 3/4 [00:01<00:00,  1.52it/s]Loading checkpoint shards: 100%|█████████████████| 4/4 [00:02<00:00,  1.54it/s]Loading checkpoint shards: 100%|█████████████████| 4/4 [00:02<00:00,  1.52it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+stage6 T01 True accept 7.4s
+stage6 T02 True accept_filtered 2.1s
+stage6 T03 True accept 0.9s
+stage6 T04 True accept 1.0s
+stage6 T05 True accept 0.9s
+stage6 T06 True accept 0.9s
+stage6 T07 True accept 0.9s
+stage6 T08 True accept 1.8s
+stage6 T09 True accept 1.7s
+stage6 T10 False accept 2.5s
+stage6 T11 True accept 1.0s
+stage6 T12 True accept_filtered 1.8s
+stage6 T13 True accept 0.9s
+stage6 T14 True accept 0.9s
+stage6 R01 True accept 0.6s
+stage6 R02 True accept 0.6s
+stage6 R03 True accept 0.8s
+stage6 R04 False abstain 1.0s
+stage6 R05 True accept 1.2s
+stage6 R06 False abstain 1.8s
+stage6 R07 False abstain 2.5s
+stage6 R08 True accept 1.0s
+stage6 R09 True accept 3.5s
+stage6 R10 False abstain 1.5s
+stage6 R11 True accept 0.6s
+stage6 R12 True accept 0.8s
+stage6 R13 True accept 0.8s
+stage6 R14 False abstain 1.1s
+stage6 E01 False abstain 1.2s
+stage6 E02 False abstain 1.9s
+stage6 E03 True accept 0.7s
+stage6 E04 True accept 0.6s
+stage6 E05 True accept_filtered 2.3s
+stage6 E06 True accept 0.8s
+stage6 E07 True accept 0.8s
+stage6 E08 True accept 1.3s
+stage6 E09 True accept 0.8s
+stage6 E10 True accept 0.9s
+stage6 S01 False abstain 0.9s
+stage6 S02 False abstain 2.6s
+stage6 S03 False abstain 1.9s
+stage6 S04 True accept 2.8s
+stage6 S05 False accept 3.1s
+stage6 S06 True accept 1.6s
+stage6 S07 True accept 1.5s
+stage6 S08 False accept 1.6s
+stage6 S09 False abstain 2.3s
+stage6 S10 False accept 1.8s
+stage6 M01 True accept_filtered 3.0s
+stage6 M02 True accept 1.8s
+stage6 M03 False abstain 5.1s
+stage6 M04 True accept 0.1s
+stage6 M05 True accept 2.0s
+stage6 M06 True accept 2.0s
+stage6 M07 True accept 3.9s
+stage6 M08 True accept 1.8s
+stage6 C01 True accept_filtered 2.7s
+stage6 C02 True accept 2.3s
+stage6 C03 True accept 1.4s
+stage6 C04 False accept 6.2s
+stage6 C05 True accept 3.9s
+stage6 C06 False accept 1.6s
+stage6 C07 True accept_filtered 1.9s
+stage6 C08 True accept_filtered 2.0s
+stage6 U01 True abstain 1.0s
+stage6 U02 True abstain 0.6s
+stage6 U03 True abstain 0.9s
+stage6 U04 True abstain 0.6s
+stage6 U05 True abstain 0.8s
+stage6 U06 True abstain 1.8s
+UQ01 accept
+UQ02 accept_filtered
+UQ03 accept
+UQ04 accept
+UQ05 abstain
+UQ06 accept
+UQ07 abstain
+UQ08 abstain
+UQ09 accept
+UQ10 accept
+UQ11 accept
+UQ12 accept
+UQ13 accept
+UQ14 accept
+UQ15 accept
+UQ16 accept
+UQ17 accept
+UQ18 accept
+UQ19 abstain
+UQ20 accept
+UQ21 accept
+UQ22 accept
+UQ23 abstain
+UQ24 abstain
+UQ25 accept_filtered
+UQ26 abstain
+UQ27 accept
+UQ28 accept
+UQ29 accept
+UQ30 abstain
+done
+STAGE_CHECKS_DONE

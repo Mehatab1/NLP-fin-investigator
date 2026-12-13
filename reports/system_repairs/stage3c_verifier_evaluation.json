@@ -1,0 +1,91 @@
+{
+  "ours": {
+    "accuracy": 0.988,
+    "precision_unsupported": 1.0,
+    "recall_unsupported": 0.983,
+    "f1_unsupported": 0.992,
+    "accuracy_by_type": {
+      "supported": 1.0,
+      "wrong_entity": 0.95,
+      "wrong_number": 1.0,
+      "wrong_period": 1.0
+    }
+  },
+  "nli_only": {
+    "accuracy": 0.806,
+    "precision_unsupported": 0.856,
+    "recall_unsupported": 0.892,
+    "f1_unsupported": 0.873,
+    "accuracy_by_type": {
+      "supported": 0.55,
+      "wrong_entity": 0.95,
+      "wrong_number": 0.975,
+      "wrong_period": 0.75
+    }
+  },
+  "numbers_only": {
+    "accuracy": 0.475,
+    "precision_unsupported": 1.0,
+    "recall_unsupported": 0.3,
+    "f1_unsupported": 0.462,
+    "accuracy_by_type": {
+      "supported": 1.0,
+      "wrong_entity": 0.0,
+      "wrong_number": 0.9,
+      "wrong_period": 0.0
+    }
+  },
+  "facts_only": {
+    "accuracy": 1.0,
+    "precision_unsupported": 1.0,
+    "recall_unsupported": 1.0,
+    "f1_unsupported": 1.0,
+    "accuracy_by_type": {
+      "supported": 1.0,
+      "wrong_entity": 1.0,
+      "wrong_number": 1.0,
+      "wrong_period": 1.0
+    }
+  },
+  "lexical": {
+    "accuracy": 0.75,
+    "precision_unsupported": 0.75,
+    "recall_unsupported": 1.0,
+    "f1_unsupported": 0.857,
+    "accuracy_by_type": {
+      "supported": 0.0,
+      "wrong_entity": 1.0,
+      "wrong_number": 1.0,
+      "wrong_period": 1.0
+    }
+  },
+  "llm_self_check": {
+    "accuracy": 0.994,
+    "precision_unsupported": 1.0,
+    "recall_unsupported": 0.992,
+    "f1_unsupported": 0.996,
+    "accuracy_by_type": {
+      "supported": 1.0,
+      "wrong_entity": 1.0,
+      "wrong_number": 1.0,
+      "wrong_period": 0.975
+    }
+  },
+  "ours_and_llm": {
+    "accuracy": 1.0,
+    "precision_unsupported": 1.0,
+    "recall_unsupported": 1.0,
+    "f1_unsupported": 1.0,
+    "accuracy_by_type": {
+      "supported": 1.0,
+      "wrong_entity": 1.0,
+      "wrong_number": 1.0,
+      "wrong_period": 1.0
+    }
+  },
+  "claims": 160,
+  "mean_ms_per_claim": {
+    "ours": 49.1,
+    "llm_self_check": 180.2
+  }
+}

@@ -1,0 +1,56 @@
+{
+ "n": 57,
+ "correct": 37,
+ "wrong_shown": 12,
+ "abstained": 8,
+ "by_kind": {
+  "single_fact": {
+   "n": 20,
+   "correct": 18,
+   "wrong_shown": 1,
+   "abstained": 1
+  },
+  "change": {
+   "n": 7,
+   "correct": 3,
+   "wrong_shown": 2,
+   "abstained": 2
+  },
+  "comparison": {
+   "n": 4,
+   "correct": 4,
+   "wrong_shown": 0,
+   "abstained": 0
+  },
+  "dataset": {
+   "n": 4,
+   "correct": 1,
+   "wrong_shown": 2,
+   "abstained": 1
+  },
+  "relation": {
+   "n": 6,
+   "correct": 0,
+   "wrong_shown": 2,
+   "abstained": 4
+  },
+  "risk_topic": {
+   "n": 4,
+   "correct": 1,
+   "wrong_shown": 3,
+   "abstained": 0
+  },
+  "unanswerable": {
+   "n": 8,
+   "correct": 8,
+   "wrong_shown": 0,
+   "abstained": 0
+  },
+  "ambiguous": {
+   "n": 4,
+   "correct": 2,
+   "wrong_shown": 2,
+   "abstained": 0
+  }
+ }
+}

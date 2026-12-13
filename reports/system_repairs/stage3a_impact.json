@@ -1,0 +1,46 @@
+{
+  "chunks": 4183,
+  "facts": 834,
+  "facts_with_changed_period": 12,
+  "chunks_with_different_fact_count": 0,
+  "changes_by_ticker": {
+    "AMD": 4,
+    "TGT": 8
+  },
+  "genuine_before": 5,
+  "genuine_after": 5,
+  "genuine_after_list": [
+    [
+      "AAPL",
+      "net_income",
+      "AAPL_FY2024_facts.json",
+      "NOTE_AAPL_2024-11-15_analyst_note.docx"
+    ],
+    [
+      "AMD",
+      "revenue",
+      "AMD_2022-02-01_earnings_release.htm",
+      "AMD_2021-01-26_earnings_release.pdf"
+    ],
+    [
+      "INTC",
+      "net_income",
+      "INTC_FY2024_facts.json",
+      "NOTE_INTC_2025-02-05_analyst_note.docx"
+    ],
+    [
+      "MSFT",
+      "operating_income",
+      "MSFT_FY2024_facts.json",
+      "NOTE_MSFT_2024-09-10_analyst_note.docx"
+    ],
+    [
+      "QCOM",
+      "revenue",
+      "QCOM_FY2023_facts.json",
+      "NOTE_QCOM_2023-12-01_analyst_note.docx"
+    ]
+  ],
+  "only_before": [],
+  "only_after": []
+}

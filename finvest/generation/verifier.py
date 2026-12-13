@@ -60,13 +60,27 @@ NEGATIVE_PATTERN = re.compile(r"\b(not|no|inconsistent|contradict\w*|incorrect\w
 ABBREVIATIONS = re.compile(r"\b(?:Dr|Mr|Mrs|Ms|Prof|Inc|Corp|Co|Ltd|Jr|Sr|St|No|vs|U\.S)\. ")
 
 
+CITATION_ONLY = re.compile(r"(?:\[\d+(?:\s*,\s*\d+)*\]\s*)+")
+
+
 def split_claims(answer):
     """Split the answer into sentences and read their citation numbers."""
     claims = []
     # Protect abbreviations so that "Dr. Lisa Su" is not cut into "AMD has Dr." + "Lisa Su ..."
     protected = ABBREVIATIONS.sub(lambda m: m.group(0)[:-2] + "\u00a7 ", answer)   # "Dr. " -> "Dr§ "
-    for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z])|\n+", protected):
-        sentence = sentence.replace("\u00a7", ".").strip()
+    segments = []
+    for segment in re.split(r"(?<=[.!?])\s+(?=[A-Z\[])|\n+", protected):
+        segment = segment.replace("\u00a7", ".").strip()
+        leading = CITATION_ONLY.match(segment)
+        if leading and segments and segment[leading.end():].strip():
+            # "...in 2023. [1] Net income was ..." -> "[1]" closes the previous sentence (audit RC20)
+            segments[-1] += " " + leading.group(0).strip()
+            segment = segment[leading.end():].strip()
+        if CITATION_ONLY.fullmatch(segment) and segments:
+            segments[-1] += " " + segment        # "...in 2023. [2]" -> the citation belongs to that sentence
+        elif segment:
+            segments.append(segment)
+    for sentence in segments:
         if len(sentence) < 8:
             continue
         citations = sorted({int(n) for group in CITATION_PATTERN.findall(sentence) for n in group.split(",")})
@@ -118,6 +132,9 @@ def number_is_grounded(number, evidence_numbers, decimals=2):
     return False
 
 
+EARNINGS_VERBS = re.compile(r"\b(?:earned|made (?:a )?(?:net )?profit of|(?:net )?profits? of)\b(?!\s+per\b)", re.I)
+
+
 def fact_status(claim_text, evidence_items):
     """
     Compare structured facts in the claim with facts in the evidence.
@@ -126,7 +143,9 @@ def fact_status(claim_text, evidence_items):
     """
     from finvest.investigation.facts import extract_facts
 
-    claim_facts = extract_facts({"text": claim_text, "ticker": None, "fiscal_year": None, "quarter": None})
+    # "X earned $14.0 billion" is a claim about net income (audit RC17: a revenue figure was accepted for it)
+    claim_for_facts = EARNINGS_VERBS.sub("net income of", claim_text)
+    claim_facts = extract_facts({"text": claim_for_facts, "ticker": None, "fiscal_year": None, "quarter": None})
     claim_facts = [f for f in claim_facts if f["ticker"]]
     if not claim_facts:
         return "none"
@@ -141,14 +160,21 @@ def fact_status(claim_text, evidence_items):
         if not comparable:
             continue
         for fact in comparable:
+            # A quarterly figure never supports an annual claim and vice versa (audit RC3: Qualcomm's
+            # fiscal-2022 ANNUAL revenue was accepted as the revenue of a quarter).
             same_period = (claim_fact["fiscal_year"] in (None, fact["fiscal_year"])
-                           and claim_fact["quarter"] == fact["quarter"])
+                           and claim_fact["quarter"] == fact["quarter"]
+                           and claim_fact["period_type"] == fact["period_type"])
             difference = abs(claim_fact["value"] - fact["value"])
             allowed = max(0.01 * max(abs(claim_fact["value"]), abs(fact["value"])), claim_fact["precision"])
             same_value = difference <= allowed + 1e-9
             if same_period and same_value:
                 return "match"
-        status = "mismatch"
+            # Mismatch only when the evidence speaks about THIS claim: the same period with another value,
+            # or the same value taken from another period (audit RC3). Figures of other periods with other
+            # values say nothing about the claim (audit RC21: they used to reject correct claims).
+            if same_period != same_value:
+                status = "mismatch"
     return status
 
 
@@ -193,52 +219,87 @@ def evidence_windows(texts):
     return windows
 
 
+FULL_YEAR_WORDS = re.compile(r"\b(full[- ]year|annual|for the (?:fiscal )?year|twelve months)\b", re.I)
+QUARTER_WORDS = re.compile(r"\b(quarter\w*|three months|Q[1-4])\b", re.I)
+
+
+def period_words_conflict(claim_text, premise):
+    """
+    Audit (Stage 6, UQ04): a claim about a FULL YEAR whose best evidence only talks about a QUARTER (or the other way
+    round) is not supported, even when NLI entails it ("guided full-year revenue of $10.5B-$11.3B" from a
+    first-quarter outlook). Returns a reason or "".
+    """
+    claim_year, claim_quarter = bool(FULL_YEAR_WORDS.search(claim_text)), bool(QUARTER_WORDS.search(claim_text))
+    premise_year, premise_quarter = bool(FULL_YEAR_WORDS.search(premise)), bool(QUARTER_WORDS.search(premise))
+    if claim_year and not claim_quarter and premise_quarter and not premise_year:
+        return "the claim is about a full year, the evidence about a quarter"
+    if claim_quarter and not claim_year and premise_year and not premise_quarter:
+        return "the claim is about a quarter, the evidence about a full year"
+    return ""
+
+
+def check_claim(claim_text, items, extra_premises=()):
+    """Verify one claim against the given evidence items; returns the measurement fields and the label."""
+    cited = [item["text"] for item in items]
+    premises = evidence_windows(cited) + list(extra_premises)
+    scores = nli_scores([(premise, claim_text) for premise in premises])
+    entailment = max(score["entailment"] for score in scores)
+    contradiction = max(score["contradiction"] for score in scores)
+    best = max(range(len(scores)), key=lambda i: scores[i]["entailment"])
+    best_premise = premises[best]
+
+    evidence_numbers = numbers_in(" ".join(cited) + " " + " ".join(extra_premises))
+    claim_numbers = numbers_in(claim_text, with_precision=True)
+    grounded = [n for n, d in claim_numbers if number_is_grounded(n, evidence_numbers, d)]
+    derived = derived_numbers_check(claim_numbers, grounded)
+    ungrounded = [n for n, d in claim_numbers if n not in grounded and n not in derived]
+    numbers_grounded = not ungrounded
+
+    facts_check = fact_status(claim_text, items + [{"text": p} for p in extra_premises])
+    period_conflict = period_words_conflict(claim_text, best_premise)
+    if numbers_grounded and facts_check != "mismatch" and not period_conflict and (
+            entailment >= config.SUPPORT_THRESHOLD or facts_check == "match" or derived):
+        label = "supported"
+    elif contradiction >= 0.6 and entailment < 0.3:
+        label = "contradicted"
+    else:
+        label = "unsupported"
+    reason = {"supported": "entailed / matched by the evidence",
+              "contradicted": "the evidence contradicts the claim (NLI contradiction)",
+              "unsupported": ("numbers not found in the evidence: " + ", ".join(map(str, ungrounded))) if ungrounded else
+                             ("a figure for the same period differs, or the figure belongs to another period" if facts_check == "mismatch"
+                              else period_conflict or "not entailed by the evidence")}[label]
+    return {"label": label, "reason": reason, "entailment": round(entailment, 3), "contradiction": round(contradiction, 3),
+            "numbers_grounded": numbers_grounded, "fact_check": facts_check, "derived_numbers": derived,
+            "ungrounded_numbers": ungrounded, "best_premise": best_premise[:300]}
+
+
 def verify_answer(answer, evidence, extra_premises=()):
     """
     answer: generated text with [n] citations; evidence: list of passages (dicts with "text").
     extra_premises: system-computed fact/inference sentences that may also support claims.
+    A claim that its cited passages do not support is checked once more against ALL retrieved passages
+    (audit RC9: a wrong citation number used to reject a correct claim); if that supports it, the claim
+    is kept and marked "citation_corrected". A claim is never accepted without supporting evidence.
     Returns {"claims": [...], "supported_ratio": float, "decision": str}.
     """
     claims = split_claims(answer)
     results = []
     for claim in claims:
         if ABSTENTION_PATTERN.search(claim["claim"]):
-            results.append({**claim, "label": "abstention", "entailment": None, "contradiction": None,
-                            "numbers_grounded": None})
+            results.append({**claim, "label": "abstention", "reason": "statement about the evidence", "entailment": None,
+                            "contradiction": None, "numbers_grounded": None})
             continue
         cited_items = [evidence[n - 1] for n in claim["citations"] if 1 <= n <= len(evidence)]
         has_citation = bool(cited_items)
-        if not has_citation:
-            # Small LLMs sometimes forget citations. We still check the claim, but
-            # against ALL context passages, and record that it was uncited
-            # (this lowers citation precision in the evaluation).
-            cited_items = list(evidence)
-        cited = [item["text"] for item in cited_items]
-        premises = evidence_windows(cited) + list(extra_premises)
-        scores = nli_scores([(premise, claim["claim"]) for premise in premises])
-        entailment = max(score["entailment"] for score in scores)
-        contradiction = max(score["contradiction"] for score in scores)
-        best_premise = premises[max(range(len(scores)), key=lambda i: scores[i]["entailment"])]
-
-        evidence_numbers = numbers_in(" ".join(cited) + " " + " ".join(extra_premises))
-        claim_numbers = numbers_in(claim["claim"], with_precision=True)
-        grounded = [n for n, d in claim_numbers if number_is_grounded(n, evidence_numbers, d)]
-        derived = derived_numbers_check(claim_numbers, grounded)
-        ungrounded = [n for n, d in claim_numbers if n not in grounded and n not in derived]
-        numbers_grounded = not ungrounded
-
-        facts_check = fact_status(claim["claim"], cited_items + [{"text": p} for p in extra_premises])
-        if numbers_grounded and facts_check != "mismatch" and (
-                entailment >= config.SUPPORT_THRESHOLD or facts_check == "match" or derived):
-            label = "supported"
-        elif contradiction >= 0.6 and entailment < 0.3:
-            label = "contradicted"
-        else:
-            label = "unsupported"
-        results.append({**claim, "label": label, "cited": has_citation, "entailment": round(entailment, 3),
-                        "contradiction": round(contradiction, 3), "numbers_grounded": numbers_grounded, "fact_check": facts_check, "derived_numbers": derived,
-                        "ungrounded_numbers": ungrounded, "best_premise": best_premise[:300]})
-
+        result = check_claim(claim["claim"], cited_items if has_citation else list(evidence), extra_premises)
+        corrected = False
+        if has_citation and result["label"] != "supported" and len(cited_items) < len(evidence):
+            fallback = check_claim(claim["claim"], list(evidence), extra_premises)
+            if fallback["label"] == "supported":
+                result, corrected = fallback, True
+                result["reason"] = "supported by another retrieved passage (citation corrected)"
+        results.append({**claim, **result, "cited": has_citation, "citation_corrected": corrected})
     return summarise(results)
 
 
@@ -303,7 +364,7 @@ def apply_conflict_check(verification, conflicts):
     results = []
     for claim in verification["claims"]:
         text = claim["claim"]
-        if claim["label"] not in ("supported", "abstention") and CONFLICT_CLAIM_PATTERN.search(text) \
+        if claim["label"] != "abstention" and CONFLICT_CLAIM_PATTERN.search(text) \
                 and claim.get("numbers_grounded") is not False:
             named = set(find_companies(text))
             relevant = [p for p in conflicts if not named or p["fact_a"]["ticker"] in named]

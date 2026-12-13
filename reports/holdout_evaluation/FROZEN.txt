@@ -1,0 +1,3 @@
+questions_frozen.json SHA-256: d6a3cef5ec08220697c4c28c3a30af447e3f23ee68d59064c72331de18c9e814
+Frozen: 2026-12-13T14:22:10Z, before any system run on these questions.
+System code frozen at tag repairs-frozen (ea6ef4b); no system code was changed after this point before the run.

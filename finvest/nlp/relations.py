@@ -70,6 +70,29 @@ def is_plausible_person(name):
             and not any(character.isdigit() for character in name) and "GPU" not in name)
 
 
+ROLE_SCOPE = re.compile(r"(?:Chief Executive Officer|CEO|President)\s*,\s*((?:[A-Z][\w'&.]*\.?)(?:\s+[A-Z][\w'&.]*)*)")
+
+
+def role_scope(evidence, company_name):
+    """
+    The business unit a role belongs to, read from the relation's evidence sentence (audit RC13):
+    "John Furner | ... President and Chief Executive Officer, Walmart U.S. effective ..." -> "Walmart U.S."
+    Returns "" for a company-wide role ("President and CEO, Walmart").
+    """
+    base = (company_name or "").lower()
+    if not base:
+        return ""
+    for match in ROLE_SCOPE.finditer(evidence or ""):
+        phrase = re.sub(r"\s+(?:effective|since|from)\b.*$", "", match.group(1)).strip(" ,")
+        phrase = re.sub(r"\s+(?:and|of)$", "", phrase)
+        if not phrase.lower().startswith(base):
+            continue          # "Executive Vice President, President and CEO, ..." -> look at the next role
+        if phrase.lower().rstrip(".") in (base, base + " inc", base + " corporation"):
+            return ""         # company-wide role
+        return phrase
+    return ""
+
+
 def executive_relations(text, document_ticker):
     relations = []
     for sentence in split_sentences(text[:60_000]):

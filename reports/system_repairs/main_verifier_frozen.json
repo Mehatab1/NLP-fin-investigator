@@ -1,0 +1,12 @@
+{
+  "accuracy": 0.906,
+  "precision_unsupported": 0.934,
+  "recall_unsupported": 0.942,
+  "f1_unsupported": 0.938,
+  "accuracy_by_type": {
+    "supported": 0.8,
+    "wrong_entity": 1.0,
+    "wrong_number": 1.0,
+    "wrong_period": 0.825
+  }
+}

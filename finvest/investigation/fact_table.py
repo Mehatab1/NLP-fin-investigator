@@ -19,7 +19,7 @@ from collections import defaultdict
 
 from finvest import config
 from finvest.investigation import facts as fact_tools
-from finvest.investigation.contradictions import analyse_facts, classify_pair
+from finvest.investigation.contradictions import analyse_facts, classify_pair, split_between
 from finvest.retrieval import query_analysis
 
 METRIC_WORDS = {
@@ -32,6 +32,12 @@ SHORT = {"AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "NVIDIA", "AMD": "AMD", "
          "QCOM": "Qualcomm", "WMT": "Walmart", "TGT": "Target"}
 DATASET_WORDS = re.compile(r"\b(which compan\w*|what compan\w*|all compan\w*|any compan\w*|in the dataset|"
                            r"rank\w*|list (?:all|the) compan\w*|across (?:all|the) compan\w*|each company)\b", re.I)
+# Conditions that only the filing TEXT can answer ("said that theft hurt profitability", "changed its chief
+# executive"): such questions are not dataset ranking questions even if they contain "which company" and a
+# metric word (audit RC1)
+TEXT_CONDITIONS = re.compile(r"\b(said|says|stat(?:e|ed|es)|warn\w*|mention\w*|describ\w*|blam\w*|attribut\w*|cit(?:e|ed|es)|"
+                             r"explain\w*|why|because|chief executive|ceo|cfo|executive|appoint\w*|resign\w*|hired|"
+                             r"acqui\w*|headquarter\w*|theft|lawsuit\w*|litigation)\b", re.I)
 SCAN_WORDS = re.compile(r"\b(inconsisten\w*|conflict\w*|contradict\w*|discrepan\w*)\b", re.I)
 
 
@@ -56,9 +62,10 @@ class FactTable:
     def answer(self, question):
         """Return (answer text, cited fact rows) for a dataset-wide question, or None."""
         lowered = question.lower()
-        if not DATASET_WORDS.search(question) or SCAN_WORDS.search(question):
+        if not DATASET_WORDS.search(question) or SCAN_WORDS.search(question) or TEXT_CONDITIONS.search(question):
             return None
-        metric = next((m for word, m in METRIC_WORDS.items() if word in lowered), None)
+        # whole words only: "profit" must not match "profitability" (audit RC1)
+        metric = next((m for word, m in METRIC_WORDS.items() if re.search(rf"\b{re.escape(word)}\b", lowered)), None)
         if metric is None:
             return None
         years = query_analysis.find_years(question)
@@ -79,6 +86,11 @@ class FactTable:
             lines, used = [], []
             for ticker in companies:
                 a, b = self.lookup(ticker, metric, first), self.lookup(ticker, metric, last)
+                if a and b and a["unit"] == "USD/share" and split_between(ticker, a.get("document_date"), b.get("document_date")):
+                    lines.append(f"{SHORT[ticker]} {metric.replace('_', ' ')}: fiscal {first} and fiscal {last} are not directly "
+                                 f"comparable because a stock split took effect between the filings.")
+                    used += [a, b]
+                    continue
                 if a and b and a["value"]:
                     change = (b["value"] - a["value"]) / abs(a["value"]) * 100
                     word = "grew" if change > 0 else "declined"
