@@ -141,8 +141,11 @@ def fact_status(claim_text, evidence_items):
         if not comparable:
             continue
         for fact in comparable:
+            # A quarterly figure never supports an annual claim and vice versa (audit RC3: Qualcomm's
+            # fiscal-2022 ANNUAL revenue was accepted as the revenue of a quarter).
             same_period = (claim_fact["fiscal_year"] in (None, fact["fiscal_year"])
-                           and claim_fact["quarter"] == fact["quarter"])
+                           and claim_fact["quarter"] == fact["quarter"]
+                           and claim_fact["period_type"] == fact["period_type"])
             difference = abs(claim_fact["value"] - fact["value"])
             allowed = max(0.01 * max(abs(claim_fact["value"]), abs(fact["value"])), claim_fact["precision"])
             same_value = difference <= allowed + 1e-9

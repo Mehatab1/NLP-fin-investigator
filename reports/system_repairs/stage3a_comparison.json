@@ -1,0 +1,19 @@
+{
+  "70_before": {
+    "accuracy_answerable": 0.688,
+    "unanswerable_declined": "6/6",
+    "answered_rate": 0.734,
+    "wrong_shown_rate": 0.109
+  },
+  "70_after": {
+    "accuracy_answerable": 0.688,
+    "unanswerable_declined": "6/6",
+    "answered_rate": 0.734,
+    "wrong_shown_rate": 0.109
+  },
+  "70_fixed": [],
+  "70_regressions": [],
+  "30_changed": [
+    "UQ11"
+  ]
+}

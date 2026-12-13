@@ -12,7 +12,8 @@ terminology (requirement E).
 """
 
 import re
-from datetime import date
+from datetime import date, timedelta
+from functools import lru_cache
 
 from finvest.ingestion.metadata import fiscal_year_label
 from finvest.nlp.relations import split_sentences
@@ -33,6 +34,55 @@ QUARTER_PATTERN = re.compile(r"\b(first|second|third|fourth) quarter\b|\bQ([1-4]
 QUARTER_WORDS = {"first": 1, "second": 2, "third": 3, "fourth": 4}
 FISCAL_YEAR_PATTERN = re.compile(r"\bfiscal(?: year)? (\d{4})\b|\bFY ?'?(\d{2,4})\b", re.IGNORECASE)
 YEAR_END_PATTERN = re.compile(r"fiscal year ending (\d{4})-(\d{2})-(\d{2})")
+MONTH_NAMES = ["january", "february", "march", "april", "may", "june", "july", "august", "september",
+               "october", "november", "december"]
+# "fiscal first quarter ended December 25, 2022", "three months ended July 1, 2023", "year ended September 24, 2023"
+ENDED_PATTERN = re.compile(r"\b(quarter|period|three months|twelve months|year|weeks?)\s+ended\s+"
+                           r"(" + "|".join(MONTH_NAMES) + r")\s+(\d{1,2}),\s+(\d{4})", re.IGNORECASE)
+
+
+@lru_cache(maxsize=1)
+def fiscal_year_ends():
+    """
+    ticker -> sorted fiscal-year END dates, read from the XBRL fact files (data, not hard-coded).
+    Used to turn the end date of a reporting period into the company's fiscal year and quarter:
+    Qualcomm's quarter ended 25 Dec 2022 belongs to fiscal 2023, not to calendar 2022.
+    """
+    import json
+    from finvest import config
+
+    ends = {}
+    for path in (config.RAW_DIR / "json").glob("*_facts.json"):
+        try:
+            data = json.loads(path.read_text())
+            ends.setdefault(data["ticker"], set()).add(date.fromisoformat(data["fiscal_year_end"]))
+        except (KeyError, ValueError, OSError):
+            continue
+    return {ticker: sorted(values) for ticker, values in ends.items()}
+
+
+def fiscal_period_of_date(ticker, period_end, calendar=None):
+    """
+    (fiscal-year label, fiscal quarter) of a reporting period that ends on 'period_end', or None
+    when the company's fiscal calendar is unknown. The fiscal year is the first fiscal-year end on or
+    after the date (52/53-week years end on slightly different days, hence the 3-day tolerance);
+    known ends are extended by one year either side for dates just outside the data.
+    """
+    known = (fiscal_year_ends() if calendar is None else calendar).get(ticker)
+    if not known:
+        return None
+    ends = [known[0] - timedelta(days=364)]
+    for end in list(known) + [known[-1] + timedelta(days=364)]:
+        while (end - ends[-1]).days > 400:          # a year missing from the data: step 52 weeks
+            ends.append(ends[-1] + timedelta(days=364))
+        ends.append(end)
+    year_end = next((end for end in ends if end >= period_end - timedelta(days=3)), None)
+    if year_end is None:
+        return None
+    previous = [end for end in ends if end < year_end - timedelta(days=300)]
+    start = previous[-1] if previous else year_end - timedelta(days=364)
+    quarter = min(4, max(1, round((period_end - start).days / 91)))
+    return fiscal_year_label(ticker, year_end), quarter
 
 
 # Words that may stand before a metric without making it a business-segment figure
@@ -114,6 +164,19 @@ def detect_period(sentence, chunk_meta):
         end = date(int(end_match.group(1)), int(end_match.group(2)), int(end_match.group(3)))
         return fiscal_year_label(chunk_meta.get("ticker"), end), None, "full_year"
 
+    # A reporting period identified by its END DATE: map the date onto the company's fiscal calendar
+    # (audit RC4: the calendar year of the date was used, e.g. FY2022 for Qualcomm's fiscal Q1 2023).
+    ended = ENDED_PATTERN.search(sentence)
+    if ended:
+        period_end = date(int(ended.group(4)), MONTH_NAMES.index(ended.group(2).lower()) + 1, int(ended.group(3)))
+        resolved = fiscal_period_of_date(chunk_meta.get("ticker"), period_end)
+        if resolved:
+            fiscal_year, date_quarter = resolved
+            kind = ended.group(1).lower()
+            if kind in ("year", "twelve months") and not quarter_match:
+                return fiscal_year, None, "full_year"
+            return fiscal_year, quarter or date_quarter, "quarter"
+
     fy_match = FISCAL_YEAR_PATTERN.search(sentence)
     if fy_match:
         raw = fy_match.group(1) or fy_match.group(2)
@@ -173,7 +236,8 @@ def extract_facts(chunk):
         if (metric == "diluted_eps") != (unit == "USD/share"):
             continue   # e.g. a dollar amount in billions next to the word EPS
         mentioned = find_companies(sentence)
-        year, quarter, period_type = detect_period(sentence, chunk)
+        ticker = mentioned[0] if mentioned else chunk.get("ticker")
+        year, quarter, period_type = detect_period(sentence, {**chunk, "ticker": ticker})
         facts.append({
             "ticker": mentioned[0] if mentioned else chunk.get("ticker"),
             "metric": metric, "fiscal_year": year, "quarter": quarter, "period_type": period_type,
