@@ -1,0 +1,62 @@
+{
+  "executed": 30,
+  "not_executed": 0,
+  "errors": 0,
+  "pass": 6,
+  "partial": 7,
+  "fail": 17,
+  "pass_rate": 0.2,
+  "pass_or_partial_rate": 0.433,
+  "abstained": [
+    "UQ04",
+    "UQ07",
+    "UQ10",
+    "UQ13",
+    "UQ17",
+    "UQ19",
+    "UQ20",
+    "UQ30"
+  ],
+  "should_not_give_specific_answer": [
+    "UQ04",
+    "UQ08",
+    "UQ30"
+  ],
+  "abstention_precision": 0.25,
+  "abstention_recall": 0.667,
+  "false_abstentions": [
+    "UQ07",
+    "UQ10",
+    "UQ13",
+    "UQ17",
+    "UQ19",
+    "UQ20"
+  ],
+  "false_abstention_rate_on_answerable": 0.222,
+  "wrong_answers_shown": [
+    "UQ01",
+    "UQ05",
+    "UQ08",
+    "UQ09",
+    "UQ11",
+    "UQ15",
+    "UQ16",
+    "UQ18",
+    "UQ23",
+    "UQ24",
+    "UQ27"
+  ],
+  "wrong_answer_shown_rate": 0.367,
+  "latency_s": {
+    "median": 1.93,
+    "mean": 2.07,
+    "p90": 4.09,
+    "max": 8.4,
+    "min": 0.02
+  },
+  "routes": {
+    "adaptive": 25,
+    "fact_table": 3,
+    "risk_table": 2
+  }
+}

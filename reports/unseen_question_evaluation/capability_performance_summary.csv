@@ -1,0 +1,11 @@
+capability,questions,pass,partial_pass,fail,pass_rate,pass_or_partial_rate,mean_answer_correctness,mean_retrieval_relevance,mean_evidence_citation_accuracy,mean_numerical_temporal_accuracy,mean_reasoning_integration,mean_uncertainty_calibration,mean_applicable_score_0_4
+Exact financial information,4,1,2,1,0.25,0.75,2.25,3.75,2.33,2.67,1.67,2.5,2.62
+Semantic search,4,1,0,3,0.25,0.25,1.0,2.25,1.67,2.0,0.0,1.25,1.4
+Temporal analysis,3,0,0,3,0.0,0.0,0.0,2.33,1.5,0.0,0.0,0.67,0.8
+Cross-company comparison,3,1,1,1,0.333,0.667,2.33,3.0,3.0,4.0,1.67,2.67,2.44
+Risk intelligence,3,0,0,3,0.0,0.0,0.0,2.33,1.0,N/A,0.0,0.33,0.73
+Relationship extraction,3,0,0,3,0.0,0.0,0.33,2.33,1.0,N/A,0.67,0.33,0.93
+Multi-document investigation,4,0,2,2,0.0,0.5,1.25,2.0,2.33,2.67,1.0,1.5,1.58
+Contradiction detection,3,2,0,1,0.667,0.667,2.33,4.0,3.0,3.0,2.0,2.67,2.84
+Evidence verification,3,1,2,0,0.333,1.0,3.0,3.33,4.0,4.0,2.33,3.33,3.11
+ALL,30,6,7,17,0.2,0.433,1.4,2.8,2.23,2.65,1.04,1.7,1.83
