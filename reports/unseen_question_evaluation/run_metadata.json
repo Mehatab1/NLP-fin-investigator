@@ -1,0 +1,12 @@
+{
+  "commit": "c830d8f",
+  "started": "2026-12-13T01:52:54",
+  "generator": "Qwen/Qwen2.5-7B-Instruct",
+  "embedding": "intfloat/e5-small-v2",
+  "nli": "cross-encoder/nli-deberta-v3-small",
+  "top_k": 5,
+  "strategy": "adaptive",
+  "gpu": "NVIDIA RTX A6000",
+  "setup_seconds": 5.8,
+  "finished": "2026-12-13T01:53:56"
+}

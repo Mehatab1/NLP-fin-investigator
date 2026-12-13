@@ -1,0 +1,36 @@
+nohup: ignoring input
+The tokenizer you are loading from '/home/jovyan/vault/fin-investigator/models/intent-deberta-v3-small' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|                         | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|████▎            | 1/4 [00:00<00:02,  1.46it/s]Loading checkpoint shards:  50%|████████▌        | 2/4 [00:01<00:01,  1.47it/s]Loading checkpoint shards:  75%|████████████▊    | 3/4 [00:01<00:00,  1.52it/s]Loading checkpoint shards: 100%|█████████████████| 4/4 [00:02<00:00,  1.53it/s]Loading checkpoint shards: 100%|█████████████████| 4/4 [00:02<00:00,  1.52it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+UQ01 accept_filtered adaptive 8.4
+UQ02 accept adaptive 1.91
+UQ03 accept adaptive 1.2
+UQ04 abstain adaptive 2.17
+UQ05 accept fact_table 0.39
+UQ06 accept adaptive 1.12
+UQ07 abstain adaptive 2.59
+UQ08 accept adaptive 1.02
+UQ09 accept_filtered adaptive 3.25
+UQ10 abstain adaptive 4.24
+UQ11 accept adaptive 1.43
+UQ12 accept fact_table 0.07
+UQ13 abstain adaptive 4.09
+UQ14 accept_filtered adaptive 2.25
+UQ15 accept risk_table 0.02
+UQ16 accept risk_table 0.02
+UQ17 abstain adaptive 2.02
+UQ18 accept adaptive 1.19
+UQ19 abstain adaptive 0.99
+UQ20 abstain adaptive 0.92
+UQ21 accept adaptive 4.97
+UQ22 accept adaptive 2.08
+UQ23 accept_filtered adaptive 1.95
+UQ24 accept fact_table 0.49
+UQ25 accept adaptive 1.52
+UQ26 accept_filtered adaptive 2.62
+UQ27 accept adaptive 3.63
+UQ28 accept adaptive 2.06
+UQ29 accept_filtered adaptive 2.58
+UQ30 abstain adaptive 1.03
+{"commit": "c830d8f", "started": "2026-12-13T01:52:54", "generator": "Qwen/Qwen2.5-7B-Instruct", "embedding": "intfloat/e5-small-v2", "nli": "cross-encoder/nli-deberta-v3-small", "top_k": 5, "strategy": "adaptive", "gpu": "NVIDIA RTX A6000", "setup_seconds": 5.8, "finished": "2026-12-13T01:53:56"}
