@@ -168,6 +168,12 @@ class Investigator:
                 if result["chunk_id"] not in origin:
                     origin[result["chunk_id"]] = number
                     evidence.append(result)
+        structured = self.structured_evidence(question)
+        for item in structured:
+            if item["chunk_id"] not in origin:
+                origin[item["chunk_id"]] = 0
+                evidence.append(item)
+        priority = [item["chunk_id"] for item in structured]
         timings["retrieval"] = time.perf_counter() - step
 
         # 3) Aggregation: structured facts and graph facts
@@ -199,7 +205,7 @@ class Investigator:
 
         # 5) Generation and verification loop
         step = time.perf_counter()
-        context = self.select_context(evidence, origin, len(sub_questions))
+        context = self.select_context(evidence, origin, len(sub_questions), priority)
         facts_text = self.facts_for_prompt(relevant_facts, inferences, context, graph_facts)
         facts_text += self.conflicts_for_prompt(contradiction_report)
         answer, generation_stats = generator.generate(question, context, facts_text, self.generator_model)
@@ -214,6 +220,7 @@ class Investigator:
         verification = verifier.verify_answer(answer, context, premises) if self.use_verification else None
         verification = verifier.apply_system_verdict(verification, verdict)
         verification = verifier.apply_conflict_check(verification, contradiction_report["genuine_contradictions"])
+        verification = self.check_insufficiency_claims(verification, relevant_facts, analysis, asked_metrics)
         rounds = 1
         if verification and verification["decision"] == "retrieve_more":
             # Additional retrieval: use the unsupported claims as new queries
@@ -227,13 +234,14 @@ class Investigator:
                     origin[item["chunk_id"]] = len(sub_questions)
                     evidence.append(item)
             if extra:
-                context = self.select_context(evidence, origin, len(sub_questions) + 1)
+                context = self.select_context(evidence, origin, len(sub_questions) + 1, priority)
                 facts_text = self.facts_for_prompt(relevant_facts, inferences, context, graph_facts)
                 facts_text += self.conflicts_for_prompt(contradiction_report)
                 answer, generation_stats = generator.generate(question, context, facts_text, self.generator_model)
                 verification = verifier.verify_answer(answer, context, premises)
                 verification = verifier.apply_system_verdict(verification, verdict)
                 verification = verifier.apply_conflict_check(verification, contradiction_report["genuine_contradictions"])
+                verification = self.check_insufficiency_claims(verification, relevant_facts, analysis, asked_metrics)
                 rounds = 2
             if verification["decision"] not in ("accept", "accept_filtered"):
                 verification["decision"] = "abstain"
@@ -247,17 +255,42 @@ class Investigator:
 
         result.update({
             "answer": answer, "context": context, "verification": verification, "rounds": rounds,
-            "final_answer": self.final_answer(answer, verification) + self.conflict_summary(question, contradiction_report)
+            "final_answer": self.final_answer(answer, verification, evidence, missing) + self.conflict_summary(question, contradiction_report)
             + self.coverage_note(analysis),
             "generation": generation_stats, "timings": {k: round(v, 3) for k, v in timings.items()},
         })
         return result
 
     # ------------------------------------------------------------------ helpers
-    def select_context(self, evidence, origin, number_of_groups):
-        """Round-robin over sub-questions so every sub-question contributes evidence."""
-        groups = [[item for item in evidence if origin[item["chunk_id"]] == g] for g in range(number_of_groups)]
-        context = []
+    def structured_evidence(self, question, max_items=6):
+        """
+        Structured retrieval (audit Stage 4): for questions naming companies, a financial metric and fiscal years,
+        the annual XBRL fact passage of every (company, year) pair is added to the evidence and placed first in the
+        context. Top-k text retrieval alone returned only some of the years of a multi-year question (UQ09, UQ10).
+        Selection uses company, metric AND fiscal year - never company and metric alone.
+        """
+        analysis = query_analysis.analyse(question)
+        metrics, companies, years = metrics_in(question), analysis["companies"], analysis["years"]
+        if not (metrics and companies and years) or analysis["quarters"] or len(companies) * len(years) > max_items:
+            return []
+        items, seen = [], set()
+        for ticker in companies:
+            for year in years:
+                for metric in metrics:
+                    row = next((r for r in self.fact_table.rows if r["ticker"] == ticker and r["metric"] == metric
+                                and r["fiscal_year"] == year and r.get("period_type") == "full_year"), None)
+                    if row and row.get("chunk_id") and row["chunk_id"] not in seen:
+                        seen.add(row["chunk_id"])
+                        items.append(self.retriever.describe(row["chunk_id"], 1.0))
+        return items
+
+    def select_context(self, evidence, origin, number_of_groups, priority=()):
+        """Structured fact passages first, then round-robin over sub-questions so every sub-question contributes."""
+        by_id = {item["chunk_id"]: item for item in evidence}
+        context = [by_id[cid] for cid in priority if cid in by_id][:self.max_context]
+        taken = {item["chunk_id"] for item in context}
+        groups = [[item for item in evidence if origin[item["chunk_id"]] == g and item["chunk_id"] not in taken]
+                  for g in range(number_of_groups)]
         while len(context) < self.max_context and any(groups):
             for group in groups:
                 if group and len(context) < self.max_context:
@@ -294,6 +327,9 @@ class Investigator:
             if report["consistent"]:
                 return "positive"
             return None
+        magnitude = Investigator.magnitude_verdict(question, facts)
+        if magnitude is not None:
+            return magnitude
         up = re.search(r"\b(increas\w*|grew|grow\w*|rose|improv\w*|higher)\b", lowered)
         down = re.search(r"\b(decreas\w*|declin\w*|fell|drop\w*|lower|worsen\w*)\b", lowered)
         if not (re.search(r"\b(verify|claim|true|is it|did)\b", lowered) and (up or down)):
@@ -317,6 +353,49 @@ class Investigator:
             good = all(c > 0 for c in changes) if up else all(c < 0 for c in changes)
             verdicts.append(good)
         return "positive" if all(verdicts) else "negative"
+
+    @staticmethod
+    def magnitude_verdict(question, facts):
+        """
+        Audit RC11: claims about the SIZE of a change ("more than doubled", "fell by more than 20%") or a threshold
+        ("exceeded $250 billion") are checked against the annual SEC figures. Returns "positive" (claim true),
+        "negative" (claim false) or None (no such claim, or the figures are missing).
+        """
+        import re
+        lowered = question.lower()
+        if not re.search(r"\b(verify|claim|true|is it|did|whether|correct)\b", lowered):
+            return None
+        analysis = query_analysis.analyse(question)
+        if len(analysis["companies"]) != 1:
+            return None
+        ticker, years = analysis["companies"][0], analysis["years"]
+        metrics = metrics_in(question)
+        annual = {}
+        for fact in facts:
+            if fact["doc_type"] == "financial_facts" and not fact.get("segment") and fact["ticker"] == ticker and fact.get("period_type") == "full_year" \
+                    and (not metrics or fact["metric"] in metrics):
+                annual.setdefault(fact["fiscal_year"], fact["value"])
+        multiple = re.search(r"\b(more than |at least |over |nearly |almost )?(doubled|tripled|quadrupled|halved)\b", lowered)
+        if multiple and len(years) >= 2 and annual.get(min(years)) and annual.get(max(years)) is not None:
+            old, new = annual[min(years)], annual[max(years)]
+            if old <= 0:
+                return None
+            factor = {"doubled": 2.0, "tripled": 3.0, "quadrupled": 4.0, "halved": 0.5}[multiple.group(2)]
+            ratio = new / old
+            if multiple.group(2) == "halved":
+                return "positive" if ratio <= factor * 1.02 else "negative"
+            qualifier = (multiple.group(1) or "").strip()
+            needed = factor if qualifier in ("more than", "over", "at least") else factor * 0.98
+            if qualifier in ("nearly", "almost"):
+                return "positive" if factor * 0.9 <= ratio < factor else "negative"
+            return "positive" if ratio >= needed else "negative"
+        threshold = re.search(r"\b(exceed\w*|surpass\w*|top\w*|above|over|more than|below|under|less than)\s+\$\s?(\d+(?:\.\d+)?)\s*(billion|million)", lowered)
+        if threshold and years and annual.get(max(years)) is not None:
+            limit = float(threshold.group(2)) * (1e9 if threshold.group(3) == "billion" else 1e6)
+            value = annual[max(years)]
+            above = threshold.group(1).startswith(("exceed", "surpass", "top", "above", "over", "more"))
+            return "positive" if (value > limit) == above else "negative"
+        return None
 
     @staticmethod
     def out_of_scope_reason(analysis):
@@ -436,6 +515,34 @@ class Investigator:
         return sorted(set(missing))
 
     @staticmethod
+    def check_insufficiency_claims(verification, facts, analysis, asked_metrics):
+        """
+        Audit RC8: a generated sentence such as "The evidence does not contain enough information about Qualcomm's
+        fiscal year ended September 2022" was never checked. It is now compared with the extracted annual facts:
+        if a fact for the company, metric and fiscal year it names IS in the evidence, the sentence is false
+        ("contradicted"). Statements about quarters are left alone (annual facts cannot refute them).
+        """
+        if not verification:
+            return verification
+        results = []
+        for claim in verification["claims"]:
+            text = claim["claim"]
+            if claim["label"] == "abstention" and not query_analysis.find_quarters(text):
+                companies = query_analysis.find_companies(text) or analysis["companies"]
+                periods = query_analysis.resolve_periods(text, companies)
+                years = sorted({p["fiscal_year"] for p in periods} | set(query_analysis.find_years(query_analysis.PERIOD_END_PATTERN.sub(" ", text)))) \
+                    or analysis["years"]
+                metrics = metrics_in(text) or asked_metrics
+                found = [f for f in facts if f["ticker"] in companies and f["metric"] in metrics and f["fiscal_year"] in years
+                         and f["doc_type"] == "financial_facts" and f["period_type"] == "full_year"]
+                if companies and metrics and years and found:
+                    claim = {**claim, "label": "contradicted",
+                             "reason": "the evidence does contain " + "; ".join(
+                                 f"{f['ticker']} {f['metric'].replace('_', ' ')} fiscal {f['fiscal_year']}" for f in found[:3])}
+            results.append(claim)
+        return verifier.summarise(results)
+
+    @staticmethod
     def conflict_summary(question, report):
         """
         For consistency questions, add the contradiction module's own findings
@@ -464,7 +571,7 @@ class Investigator:
         return "\n\nContradiction analysis (system-generated from extracted facts):\n" + "\n".join(lines)
 
     @staticmethod
-    def final_answer(answer, verification):
+    def final_answer(answer, verification, evidence=None, missing=None):
         if verification is not None and verification.get("out_of_scope"):
             return f"I cannot answer this question from the corpus: {verification['out_of_scope']}."
         if verification is None or verification["decision"] == "accept":
@@ -477,4 +584,14 @@ class Investigator:
         message = "I cannot fully answer this question from the available evidence (verification failed)."
         if supported:
             message += " Verified statements: " + " ".join(supported)
+        # Audit RC15: say what was found, what is missing and why the answer was not accepted
+        rejected = [c for c in verification["claims"] if c["label"] in ("unsupported", "contradicted")]
+        if rejected:
+            reasons = sorted({c.get("reason") or c["label"] for c in rejected})
+            message += f" Why: {len(rejected)} generated statement(s) could not be verified ({'; '.join(reasons)})."
+        files = list(dict.fromkeys(item["file_name"] for item in (evidence or []) if item.get("file_name")))
+        if files:
+            message += " Evidence consulted: " + ", ".join(files[:4]) + ("." if len(files) <= 4 else f" and {len(files) - 4} more.")
+        if missing:
+            message += " Missing: " + " ".join(missing[:3])
         return message

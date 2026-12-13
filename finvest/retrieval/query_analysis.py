@@ -39,6 +39,36 @@ UNCOVERED_COMPANIES = ["Amazon", "Tesla", "Alphabet", "Google", "Meta", "Faceboo
                        "Texas Instruments", "Sony", "Dell", "HP", "Uber", "Coca-Cola", "Pfizer", "JPMorgan"]
 
 
+# Words spaCy tags as organisations that are metrics, roles or filing terms (audit RC12: "EPS" was reported
+# as a company outside the corpus)
+NOT_COMPANIES = {"sec", "gaap", "non-gaap", "edgar", "fiscal", "the sec", "sec edgar", "eps", "diluted eps", "r&d", "ceo",
+                 "cfo", "coo", "ai", "xbrl", "usd", "ebitda", "capex", "10-k", "10-q", "8-k", "fy"}
+
+
+def corpus_entity_names():
+    """Lower-case names of all entities in the relation table (subsidiaries, acquired companies, people)."""
+    if getattr(corpus_entity_names, "cache", None) is None:
+        import sqlite3
+        names = set()
+        try:
+            with sqlite3.connect(str(config.DATABASE_PATH)) as connection:
+                for subject, obj in connection.execute("SELECT subject, object FROM relations WHERE relation IN ('ACQUIRED', 'SUBSIDIARY_OF')"):
+                    names |= {str(subject).lower(), str(obj).lower()}
+        except sqlite3.Error:
+            pass
+        corpus_entity_names.cache = names
+    return corpus_entity_names.cache
+
+
+def is_corpus_entity(name):
+    """True if the name occurs in the corpus's relation table (e.g. 'Mellanox' -> 'Mellanox Technologies, Ltd'); audit RC12."""
+    lowered = name.lower()
+    if len(lowered) < 4:
+        return False
+    pattern = re.compile(rf"(?:^|\s){re.escape(lowered)}\b")
+    return any(pattern.search(known) for known in corpus_entity_names())
+
+
 def find_unknown_companies(query):
     """Company names in the query that are not part of the corpus."""
     unknown = [name for name in UNCOVERED_COMPANIES if re.search(rf"\b{re.escape(name)}\b", query, re.I)]
@@ -47,7 +77,7 @@ def find_unknown_companies(query):
         for entity in load_spacy()(query).ents:
             name = entity.text.strip(" .,").removesuffix("'s")
             if entity.label_ == "ORG" and not normalise_org(name) and name not in unknown and len(name) > 2 \
-                    and name.lower() not in {"sec", "gaap", "edgar", "fiscal", "the sec", "sec edgar"} and name[0].isupper():
+                    and name.lower() not in NOT_COMPANIES and name[0].isupper() and not is_corpus_entity(name):
                 unknown.append(name)
     except Exception:
         pass
