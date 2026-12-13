@@ -379,7 +379,15 @@ class Investigator:
                 if a["ticker"] == b["ticker"] and a["fiscal_year"] != b["fiscal_year"] and a["value"]:
                     old, new = (a, b) if a["fiscal_year"] < b["fiscal_year"] else (b, a)
                     name = new["metric"].replace("_", " ")
-                    if (old["value"] > 0) != (new["value"] > 0):
+                    if new["unit"] == "USD/share" and contradictions.split_between(
+                            new["ticker"], old.get("document_date"), new.get("document_date")):
+                        # Audit RC7: a stock split between the two filings puts the per-share values on
+                        # different bases; a percentage change would be an artefact (e.g. NVIDIA -44 %).
+                        text = (f"{new['ticker']} {name}: fiscal {old['fiscal_year']} "
+                                f"({fact_tools.format_value(old['value'], old['unit'])}) and fiscal {new['fiscal_year']} "
+                                f"({fact_tools.format_value(new['value'], new['unit'])}) are not directly comparable: "
+                                f"a stock split took effect between the two filings.")
+                    elif (old["value"] > 0) != (new["value"] > 0):
                         # A percentage across a sign change (profit -> loss) is meaningless (e.g. "-12657 %")
                         direction = "turned from a profit to a loss" if new["value"] < 0 else "turned from a loss to a profit"
                         text = (f"{new['ticker']} {name} {direction}: {fact_tools.format_value(old['value'], old['unit'])} "

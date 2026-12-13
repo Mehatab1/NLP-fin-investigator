@@ -28,7 +28,9 @@ METRIC_PATTERNS = {
 }
 VALUE_PATTERN = re.compile(
     r"(?P<negative>-|\()?\$\s?(?P<number>\d[\d,]*(?:\.\d+)?)\s?(?P<scale>billion|million|thousand)?"
-    r"|(?P<plain>-?\d{1,3}(?:,\d{3}){2,}) USD", re.IGNORECASE)
+    r"|(?P<plain>-?\d{1,3}(?:,\d{3}){2,}) USD"
+    # XBRL per-share values are written "11.37 USD per share" (audit RC19: never extracted before)
+    r"|(?P<pershare>-?\d+(?:\.\d+)?) USD per (?:diluted )?share", re.IGNORECASE)
 SCALES = {"billion": 1e9, "million": 1e6, "thousand": 1e3}
 QUARTER_PATTERN = re.compile(r"\b(first|second|third|fourth) quarter\b|\bQ([1-4])\b", re.IGNORECASE)
 QUARTER_WORDS = {"first": 1, "second": 2, "third": 3, "fourth": 4}
@@ -170,6 +172,8 @@ def parse_value(match, sentence):
     """Return (value as float, unit) for a matched money expression."""
     if match.group("plain"):
         return float(match.group("plain").replace(",", "")), "USD"   # keeps a leading minus
+    if match.group("pershare"):
+        return float(match.group("pershare")), "USD/share"            # keeps a leading minus
     number = float(match.group("number").replace(",", ""))
     scale = (match.group("scale") or "").lower()
     value = number * SCALES.get(scale, 1.0)
@@ -258,9 +262,10 @@ def extract_facts(chunk):
             continue
         value, unit = parse_value(value_match, sentence)
         # Precision of the written number: "$0.9 billion" means 0.85-0.95 billion
-        written = value_match.group("number") or value_match.group("plain") or ""
+        written = value_match.group("number") or value_match.group("plain") or value_match.group("pershare") or ""
         decimals = len(written.split(".")[1]) if "." in written else 0
-        scale = SCALES.get((value_match.group("scale") or "").lower(), 1.0) if not value_match.group("plain") else 1.0
+        scale = 1.0 if (value_match.group("plain") or value_match.group("pershare")) else \
+            SCALES.get((value_match.group("scale") or "").lower(), 1.0)
         precision = 0.5 * 10 ** (-decimals) * scale
         if (metric == "diluted_eps") != (unit == "USD/share"):
             continue   # e.g. a dollar amount in billions next to the word EPS

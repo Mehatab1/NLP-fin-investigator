@@ -1,0 +1,14 @@
+{
+  "base": "repair/stage3b",
+  "facts_before": 834,
+  "facts_after": 866,
+  "added": 32,
+  "removed": 0,
+  "added_by_metric": {
+    "diluted_eps": 32
+  },
+  "genuine_before": 5,
+  "genuine_after": 5,
+  "new_genuine": [],
+  "gone_genuine": []
+}

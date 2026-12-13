@@ -19,7 +19,7 @@ from collections import defaultdict
 
 from finvest import config
 from finvest.investigation import facts as fact_tools
-from finvest.investigation.contradictions import analyse_facts, classify_pair
+from finvest.investigation.contradictions import analyse_facts, classify_pair, split_between
 from finvest.retrieval import query_analysis
 
 METRIC_WORDS = {
@@ -79,6 +79,11 @@ class FactTable:
             lines, used = [], []
             for ticker in companies:
                 a, b = self.lookup(ticker, metric, first), self.lookup(ticker, metric, last)
+                if a and b and a["unit"] == "USD/share" and split_between(ticker, a.get("document_date"), b.get("document_date")):
+                    lines.append(f"{SHORT[ticker]} {metric.replace('_', ' ')}: fiscal {first} and fiscal {last} are not directly "
+                                 f"comparable because a stock split took effect between the filings.")
+                    used += [a, b]
+                    continue
                 if a and b and a["value"]:
                     change = (b["value"] - a["value"]) / abs(a["value"]) * 100
                     word = "grew" if change > 0 else "declined"
