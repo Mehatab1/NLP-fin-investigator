@@ -95,6 +95,13 @@ def topic_match(groups, text):
     return False
 
 
+def topic_score(groups, row):
+    """How well a risk factor matches the topic: groups found in the title count twice, in the text once."""
+    title = sum(bool(re.search(g, row["title"] or "", re.I)) for g in groups)
+    text = sum(bool(re.search(g, row["text"] or "", re.I)) for g in groups)
+    return 2 * title + text
+
+
 def topic_answer(rows, groups, companies, years, dedicated):
     """Which companies have a risk factor about the topic (in the title if 'dedicated', else anywhere in the text)."""
     lines, used = [], []
@@ -102,7 +109,8 @@ def topic_answer(rows, groups, companies, years, dedicated):
     asked_years = years or sorted({r["filing_year"] for r in rows})
     for ticker in companies:
         for year in asked_years:
-            own = [r for r in hits if r["ticker"] == ticker and r["filing_year"] == year]
+            own = sorted([r for r in hits if r["ticker"] == ticker and r["filing_year"] == year],
+                         key=lambda r: -topic_score(groups, r))
             had_section = any(r["ticker"] == ticker and r["filing_year"] == year for r in rows)
             if own:
                 titles = "; ".join(f"\"{r['title'][:160]}\"" for r in own[:2])

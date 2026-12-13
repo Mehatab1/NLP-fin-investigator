@@ -264,8 +264,9 @@ class Investigator:
 
         result.update({
             "answer": answer, "context": context, "verification": verification, "rounds": rounds,
-            "final_answer": self.final_answer(answer, verification, evidence, missing) + self.conflict_summary(question, contradiction_report)
-            + self.coverage_note(analysis) + self.ambiguity_note(analysis),
+            "final_answer": (("I cannot answer this question as asked." if verification and verification.get("ambiguous")
+                              else self.final_answer(answer, verification, evidence, missing) + self.conflict_summary(question, contradiction_report))
+            + self.coverage_note(analysis) + self.ambiguity_note(analysis)),
             "generation": generation_stats, "timings": {k: round(v, 3) for k, v in timings.items()},
         })
         return result
