@@ -25,11 +25,14 @@ from finvest.retrieval.normalise import normalise_query
 from finvest import config
 from finvest.generation import generator, verifier
 from finvest.investigation import contradictions, decomposer, facts as fact_tools
-from finvest.investigation.fact_table import FactTable, scan_answer
+from finvest.investigation.fact_table import LEAD_SENTENCE, FactTable, scan_answer
 from finvest.investigation import risk_answers
 from finvest.retrieval import query_analysis
 
 OFFICIAL_TYPES = {"earnings_release", "financial_facts", "subsidiary_list"}
+# "Which company lists X as a subsidiary?", "Which company owns X?", "parent company of X"
+PARENT_QUESTION = re.compile(r"\b(?:which|what) compan\w*\b[^?]*\b(?:lists?|owns?)\b|\bparent (?:company )?of\b|"
+                             r"\bwho owns\b|\bsubsidiary of which\b", re.I)
 METRIC_KEYWORDS = {"revenue": "revenue", "sales": "revenue", "net income": "net_income", "net loss": "net_income",
                    "operating income": "operating_income", "eps": "diluted_eps", "earnings per share": "diluted_eps",
                    "r&d": "research_and_development", "research and development": "research_and_development"}
@@ -118,6 +121,12 @@ class Investigator:
             for claim in verification["claims"]:
                 if claim["label"] != "supported" and not verifier.numbers_in(claim["claim"]):
                     claim = {**claim, "label": "abstention", "reason": "computed by the system (no figures to verify)"}
+                elif claim["label"] != "supported" and LEAD_SENTENCE.match(claim["claim"]) \
+                        and claim.get("numbers_grounded"):
+                    # "Walmart had the highest revenue ... ($605.88 billion)": the ranking is computed from the
+                    # table rows below it, and its figure is one of those verified figures
+                    claim = {**claim, "label": "supported",
+                             "reason": "ranking computed by the system from the verified figures"}
                 claims.append(claim)
             verification = verifier.summarise(claims)
         else:
@@ -139,6 +148,73 @@ class Investigator:
             "timings": {"total": round(time.perf_counter() - started, 3)},
         }
 
+    def answer_from_relations(self, question, intent, started):
+        """
+        "Which company lists X as a subsidiary?" / "Where is X incorporated?" are answered from the
+        SUBSIDIARY_OF / INCORPORATED_IN relations of the Exhibit 21 lists, because the generator
+        sometimes names an intermediate holding company or another company of the passages.
+        Only used when exactly one parent is found. Returns a result dict or None.
+        """
+        asks_parent = PARENT_QUESTION.search(question)
+        asks_place = re.search(r"\bincorporated\b", question, re.I) and re.search(r"\bwhere\b", question, re.I)
+        if not (asks_parent or asks_place):
+            return None
+        facts = self.retriever.graph_facts(question)
+        lowered = question.lower()
+        owned = [f for f in facts if f["relation"] == "SUBSIDIARY_OF"]
+        parents = {f["object"] for f in owned}
+        if len(parents) != 1 or next(iter(parents)) not in config.COMPANIES:
+            return None
+        parent = next(iter(parents))
+        named = [f for f in owned if f["subject"].lower() in lowered]
+        database = self.retriever.kb.database
+        if asks_place:
+            if not named:
+                return None
+            subject = named[0]["subject"]
+            places = [f for f in facts if f["relation"] == "INCORPORATED_IN" and f["subject"] == subject]
+            if not places:
+                return None
+            used = places[:3]
+            text = (f"{subject} is incorporated in {' / '.join(dict.fromkeys(f['object'] for f in used))}, "
+                    f"according to {decomposer.company_name(parent)}'s list of subsidiaries "
+                    f"({database.document(used[0]['doc_id'])['file_name']}).")
+        else:
+            used = named or owned
+            subjects = list(dict.fromkeys(f["subject"] for f in used))
+            files = list(dict.fromkeys(database.document(f["doc_id"])["file_name"] for f in used))
+            listed = (subjects[0] if len(subjects) == 1
+                      else f"{len(subjects)} matching entities (e.g. {', '.join(subjects[:3])})")
+            text = (f"{decomposer.company_name(parent)} ({config.COMPANIES[parent]['name']}) lists {listed} as a "
+                    f"subsidiary in its Exhibit 21 list of subsidiaries ({', '.join(files[:3])}).")
+        context, seen = [], set()
+        for fact in used:
+            chunk_id = self.evidence_chunk(fact)
+            if chunk_id is not None and chunk_id not in seen:
+                seen.add(chunk_id)
+                context.append(self.retriever.describe(chunk_id, 1.0))
+        verification = {"claims": [], "supported_ratio": 1.0, "decision": "accept", "system_computed": True}
+        report = {"genuine_contradictions": [], "explained_differences": [], "consistent": []}
+        return {
+            "question": question, "intent": intent, "strategy": "relation_table", "sub_questions": [
+                {"question": "relation table (Exhibit 21 lists)", "retrieval": {"strategy": "relation_table"},
+                 "results": [c["chunk_id"] for c in context]}],
+            "evidence": context, "facts": [], "graph_facts": used, "contradictions": report, "inferences": [],
+            "missing": [], "answer": text, "context": context, "verification": verification, "rounds": 1,
+            "final_answer": self.final_answer(text, verification),
+            "generation": {"prompt_tokens": 0, "new_tokens": 0, "generation_seconds": 0.0,
+                           "model": "relation_table (no LLM)"},
+            "timings": {"total": round(time.perf_counter() - started, 3)},
+        }
+
+    def evidence_chunk(self, fact):
+        """Chunk of the fact's document that contains the fact's evidence line (or its subject)."""
+        needle = (fact.get("evidence") or fact["subject"])[:60]
+        for chunk_id, row in self.retriever.chunk_table().items():
+            if row["doc_id"] == fact["doc_id"] and (needle in row["text"] or fact["subject"] in row["text"]):
+                return chunk_id
+        return None
+
     # ------------------------------------------------------------------ main entry
     def investigate(self, question, strategy="adaptive", generate_answer=True):
         timings = {}
@@ -155,6 +231,9 @@ class Investigator:
             dataset_result = self.answer_from_fact_table(question, intent, started)
             if dataset_result is not None:
                 return dataset_result
+            relation_result = self.answer_from_relations(question, intent, started)
+            if relation_result is not None:
+                return relation_result
 
         # 1) Decomposition and 2) one retrieval operation per sub-question
         step = time.perf_counter()
@@ -186,9 +265,7 @@ class Investigator:
         step = time.perf_counter()
         # Premises for verification: the computed inferences and the structured facts
         # (both were extracted from retrieved passages, so they are evidence-based)
-        premises = [inference["text"] for inference in findings["inferences"]]
-        premises += [fact["sentence"] for fact in findings["relevant_facts"]][:30]
-        verdict = self.system_verdict(question, findings["contradiction_report"], findings["relevant_facts"])
+        premises, verdict = self.verification_inputs(question, findings)
         verification = self.check_answer(answer, context, premises, verdict, findings)
         rounds = 1
         if verification and verification["decision"] == "retrieve_more":
@@ -196,7 +273,11 @@ class Investigator:
             if added:
                 context, answer, generation_stats = self.write_answer(question, evidence, origin,
                                                                       len(sub_questions) + 1, priority, findings)
-                verification = self.check_answer(answer, context, premises, verdict, findings)
+                # The second answer is verified against the facts, conflicts and computed inferences of
+                # ALL passages, including the ones added in this round (the prompt stays as before).
+                round_two = self.analyse_evidence(question, intent, sub_questions, evidence)
+                premises, verdict = self.verification_inputs(question, round_two)
+                verification = self.check_answer(answer, context, premises, verdict, round_two)
                 rounds = 2
             if verification["decision"] not in ("accept", "accept_filtered"):
                 verification["decision"] = "abstain"
@@ -270,6 +351,13 @@ class Investigator:
         answer, generation_stats = generator.generate(question, context, facts_text, self.generator_model)
         return context, answer, generation_stats
 
+    def verification_inputs(self, question, findings):
+        """Premises (computed inferences and structured fact sentences) and the system verdict."""
+        premises = [inference["text"] for inference in findings["inferences"]]
+        premises += [fact["sentence"] for fact in findings["relevant_facts"]][:30]
+        verdict = self.system_verdict(question, findings["contradiction_report"], findings["relevant_facts"])
+        return premises, verdict
+
     def check_answer(self, answer, context, premises, verdict, findings):
         """Verify every claim of the answer, then apply the system's own checks (None if verification is off)."""
         verification = verifier.verify_answer(answer, context, premises) if self.use_verification else None
@@ -278,7 +366,50 @@ class Investigator:
                                                      findings["contradiction_report"]["genuine_contradictions"])
         verification = self.check_insufficiency_claims(verification, findings["relevant_facts"],
                                                        findings["analysis"], findings["asked_metrics"])
-        return verification
+        return self.check_superlative_claims(verification, findings["analysis"])
+
+    def check_superlative_claims(self, verification, analysis):
+        """
+        "Walmart had the highest revenue" is not proven by Walmart's revenue figure alone. A claim
+        that names one company as highest / lowest for a metric (or a margin) and a fiscal year is
+        compared with the ranking computed from the annual SEC figures of the companies in question
+        (all eight if none is named); a claim that disagrees is marked contradicted.
+        """
+        if verification is None or len(analysis["companies"]) == 1:
+            return verification   # "Target's lowest year" ranks years of one company, not companies
+        from finvest.investigation.fact_table import (HIGHEST_WORDS, LOWEST_WORDS, METRIC_WORDS, RATIO_WORDS,
+                                                      SHORT)
+        changed = False
+        for claim in verification["claims"]:
+            text, lowered = claim["claim"], claim["claim"].lower()
+            highest, lowest = HIGHEST_WORDS.search(text), LOWEST_WORDS.search(text)
+            if claim["label"] == "abstention" or bool(highest) == bool(lowest):
+                continue
+            named = list(dict.fromkeys(query_analysis.find_companies(text)))
+            years = query_analysis.find_years(text) or analysis["years"]
+            if len(named) != 1 or len(years) != 1:
+                continue
+            ratio = next((name for name in RATIO_WORDS if name in lowered), None)
+            metric = None if ratio else next((m for word, m in METRIC_WORDS.items()
+                                              if re.search(rf"\b{re.escape(word)}\b", lowered)), None)
+            companies = ([t for t in analysis["companies"] if t != named[0]] + named
+                         if len(analysis["companies"]) > 1 else list(SHORT))
+            if ratio:
+                ranking = [t for t, *_ in self.fact_table.ratio_rows(ratio, years[0], companies)]
+            elif metric:
+                rows = [self.fact_table.lookup(t, metric, years[0]) for t in companies]
+                ranking = [r["ticker"] for r in sorted((r for r in rows if r), key=lambda r: r["value"], reverse=True)]
+            else:
+                continue
+            if len(ranking) < 2 or named[0] not in ranking:
+                continue
+            expected = ranking[0] if highest else ranking[-1]
+            if expected != named[0]:
+                claim["label"] = "contradicted"
+                claim["reason"] = (f"the SEC figures rank {SHORT[expected]}, not {SHORT[named[0]]}, "
+                                   f"{'highest' if highest else 'lowest'} for fiscal {years[0]}")
+                changed = True
+        return verifier.summarise(verification["claims"]) if changed else verification
 
     def add_evidence_for_unsupported_claims(self, verification, evidence, origin, number_of_groups):
         """

@@ -107,8 +107,8 @@ def predict(model, tokenizer, queries, device):
 
 def main():
     data_dir = config.DATA_DIR / "intent"
-    train = json.loads((data_dir / "train.json").read_text())
-    validation = json.loads((data_dir / "validation.json").read_text())
+    train = json.loads((data_dir / "train.json").read_text(encoding="utf-8"))
+    validation = json.loads((data_dir / "validation.json").read_text(encoding="utf-8"))
     validation_queries = [item["query"] for item in validation]
     validation_labels = [item["intent"] for item in validation]
     results = {}
@@ -134,7 +134,7 @@ def main():
 
     output = config.EVAL_DIR / "results" / "intent_classifier.json"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(results, indent=2))
+    output.write_text(json.dumps(results, indent=2), encoding="utf-8")
     for name, result in results.items():
         print(f"{name:30s} accuracy={result['accuracy']:.3f} macro-F1={result['macro_f1']:.3f}")
 

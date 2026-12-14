@@ -135,8 +135,8 @@ def main(samples_per_template=25, seed=13):
     generator.shuffle(train)
     output_dir = config.DATA_DIR / "intent"
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "train.json").write_text(json.dumps(train, indent=1))
-    (output_dir / "validation.json").write_text(json.dumps(validation, indent=1))
+    (output_dir / "train.json").write_text(json.dumps(train, indent=1), encoding="utf-8")
+    (output_dir / "validation.json").write_text(json.dumps(validation, indent=1), encoding="utf-8")
     print(f"train: {len(train)}  validation: {len(validation)}")
 
 

@@ -49,9 +49,10 @@ may might can be is are was were has have had mention mentions mentioned disclos
 describes said say says year years fiscal k form section item its own still also both either stand-alone classify
 classified category categories how change changed changes evolve evolved between compare compared list show summarise
 summarize main key top biggest major new types kinds primary face faces facing disclosure disclosures identify number
-many count companys report's give provide""".split())
+many count companys report's give provide use uses using""".split())
 # Multi-word topics and their usual written forms
 TOPIC_SYNONYMS = {
+    "generative ai": r"generative (?:AI|artificial intelligence)",
     "artificial intelligence": r"artificial intelligence|\bAI\b",
     "climate change": r"climate",
     "covid-19": r"covid",
@@ -76,21 +77,50 @@ def topic_groups(question, companies):
         if phrase in lowered:
             groups.append(pattern)
             lowered = lowered.replace(phrase, " ")
-    for word in re.findall(r"[a-z][a-z-]+", lowered):
-        if word in TOPIC_STOPWORDS or len(word) < 3:
+    # Consecutive topic words form a phrase ("export controls", "labor costs"): matching the
+    # words separately would accept "exports" in one clause and "control" in another.
+    # Two phrases joined by "or" are alternatives of one group (single words stay separate groups).
+    phrases, alternatives, run = [], False, []
+    for word in re.findall(r"[a-z][a-z-]+", lowered) + ["and"]:
+        if word not in TOPIC_STOPWORDS and len(word) >= 3:
+            run.append(word)
             continue
-        stem = word[:5] if len(word) > 5 else word
-        pattern = TOPIC_SYNONYMS.get(word, re.escape(stem))
+        if run:
+            pattern = word_pattern(run[0]) if len(run) == 1 else r"\b" + PHRASE_MARK.join(
+                re.escape(stem(w)) for w in run) + r"\w*"
+            if alternatives and len(run) > 1 and PHRASE_MARK in phrases[-1]:
+                phrases[-1] = f"{phrases[-1]}|{pattern}"   # two phrases joined by "or"
+            else:
+                phrases.append(pattern)
+            run = []
+        alternatives = word == "or" and bool(phrases)
+    for pattern in phrases:
         if pattern not in groups:
             groups.append(pattern)
     return groups
 
 
+def stem(word):
+    return word[:5] if len(word) > 5 else word
+
+
+def word_pattern(word):
+    return TOPIC_SYNONYMS.get(word, re.escape(stem(word)))
+
+
+PHRASE_MARK = r"\w*[\s-]+"
+
+
 def topic_match(groups, text):
-    """A sentence of the text contains all topic groups (one may be missing when there are three or more)."""
+    """
+    A sentence of the text contains all topic groups (one may be missing when there are three or more);
+    a multi-word phrase ("export controls") is the core of the topic and must always be present.
+    """
     needed = len(groups) - 1 if len(groups) >= 3 else len(groups)
+    phrases = [g for g in groups if PHRASE_MARK in g]
     for sentence in re.split(r"(?<=[.;])\s+", text or ""):
-        if sum(bool(re.search(g, sentence, re.I)) for g in groups) >= needed:
+        if all(re.search(g, sentence, re.I) for g in phrases) and \
+                sum(bool(re.search(g, sentence, re.I)) for g in groups) >= needed:
             return True
     return False
 

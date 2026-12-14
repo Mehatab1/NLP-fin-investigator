@@ -40,7 +40,7 @@ def main():
     answers = pd.read_csv(RESULTS / "answers_per_query.csv")
     retrieval = pd.read_csv(RESULTS / "retrieval_per_query.csv")
     hits = retrieval[retrieval["strategy"] == "adaptive"].set_index("id")["Hit@5"].to_dict()
-    queries = {q["id"]: q for q in json.loads((config.EVAL_DIR / "queries.json").read_text())}
+    queries = {q["id"]: q for q in json.loads((config.EVAL_DIR / "queries.json").read_text(encoding="utf-8"))}
 
     embedder = Embedder()
     full = answers[answers["system"] == "full_system"].copy()
@@ -58,7 +58,7 @@ def main():
         "mean_similarity_by_outcome": full.groupby("outcome")["answer_reference_similarity"].mean().round(3).to_dict(),
         "mean_similarity_by_category": full.groupby("category")["answer_reference_similarity"].mean().round(3).to_dict(),
     }
-    (RESULTS / "failure_summary.json").write_text(json.dumps(summary, indent=2))
+    (RESULTS / "failure_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(table)
     print(json.dumps(summary, indent=2))
 

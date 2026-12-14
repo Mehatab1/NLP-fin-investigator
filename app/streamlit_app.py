@@ -248,7 +248,7 @@ with tab_eval:
             if file.suffix == ".csv":
                 st.dataframe(pd.read_csv(file))
             else:
-                data = json.loads(file.read_text())
+                data = json.loads(file.read_text(encoding="utf-8"))
                 st.json({k: v for k, v in data.items() if k != "ingestion_log"} if isinstance(data, dict) else data,
                         expanded=False)
 
@@ -262,16 +262,25 @@ with tab_verify:
              "system's answer). The passages below are taken directly from the source files listed for the query; "
              "the answer keys are highlighted. Your decision is saved to evaluation/verification_sheet.csv.")
     sheet_path = config.EVAL_DIR / "verification_sheet.csv"
-    queries = {q["id"]: q for q in json.loads((config.EVAL_DIR / "queries.json").read_text())}
-    with open(sheet_path, newline="") as handle:
+    if not sheet_path.exists():
+        # This tab is the last part of the page, so st.stop() only skips the rest of this tab.
+        # The file is never created here: the reference verdicts belong to the user.
+        st.warning("evaluation/verification_sheet.csv was not found, so there is nothing to verify. "
+                   "This tab does not create the file.")
+        st.stop()
+    queries = {q["id"]: q for q in json.loads((config.EVAL_DIR / "queries.json").read_text(encoding="utf-8"))}
+    with open(sheet_path, newline="", encoding="utf-8") as handle:
         sheet = list(csv.reader(handle))
+    if len(sheet) < 2:
+        st.info("The verification sheet has no rows to verify.")
+        st.stop()
     header, rows = sheet[0], sheet[1:]
     done = sum(1 for r in rows if r[4].strip())
     st.progress(done / len(rows), text=f"{done} of {len(rows)} verified")
     auto_path = config.EVAL_DIR / "results" / "reference_auto_check.csv"
     auto = {}
     if auto_path.exists():
-        with open(auto_path, newline="") as handle:
+        with open(auto_path, newline="", encoding="utf-8") as handle:
             auto = {r["id"]: r for r in csv.DictReader(handle)}
         n_review = sum(1 for r in auto.values() if r["status"] == "review")
         st.caption(f"Automated cross-check against the raw source documents: {len(auto) - n_review} confirmed, "
@@ -322,7 +331,7 @@ with tab_verify:
         for r in rows:
             if r[0] == choice:
                 r[4], r[5] = verdict, correction.strip()
-        with open(sheet_path, "w", newline="") as handle:
+        with open(sheet_path, "w", newline="", encoding="utf-8") as handle:
             csv.writer(handle).writerows([header] + rows)
 
     if col_yes.button("✅ Correct", key=f"yes_{choice}"):

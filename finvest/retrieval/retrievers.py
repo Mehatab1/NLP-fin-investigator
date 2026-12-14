@@ -15,13 +15,22 @@ be combined without any score normalisation. k = 60 damps the influence of
 the very first ranks; w_r lets the router favour one ranker.
 """
 
+import re
 from collections import defaultdict
 
 from finvest import config
+from finvest.nlp.entities import company_aliases
 from finvest.retrieval import query_analysis
 from finvest.retrieval.normalise import normalise_query, user_wording
 
 STRATEGIES = ["bm25", "dense", "hybrid", "temporal", "graph", "adaptive"]
+
+# Words of subsidiary names that do not identify a subsidiary ("Domestic Subsidiaries")
+GENERIC_NAME_WORDS = set("""subsidiary subsidiaries domestic foreign international global holding holdings group company
+companies corporation incorporated limited partners partnership services technologies technology systems trust
+fund capital finance financial""".split())
+# Questions about who owns a company ("Which company owns Mellanox?")
+OWNERSHIP_WORDS = re.compile(r"\b(own|owns|owned|owner|parent|subsidiar\w*|belongs?)\b", re.IGNORECASE)
 
 # How the router weights lexical vs semantic evidence for each query intent
 INTENT_WEIGHTS = {
@@ -134,9 +143,19 @@ class Retriever:
         lowered = query.lower()
         start_nodes = [ticker for ticker in analysis["companies"] if ticker in graph]
         # People or subsidiaries named in the query
+        named = []
         for node in graph.nodes:
             if isinstance(node, str) and len(node) > 4 and node.lower() in lowered and node not in start_nodes:
-                start_nodes.append(node)
+                named.append(node)
+        start_nodes += named
+        # A subsidiary is often named by one word of its legal name ("Mellanox" for
+        # "Mellanox Technologies, Ltd."): only used for ownership questions whose named
+        # nodes are not listed subsidiaries themselves, and only for words that occur in
+        # the subsidiaries of a single parent company.
+        named_subsidiary = any(data["relation"] == "SUBSIDIARY_OF"
+                               for node in named for _, _, data in graph.out_edges(node, data=True))
+        if not named_subsidiary and OWNERSHIP_WORDS.search(query):
+            start_nodes += [node for node in self.subsidiaries_named_by_word(lowered) if node not in start_nodes]
         wanted = None
         if query_analysis.RELATION_WORDS.search(query):
             words = lowered
@@ -181,6 +200,29 @@ class Retriever:
                 fact["support_count"] = counts[key]
                 unique.append(fact)
         return unique[:max_facts]
+
+    def subsidiaries_named_by_word(self, lowered_query, limit=10):
+        """Subsidiary nodes whose distinctive name word appears in the query."""
+        graph = self.kb.graph
+        cache = getattr(self, "_subsidiary_words", None)
+        if cache is None or cache[0] != graph.number_of_edges():
+            nodes_by_word, parents_by_word = defaultdict(set), defaultdict(set)
+            for subject, obj, data in graph.edges(data=True):
+                if data["relation"] != "SUBSIDIARY_OF" or not isinstance(subject, str):
+                    continue
+                for word in set(re.findall(r"[a-z][a-z0-9-]{3,}", subject.lower())):
+                    nodes_by_word[word].add(subject)
+                    parents_by_word[word].add(obj)
+            company_words = set(company_aliases()) | GENERIC_NAME_WORDS
+            for info in config.COMPANIES.values():
+                company_words.update(re.findall(r"[a-z]+", info["name"].lower()))
+            distinctive = {word: nodes for word, nodes in nodes_by_word.items()
+                           if len(parents_by_word[word]) == 1 and word not in company_words}
+            self._subsidiary_words = cache = (graph.number_of_edges(), distinctive)
+        found = set()
+        for word in set(re.findall(r"[a-z][a-z0-9-]{3,}", lowered_query)):
+            found.update(cache[1].get(word, ()))
+        return sorted(found)[:limit]
 
     def graph(self, query, top_k, analysis=None):
         """Chunks that contain the evidence of the graph facts, fused with hybrid results."""

@@ -143,7 +143,7 @@ def main():
     summary = {name: scores(frame, name) for name in ["ours", "nli_only", "numbers_only", "facts_only", "lexical", "llm_self_check", "ours_and_llm"]}
     summary["claims"] = len(frame)
     summary["mean_ms_per_claim"] = {"ours": round(frame["ours_ms"].mean(), 1), "llm_self_check": round(frame["llm_ms"].mean(), 1)}
-    (output / "verifier_evaluation.json").write_text(json.dumps(summary, indent=2))
+    (output / "verifier_evaluation.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
 
 

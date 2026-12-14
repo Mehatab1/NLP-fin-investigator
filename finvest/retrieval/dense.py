@@ -69,19 +69,35 @@ class DenseIndex:
         self.index.add_with_ids(vectors, np.asarray(chunk_ids, dtype="int64"))
 
     def search(self, query_vector, top_k=10, allowed_ids=None):
-        # When filtering by metadata we search deeper and filter afterwards
-        depth = top_k if allowed_ids is None else min(self.index.ntotal, max(top_k * 20, 200))
-        scores, ids = self.index.search(query_vector, max(depth, 1))
-        results = []
-        for chunk_id, score in zip(ids[0], scores[0]):
-            if chunk_id == -1:
-                continue
-            if allowed_ids is not None and int(chunk_id) not in allowed_ids:
-                continue
-            results.append((int(chunk_id), float(score)))
-            if len(results) == top_k:
-                break
-        return results
+        if allowed_ids is not None:
+            return self.search_allowed(query_vector, top_k, allowed_ids)
+        scores, ids = self.index.search(query_vector, max(top_k, 1))
+        return [(int(chunk_id), float(score)) for chunk_id, score in zip(ids[0], scores[0]) if chunk_id != -1]
+
+    def search_allowed(self, query_vector, top_k, allowed_ids):
+        """Exact search restricted to the allowed chunks.
+
+        Taking a global top-N and filtering it afterwards can miss allowed chunks that rank
+        below the cut-off (or return nothing for a small filter), so every allowed chunk is
+        scored instead: its stored vector times the query vector, the same inner product the
+        flat index computes.
+        """
+        stored = self.stored_ids()
+        candidates = sorted(int(chunk_id) for chunk_id in allowed_ids if int(chunk_id) in stored)
+        if not candidates or top_k <= 0:
+            return []
+        vectors = np.vstack([self.index.reconstruct(chunk_id) for chunk_id in candidates])
+        scores = vectors @ np.asarray(query_vector, dtype="float32")[0]
+        order = np.argsort(-scores, kind="stable")[:top_k]
+        return [(candidates[i], float(scores[i])) for i in order]
+
+    def stored_ids(self):
+        """Chunk ids held by the index (cached until vectors are added)."""
+        cache = getattr(self, "_stored_ids", None)
+        if cache is None or cache[0] != self.index.ntotal:
+            ids = set(faiss.vector_to_array(self.index.id_map).tolist())
+            self._stored_ids = cache = (self.index.ntotal, ids)
+        return cache[1]
 
     def save(self, path):
         faiss.write_index(self.index, str(path))

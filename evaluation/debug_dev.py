@@ -8,7 +8,7 @@ from finvest.retrieval.retrievers import Retriever
 from finvest.storage.knowledge_base import KnowledgeBase
 
 limit = int(sys.argv[1]) if len(sys.argv) > 1 else 30
-queries = json.loads((config.EVAL_DIR / "dev_queries.json").read_text())[:limit]
+queries = json.loads((config.EVAL_DIR / "dev_queries.json").read_text(encoding="utf-8"))[:limit]
 investigator = Investigator(Retriever(KnowledgeBase(), load_intent_classifier()))
 correct = 0
 for q in queries:

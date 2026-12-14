@@ -28,7 +28,7 @@ NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 def load_sources():
     """Full text of every manifest document, grouped by ticker."""
     texts = {}
-    with open(config.DATA_DIR / "manifest.csv") as handle:
+    with open(config.DATA_DIR / "manifest.csv", encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
             try:
                 text = clean_text(parse_document(config.DATA_DIR / row["file"]))
@@ -107,7 +107,7 @@ def derived(value, decimals, found_values):
 
 def main():
     sources = load_sources()
-    queries = json.loads((config.EVAL_DIR / "queries.json").read_text())
+    queries = json.loads((config.EVAL_DIR / "queries.json").read_text(encoding="utf-8"))
     rows = []
     for query in queries:
         documents = [doc for ticker in query["tickers"] for doc in sources.get(ticker, [])]
@@ -160,7 +160,7 @@ def main():
                      "reference_answer": query["reference_answer"], "notes": "; ".join(notes),
                      "evidence": " || ".join(evidence[:4])})
     output = config.EVAL_DIR / "results" / "reference_auto_check.csv"
-    with open(output, "w", newline="") as handle:
+    with open(output, "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
         writer.writeheader()
         writer.writerows(rows)

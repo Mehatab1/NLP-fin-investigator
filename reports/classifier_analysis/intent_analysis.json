@@ -1,0 +1,236 @@
+{
+ "test_class_counts": {
+  "temporal": 18,
+  "relationship": 15,
+  "exact": 10,
+  "semantic": 11,
+  "multi_hop": 16
+ },
+ "train_class_counts": {
+  "multi_hop": 212,
+  "temporal": 217,
+  "semantic": 150,
+  "exact": 198,
+  "relationship": 115
+ },
+ "validation_class_counts": {
+  "exact": 71,
+  "semantic": 23,
+  "temporal": 73,
+  "relationship": 42,
+  "multi_hop": 72
+ },
+ "rule_based": {
+  "accuracy": 0.7,
+  "macro_f1": 0.614,
+  "per_class_correct": {
+   "exact": "4/10",
+   "multi_hop": "12/16",
+   "relationship": "14/15",
+   "semantic": "1/11",
+   "temporal": "18/18"
+  },
+  "confusions": {
+   "exact->relationship": 6,
+   "multi_hop->temporal": 4,
+   "relationship->semantic": 1,
+   "semantic->multi_hop": 1,
+   "semantic->relationship": 4,
+   "semantic->temporal": 5
+  }
+ },
+ "tfidf_logreg": {
+  "accuracy": 0.614,
+  "macro_f1": 0.511,
+  "per_class_correct": {
+   "exact": "0/10",
+   "multi_hop": "11/16",
+   "relationship": "11/15",
+   "semantic": "4/11",
+   "temporal": "17/18"
+  },
+  "confusions": {
+   "exact->relationship": 8,
+   "exact->semantic": 2,
+   "multi_hop->temporal": 5,
+   "relationship->temporal": 4,
+   "semantic->multi_hop": 1,
+   "semantic->temporal": 6,
+   "temporal->multi_hop": 1
+  }
+ },
+ "deberta_v3_small_finetuned": {
+  "accuracy": 0.6,
+  "macro_f1": 0.479,
+  "per_class_correct": {
+   "exact": "2/10",
+   "multi_hop": "13/16",
+   "relationship": "9/15",
+   "semantic": "0/11",
+   "temporal": "18/18"
+  },
+  "confusions": {
+   "exact->relationship": 7,
+   "exact->semantic": 1,
+   "multi_hop->temporal": 3,
+   "relationship->multi_hop": 2,
+   "relationship->semantic": 1,
+   "relationship->temporal": 3,
+   "semantic->multi_hop": 3,
+   "semantic->relationship": 1,
+   "semantic->temporal": 7
+  }
+ },
+ "errors_only_deberta": [
+  "E06",
+  "E08",
+  "E09",
+  "R04",
+  "R05",
+  "R07",
+  "R08",
+  "R09",
+  "R14",
+  "U04"
+ ],
+ "errors_only_rules": [
+  "C03",
+  "E07",
+  "R13"
+ ],
+ "errors_both": [
+  "C04",
+  "C06",
+  "E01",
+  "E02",
+  "E03",
+  "E04",
+  "E10",
+  "M07",
+  "S01",
+  "S02",
+  "S03",
+  "S04",
+  "S05",
+  "S06",
+  "S07",
+  "S08",
+  "S09",
+  "S10"
+ ],
+ "nearest_train_cosine": {
+  "max": 1.0,
+  "mean": 0.344,
+  "test_questions_above_0.9": 4,
+  "exact_duplicates": 3
+ },
+ "examples_only_deberta_wrong": [
+  [
+   "E06",
+   "exact",
+   "relationship",
+   "Which company owns \"Arriver US, Inc.\"?"
+  ],
+  [
+   "E08",
+   "exact",
+   "semantic",
+   "What did Intel say about \"Tower Semiconductor\"?"
+  ],
+  [
+   "E09",
+   "exact",
+   "relationship",
+   "Which company owns \"Wal-Mart Canada Corp.\"?"
+  ],
+  [
+   "R04",
+   "relationship",
+   "temporal",
+   "Who was Intel's CEO when it reported its results in January 2021?"
+  ],
+  [
+   "R05",
+   "relationship",
+   "temporal",
+   "Who was Intel's chief executive in 2023?"
+  ],
+  [
+   "R07",
+   "relationship",
+   "multi_hop",
+   "Which company did Microsoft acquire in October 2023?"
+  ],
+  [
+   "R08",
+   "relationship",
+   "semantic",
+   "What happened to NVIDIA's planned acquisition of Arm?"
+  ],
+  [
+   "R09",
+   "relationship",
+   "multi_hop",
+   "How much was AMD's acquisition of Pensando Systems worth?"
+  ],
+  [
+   "R14",
+   "relationship",
+   "temporal",
+   "Who was Apple's CFO during 2021-2024?"
+  ],
+  [
+   "U04",
+   "semantic",
+   "relationship",
+   "How many employees does NVIDIA have?"
+  ]
+ ],
+ "examples_only_rules_wrong": [
+  [
+   "C03",
+   "multi_hop",
+   "temporal",
+   "Does the analyst note on Intel report Intel's fiscal 2024 net income correctly?"
+  ],
+  [
+   "E07",
+   "exact",
+   "relationship",
+   "Where is \"Intel Products (Chengdu) Ltd.\" incorporated?"
+  ],
+  [
+   "R13",
+   "relationship",
+   "semantic",
+   "Which company did AMD agree to buy to strengthen its AI infrastructure for hyperscale customers?"
+  ]
+ ],
+ "train_examples": {
+  "exact": [
+   "Cisco reported revenue exact number",
+   "Where is \"GAAP diluted EPS\" defined by Microsoft?",
+   "What does Nike's press release say under \"share repurchase\"?"
+  ],
+  "multi_hop": [
+   "Is the revenue reported for Netflix consistent across all documents?",
+   "How did Microsoft's net income change from 2022 to 2023 and what explanation did management give?",
+   "Compare Tesla and Costco operating cash flow in 2024"
+  ],
+  "relationship": [
+   "Which subsidiaries does AMD own?",
+   "Is Netflix the parent company of any Irish entity?",
+   "Which company did Oracle acquire?"
+  ],
+  "semantic": [
+   "How does Cisco describe its business outlook?",
+   "What did Target say about artificial intelligence demand?",
+   "How does Netflix describe its business outlook?"
+  ],
+  "temporal": [
+   "When did Costco report its highest operating cash flow?",
+   "Tesla's R&D expense growth year over year in FY24",
+   "Show the trend of NVIDIA's operating cash flow over the last three years"
+  ]
+ }
+}

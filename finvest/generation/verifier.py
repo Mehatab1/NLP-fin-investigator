@@ -158,27 +158,51 @@ def fact_status(claim_text, evidence_items):
                                          "doc_type": item.get("doc_type")})
     status = "none"
     for claim_fact in claim_facts:
-        comparable = [f for f in evidence_facts if f["ticker"] == claim_fact["ticker"]
-                      and f["metric"] == claim_fact["metric"]]
-        if not comparable:
-            continue
+        same_metric = [f for f in evidence_facts if f["metric"] == claim_fact["metric"]]
+        comparable = [f for f in same_metric if f["ticker"] == claim_fact["ticker"]]
+        matched_sources, official_differs = [], False
         for fact in comparable:
-            # A quarterly figure never supports an annual claim and vice versa (e.g. Qualcomm's
-            # fiscal-2022 annual revenue must not support a claim about one quarter).
-            same_period = (claim_fact["fiscal_year"] in (None, fact["fiscal_year"])
-                           and claim_fact["quarter"] == fact["quarter"]
-                           and claim_fact["period_type"] == fact["period_type"])
-            difference = abs(claim_fact["value"] - fact["value"])
-            allowed = max(0.01 * max(abs(claim_fact["value"]), abs(fact["value"])), claim_fact["precision"])
-            same_value = difference <= allowed + 1e-9
+            same_period, same_value = compare_facts(claim_fact, fact)
             if same_period and same_value:
-                return "match"
+                matched_sources.append(fact.get("doc_type"))
             # Mismatch only when the evidence speaks about THIS claim: the same period with another value,
             # or the same value taken from another period. Figures of other periods with other
             # values say nothing about the claim and must not reject it.
-            if same_period != same_value:
+            elif same_period != same_value:
                 status = "mismatch"
+                official_differs = official_differs or (same_period and fact.get("doc_type") in OFFICIAL_DOC_TYPES)
+        if matched_sources:
+            # Source precedence: a figure found only in an analyst note does not support a claim
+            # when an official filing reports another figure for the same period, unless the
+            # claim says that it is the note's figure ("the analyst note states $88.5 billion").
+            if official_differs and all(source == "analyst_note" for source in matched_sources) \
+                    and not NOTE_WORDS.search(claim_text):
+                continue
+            return "match"
+        # Swapped company: the claimed figure is another company's figure for the same metric and
+        # (stated) period, and nothing about the claimed company supports it.
+        if claim_fact["fiscal_year"] is not None and any(
+                fact["ticker"] and fact["ticker"] != claim_fact["ticker"] and all(compare_facts(claim_fact, fact))
+                for fact in same_metric):
+            status = "mismatch"
     return status
+
+
+# Document types written by the companies themselves (an analyst note is a secondary source)
+NOTE_WORDS = re.compile(r"\b(analyst|note)\b", re.I)
+OFFICIAL_DOC_TYPES = {"earnings_release", "financial_facts", "subsidiary_list", "risk_factors"}
+
+
+def compare_facts(claim_fact, fact):
+    """(same_period, same_value) of a claimed figure and an evidence figure."""
+    # A quarterly figure never supports an annual claim and vice versa (e.g. Qualcomm's
+    # fiscal-2022 annual revenue must not support a claim about one quarter).
+    same_period = (claim_fact["fiscal_year"] in (None, fact["fiscal_year"])
+                   and claim_fact["quarter"] == fact["quarter"]
+                   and claim_fact["period_type"] == fact["period_type"])
+    difference = abs(claim_fact["value"] - fact["value"])
+    allowed = max(0.01 * max(abs(claim_fact["value"]), abs(fact["value"])), claim_fact["precision"])
+    return same_period, difference <= allowed + 1e-9
 
 
 def normalise_dates(text):
@@ -241,6 +265,39 @@ def period_words_conflict(claim_text, premise):
     return ""
 
 
+CHANGE_FROM_TO = re.compile(
+    r"\b(?P<verb>increas\w*|rose|risen|rising|grew|grow\w*|climb\w*|jump\w*|declin\w*|decreas\w*|fell|fall\w*|"
+    r"dropp?\w*|shr[ai]nk\w*)\b(?:[^.;]|(?<=\d)\.(?=\d)){0,60}?\bfrom\s+\$?\s?(?P<a>-?\d[\d,]*(?:\.\d+)?)\s*"
+    r"(?P<unit_a>billion|million|thousand|%|percent)?(?:\s+(?:in|for)\s+(?:fiscal\s+)?(?:year\s+)?\d{4})?\s*"
+    r",?\s*\bto\s+\$?\s?(?P<b>-?\d[\d,]*(?:\.\d+)?)\s*"
+    r"(?P<unit_b>billion|million|thousand|%|percent)?", re.I)
+UPWARD = re.compile(r"increas|rose|risen|rising|grew|grow|climb|jump", re.I)
+UNIT_SCALE = {"billion": 1e9, "million": 1e6, "thousand": 1e3, "%": 1, "percent": 1}
+
+
+def direction_conflict(claim_text):
+    """
+    "Net income fell from $4.4 billion to $9.8 billion" contradicts itself: the direction word
+    disagrees with the two figures it names. Returns a reason or "".
+    """
+    for match in CHANGE_FROM_TO.finditer(CITATION_PATTERN.sub("", claim_text)):
+        raw_a, raw_b = match.group("a"), match.group("b")
+        unit_b = (match.group("unit_b") or match.group("unit_a") or "").lower()
+        unit_a = (match.group("unit_a") or unit_b).lower()
+        a, b = float(raw_a.replace(",", "")), float(raw_b.replace(",", ""))
+        if not unit_a and not unit_b and any(1990 <= x <= 2035 and "." not in raw
+                                             for x, raw in ((a, raw_a), (b, raw_b))):
+            continue  # "declined from 2022 to 2023": years, not figures
+        a, b = a * UNIT_SCALE.get(unit_a, 1), b * UNIT_SCALE.get(unit_b, 1)
+        if a == b:
+            continue
+        upward = bool(UPWARD.match(match.group("verb")))
+        if upward != (b > a):
+            return (f"the claim says the figure {'rose' if upward else 'fell'} although it goes from "
+                    f"{raw_a} to {raw_b}")
+    return ""
+
+
 def check_claim(claim_text, items, extra_premises=()):
     """Verify one claim against the given evidence items; returns the measurement fields and the label."""
     cited = [item["text"] for item in items]
@@ -265,15 +322,16 @@ def check_claim(claim_text, items, extra_premises=()):
 
     facts_check = fact_status(claim_text, items + [{"text": p} for p in extra_premises])
     period_conflict = period_words_conflict(claim_text, best_premise)
-    if numbers_grounded and facts_check != "mismatch" and not period_conflict and (
+    wrong_direction = direction_conflict(claim_text)
+    if numbers_grounded and facts_check != "mismatch" and not period_conflict and not wrong_direction and (
             entailment >= config.SUPPORT_THRESHOLD or facts_check == "match" or derived):
         label = "supported"
-    elif contradiction >= 0.6 and entailment < 0.3:
+    elif wrong_direction or (contradiction >= 0.6 and entailment < 0.3):
         label = "contradicted"
     else:
         label = "unsupported"
     reason = {"supported": "entailed / matched by the evidence",
-              "contradicted": "the evidence contradicts the claim (NLI contradiction)",
+              "contradicted": wrong_direction or "the evidence contradicts the claim (NLI contradiction)",
               "unsupported": ("numbers not found in the evidence: " + ", ".join(map(str, ungrounded))) if ungrounded else
                              ("a figure for the same period differs, or the figure belongs to another period" if facts_check == "mismatch"
                               else period_conflict or "not entailed by the evidence")}[label]

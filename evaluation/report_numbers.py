@@ -6,13 +6,13 @@ from evaluation.run_evaluation import summarise
 from finvest import config
 
 R = config.EVAL_DIR / "results"
-queries = {q["id"]: q for q in json.loads((config.EVAL_DIR / "queries.json").read_text())}
+queries = {q["id"]: q for q in json.loads((config.EVAL_DIR / "queries.json").read_text(encoding="utf-8"))}
 
 # v1 (first run, 1.5B model) rescored with the corrected metric, for a fair comparison
 v1 = pd.read_csv(R / "v1_initial" / "answers_per_query.csv")
 v1["answer_correct"] = [metrics.answer_is_correct(queries[i], str(a)) for i, a in zip(v1["id"], v1["final_answer"].fillna(""))]
 v1_summary = summarise(v1)
-(R / "v1_initial" / "answer_summary_rescored.json").write_text(json.dumps(v1_summary, indent=2))
+(R / "v1_initial" / "answer_summary_rescored.json").write_text(json.dumps(v1_summary, indent=2), encoding="utf-8")
 print("V1", {k: {m: v[m] for m in ["answer_accuracy_answerable", "precision_of_given_answers", "false_abstention_rate"]} for k, v in v1_summary.items()})
 
 final = pd.read_csv(R / "answers_per_query.csv")

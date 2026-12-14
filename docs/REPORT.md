@@ -36,8 +36,11 @@ originals, so they are not duplicates). The analyst notes are synthetic, labelle
 and contain 7 planted cases (4 genuine contradictions, 3 differences that are *not*
 contradictions). Full provenance, preprocessing and limitations: docs/DATASET.md.
 
-After de-duplication **188 documents** are indexed → **2,960 chunks**, **5,387 relations**;
-the full ingestion takes 110 s on the A6000 server.
+Before the risk-factor sections were added (section 12.3), de-duplication left **188 indexed
+documents** → 2,960 chunks, 5,387 relations; that full ingestion took 110 s on the A6000 server.
+The current corpus, counted from `data/manifest.csv` and the SQLite database: 205 manifest files
++ 6 duplicate test files = 211 ingested; 3 exact and 5 near duplicates are skipped, leaving
+**203 indexed documents**, **4,183 chunks** and **5,958 relations** (counts in docs/DATASET.md).
 
 ## 3. Architecture
 

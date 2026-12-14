@@ -36,7 +36,7 @@ def main():
                         help="paraphrase set; paraphrase_queries_heldout.json was written after the rules and never used to tune them")
     parser.add_argument("--no-normalise", action="store_true", help="ablation: switch query normalisation off")
     args = parser.parse_args()
-    paraphrases = json.loads((config.EVAL_DIR / args.file).read_text())
+    paraphrases = json.loads((config.EVAL_DIR / args.file).read_text(encoding="utf-8"))
     normalise = normalise_query
     if args.no_normalise:   # ablation: the system as it was before normalisation
         import re
@@ -103,7 +103,7 @@ def main():
             "accuracy_answerable": round(float(answerable.answer_correct.astype(float).mean()), 3),
             "abstention_unanswerable": round(float(original_rows[original_rows.category == "unanswerable"].answer_correct.astype(float).mean()), 3)}
         print(json.dumps(summary["original_answers"], indent=1))
-    (RESULTS / f"paraphrase_summary_{args.tag}.json").write_text(json.dumps(summary, indent=2))
+    (RESULTS / f"paraphrase_summary_{args.tag}.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

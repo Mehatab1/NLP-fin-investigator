@@ -20,7 +20,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--label", default="after")
     args = parser.parse_args()
-    questions = json.loads((config.EVAL_DIR / "stress_test_questions.json").read_text())
+    questions = json.loads((config.EVAL_DIR / "stress_test_questions.json").read_text(encoding="utf-8"))
     investigator = Investigator(Retriever(KnowledgeBase(), load_intent_classifier()))
     results = []
     for item in questions:
@@ -35,7 +35,7 @@ def main():
                         "latency_s": result["timings"].get("total")})
         print(item["id"], result["strategy"], verification["decision"], result["final_answer"][:150].replace("\n", " "))
     output = config.EVAL_DIR / "results" / f"stress_test_{args.label}.json"
-    output.write_text(json.dumps(results, indent=2))
+    output.write_text(json.dumps(results, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

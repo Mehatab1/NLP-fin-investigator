@@ -48,7 +48,7 @@ def load_user_agent():
     """Read SEC_USER_AGENT from the .env file or the environment."""
     env_file = config.PROJECT_ROOT / ".env"
     if env_file.exists():
-        for line in env_file.read_text().splitlines():
+        for line in env_file.read_text(encoding="utf-8").splitlines():
             if line.startswith("SEC_USER_AGENT="):
                 return line.split("=", 1)[1].strip().strip('"')
     user_agent = os.environ.get("SEC_USER_AGENT")
@@ -232,7 +232,7 @@ def download_company_facts(client, ticker, cik, manifest_rows):
         }
         file_name = f"{ticker}_FY{year}_facts.json"
         local_path = json_dir / file_name
-        local_path.write_text(json.dumps(document, indent=2))
+        local_path.write_text(json.dumps(document, indent=2), encoding="utf-8")
         print(f"  {file_name}")
         manifest_rows.append({
             "file": str(local_path.relative_to(config.DATA_DIR)),
@@ -255,7 +255,7 @@ def main():
         download_company_facts(client, ticker, info["cik"], manifest_rows)
 
     manifest_path = config.DATA_DIR / "manifest.csv"
-    with open(manifest_path, "w", newline="") as handle:
+    with open(manifest_path, "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(manifest_rows[0].keys()))
         writer.writeheader()
         writer.writerows(manifest_rows)

@@ -30,13 +30,40 @@ METRIC_WORDS = {
 SHORT = {"AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "NVIDIA", "AMD": "AMD", "INTC": "Intel",
          "QCOM": "Qualcomm", "WMT": "Walmart", "TGT": "Target"}
 DATASET_WORDS = re.compile(r"\b(which compan\w*|what compan\w*|all compan\w*|any compan\w*|in the dataset|"
-                           r"rank\w*|list (?:all|the) compan\w*|across (?:all|the) compan\w*|each company)\b", re.I)
+                           r"rank\w*|list (?:all|the) compan\w*|across (?:all|the) compan\w*|each company|"
+                           r"among (?:the|all)(?: \w+)? compan\w*|of (?:all|the \w+) compan\w*)\b", re.I)
+# Ratios of two annual figures ("net profit margin" = net income / revenue)
+RATIO_WORDS = {"net profit margin": ("net_income", "revenue"), "net income margin": ("net_income", "revenue"),
+               "net margin": ("net_income", "revenue"), "profit margin": ("net_income", "revenue"),
+               "operating margin": ("operating_income", "revenue")}
+HIGHEST_WORDS = re.compile(r"\b(highest|largest|biggest|greatest|most|top)\b", re.I)
+# The first sentence of a ranking answer, written by superlative_lead()
+LEAD_SENTENCE = re.compile(r"^[A-Z][\w&. -]* had the (?:highest|lowest|largest|smallest|biggest|greatest) ")
+LOWEST_WORDS = re.compile(r"\b(lowest|smallest|least|weakest)\b", re.I)
 # Questions with a condition that only the filing text can answer ("which retailer said theft hurt profits")
 # are not dataset ranking questions, even when they contain "which company" and a metric word.
 TEXT_CONDITIONS = re.compile(r"\b(said|says|stat(?:e|ed|es)|warn\w*|mention\w*|describ\w*|blam\w*|attribut\w*|cit(?:e|ed|es)|"
                              r"explain\w*|why|because|chief executive|ceo|cfo|executive|appoint\w*|resign\w*|hired|"
                              r"acqui\w*|headquarter\w*|theft|lawsuit\w*|litigation)\b", re.I)
 SCAN_WORDS = re.compile(r"\b(inconsisten\w*|conflict\w*|contradict\w*|discrepan\w*)\b", re.I)
+
+
+FISCAL_YEAR_NOTE = ("Fiscal years end in different months for different companies (Apple and Qualcomm in "
+                    "September, Microsoft in June, NVIDIA, Walmart and Target in January/February).")
+
+
+def superlative_lead(question, ranked, label, year):
+    """'Walmart had the highest revenue for fiscal 2023 ($605.88 billion). ' for highest/lowest questions."""
+    if not ranked:
+        return ""
+    if LOWEST_WORDS.search(question):
+        word, (ticker, value) = LOWEST_WORDS.search(question).group(1).lower(), ranked[-1]
+    elif HIGHEST_WORDS.search(question):
+        word, (ticker, value) = HIGHEST_WORDS.search(question).group(1).lower(), ranked[0]
+    else:
+        return ""
+    word = {"most": "highest", "top": "highest", "least": "lowest", "weakest": "lowest"}.get(word, word)
+    return f"{SHORT[ticker]} had the {word} {label} for fiscal {year} ({value}). "
 
 
 class FactTable:
@@ -62,6 +89,11 @@ class FactTable:
         lowered = question.lower()
         if not DATASET_WORDS.search(question) or SCAN_WORDS.search(question) or TEXT_CONDITIONS.search(question):
             return None
+        ratio_name = next((name for name in RATIO_WORDS if name in lowered), None)
+        if ratio_name is None and re.search(r"\bmargin\b", lowered):
+            return None   # gross margin and other ratios are not in the table
+        if ratio_name:
+            return self.ratio_answer(question, ratio_name)
         # whole words only: "profit" must not match "profitability"
         metric = next((m for word, m in METRIC_WORDS.items() if re.search(rf"\b{re.escape(word)}\b", lowered)), None)
         if metric is None:
@@ -107,11 +139,41 @@ class FactTable:
         sentences = [f"{SHORT[r['ticker']]} {metric.replace('_', ' ')} for fiscal {year} was "
                      f"{fact_tools.format_value(r['value'], r['unit'])}." for r in rows]
         order = " > ".join(SHORT[r["ticker"]] for r in rows)
-        note = (f"Order (computed): {order}. Fiscal years end in different months for different companies "
-                "(Apple and Qualcomm in September, Microsoft in June, NVIDIA, Walmart and Target in January/February).")
+        note = (f"Order (computed): {order}. " + FISCAL_YEAR_NOTE)
         if metric == "revenue" and any(r["ticker"] == "WMT" for r in rows):
             note += " Walmart's XBRL revenue tag is net sales."
-        return " ".join(sentences) + " " + note, rows
+        lead = superlative_lead(question, [(r["ticker"], fact_tools.format_value(r["value"], r["unit"])) for r in rows],
+                                metric.replace("_", " "), year)
+        return lead + " ".join(sentences) + " " + note, rows
+
+    def ratio_rows(self, ratio_name, year, companies):
+        """[(ticker, ratio in %, numerator row, denominator row)] sorted from highest to lowest."""
+        numerator, denominator = RATIO_WORDS[ratio_name]
+        ranked = []
+        for ticker in companies:
+            top, bottom = self.lookup(ticker, numerator, year), self.lookup(ticker, denominator, year)
+            if top and bottom and bottom["value"]:
+                ranked.append((ticker, top["value"] / bottom["value"] * 100, top, bottom))
+        return sorted(ranked, key=lambda item: item[1], reverse=True)
+
+    def ratio_answer(self, question, ratio_name):
+        """Rank companies by a ratio of two annual figures (e.g. net profit margin = net income / revenue)."""
+        years = query_analysis.find_years(question)
+        companies = query_analysis.find_companies(question) or list(SHORT)
+        year = years[-1] if years else max((r["fiscal_year"] for r in self.rows if r["fiscal_year"] <= 2024),
+                                           default=None)
+        ranked = self.ratio_rows(ratio_name, year, companies)
+        if not ranked:
+            return None
+        numerator, denominator = (m.replace("_", " ") for m in RATIO_WORDS[ratio_name])
+        sentences = [f"{SHORT[t]} {ratio_name} for fiscal {year} was {value:.1f}% ({numerator} "
+                     f"{fact_tools.format_value(top['value'], top['unit'])} / {denominator} "
+                     f"{fact_tools.format_value(bottom['value'], bottom['unit'])})."
+                     for t, value, top, bottom in ranked]
+        order = " > ".join(SHORT[t] for t, *_ in ranked)
+        lead = superlative_lead(question, [(t, f"{value:.1f}%") for t, value, *_ in ranked], ratio_name, year)
+        rows = [row for *_, top, bottom in ranked for row in (top, bottom)]
+        return (lead + " ".join(sentences) + f" Order (computed): {order}. " + FISCAL_YEAR_NOTE, rows)
 
     # ------------------------------------------------------------------ dataset-wide contradiction scan
     def scan_contradictions(self, ticker=None, same_document=False, max_items=10):

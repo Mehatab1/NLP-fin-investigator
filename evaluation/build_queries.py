@@ -141,8 +141,8 @@ def build_relevance(queries, database):
 def main():
     queries = build_relevance(Q, Database())
     assert len({q["id"] for q in queries}) == len(queries) >= 50
-    (config.EVAL_DIR / "queries.json").write_text(json.dumps(queries, indent=1))
-    with open(config.EVAL_DIR / "verification_sheet.csv", "w", newline="") as handle:
+    (config.EVAL_DIR / "queries.json").write_text(json.dumps(queries, indent=1), encoding="utf-8")
+    with open(config.EVAL_DIR / "verification_sheet.csv", "w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
         writer.writerow(["id", "question", "reference_answer", "relevant_files", "verified (yes/no)", "correction"])
         for query in queries:

@@ -121,8 +121,34 @@ def executive_relations(text, document_ticker):
     return relations
 
 
+# "Target Brands, Inc. (MN)": a subsidiary name with a legal suffix, then the jurisdiction in brackets
+PLAIN_SUBSIDIARY_LINE = re.compile(
+    r"^(?P<name>[A-Z0-9][^()|]{2,120}?\b(?:Inc|LLC|L\.L\.C|Ltd|Limited|Corp|Corporation|Company|Co|L\.P|LP|"
+    r"GmbH|B\.V|N\.V|S\.A|AG|plc|Pty)\.?)\s*\((?P<place>[A-Za-z][A-Za-z .&'-]{1,40})\)\s*$")
+
+
 def subsidiary_relations(text, document_ticker):
-    """Exhibit 21 tables become 'Name | Jurisdiction' lines after HTML parsing."""
+    """Exhibit 21 tables become 'Name | Jurisdiction' lines after HTML parsing.
+
+    Some companies (Target) list their subsidiaries as plain "Name, Inc. (MN)" lines;
+    those are read only when the document has no table rows.
+    """
+    relations = table_subsidiary_relations(text, document_ticker)
+    if relations:
+        return relations
+    for line in text.splitlines():
+        match = PLAIN_SUBSIDIARY_LINE.match(line.strip())
+        if not match:
+            continue
+        name, place = match.group("name").strip(), match.group("place").strip()
+        relations.append({"subject": name, "relation": "SUBSIDIARY_OF", "object": document_ticker,
+                          "detail": "", "evidence": line[:300]})
+        relations.append({"subject": name, "relation": "INCORPORATED_IN", "object": place,
+                          "detail": "", "evidence": line[:300]})
+    return relations
+
+
+def table_subsidiary_relations(text, document_ticker):
     relations = []
     for line in text.splitlines():
         if "|" not in line:

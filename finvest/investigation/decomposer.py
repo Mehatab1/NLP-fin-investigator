@@ -21,6 +21,7 @@ the examiner. The intent classifier decides whether decomposition is needed.
 import re
 
 from finvest import config
+from finvest.nlp.entities import CASE_SENSITIVE_ALIASES, company_aliases
 from finvest.retrieval import query_analysis
 
 CONSISTENCY_WORDS = re.compile(r"\b(contradict\w*|conflict\w*|consistent|inconsistent|agree|disagree|accurate|correct)\b", re.I)
@@ -37,13 +38,22 @@ def company_name(ticker):
 
 
 def strip_other_companies(question, keep_ticker, all_tickers):
-    """Remove the names of the other companies from the question text."""
+    """
+    Remove the names of the other companies from the question text. The same aliases as for
+    company detection are used, so "Advanced" and "target" as ordinary words are kept; only
+    "Advanced Micro Devices" and a capitalised "Target" name a company.
+    """
     text = question
+    aliases = company_aliases()
     for ticker in all_tickers:
         if ticker == keep_ticker:
             continue
-        for alias in [ticker, company_name(ticker), config.COMPANIES[ticker]["name"].split()[0]]:
+        names = sorted((alias for alias, owner in aliases.items() if owner == ticker), key=len, reverse=True)
+        for alias in names:
             text = re.sub(rf"\b{re.escape(alias)}('s)?\b", "", text, flags=re.I)
+        for alias, owner in CASE_SENSITIVE_ALIASES.items():
+            if owner == ticker:
+                text = re.sub(rf"\b{re.escape(alias)}('s)?\b", "", text)
     text = re.sub(r"\b(and|or|vs\.?|versus|compared (?:to|with))\s+(?=[,?]|\s|$)", " ", text, flags=re.I)
     return re.sub(r"\s+", " ", text).strip(" ,")
 

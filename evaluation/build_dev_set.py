@@ -50,7 +50,7 @@ def main(size=30, seed=5):
         dev.append({"id": f"D{len(dev) + 1:02d}", "intent": "temporal", "category": "fact", "expected": "answer",
                     "question": f"What was {SHORT[fact['ticker']]}'s {METRIC_TEXT[fact['metric']]} in fiscal {fact['fiscal_year']}?",
                     "reference_answer": value, "answer_keys": keys, "tickers": [fact["ticker"]]})
-    (config.EVAL_DIR / "dev_queries.json").write_text(json.dumps(dev, indent=1))
+    (config.EVAL_DIR / "dev_queries.json").write_text(json.dumps(dev, indent=1), encoding="utf-8")
     print(len(dev), "dev queries")
 
 

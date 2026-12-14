@@ -47,7 +47,7 @@ def main():
     if args.fresh and config.INDEX_DIR.exists():
         shutil.rmtree(config.INDEX_DIR)
 
-    with open(config.DATA_DIR / "manifest.csv") as handle:
+    with open(config.DATA_DIR / "manifest.csv", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
 
     summary = {"document_classifier": train_document_classifier(rows)}
@@ -79,7 +79,7 @@ def main():
     })
     output = config.EVAL_DIR / "results" / "ingestion_summary.json"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(summary, indent=2))
+    output.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps({k: v for k, v in summary.items() if k not in ("ingestion_log", "document_classifier")}, indent=2))
 
 

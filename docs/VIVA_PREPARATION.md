@@ -14,7 +14,7 @@ evidence is insufficient. I evaluated it on 70 hand-written queries with ablatio
 seven optimisation experiments."
 
 ## 2. Demo script (about 8 minutes)
-1. **Corpus tab** — 190 documents, 5 formats, duplicates and their similarity, relations table.
+1. **Corpus tab** — 205 documents (+ 6 duplicate test files), 5 formats, duplicates and their similarity, relations table.
 2. **Investigate:** "Compare Intel and AMD revenue in fiscal 2023" → show the 2 sub-questions,
    evidence from two companies, the computed inference (difference), verified claims.
 3. **Investigate:** "Does the analyst note on Intel report Intel's fiscal 2024 net income
@@ -73,7 +73,9 @@ questions, table-aware fact extraction, a fine-tuned financial NLI model, human
 evaluation of answers, larger and more diverse corpus.
 
 ## 4. Numbers to remember (final run, docs/REPORT.md)
-* Corpus: 190 documents, 5 formats, 188 indexed, 2,960 chunks, 5,387 relations; duplicates 6/6 detected.
+* Corpus now: 205 documents + 6 duplicate test files, 5 formats, 203 indexed, 4,183 chunks,
+  5,958 relations; duplicates 6/6 detected. Before the risk-factor sections were added: 190 documents,
+  188 indexed, 2,960 chunks, 5,387 relations. REPORT.md states which corpus each result below used.
 * Retrieval nDCG@10: BM25 0.479, dense (e5) 0.491, hybrid 0.575, **adaptive 0.598**, oracle 0.616; Hit@5 adaptive 0.969.
 * Intent (test): rules 0.61, TF-IDF 0.51, DeBERTa 0.48 macro-F1 — but DeBERTa 1.00 on unseen templates.
 * Answers: accuracy 0.656 (answerable), **precision of shown answers 0.905**, wrong answers 6.2 % (10.9 % without verifier), abstention on unanswerable 5/6.

@@ -45,7 +45,7 @@ def main():
     results["confusion_zero_shot"] = {"labels": labels,
                                       "matrix": confusion_matrix(gold, systems["zero_shot_nli"], labels=labels).tolist()}
     output = config.EVAL_DIR / "results" / "risk_classification.json"
-    output.write_text(json.dumps(results, indent=2))
+    output.write_text(json.dumps(results, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

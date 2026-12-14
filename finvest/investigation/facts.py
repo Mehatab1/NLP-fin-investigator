@@ -56,7 +56,7 @@ def fiscal_year_ends():
     ends = {}
     for path in (config.RAW_DIR / "json").glob("*_facts.json"):
         try:
-            data = json.loads(path.read_text())
+            data = json.loads(path.read_text(encoding="utf-8"))
             ends.setdefault(data["ticker"], set()).add(date.fromisoformat(data["fiscal_year_end"]))
         except (KeyError, ValueError, OSError):
             continue

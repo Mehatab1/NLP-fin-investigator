@@ -32,6 +32,25 @@ The 15 risk-factor sections contain 406 individual risk factors (segmented and c
 by `scripts/build_risks.py`). Before the audit the corpus had 188 indexed documents and 2,960
 chunks; the evaluation in the report states which corpus each result used.
 
+### Current counts (from `data/manifest.csv` and `data/index/finvest.sqlite`)
+| | Count |
+|---|---|
+| Files in the manifest | 205 |
+| Duplicate test files (EXACTCOPY0-2, NEARCOPY0-2) | 6 |
+| Documents ingested | 211 |
+| Skipped as exact duplicates (the 3 EXACTCOPY files) | 3 |
+| Skipped as near duplicates (3 NEARCOPY files + Apple Exhibit 21 of 2022-10-28 and 2023-11-03) | 5 |
+| **Indexed documents** | **203** |
+| — earnings releases / financial facts / subsidiary lists / risk factors / analyst notes | 121 / 32 / 27 / 15 / 8 |
+| Chunks | 4,183 |
+| Relations: MENTIONS / SUBSIDIARY_OF / INCORPORATED_IN / HAS_EXECUTIVE / ACQUIRED | 4,268 / 689 / 689 / 277 / 35 |
+| **Relations total** | **5,958** |
+| Entity mentions (rows of the entities table) | 51,125 |
+| Individual risk factors | 406 |
+
+The Target Exhibit 21 lists (4 files) are plain "Name (STATE)" lines, not tables, so the
+current index holds no SUBSIDIARY_OF relations for Target (see the limitations in REPORT.md).
+
 ## Preprocessing
 1. Parsing per format (finvest/ingestion/parsers.py); HTML tables become "cell | cell" lines.
 2. Whitespace/Unicode normalisation; removal of long legal disclaimer paragraphs.

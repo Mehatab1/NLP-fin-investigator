@@ -75,7 +75,7 @@ def main():
     client = EdgarClient(load_user_agent())
     out_dir = config.RAW_DIR / "risk"
     out_dir.mkdir(parents=True, exist_ok=True)
-    with open(config.DATA_DIR / "manifest.csv") as handle:
+    with open(config.DATA_DIR / "manifest.csv", encoding="utf-8") as handle:
         rows = [r for r in csv.DictReader(handle) if r["doc_type"] != "risk_factors"]
     added = []
     for ticker, info in config.COMPANIES.items():
@@ -91,13 +91,13 @@ def main():
                 print(f"  {ticker} {filing['filing_date']}: Item 1A not found ({words} words) - skipped")
                 continue
             txt_path = out_dir / f"{ticker}_{filing['filing_date']}_risk_factors.txt"
-            txt_path.write_text(section)
+            txt_path.write_text(section, encoding="utf-8")
             print(f"  {ticker} {filing['filing_date']}: {words} words")
             added.append({"file": str(txt_path.relative_to(config.DATA_DIR)), "ticker": ticker, "form": "10-K",
                           "doc_type": "risk_factors", "filing_date": filing["filing_date"],
                           "period_end": filing["report_date"], "source_url": url,
                           "origin": "SEC EDGAR 10-K, Item 1A extracted"})
-    with open(config.DATA_DIR / "manifest.csv", "w", newline="") as handle:
+    with open(config.DATA_DIR / "manifest.csv", "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
         writer.writeheader()
         writer.writerows(rows + added)

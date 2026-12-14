@@ -15,14 +15,14 @@ from finvest.storage.database import Database
 
 def main():
     database = Database()
-    with open(config.DATA_DIR / "manifest.csv") as handle:
+    with open(config.DATA_DIR / "manifest.csv", encoding="utf-8") as handle:
         paths = {row["file"].split("/")[-1]: config.DATA_DIR / row["file"] for row in csv.DictReader(handle)}
     documents = [d for d in database.documents("indexed") if d["doc_type"] == "risk_factors"]
     chunks = database.all_chunks()
     rows = []
     started = time.perf_counter()
     for document in documents:
-        text = paths[document["file_name"]].read_text()
+        text = paths[document["file_name"]].read_text(encoding="utf-8")
         doc_chunks = [c for c in chunks if c["doc_id"] == document["doc_id"]]
         for item in risk.segment_risks(text):
             probe = " ".join(item["title"].split()[:8])

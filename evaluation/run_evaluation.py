@@ -32,7 +32,7 @@ K = 5
 
 
 def load_queries():
-    return json.loads((config.EVAL_DIR / "queries.json").read_text())
+    return json.loads((config.EVAL_DIR / "queries.json").read_text(encoding="utf-8"))
 
 
 def retrieval_scores(ranked_ids, ranked_files, query):
@@ -99,7 +99,7 @@ def part_b_intent(queries):
                          "errors": [{"id": q["id"], "gold": g, "predicted": p}
                                     for q, g, p in zip(queries, gold, predicted) if g != p]}
         print(f"intent {name}: acc={results[name]['accuracy']} macro-F1={results[name]['macro_f1']}")
-    (RESULTS / "intent_on_eval_queries.json").write_text(json.dumps(results, indent=2))
+    (RESULTS / "intent_on_eval_queries.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     return results
 
 
@@ -197,7 +197,7 @@ def main():
                                    for i, a in zip(frame["id"], frame["final_answer"].fillna(""))]
         frame.to_csv(RESULTS / "answers_per_query.csv", index=False)
         summary = summarise(frame)
-        (RESULTS / "answer_summary.json").write_text(json.dumps(summary, indent=2))
+        (RESULTS / "answer_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
         print(json.dumps(summary, indent=2))
         return
     RESULTS.mkdir(parents=True, exist_ok=True)
@@ -217,7 +217,7 @@ def main():
     frame = pd.DataFrame(rows)
     frame.to_csv(RESULTS / "answers_per_query.csv", index=False)
     summary = summarise(frame)
-    (RESULTS / "answer_summary.json").write_text(json.dumps(summary, indent=2))
+    (RESULTS / "answer_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
 
 

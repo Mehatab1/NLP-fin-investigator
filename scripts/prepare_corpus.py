@@ -148,7 +148,7 @@ def write_pdf(text, path):
 
 
 def main():
-    with open(config.DATA_DIR / "manifest.csv") as handle:
+    with open(config.DATA_DIR / "manifest.csv", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
 
     # 1) Derived formats: first two 2021 releases per company become PDF and TXT
@@ -165,7 +165,7 @@ def main():
             if target == "pdf":
                 write_pdf(text, new_path)
             else:
-                new_path.write_text(text)
+                new_path.write_text(text, encoding="utf-8")
             row["file"] = str(new_path.relative_to(config.DATA_DIR))
             row["origin"] = f"derived: {target.upper()} rendered from SEC EDGAR HTML"
             print("converted", new_path.name)
@@ -185,9 +185,9 @@ def main():
                                   "sentence": note["sentences"][case["sentence"]],
                                   "type": case["type"], "explanation": case["explanation"]})
     config.EVAL_DIR.mkdir(exist_ok=True)
-    (config.EVAL_DIR / "planted_cases.json").write_text(json.dumps(planted_cases, indent=2))
+    (config.EVAL_DIR / "planted_cases.json").write_text(json.dumps(planted_cases, indent=2), encoding="utf-8")
 
-    with open(config.DATA_DIR / "manifest.csv", "w", newline="") as handle:
+    with open(config.DATA_DIR / "manifest.csv", "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
         writer.writeheader()
         writer.writerows(rows)
@@ -206,7 +206,8 @@ def main():
         for position in generator.sample(range(len(lines)), max(1, len(lines) // 20)):
             lines[position] = lines[position] + " (revised)"
         edited = "AMENDED VERSION\n" + "\n".join(lines)
-        (duplicate_dir / f"NEARCOPY{index}_{file.split('/')[-1].rsplit('.', 1)[0]}.txt").write_text(edited)
+        (duplicate_dir / f"NEARCOPY{index}_{file.split('/')[-1].rsplit('.', 1)[0]}.txt").write_text(
+            edited, encoding="utf-8")
     print("documents in manifest:", len(rows))
 
 

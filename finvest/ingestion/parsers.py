@@ -89,7 +89,7 @@ def format_number(value, unit):
 
 def parse_json(path):
     """Turn an XBRL facts document (see scripts/download_edgar.py) into sentences."""
-    data = json.loads(Path(path).read_text())
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
     if data.get("document_type") != "xbrl_annual_facts":
         # Unknown JSON: fall back to a readable dump of all key/value pairs
         return json.dumps(data, indent=1)
