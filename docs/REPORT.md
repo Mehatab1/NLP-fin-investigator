@@ -658,6 +658,42 @@ unusual wording, subsidiary-to-parent questions and risk-topic lists (known_issu
 this report (nDCG 0.598/0.601, verifier F1 0.942/0.938, 39/51 unit tests) are correct for the code version they
 describe; system_repair_summary.md reconciles them. Reproduction: reports/system_repairs/REPRODUCE.md.
 
+## 14. Reliability fixes (14 Dec 2026)
+After section 13, the wrong answers that were still shown were traced to their cause and repaired in small batches
+(P1 to P3, then UQ09 and H44). Each batch was backed up with a saved diff and followed by a full rerun: unit tests,
+the 48 T3 integration questions, the 70 test queries, the 30 regression questions, the 57 holdout questions and the
+verifier fault injection. The architecture, the models, the stored data and the indexes are unchanged.
+
+- **Dense retrieval:** exact filtered search over the metadata filters (FAISS `IndexIDMap2`).
+- **Subsidiaries:** plain Exhibit 21 lines ("Name, Inc. (MN)") are parsed, and graph facts match a subsidiary by its
+  distinctive word.
+- **Verifier:** a claim that names the wrong company or reverses a direction word (increased/decreased, rose/fell,
+  higher/lower) is no longer supported; filings take precedence over other sources.
+- **Table answers:** dataset, risk and relation questions are answered from the stored tables; the superlative check
+  against the fact table is skipped for single-company questions (UQ09).
+- **Risk topics:** a category word that ends a topic phrase stays in the topic. "labor shortages" was read as the
+  supply-chain category, so only companies writing "labor costs" were found (H44).
+
+| Evaluation | Baseline (6df2bd8) | After |
+|---|---|---|
+| 70 test queries: accuracy (answerable) / answered / wrong shown | 0.719 / 0.812 / 9.4 % | 0.750 / 0.844 / 9.4 % |
+| Holdout 57: correct / wrong shown / abstained | 42 / 11 / 4 | 51 / 3 / 3 |
+| Fault injection: wrong company detected | 10 / 14 | 14 / 14 |
+| Fault injection: reversed direction detected | 2 / 7 | 7 / 7 |
+| Fault injection: changed number / fabricated sentence detected | 14 / 14 and 14 / 14 | 14 / 14 and 14 / 14 |
+| Fault injection: shifted year detected | 10 / 11 | 10 / 11 |
+| Fault injection: true claim kept despite a wrong citation | 12 / 12 | 12 / 12 |
+
+All 165 unit tests pass, including the slow app smoke tests. The H44 fix changed no other answer: the 70 test
+queries, the 30 regression questions and the 48 T3 questions are identical to the run before it.
+
+**These gains are not an independent estimate.** The 70 test and 30 regression questions already guided the repairs
+in section 13, and the holdout and fault-injection cases guided these, so every set above is now a development set
+and the gains are optimistic; an unbiased figure needs a fresh question set. Remaining limits: one shifted-year
+corruption is still accepted; Target has no SUBSIDIARY_OF relations until the index is rebuilt; the intent
+training data contains three test queries verbatim. Diffs, backups and run outputs: `.git/cleanup_backups/`
+(`p_out/base`, `p_out/uq09`, `p_out/h44`).
+
 ## Appendix: reproduction
 See README.md. One command per step; all random seeds are fixed (intent training 42, data
 generation 13, dev set 5, claim set 11, MinHash 42).

@@ -32,3 +32,20 @@ def test_header_labels_only_when_unambiguous():
 def test_keyword_baseline_and_title_similarity():
     assert keyword_classify("A ransomware attack or data breach could expose personal data.") == "cybersecurity"
     assert similar("We face risks related to cybersecurity threats.", "We face risks related to cybersecurity threats and incidents.") > 0.5
+
+
+def test_category_word_inside_topic_phrase_is_kept():
+    """"labor shortages" is a topic, not the supply-chain category (holdout H44)."""
+    import re
+    from finvest.investigation import risk_answers as ra
+    labor = ("Which companies mention labor shortages or labor costs "
+             "in the risk factors of their annual reports?")
+    groups = ra.topic_groups(ra.strip_category_words(labor), [])
+    assert len(groups) == 1
+    assert re.search(groups[0], "we may face labor shortages", re.I)
+    assert re.search(groups[0], "rising labor costs", re.I)
+    assert not re.search(groups[0], "labor unions", re.I)
+    # a plain category question is stripped exactly as before
+    supply = "Which companies mention supply chain risks?"
+    old = re.sub("|".join(ra.CATEGORY_WORDS.values()), " ", supply, flags=re.I)
+    assert ra.strip_category_words(supply) == old

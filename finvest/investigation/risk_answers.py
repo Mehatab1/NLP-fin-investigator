@@ -111,6 +111,25 @@ def word_pattern(word):
 PHRASE_MARK = r"\w*[\s-]+"
 
 
+def strip_category_words(question):
+    """
+    Remove category words so they do not become the topic, except where one ends a
+    topic phrase: in "labor shortages" the word "shortages" belongs to the topic,
+    not to the supply-chain category.
+    """
+    pattern = "|".join(CATEGORY_WORDS.values())
+    names = {n.lower() for ticker, name in SHORT.items() for n in (ticker, name)}
+
+    def replace(match):
+        before = re.findall(r"[a-z][a-z-]+", question[:match.start()].lower())
+        word = before[-1] if before else ""
+        is_topic_word = (len(word) >= 3 and word not in TOPIC_STOPWORDS
+                         and word not in names and not re.search(pattern, word, re.I))
+        return match.group(0) if is_topic_word else " "
+
+    return re.sub(pattern, replace, question, flags=re.I)
+
+
 def topic_match(groups, text):
     """
     A sentence of the text contains all topic groups (one may be missing when there are three or more);
@@ -166,7 +185,7 @@ def answer(database, question, max_titles=2):
     categories = [c for c, pattern in CATEGORY_WORDS.items() if re.search(pattern, question, re.I)]
     rows = [r for r in risks if r["ticker"] in companies]
 
-    category_free = re.sub("|".join(CATEGORY_WORDS.values()), " ", question, flags=re.I)
+    category_free = strip_category_words(question)
     groups = topic_groups(category_free, analysis["companies"] or companies)
     if groups:
         dedicated = bool(re.search(r"\b(dedicated|stand-?alone|separate|own risk factor|devot\w*)\b", question, re.I))
