@@ -80,13 +80,17 @@ with tab_ask:
             result = investigator.investigate(question.strip(), strategy=strategy)
 
         verification = result["verification"]
-        decision = verification["decision"]
-        badge = {"accept": "✅ verified", "accept_filtered": "✅ verified (unverified sentences removed)",
-                 "abstain": "⚠️ abstained", "retrieve_more": "⚠️ partly verified"}[decision]
-        if verification.get("system_computed"):
-            badge = "🧮 computed by the system from all extracted figures"
+        status = result.get("verification_status") or verification.get("status", "NOT VERIFIED")
+        badge = {"VERIFIED": "✅ VERIFIED", "PARTIALLY VERIFIED": "☑️ PARTIALLY VERIFIED (unverified sentences removed)",
+                 "CONFLICTING EVIDENCE": "⚔️ VERIFIED, CONFLICTING EVIDENCE FOUND", "NOT VERIFIED": "⚠️ NOT VERIFIED",
+                 "INSUFFICIENT EVIDENCE": "⚠️ INSUFFICIENT EVIDENCE"}.get(status, status)
+        if verification.get("computed_only"):
+            badge = "🧮 COMPUTED BY THE SYSTEM (statistics, not verified against documents)"
         st.subheader(f"Answer  {badge}")
         st.write(result["final_answer"])
+        if verification.get("system_computed"):
+            st.caption("Computed from the stored tables without the LLM; every line was checked against the "
+                       "rows and passages it names (see the claim-level verification below).")
         st.caption(f"Intent: {result['intent']} | rounds: {result['rounds']} | supported claims: "
                    f"{verification['supported_ratio']:.0%} | time: {result['timings'].get('total', 0):.1f}s")
 
@@ -95,8 +99,9 @@ with tab_ask:
             st.markdown("#### ✅ Supported facts")
             supported = [c for c in verification["claims"] if c["label"] == "supported"]
             for claim in supported:
-                st.markdown(f"- {claim['sentence']}  \n  <small>entailment {claim['entailment']}</small>",
-                            unsafe_allow_html=True)
+                detail = (f"entailment {claim['entailment']}" if claim.get("entailment") is not None
+                          else claim.get("reason", ""))
+                st.markdown(f"- {claim['sentence']}  \n  <small>{detail}</small>", unsafe_allow_html=True)
             for item in result["graph_facts"][:6]:
                 st.markdown(f"- {item['subject']} **{item['relation']}** {item['object']} {item['detail']} "
                             f"(found in {item['support_count']} passage(s))")
@@ -137,10 +142,8 @@ with tab_ask:
             st.markdown("#### ⚠️ Uncertainty")
             uncertain = [c for c in verification["claims"] if c["label"] != "supported"]
             for claim in uncertain:
-                reason = ("numbers not found in evidence" if claim.get("numbers_grounded") is False
-                          else "not entailed by evidence")
-                if claim["label"] == "abstention":
-                    reason = "model said the evidence is insufficient"
+                reason = claim.get("reason") or ("numbers not found in evidence" if claim.get("numbers_grounded") is False
+                                                 else "not entailed by evidence")
                 st.warning(f"{claim['label']}: {claim['sentence']} ({reason})")
             if not uncertain:
                 st.write("All generated claims were verified.")
@@ -151,7 +154,7 @@ with tab_ask:
         with st.expander("Raw model answer and claim-level verification"):
             st.write(result["answer"])
             st.dataframe(pd.DataFrame([{k: c.get(k) for k in ["label", "claim", "citations", "entailment",
-                                                             "contradiction", "numbers_grounded"]}
+                                                             "contradiction", "numbers_grounded", "reason"]}
                                        for c in verification["claims"]]))
         st.markdown("#### 📄 Evidence used in the prompt")
         show_evidence(result["context"], "ask")

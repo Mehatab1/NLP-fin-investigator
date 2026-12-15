@@ -25,7 +25,7 @@ from finvest.retrieval.normalise import normalise_query
 from finvest import config
 from finvest.generation import generator, verifier
 from finvest.investigation import contradictions, decomposer, facts as fact_tools
-from finvest.investigation.fact_table import LEAD_SENTENCE, FactTable, scan_answer
+from finvest.investigation.fact_table import LEAD_SENTENCE, FactTable, scan_answer_items, verify_scan_items
 from finvest.investigation import risk_answers
 from finvest.retrieval import query_analysis
 
@@ -99,22 +99,31 @@ class Investigator:
                                and _re.search(r"which compan|what compan|compan\w* (?:that|which)", question, _re.I)
                                and any(_re.search(p, question, _re.I) for p in risk_answers.CATEGORY_WORDS.values()))
         if risk_answers.is_risk_question(question) or disclosure_question:
-            computed = risk_answers.answer(self.retriever.kb.database, question)
+            computed = risk_answers.answer_with_items(self.retriever.kb.database, question)
         if computed is None:
             computed = self.fact_table.answer(question)
             mode = "fact_table"
         if computed is None:
-            computed = scan_answer(self.fact_table, question)
+            computed = scan_answer_items(self.fact_table, question)
             mode = "contradiction_scan"
         if computed is None:
             return None
-        text, rows = computed
+        text, rows = computed[0], computed[1]
+        items = computed[2] if len(computed) > 2 else None
         context, seen = [], set()
         for row in rows:
             if row.get("chunk_id") and row["chunk_id"] not in seen:
                 seen.add(row["chunk_id"])
                 context.append(self.retriever.describe(row["chunk_id"], 1.0))
-        if mode == "fact_table" and context:
+        if items is not None:
+            # Risk-table and scan answers: every line is checked against the stored rows / passages it names
+            # (no automatic acceptance); count and method sentences are marked as computed, not verified.
+            database = self.retriever.kb.database
+            claims = (risk_answers.verify_items(items, database) if mode == "risk_table"
+                      else verify_scan_items(items, database))
+            claims, text = self.cite_claims(claims, context)
+            verification = self.summarise_computed(claims)
+        elif mode == "fact_table" and context:
             verification = verifier.verify_answer(text, context[:20], [row["sentence"] for row in rows])
             # Sentences without figures (the computed order, fiscal-calendar notes) are produced by code
             claims = []
@@ -129,20 +138,25 @@ class Investigator:
                              "reason": "ranking computed by the system from the verified figures"}
                 claims.append(claim)
             verification = verifier.summarise(claims)
+            if verification["decision"] != "accept":
+                verification["decision"] = "abstain"
         else:
-            # Corpus statistics are computed by code, not generated; they are labelled as such.
-            verification = {"claims": [], "supported_ratio": 1.0, "decision": "accept", "system_computed": True}
-        if verification["decision"] != "accept":
-            verification["decision"] = "abstain"
+            # A fact-table answer without any passage cannot be verified: it is not shown as verified.
+            verification = {"claims": [{"sentence": text, "claim": text, "citations": [], "label": "unsupported",
+                                        "reason": "no source passage to verify the figures against"}],
+                            "supported_ratio": 0.0, "decision": "abstain"}
+        verification["system_computed"] = True
         analysis = query_analysis.analyse(question)
         report = {"genuine_contradictions": [], "explained_differences": [], "consistent": []}
+        verification["status"] = verifier.verification_status(verification)
         return {
             "question": question, "intent": intent, "strategy": mode, "sub_questions": [
                 {"question": f"{mode.replace('_', ' ')} over the whole corpus", "retrieval": {"strategy": mode},
                  "results": [c["chunk_id"] for c in context]}],
             "evidence": context, "facts": rows, "graph_facts": [], "contradictions": report, "inferences": [],
             "missing": self.find_missing(question, [], rows, context or [{}], []),
-            "answer": text, "context": context[:20], "verification": verification, "rounds": 1,
+            "answer": text, "context": context if items is not None else context[:20],
+            "verification": verification, "verification_status": verification["status"], "rounds": 1,
             "final_answer": self.final_answer(text, verification) + self.coverage_note(analysis),
             "generation": {"prompt_tokens": 0, "new_tokens": 0, "generation_seconds": 0.0, "model": f"{mode} (no LLM)"},
             "timings": {"total": round(time.perf_counter() - started, 3)},
@@ -193,14 +207,18 @@ class Investigator:
             if chunk_id is not None and chunk_id not in seen:
                 seen.add(chunk_id)
                 context.append(self.retriever.describe(chunk_id, 1.0))
-        verification = {"claims": [], "supported_ratio": 1.0, "decision": "accept", "system_computed": True}
+        claims, text = self.cite_claims([self.check_relation_claim(text, used, parent, asks_place)], context)
+        verification = self.summarise_computed(claims)
+        verification["system_computed"] = True
+        verification["status"] = verifier.verification_status(verification)
         report = {"genuine_contradictions": [], "explained_differences": [], "consistent": []}
         return {
             "question": question, "intent": intent, "strategy": "relation_table", "sub_questions": [
                 {"question": "relation table (Exhibit 21 lists)", "retrieval": {"strategy": "relation_table"},
                  "results": [c["chunk_id"] for c in context]}],
             "evidence": context, "facts": [], "graph_facts": used, "contradictions": report, "inferences": [],
-            "missing": [], "answer": text, "context": context, "verification": verification, "rounds": 1,
+            "missing": [], "answer": text, "context": context, "verification": verification,
+            "verification_status": verification["status"], "rounds": 1,
             "final_answer": self.final_answer(text, verification),
             "generation": {"prompt_tokens": 0, "new_tokens": 0, "generation_seconds": 0.0,
                            "model": "relation_table (no LLM)"},
@@ -214,6 +232,65 @@ class Investigator:
             if row["doc_id"] == fact["doc_id"] and (needle in row["text"] or fact["subject"] in row["text"]):
                 return chunk_id
         return None
+
+    def check_relation_claim(self, text, used, parent, asks_place):
+        """
+        A relation-table answer is one claim. It is supported only if, for every relation it uses, the source
+        document is the parent's own subsidiary list (relationship direction: the subsidiary belongs to the
+        company whose Exhibit 21 lists it) and the passage contains the subsidiary (and, for "where", the place).
+        """
+        database, problems, chunk_ids = self.retriever.kb.database, [], []
+        for fact in used:
+            document = database.document(fact["doc_id"]) or {}
+            if document.get("ticker") != parent:
+                problems.append(f"{document.get('file_name', 'the source')} is not {parent}'s own filing")
+            if document.get("doc_type") not in (None, "subsidiary_list"):
+                problems.append(f"{document.get('file_name')} is not a list of subsidiaries")
+            chunk_id = self.evidence_chunk(fact)
+            row = self.retriever.chunk_table().get(chunk_id) if chunk_id is not None else None
+            if row is None:
+                problems.append(f"no passage of the source contains {fact['subject']}")
+                continue
+            chunk_ids.append(chunk_id)
+            if fact["relation"] == "INCORPORATED_IN" and fact["object"] not in row["text"]:
+                problems.append(f"the passage does not name {fact['object']}")
+        return {"sentence": text, "claim": text, "citations": [], "chunk_ids": chunk_ids, "cited": bool(chunk_ids),
+                "label": "unsupported" if problems or not used else "supported",
+                "reason": "; ".join(dict.fromkeys(problems)) if problems else
+                ("place checked in the subsidiary list" if asks_place else
+                 "subsidiary found in the parent's own Exhibit 21 list"),
+                "numbers_grounded": None, "entailment": None, "contradiction": None, "evidence": ""}
+
+    def cite_claims(self, claims, context):
+        """
+        Give every claim of a computed answer passage-level citations [n] into 'context' (passages are added
+        when missing) and return (claims, answer text rebuilt from the cited sentences).
+        """
+        position = {item["chunk_id"]: number for number, item in enumerate(context, start=1)}
+        for claim in claims:
+            for chunk_id in claim.get("chunk_ids", []):
+                if chunk_id not in position:
+                    context.append(self.retriever.describe(chunk_id, 1.0))
+                    position[chunk_id] = len(context)
+            claim["citations"] = sorted({position[c] for c in claim.get("chunk_ids", [])})
+            claim["sentence"] = claim["claim"] + (" " + "".join(f"[{n}]" for n in claim["citations"])
+                                                  if claim["citations"] else "")
+        return claims, " ".join(claim["sentence"] for claim in claims)
+
+    @staticmethod
+    def summarise_computed(claims):
+        """
+        Decision for a computed answer: accept / accept_filtered as for generated answers, otherwise abstain.
+        An answer made only of system-computed sentences (counts, method notes) stays visible but is marked
+        computed_only: it is computed, not verified against documents.
+        """
+        verification = verifier.summarise(claims)
+        factual = [c for c in claims if c["label"] != "abstention"]
+        if not factual and claims:
+            verification.update(decision="accept", computed_only=True)
+        elif verification["decision"] == "retrieve_more":
+            verification["decision"] = "abstain"
+        return verification
 
     # ------------------------------------------------------------------ main entry
     def investigate(self, question, strategy="adaptive", generate_answer=True):
@@ -282,17 +359,27 @@ class Investigator:
             if verification["decision"] not in ("accept", "accept_filtered"):
                 verification["decision"] = "abstain"
         self.apply_decline_rules(verification, findings["analysis"])
+        status = verifier.verification_status(verification, conflicts=self.has_conflicts(findings))
+        if verification is not None:
+            verification["status"] = status
         timings["verification"] = time.perf_counter() - step
         timings["total"] = time.perf_counter() - started
 
         result.update({
             "answer": answer, "context": context, "verification": verification, "rounds": rounds,
+            "verification_status": status,
             "final_answer": self.compose_final_answer(question, answer, verification, evidence, findings),
             "generation": generation_stats, "timings": {k: round(v, 3) for k, v in timings.items()},
         })
         return result
 
     # ------------------------------------------------------------------ helpers
+
+    @staticmethod
+    def has_conflicts(findings):
+        """True if the evidence analysis found a genuine contradiction (numeric or qualitative)."""
+        report = findings["contradiction_report"]
+        return bool(report["genuine_contradictions"] or report.get("qualitative", {}).get("genuine"))
 
     def plan_sub_questions(self, question, intent):
         """Split a multi-hop question into sub-questions; any other question is its own single sub-question."""

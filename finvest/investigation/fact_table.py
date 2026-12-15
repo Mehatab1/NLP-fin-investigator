@@ -223,6 +223,12 @@ class FactTable:
 
 def scan_answer(table, question):
     """Deterministic answer for dataset-wide contradiction questions (no single company)."""
+    result = scan_answer_items(table, question)
+    return None if result is None else result[:2]
+
+
+def scan_answer_items(table, question):
+    """Like scan_answer(), plus one item per answer line for claim verification: (text, rows, items) or None."""
     if not SCAN_WORDS.search(question):
         return None
     companies = query_analysis.find_companies(question)
@@ -235,20 +241,70 @@ def scan_answer(table, question):
         lines.append("Differences inside one press release are explained by context (business segment vs company total, "
                      "quarter vs full year, GAAP vs non-GAAP); pairs the system cannot explain are listed as 'needs review', "
                      "never as genuine contradictions.")
+        items = [{"sentence": line, "kind": "computed"} for line in lines]
         for category, explanation, a, b in result["examples"][:5]:
             lines.append(f"Example ({category.replace('_', ' ')}): {a['file_name']}: "
                          f"{fact_tools.format_value(a['value'], a['unit'])} vs {fact_tools.format_value(b['value'], b['unit'])} - {explanation}.")
+            items.append({"sentence": lines[-1], "kind": "pair", "a": a, "b": b, "category": category,
+                          "same_document": True})
         rows = [a for _, _, a, _ in result["examples"][:5]] + [b for _, _, _, b in result["examples"][:5]]
-        return " ".join(lines), rows
+        return " ".join(lines), rows, items
     result = table.scan_contradictions(ticker=companies[0] if len(companies) == 1 else None)
     lines = [f"{result['facts_compared']} extracted figures were compared per company and metric. "
              f"Genuine contradictions (same company, metric, period, scope and basis): {result['total_genuine']}. "
              "Explained differences: " + ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in sorted(result['explained_counts'].items())) + "."]
-    rows = []
+    rows, items = [], [{"sentence": lines[0], "kind": "computed"}]
     for pair in result["genuine_contradictions"][:6]:
         a, b = pair["fact_a"], pair["fact_b"]
         lines.append(f"{a['ticker']} {a['metric'].replace('_', ' ')} {fact_tools.describe_period(a)}: "
                      f"{a['file_name']} reports {fact_tools.format_value(a['value'], a['unit'])}, "
                      f"{b['file_name']} reports {fact_tools.format_value(b['value'], b['unit'])}.")
         rows += [a, b]
-    return " ".join(lines), rows
+        items.append({"sentence": lines[-1], "kind": "pair", "a": a, "b": b, "category": "genuine_contradiction",
+                      "same_document": False})
+    return " ".join(lines), rows, items
+
+
+def verify_scan_items(items, database):
+    """
+    Check every line of a contradiction-scan answer (requirement F). For a reported pair both figures are
+    extracted again from their stored passages; the claim is supported only if both figures are found with
+    the stated values and the pair still gets the stated category (genuine contradiction, or the stated
+    explanation). Count sentences are computed by the system ("abstention": not a claim about a document).
+    """
+    results = []
+    for item in items:
+        base = {"sentence": item["sentence"], "claim": item["sentence"], "citations": [], "evidence": "",
+                "numbers_grounded": None, "entailment": None, "contradiction": None}
+        if item["kind"] != "pair":
+            results.append({**base, "label": "abstention", "chunk_ids": [], "cited": False,
+                            "reason": "computed by the system (counts over all extracted figures)"})
+            continue
+        found, problems = [], []
+        for fact in (item["a"], item["b"]):
+            chunk = database.chunk(fact["chunk_id"]) if fact.get("chunk_id") is not None else None
+            if chunk is None:
+                problems.append(f"the passage of {fact.get('file_name')} was not found")
+                continue
+            again = [f for f in fact_tools.extract_facts(chunk)
+                     if f["metric"] == fact["metric"] and f["sentence"] == fact["sentence"]
+                     and abs(f["value"] - fact["value"]) <= 1e-6 * max(1.0, abs(fact["value"]))]
+            if not again:
+                problems.append(f"the figure was not found again in {fact.get('file_name')}")
+            else:
+                found.append(again[0])
+        if not problems:
+            category, _ = classify_pair(found[0], found[1])
+            stated = item["category"]
+            if item.get("same_document") and category == "genuine_contradiction":
+                category = "unexplained_needs_review"
+            if category != stated:
+                problems.append(f"the figures are classified as {category.replace('_', ' ')}, "
+                                f"not {stated.replace('_', ' ')}")
+        chunk_ids = [item["a"].get("chunk_id"), item["b"].get("chunk_id")]
+        results.append({**base, "chunk_ids": [c for c in chunk_ids if c is not None], "cited": True,
+                        "label": "unsupported" if problems else "supported",
+                        "reason": "; ".join(problems) if problems else
+                        "both figures found again in their passages; classification confirmed",
+                        "evidence": " | ".join(f["sentence"] for f in found)})
+    return results

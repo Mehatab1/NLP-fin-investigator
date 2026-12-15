@@ -152,8 +152,9 @@ def topic_score(groups, row):
 
 
 def topic_answer(rows, groups, companies, years, dedicated):
-    """Which companies have a risk factor about the topic (in the title if 'dedicated', else anywhere in the text)."""
-    lines, used = [], []
+    """Which companies have a risk factor about the topic (in the title if 'dedicated', else anywhere in the text).
+    Returns (text, rows used, items): one item per answer line, used by verify_items()."""
+    lines, used, items = [], [], []
     hits = [r for r in rows if topic_match(groups, r["title"]) or (not dedicated and topic_match(groups, r["text"]))]
     asked_years = years or sorted({r["filing_year"] for r in rows})
     for ticker in companies:
@@ -165,17 +166,32 @@ def topic_answer(rows, groups, companies, years, dedicated):
                 titles = "; ".join(f"\"{r['title'][:160]}\"" for r in own[:2])
                 lines.append(f"{SHORT[ticker]} {year} 10-K: yes - {len(own)} risk factor(s), e.g. {titles} ({own[0]['file_name']}).")
                 used += own[:2]
+                items.append({"sentence": lines[-1], "kind": "topic_yes", "ticker": ticker, "year": year,
+                              "rows": own[:2], "groups": groups, "dedicated": dedicated})
             elif had_section and (years or len(companies) <= 2):
                 lines.append(f"{SHORT[ticker]} {year} 10-K: no risk factor {'title' if dedicated else 'text'} on this topic was found.")
+                items.append({"sentence": lines[-1], "kind": "topic_no", "ticker": ticker, "year": year, "rows": [],
+                              "groups": groups, "dedicated": dedicated})
     if not used:
-        return (f"No 10-K risk factor {'title' if dedicated else ''} in the corpus matches the topic of the question "
-                f"for {', '.join(SHORT[c] for c in companies)}.").replace("  ", " "), []
+        text = (f"No 10-K risk factor {'title' if dedicated else ''} in the corpus matches the topic of the question "
+                f"for {', '.join(SHORT[c] for c in companies)}.").replace("  ", " ")
+        return text, [], [{"sentence": text, "kind": "topic_none", "companies": list(companies), "rows": [],
+                           "groups": groups, "dedicated": dedicated, "all_rows": rows}]
     lines.append("Matching is by the topic words of the question in the risk-factor " + ("titles" if dedicated else "titles and texts") + ".")
-    return " ".join(lines), used
+    items.append({"sentence": lines[-1], "kind": "note", "rows": []})
+    for item in items:
+        item["all_rows"] = rows
+    return " ".join(lines), used, items
 
 
 def answer(database, question, max_titles=2):
     """Return (answer text, risk rows used) or None if the risk table is empty."""
+    result = answer_with_items(database, question, max_titles)
+    return None if result is None else result[:2]
+
+
+def answer_with_items(database, question, max_titles=2):
+    """Like answer(), plus one item per answer line for claim verification: (text, rows, items) or None."""
     risks = database.risks()
     if not risks:
         return None
@@ -198,13 +214,15 @@ def answer(database, question, max_titles=2):
 
 def change_answer(rows, companies, years, max_titles):
     """How the risk factors of each company changed between the first and the last year asked about."""
-    lines, used = [], []
+    lines, used, items = [], [], []
     first, last = min(years), max(years)
     for ticker in companies:
         old = [r for r in rows if r["ticker"] == ticker and r["filing_year"] == first]
         new = [r for r in rows if r["ticker"] == ticker and r["filing_year"] == last]
         if not old or not new:
             lines.append(f"{SHORT[ticker]}: no risk-factor section for both {first} and {last} is in the corpus.")
+            items.append({"sentence": lines[-1], "kind": "missing_years", "ticker": ticker, "years": [first, last],
+                          "rows": [], "all_rows": rows})
             continue
         added = [r for r in new if max(similar(r["title"], o["title"]) for o in old) < 0.5]
         removed = [r for r in old if max(similar(r["title"], n["title"]) for n in new) < 0.5]
@@ -214,18 +232,22 @@ def change_answer(rows, companies, years, max_titles):
         lines.append(f"{SHORT[ticker]}'s 10-K risk factors: {len(old)} in the {first} filing ({old[0]['file_name']}) and "
                      f"{len(new)} in the {last} filing ({new[0]['file_name']}). Changes by category (classified): "
                      f"{', '.join(changes) if changes else 'none'}.")
+        items.append({"sentence": lines[-1], "kind": "computed", "rows": [old[0], new[0]]})
         for r in added[:max_titles + 1]:
             lines.append(f"New in {last}: \"{r['title']}\" [{r['category'].replace('_', ' ')}].")
             used.append(r)
+            items.append({"sentence": lines[-1], "kind": "title", "ticker": ticker, "year": last, "rows": [r],
+                          "category": r["category"]})
         for r in removed[:max_titles]:
             lines.append(f"No longer present in {last}: \"{r['title']}\".")
             used.append(r)
-    return " ".join(lines), used
+            items.append({"sentence": lines[-1], "kind": "title", "ticker": ticker, "year": first, "rows": [r]})
+    return " ".join(lines), used, items
 
 
 def category_answer(rows, companies, years, categories, max_titles):
     """Risk factors per company, counted by filing year and category, with the highest-scoring examples."""
-    lines, used = [], []
+    lines, used, claims = [], [], []
     if years:
         rows = [r for r in rows if r["filing_year"] in years] or rows
     if categories:
@@ -234,17 +256,122 @@ def category_answer(rows, companies, years, categories, max_titles):
     for r in rows:
         by_company[r["ticker"]].append(r)
     if not by_company:
-        return (f"No risk factors of the requested category were found for {', '.join(SHORT[c] for c in companies)} "
-                f"in the 10-K risk sections of the corpus.", [])
+        text = (f"No risk factors of the requested category were found for {', '.join(SHORT[c] for c in companies)} "
+                f"in the 10-K risk sections of the corpus.")
+        return text, [], [{"sentence": text, "kind": "computed", "rows": []}]
     for ticker, items in sorted(by_company.items()):
         per_year = Counter(r["filing_year"] for r in items)
         per_category = Counter(r["category"] for r in items)
         summary = ", ".join(f"{c.replace('_', ' ')} {n}" for c, n in per_category.most_common())
         lines.append(f"{SHORT[ticker]} ({', '.join(f'{y} 10-K: {n}' for y, n in sorted(per_year.items()))} risk factors; "
                      f"by category: {summary}).")
+        claims.append({"sentence": lines[-1], "kind": "computed", "rows": []})
         for r in sorted(items, key=lambda r: -r["score"])[:max_titles]:
             lines.append(f"Example [{r['category'].replace('_', ' ')}, {r['filing_year']} 10-K]: \"{r['title']}\" ({r['file_name']}).")
             used.append(r)
+            claims.append({"sentence": lines[-1], "kind": "title", "ticker": ticker, "year": r["filing_year"],
+                           "rows": [r], "category": r["category"]})
     lines.append("Categories are assigned by a zero-shot NLI classifier (evaluated against the companies' own "
                  "section headers, see the report).")
-    return " ".join(lines), used
+    claims.append({"sentence": lines[-1], "kind": "note", "rows": []})
+    return " ".join(lines), used, claims
+
+
+# ---------------------------------------------------------------------------
+# Claim verification of risk-table answers (requirement F)
+# ---------------------------------------------------------------------------
+def topic_sentence(groups, text):
+    """The first sentence of 'text' that matches the topic (the evidence for a topic claim), or None."""
+    for sentence in re.split(r"(?<=[.;])\s+", text or ""):
+        if topic_match(groups, sentence):
+            return sentence
+    return None
+
+
+def provenance_problem(row, database):
+    """Why the row's passage cannot be traced to its filing ("" if it can)."""
+    if database is None:
+        return ""
+    chunk = database.chunk(row["chunk_id"]) if row.get("chunk_id") is not None else None
+    if chunk is None:
+        return "the cited passage does not exist"
+    if chunk["doc_id"] != row["doc_id"] or chunk["ticker"] != row["ticker"]:
+        return "the cited passage belongs to another filing"
+    return ""
+
+
+def claim(item, label, reason, chunk_ids=(), evidence=""):
+    return {"sentence": item["sentence"], "claim": item["sentence"], "citations": [], "label": label,
+            "reason": reason, "chunk_ids": [c for c in chunk_ids if c is not None], "evidence": evidence,
+            "cited": bool(chunk_ids), "numbers_grounded": None, "entailment": None, "contradiction": None}
+
+
+def verify_items(items, database=None):
+    """
+    Check every line of a risk-table answer against the stored risk factors it names. Returns claim dicts
+    in the verifier's format (label supported / contradicted / unsupported, or abstention for system notes):
+
+      topic_yes      for each named risk factor: same company and filing year as the line, its title quoted
+                     exactly, a sentence of its title or text matches the topic, and its passage is part of
+                     the same filing
+      topic_no/none  the absence is re-checked over all stored risk factors of that company and year
+      title          the named risk factor has the stated company, year, title (and category)
+      missing_years  re-checked over the stored risk factors
+      computed/note  counts and method notes produced by code: not claims about a document ("abstention")
+    """
+    results = []
+    for item in items:
+        kind, rows = item["kind"], item.get("rows", [])
+        if kind in ("computed", "note"):
+            results.append(claim(item, "abstention", "computed by the system (counts or method), not a statement "
+                                                     "taken from a document", [r.get("chunk_id") for r in rows]))
+            continue
+        if kind in ("topic_no", "topic_none", "missing_years"):
+            pool = item.get("all_rows", [])
+            if kind == "topic_no":
+                pool = [r for r in pool if r["ticker"] == item["ticker"] and r["filing_year"] == item["year"]]
+            if kind == "missing_years":
+                years = {r["filing_year"] for r in pool if r["ticker"] == item["ticker"]}
+                ok = not set(item["years"]) <= years
+                results.append(claim(item, "supported" if ok else "contradicted",
+                                     "re-checked over the stored risk factors" if ok else
+                                     "risk factors for both years are stored"))
+                continue
+            hits = [r for r in pool if topic_match(item["groups"], r["title"])
+                    or (not item["dedicated"] and topic_match(item["groups"], r["text"]))]
+            reference = [pool[0]["chunk_id"]] if pool and kind == "topic_no" else []
+            results.append(claim(item, "contradicted" if hits else "supported",
+                                 f"{len(hits)} stored risk factor(s) do match the topic" if hits else
+                                 f"absence re-checked over {len(pool)} stored risk factor(s)", reference))
+            continue
+        problems, evidence = [], []
+        for row in rows:
+            if kind == "topic_yes":
+                # the line names the filing as "<Company> <year> 10-K"
+                if not item["sentence"].startswith(f"{SHORT.get(row['ticker'], row['ticker'])} {row['filing_year']} 10-K"):
+                    problems.append(f"{row['file_name']} is not the filing (company and year) the line names")
+            elif row["ticker"] != item.get("ticker") or row["filing_year"] != item.get("year"):
+                problems.append(f"{row['file_name']} is not the filing (company and year) the line names")
+            if row["title"][:160] not in item["sentence"]:
+                problems.append("the quoted title differs from the stored risk factor")
+            if kind == "title" and item.get("category") and item["category"] != row["category"]:
+                problems.append("the stored category differs")
+            if kind == "topic_yes":
+                found = topic_sentence(item["groups"], row["title"]) or (
+                    None if item["dedicated"] else topic_sentence(item["groups"], row["text"]))
+                if found is None:
+                    problems.append(f"no sentence of the risk factor in {row['file_name']} matches the topic")
+                else:
+                    evidence.append(found)
+            problem = provenance_problem(row, database)
+            if problem:
+                problems.append(problem)
+        if not rows:
+            problems.append("no stored risk factor supports the line")
+        chunk_ids = [r.get("chunk_id") for r in rows]
+        if problems:
+            results.append(claim(item, "unsupported", "; ".join(dict.fromkeys(problems)), chunk_ids))
+        else:
+            results.append(claim(item, "supported", "matched against the stored risk factor(s) of that filing",
+                                 chunk_ids, " | ".join(evidence)))
+    return results

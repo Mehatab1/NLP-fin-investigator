@@ -389,6 +389,35 @@ def summarise(results):
     return {"claims": results, "supported_ratio": round(ratio, 3), "decision": decision}
 
 
+# Verification outcomes shown to the user (the "decision" field keeps its meaning for the evaluation scripts)
+STATUSES = ("VERIFIED", "PARTIALLY VERIFIED", "CONFLICTING EVIDENCE", "NOT VERIFIED", "INSUFFICIENT EVIDENCE")
+
+
+def verification_status(verification, conflicts=False):
+    """
+    One outcome per answer:
+      VERIFIED              the answer was accepted: every factual claim is supported
+      CONFLICTING EVIDENCE  accepted, but the evidence analysis found a genuine contradiction
+      PARTIALLY VERIFIED    contradicted / unverified sentences were removed (accept_filtered)
+      NOT VERIFIED          declined because claims could not be verified, verification was off,
+                            or the answer only holds system-computed statistics (computed_only)
+      INSUFFICIENT EVIDENCE declined without any checkable claim, out of scope, or ambiguous
+    """
+    if verification is None:
+        return "NOT VERIFIED"
+    if verification.get("out_of_scope") or verification.get("ambiguous"):
+        return "INSUFFICIENT EVIDENCE"
+    if verification.get("computed_only"):
+        return "NOT VERIFIED"
+    decision = verification.get("decision")
+    if decision == "accept":
+        return "CONFLICTING EVIDENCE" if conflicts else "VERIFIED"
+    if decision == "accept_filtered":
+        return "PARTIALLY VERIFIED"
+    factual = [c for c in verification.get("claims", []) if c.get("label") != "abstention"]
+    return "NOT VERIFIED" if factual else "INSUFFICIENT EVIDENCE"
+
+
 def apply_system_verdict(verification, verdict):
     """
     Conclusion sentences ("the note is therefore incorrect", "the claim is not supported")
