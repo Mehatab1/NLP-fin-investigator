@@ -176,6 +176,20 @@ class Database:
               r["text"], r["category"], r["score"], r["keyword_category"]) for r in rows])
         self.connection.commit()
 
+    def insert_risks(self, doc_id, rows):
+        """
+        Store the risk factors of ONE document (incremental upload). One transaction: the document's old rows
+        are deleted and the new ones inserted, so running it again never duplicates rows, and an error
+        rolls everything back (the existing rows stay as they were). Other documents are not touched.
+        """
+        with self.connection:
+            self.connection.execute("DELETE FROM risk_factors WHERE doc_id = ?", (doc_id,))
+            self.connection.executemany(
+                "INSERT INTO risk_factors (doc_id, chunk_id, ticker, filing_year, header, header_category, title, "
+                "text, category, score, keyword_category) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [(doc_id, r["chunk_id"], r["ticker"], r["filing_year"], r["header"], r["header_category"], r["title"],
+                  r["text"], r["category"], r["score"], r["keyword_category"]) for r in rows])
+
     def risks(self):
         return [dict(row) for row in self.connection.execute(
             "SELECT r.*, d.file_name FROM risk_factors r JOIN documents d ON r.doc_id = d.doc_id")]

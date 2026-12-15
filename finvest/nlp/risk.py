@@ -114,6 +114,40 @@ def segment_risks(text):
     return [risk for risk in risks if len(risk["text"].split()) >= 40]
 
 
+def document_risk_rows(text, document, chunks):
+    """
+    Risk-factor rows of ONE risk_factors document, used by scripts/build_risks.py (whole corpus) and by
+    KnowledgeBase.add_document (one upload). document: dict with doc_id, ticker, document_date (or
+    fiscal_year); chunks: the document's chunk rows (others are ignored). Each risk factor is linked to the
+    chunk that contains the first words of its title (else the document's first chunk).
+    Category and score are added by classify_rows.
+    """
+    doc_chunks = [c for c in chunks if c["doc_id"] == document["doc_id"]]
+    if not doc_chunks:
+        return []
+    if document.get("document_date"):
+        year = int(str(document["document_date"])[:4])
+    elif document.get("fiscal_year"):
+        year = int(document["fiscal_year"])
+    else:
+        raise ValueError("the document has no filing date or fiscal year")
+    rows = []
+    for item in segment_risks(text):
+        probe = " ".join(item["title"].split()[:8])
+        chunk_id = next((c["chunk_id"] for c in doc_chunks if probe in c["text"]), doc_chunks[0]["chunk_id"])
+        rows.append({"doc_id": document["doc_id"], "chunk_id": chunk_id, "ticker": document["ticker"],
+                     "filing_year": year, "header": item["header"], "header_category": header_category(item["header"]),
+                     "title": item["title"], "text": item["text"], "keyword_category": keyword_classify(item["text"])})
+    return rows
+
+
+def classify_rows(rows):
+    """Add the zero-shot NLI category and its probability to every risk-factor row (in place)."""
+    for row, (category, score) in zip(rows, zero_shot_classify([row["text"] for row in rows])):
+        row["category"], row["score"] = category, score
+    return rows
+
+
 def keyword_classify(text):
     lowered = text.lower()
     scores = {category: sum(lowered.count(word) for word in words) for category, words in KEYWORDS.items()}

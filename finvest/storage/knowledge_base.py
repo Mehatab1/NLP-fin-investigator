@@ -12,6 +12,7 @@ documents can be added at any time without rebuilding (requirement A).
 
     file -> parse -> clean -> exact duplicate? -> near duplicate? -> metadata
          -> classify -> chunk -> BM25 + embeddings -> entities -> relations
+         -> (risk_factors documents) risk-factor segmentation + classification
 """
 
 import time
@@ -60,7 +61,8 @@ class KnowledgeBase:
         started = time.perf_counter()
         hints = hints or {}
         path = Path(path)
-        text = preprocessing.preprocess(parsers.parse_document(path))
+        raw_text = parsers.parse_document(path)
+        text = preprocessing.preprocess(raw_text)
         if len(text.split()) < 20:
             return {"file": path.name, "status": "skipped_empty"}
 
@@ -113,9 +115,37 @@ class KnowledgeBase:
         if self.run_nlp:
             relation_count = self.store_entities_and_relations(text, doc_id, record, chunk_rows)
 
-        return {"file": path.name, "status": "indexed", "doc_id": doc_id, "doc_type": record["doc_type"],
-                "predicted_type": predicted_type, "ticker": record["ticker"], "chunks": len(chunk_rows),
-                "relations": relation_count, "seconds": round(time.perf_counter() - started, 2)}
+        # 6) Risk factors of a 10-K Item 1A document (requirement A: incremental, no rebuild)
+        risk_status = None
+        if self.run_nlp and record["doc_type"] == "risk_factors":
+            risk_status = self.store_risks(raw_text, doc_id, record, chunk_rows)
+
+        summary = {"file": path.name, "status": "indexed", "doc_id": doc_id, "doc_type": record["doc_type"],
+                   "predicted_type": predicted_type, "ticker": record["ticker"], "chunks": len(chunk_rows),
+                   "relations": relation_count, "seconds": round(time.perf_counter() - started, 2)}
+        if risk_status is not None:
+            summary["risk_factors"] = risk_status
+        return summary
+
+    def store_risks(self, raw_text, doc_id, record, chunk_rows):
+        """
+        Segment, classify and store the risk factors of one risk_factors document. A failure is reported in
+        the returned status and leaves every stored risk factor unchanged (Database.insert_risks is atomic);
+        the document's chunks stay indexed and searchable either way.
+        """
+        from finvest.nlp import risk
+        if not record.get("ticker"):
+            return "skipped: the company of the document was not recognised"
+        try:
+            document = {"doc_id": doc_id, "ticker": record["ticker"], "document_date": record.get("document_date"),
+                        "fiscal_year": record.get("fiscal_year")}
+            rows = risk.document_risk_rows(raw_text, document, chunk_rows)
+            if not rows:
+                return "no risk factors found"
+            self.database.insert_risks(doc_id, risk.classify_rows(rows))
+            return f"{len(rows)} risk factors stored"
+        except Exception as error:   # reported, never fatal for the upload
+            return f"failed: {type(error).__name__}: {error}"
 
     def index_chunks(self, text, doc_id, meta):
         """Split the text into chunks, store them and add them to the BM25 and dense indexes. Returns the chunk rows."""

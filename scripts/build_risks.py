@@ -23,17 +23,8 @@ def main():
     started = time.perf_counter()
     for document in documents:
         text = paths[document["file_name"]].read_text(encoding="utf-8")
-        doc_chunks = [c for c in chunks if c["doc_id"] == document["doc_id"]]
-        for item in risk.segment_risks(text):
-            probe = " ".join(item["title"].split()[:8])
-            chunk_id = next((c["chunk_id"] for c in doc_chunks if probe in c["text"]), doc_chunks[0]["chunk_id"])
-            rows.append({"doc_id": document["doc_id"], "chunk_id": chunk_id, "ticker": document["ticker"],
-                         "filing_year": int(document["document_date"][:4]), "header": item["header"],
-                         "header_category": risk.header_category(item["header"]), "title": item["title"],
-                         "text": item["text"], "keyword_category": risk.keyword_classify(item["text"])})
-    predictions = risk.zero_shot_classify([row["text"] for row in rows])
-    for row, (category, score) in zip(rows, predictions):
-        row["category"], row["score"] = category, score
+        rows += risk.document_risk_rows(text, document, chunks)   # same code path as an upload
+    risk.classify_rows(rows)
     database.replace_risks(rows)
     print(f"{len(rows)} risk factors from {len(documents)} documents classified in {time.perf_counter() - started:.1f}s")
 
