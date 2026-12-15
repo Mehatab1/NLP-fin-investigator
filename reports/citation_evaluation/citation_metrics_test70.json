@@ -1,0 +1,26 @@
+{
+  "answers": 64,
+  "claims": 80,
+  "claim_support_rate": 0.775,
+  "shown_claims": 62,
+  "shown_with_generated_citation": 56,
+  "shown_with_displayed_citation": 57,
+  "precision_before": 0.607,
+  "precision_after": 0.754,
+  "incorrect_citation_rate_before": 0.393,
+  "incorrect_citation_rate_after": 0.246,
+  "citation_recall_after": 0.694,
+  "status_counts": {
+    "correct": 34,
+    "computed": 19,
+    "corrected": 8,
+    "added": 1
+  },
+  "table_claims": {
+    "supported": 8,
+    "abstention": 2
+  },
+  "set": "test70",
+  "seconds": 118.5,
+  "note": "automated metrics computed by the verifier; human_label in citation_review.csv is for manual review and is empty until a person fills it in"
+}

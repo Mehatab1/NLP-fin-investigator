@@ -389,6 +389,67 @@ def summarise(results):
     return {"claims": results, "supported_ratio": round(ratio, 3), "decision": decision}
 
 
+def passage_supports(claim_text, passage):
+    """True if ONE passage on its own supports the claim (no computed premises, no other passages)."""
+    return check_claim(claim_text, [passage])["label"] == "supported"
+
+
+def align_citations(verification, evidence):
+    """
+    Citation alignment (requirement E4). For every supported claim, each passage it cites is checked ON ITS
+    OWN (entailment, numbers, and company / metric / period of any figure, via check_claim):
+      correct     a cited passage supports the claim by itself; only those citations are kept
+      corrected   no cited passage does, another passage does: the citation is replaced by the best one
+      added       the claim had no citation and one passage supports it
+      computed    the claim is supported only by the system's computed facts / analysis or by several
+                  passages together: its citations are kept and marked as such
+      not verified  the claim itself is not supported (it is withheld or flagged by the decision rules)
+    Sets claim["citation_status"], claim["original_citations"], claim["citations"] (the displayed ones) and
+    rewrites claim["sentence"] with the displayed citations. Returns the verification.
+    """
+    if verification is None:
+        return verification
+    for claim in verification["claims"]:
+        original = [n for n in claim.get("citations", []) if 1 <= n <= len(evidence)]
+        claim["original_citations"] = list(claim.get("citations", []))
+        if claim["label"] == "abstention":
+            claim["citation_status"] = "not a claim"
+            continue
+        if claim["label"] != "supported":
+            claim["citation_status"] = "not verified"
+            continue
+        alone = [n for n in original if passage_supports(claim["claim"], evidence[n - 1])]
+        if alone:
+            status, shown = "correct", alone
+        else:
+            best, best_score = None, -1.0
+            for n in range(1, len(evidence) + 1):
+                if n in original:
+                    continue
+                result = check_claim(claim["claim"], [evidence[n - 1]])
+                if result["label"] == "supported" and result["entailment"] > best_score:
+                    best, best_score = n, result["entailment"]
+            if best is not None:
+                status, shown = ("corrected" if original else "added"), [best]
+            else:
+                status, shown = "computed", original
+        claim["citation_status"], claim["citations"] = status, shown
+        if shown != original:
+            claim["sentence"] = re.sub(r"\s*" + CITATION_PATTERN.pattern, "", claim["sentence"]).rstrip() + " " + \
+                "".join(f"[{n}]" for n in shown)
+    return verification
+
+
+def rewrite_citations(answer, verification, original_sentences):
+    """The answer text with every re-cited sentence replaced by its aligned version."""
+    if verification is None:
+        return answer
+    for claim, before in zip(verification["claims"], original_sentences):
+        if claim["sentence"] != before and before in answer:
+            answer = answer.replace(before, claim["sentence"], 1)
+    return answer
+
+
 # Verification outcomes shown to the user (the "decision" field keeps its meaning for the evaluation scripts)
 STATUSES = ("VERIFIED", "PARTIALLY VERIFIED", "CONFLICTING EVIDENCE", "NOT VERIFIED", "INSUFFICIENT EVIDENCE")
 

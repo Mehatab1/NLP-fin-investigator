@@ -116,8 +116,28 @@ with tab_ask:
                          f"**{fact_tools.format_value(a['value'], a['unit'])}** ({a['file_name']}) vs "
                          f"**{fact_tools.format_value(b['value'], b['unit'])}** ({b['file_name']}). "
                          f"NLI contradiction: {pair.get('nli_contradiction')}")
-            if not conflicts:
-                st.write("No genuine contradiction among the retrieved facts.")
+            qualitative = result["contradictions"].get("qualitative", {})
+            for pair in qualitative.get("genuine", []):
+                a, b = pair["statement_a"], pair["statement_b"]
+                st.error(f"Statements conflict: \"{a['sentence']}\" ({a['file_name']}, {a.get('document_date')}) vs "
+                         f"\"{b['sentence']}\" ({b['file_name']}, {b.get('document_date')}). "
+                         f"NLI contradiction: {pair['nli_contradiction']}")
+            if not conflicts and not qualitative.get("genuine"):
+                st.write("No genuine contradiction among the retrieved facts and statements.")
+            for pair in qualitative.get("entity_mismatches", [])[:3]:
+                a, b = pair["statement_a"], pair["statement_b"]
+                st.warning(f"Needs investigation ({pair['explanation']}): \"{a['sentence']}\" ({a['file_name']}) vs "
+                           f"\"{b['sentence']}\" ({b['file_name']})")
+            for pair in qualitative.get("explained", [])[:4]:
+                a, b = pair["statement_a"], pair["statement_b"]
+                st.info(f"Statements differ, not a contradiction ({pair['category'].replace('_', ' ')}: "
+                        f"{pair['explanation']}): \"{a['sentence']}\" ({a['file_name']}) vs "
+                        f"\"{b['sentence']}\" ({b['file_name']})")
+            for pair in qualitative.get("insufficient", [])[:2]:
+                a, b = pair["statement_a"], pair["statement_b"]
+                st.info(f"Possible conflict, evidence not clear enough to decide (NLI contradiction "
+                        f"{pair['nli_contradiction']}): \"{a['sentence']}\" ({a['file_name']}) vs "
+                        f"\"{b['sentence']}\" ({b['file_name']})")
             explained = [p for p in result["contradictions"]["explained_differences"]
                          if p["category"] != "period_difference"]
             if explained:

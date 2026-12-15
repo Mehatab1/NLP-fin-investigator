@@ -49,8 +49,10 @@ def metrics_in(question):
 
 class Investigator:
     def __init__(self, retriever, generator_model=config.GENERATOR_MODEL, use_decomposition=True,
-                 use_verification=True, top_k=config.TOP_K, max_context=config.MAX_CONTEXT_CHUNKS):
+                 use_verification=True, top_k=config.TOP_K, max_context=config.MAX_CONTEXT_CHUNKS,
+                 align_citations=True):
         self.retriever = retriever
+        self.align_citations = align_citations
         self.generator_model = generator_model
         self.use_decomposition = use_decomposition
         self.use_verification = use_verification
@@ -359,6 +361,11 @@ class Investigator:
             if verification["decision"] not in ("accept", "accept_filtered"):
                 verification["decision"] = "abstain"
         self.apply_decline_rules(verification, findings["analysis"])
+        if verification is not None and getattr(self, "align_citations", True):
+            # every shown claim cites the passage that supports it on its own (or is marked otherwise)
+            before = [claim["sentence"] for claim in verification["claims"]]
+            verifier.align_citations(verification, context)
+            answer = verifier.rewrite_citations(answer, verification, before)
         status = verifier.verification_status(verification, conflicts=self.has_conflicts(findings))
         if verification is not None:
             verification["status"] = status
@@ -423,11 +430,39 @@ class Investigator:
         graph_facts = self.retriever.graph_facts(question) if (
             intent == "relationship" or analysis["has_relation_words"]) else []
         contradiction_report = contradictions.analyse_facts(relevant_facts)
+        contradiction_report["qualitative"] = self.qualitative_analysis(question, evidence)
         inferences = self.compute_inferences(relevant_facts, question)
         missing = self.find_missing(question, sub_questions, relevant_facts, evidence, asked_metrics)
         return {"relevant_facts": relevant_facts, "asked_metrics": asked_metrics, "analysis": analysis,
                 "graph_facts": graph_facts, "contradiction_report": contradiction_report,
                 "inferences": inferences, "missing": missing}
+
+    def qualitative_analysis(self, question, evidence):
+        """
+        Text-only contradictions (requirement E): sentences of the evidence that carry no extracted figure are
+        compared across documents with contradictions.analyse_statements (relevance to the question, same
+        subject, NLI). Figures are left to the numeric analysis. Returns its report ({"skipped": reason} when
+        no sentence embedder is available).
+        """
+        from finvest.nlp.relations import split_sentences
+        embedder = getattr(getattr(self.retriever, "kb", None), "embedder", None)
+        if embedder is None:
+            return {"skipped": "no sentence embedder", "genuine": []}
+        statements = []
+        for item in evidence:
+            for sentence in split_sentences(item.get("text", "")):
+                words = len(sentence.split())
+                if not 6 <= words <= 60 or "|" in sentence:
+                    continue
+                if fact_tools.extract_facts({**item, "text": sentence}):
+                    continue   # a figure: compared by the numeric contradiction analysis
+                statements.append({"sentence": sentence, "ticker": item.get("ticker"),
+                                   "file_name": item.get("file_name"), "document_date": item.get("document_date"),
+                                   "fiscal_year": item.get("fiscal_year"), "chunk_id": item.get("chunk_id")})
+        try:
+            return contradictions.analyse_statements(statements, embedder, question=question)
+        except Exception as error:   # the answer must not fail because of the optional text analysis
+            return {"skipped": f"error: {error}", "genuine": []}
 
     def write_answer(self, question, evidence, origin, number_of_groups, priority, findings):
         """Select the context passages and let the generator write an answer. Returns (context, answer, stats)."""
