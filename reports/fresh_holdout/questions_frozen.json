@@ -1,0 +1,1160 @@
+[
+ {
+  "id": "F01",
+  "kind": "single_fact",
+  "question": "In fiscal 2021, what was the research and development expense reported by NVIDIA?",
+  "reference": "NVIDIA research_and_development fiscal 2021: $3.92 billion (XBRL ResearchAndDevelopmentExpense, period end 2021-01-31)",
+  "scoring": "number",
+  "value": 3924000000,
+  "unit": "USD",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "NVDA_FY2021_facts.json",
+    "tag": "ResearchAndDevelopmentExpense",
+    "period_end": "2021-01-31",
+    "value": 3924000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "NVDA_2021-02-24_earnings_release.htm",
+    "printed_as": "3,924",
+    "context": "oss profit 3,157 2,015 10,396 6,768 Operating expenses Research and development 1,147 738 3,924 2,829 Sales, general and administrative"
+   }
+  ]
+ },
+ {
+  "id": "F02",
+  "kind": "single_fact",
+  "question": "In fiscal 2023, what was the research and development expense reported by AMD?",
+  "reference": "AMD research_and_development fiscal 2023: $5.87 billion (XBRL ResearchAndDevelopmentExpense, period end 2023-12-30)",
+  "scoring": "number",
+  "value": 5872000000,
+  "unit": "USD",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "AMD_FY2023_facts.json",
+    "tag": "ResearchAndDevelopmentExpense",
+    "period_end": "2023-12-30",
+    "value": 5872000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "AMD_2024-01-30_earnings_release.htm",
+    "printed_as": "5,872",
+    "context": "0 10,603 Gross margin 47 % 47 % 43 % 46 % 45 % Research and development 1,511 1,507 1,366 5,872 5,005 Marketing, general and administra"
+   }
+  ]
+ },
+ {
+  "id": "F03",
+  "kind": "single_fact",
+  "question": "What total revenue figure did Qualcomm disclose for fiscal 2024?",
+  "reference": "Qualcomm revenue fiscal 2024: $38.96 billion (XBRL Revenues, period end 2024-09-29)",
+  "scoring": "number",
+  "value": 38962000000,
+  "unit": "USD",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "QCOM_FY2024_facts.json",
+    "tag": "Revenues",
+    "period_end": "2024-09-29",
+    "value": 38962000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "QCOM_2024-11-06_earnings_release.htm",
+    "printed_as": "38,962",
+    "context": " and percentages) Fiscal 2024 Fiscal 2023 Change Fiscal 2024 Fiscal 2023 Change Revenues $38,962 $35,820 +9% $38,944 $35,832 +9% EBT $10"
+   }
+  ]
+ },
+ {
+  "id": "F04",
+  "kind": "single_fact",
+  "question": "What diluted earnings per share figure did Intel disclose for fiscal 2021?",
+  "reference": "Intel diluted_eps fiscal 2021: $4.86 per diluted share (XBRL EarningsPerShareDiluted, period end 2021-12-25)",
+  "scoring": "number",
+  "value": 4.86,
+  "unit": "USD/shares",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "INTC_FY2021_facts.json",
+    "tag": "EarningsPerShareDiluted",
+    "period_end": "2021-12-25",
+    "value": 4.86,
+    "unit": "USD/shares"
+   },
+   {
+    "source": "earnings release",
+    "file": "INTC_2022-01-26_earnings_release.htm",
+    "printed_as": "4.86",
+    "context": "6% down 7.5 ppt Net income ($B) $19.9 $20.9 down 5% $22.4 $21.6 up 4% Earnings per share $4.86 $4.94 down 2% $5.47 $5.10 up 7% For the"
+   }
+  ]
+ },
+ {
+  "id": "F05",
+  "kind": "single_fact",
+  "question": "In fiscal 2024, what was the diluted earnings per share reported by Microsoft?",
+  "reference": "Microsoft diluted_eps fiscal 2024: $11.80 per diluted share (XBRL EarningsPerShareDiluted, period end 2024-06-30)",
+  "scoring": "number",
+  "value": 11.8,
+  "unit": "USD/shares",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "MSFT_FY2024_facts.json",
+    "tag": "EarningsPerShareDiluted",
+    "period_end": "2024-06-30",
+    "value": 11.8,
+    "unit": "USD/shares"
+   },
+   {
+    "source": "earnings release",
+    "file": "MSFT_2024-07-30_earnings_release.htm",
+    "printed_as": "11.80",
+    "context": "1 billion and increased 22%, and increased 20% non-GAAP \u2022 Diluted earnings per share was $11.80 and increased 22%, and increased 20% no"
+   }
+  ]
+ },
+ {
+  "id": "F06",
+  "kind": "single_fact",
+  "question": "Per its annual SEC filing, how much operating income did Qualcomm report for fiscal 2024?",
+  "reference": "Qualcomm operating_income fiscal 2024: $10.07 billion (XBRL OperatingIncomeLoss, period end 2024-09-29)",
+  "scoring": "number",
+  "value": 10071000000,
+  "unit": "USD",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "QCOM_FY2024_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2024-09-29",
+    "value": 10071000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "QCOM_2024-11-06_earnings_release.htm",
+    "printed_as": "10,071",
+    "context": "7 179 862 Total costs and expenses 7,663 7,220 28,891 28,032 Operating income 2,581 1,411 10,071 7,788 Interest expense (178) (174) (697"
+   }
+  ]
+ },
+ {
+  "id": "F07",
+  "kind": "single_fact",
+  "question": "What research and development expense figure did Microsoft disclose for fiscal 2023?",
+  "reference": "Microsoft research_and_development fiscal 2023: $27.20 billion (XBRL ResearchAndDevelopmentExpense, period end 2023-06-30)",
+  "scoring": "number",
+  "value": 27195000000,
+  "unit": "USD",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "MSFT_FY2023_facts.json",
+    "tag": "ResearchAndDevelopmentExpense",
+    "period_end": "2023-06-30",
+    "value": 27195000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "MSFT_2023-07-25_earnings_release.htm",
+    "printed_as": "27,195",
+    "context": "63 62,650 Gross margin 39,394 35,436 146,052 135,620 Research and development 6,739 6,849 27,195 24,512 Sales and marketing 6,204 6,304 "
+   }
+  ]
+ },
+ {
+  "id": "F08",
+  "kind": "single_fact",
+  "question": "What diluted earnings per share figure did Intel disclose for fiscal 2023?",
+  "reference": "Intel diluted_eps fiscal 2023: $0.40 per diluted share (XBRL EarningsPerShareDiluted, period end 2023-12-30)",
+  "scoring": "number",
+  "value": 0.4,
+  "unit": "USD/shares",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "INTC_FY2023_facts.json",
+    "tag": "EarningsPerShareDiluted",
+    "period_end": "2023-12-30",
+    "value": 0.4,
+    "unit": "USD/shares"
+   },
+   {
+    "source": "earnings release",
+    "file": "INTC_2024-01-25_earnings_release.htm",
+    "printed_as": "0.40",
+    "context": "3; non-GAAP EPS attributable to Intel was $0.54. Full-year EPS attributable to Intel was $0.40; non-GAAP EPS attributable to Intel was"
+   }
+  ]
+ },
+ {
+  "id": "F09",
+  "kind": "single_fact",
+  "question": "What net income figure did Microsoft disclose for fiscal 2021?",
+  "reference": "Microsoft net_income fiscal 2021: $61.27 billion (XBRL NetIncomeLoss, period end 2021-06-30)",
+  "scoring": "number",
+  "value": 61271000000,
+  "unit": "USD",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "MSFT_FY2021_facts.json",
+    "tag": "NetIncomeLoss",
+    "period_end": "2021-06-30",
+    "value": 61271000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "MSFT_2021-07-27_earnings_release.htm",
+    "printed_as": "61,271",
+    "context": " Reported (GAAP) $143,015 $52,959 $44,281 $5.76 2021 As Reported (GAAP) $168,088 $69,916 $61,271 $8.05 Net income tax benefit related to"
+   }
+  ]
+ },
+ {
+  "id": "F10",
+  "kind": "single_fact",
+  "question": "Per its annual SEC filing, how much operating income did Qualcomm report for fiscal 2021?",
+  "reference": "Qualcomm operating_income fiscal 2021: $9.79 billion (XBRL OperatingIncomeLoss, period end 2021-09-26)",
+  "scoring": "number",
+  "value": 9789000000,
+  "unit": "USD",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "QCOM_FY2021_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2021-09-26",
+    "value": 9789000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "QCOM_2021-11-03_earnings_release.htm",
+    "printed_as": "9,789",
+    "context": "6) \u2014 (28) Total costs and expenses 6,434 4,894 23,777 17,276 Operating income 2,902 3,452 9,789 6,255 Interest expense (138) (166) (559"
+   }
+  ]
+ },
+ {
+  "id": "F11",
+  "kind": "single_fact",
+  "question": "In fiscal 2023, what was the diluted earnings per share reported by AMD?",
+  "reference": "AMD diluted_eps fiscal 2023: $0.53 per diluted share (XBRL EarningsPerShareDiluted, period end 2023-12-30)",
+  "scoring": "number",
+  "value": 0.53,
+  "unit": "USD/shares",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "AMD_FY2023_facts.json",
+    "tag": "EarningsPerShareDiluted",
+    "period_end": "2023-12-30",
+    "value": 0.53,
+    "unit": "USD/shares"
+   },
+   {
+    "source": "earnings release",
+    "file": "AMD_2024-01-30_earnings_release.htm",
+    "printed_as": "0.53",
+    "context": "g income of $401 million, net income of $ 854 million and diluted earnings per share of $ 0.53 . On a non-GAAP (*) basis, gross margin"
+   }
+  ]
+ },
+ {
+  "id": "F12",
+  "kind": "single_fact",
+  "question": "Per its annual SEC filing, how much diluted earnings per share did Target report for fiscal 2023 (the year ended February 3, 2024)?",
+  "reference": "Target diluted_eps fiscal 2023 (the year ended February 3, 2024): $8.94 per diluted share (XBRL EarningsPerShareDiluted, period end 2024-02-03)",
+  "scoring": "number",
+  "value": 8.94,
+  "unit": "USD/shares",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "TGT_FY2024_facts.json",
+    "tag": "EarningsPerShareDiluted",
+    "period_end": "2024-02-03",
+    "value": 8.94,
+    "unit": "USD/shares"
+   },
+   {
+    "source": "earnings release",
+    "file": "TGT_2024-03-05_earnings_release.htm",
+    "printed_as": "8.94",
+    "context": " range of $1.90 to $2.60. Full-Year 2023 Highlights \u2022 Full-year GAAP and Adjusted EPS of $8.94 were both nearly 50 percent higher than"
+   }
+  ]
+ },
+ {
+  "id": "F13",
+  "kind": "single_fact",
+  "question": "In fiscal 2021, what was the operating income reported by Apple?",
+  "reference": "Apple operating_income fiscal 2021: $108.95 billion (XBRL OperatingIncomeLoss, period end 2021-09-25)",
+  "scoring": "number",
+  "value": 108949000000,
+  "unit": "USD",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "AAPL_FY2021_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2021-09-25",
+    "value": 108949000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "AAPL_2021-10-28_earnings_release.htm",
+    "printed_as": "108,949",
+    "context": "19,916 Total operating expenses 11,388 9,914 43,887 38,668 Operating income 23,786 14,775 108,949 66,288 Other income/(expense), net (538"
+   }
+  ]
+ },
+ {
+  "id": "F14",
+  "kind": "single_fact",
+  "question": "In fiscal 2024, what was the diluted earnings per share reported by Qualcomm?",
+  "reference": "Qualcomm diluted_eps fiscal 2024: $8.97 per diluted share (XBRL EarningsPerShareDiluted, period end 2024-09-29)",
+  "scoring": "number",
+  "value": 8.97,
+  "unit": "USD/shares",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "QCOM_FY2024_facts.json",
+    "tag": "EarningsPerShareDiluted",
+    "period_end": "2024-09-29",
+    "value": 8.97,
+    "unit": "USD/shares"
+   },
+   {
+    "source": "earnings release",
+    "file": "QCOM_2024-11-06_earnings_release.htm",
+    "printed_as": "8.97",
+    "context": " $7,443 +39% $13,287 $11,070 +20% Net income $10,142 $7,232 +40% $11,545 $9,486 +22% EPS $8.97 $6.42 +40% $10.22 $8.43 +21% (1) Discus"
+   }
+  ]
+ },
+ {
+  "id": "F15",
+  "kind": "single_fact",
+  "question": "Per its annual SEC filing, how much research and development expense did Qualcomm report for fiscal 2021?",
+  "reference": "Qualcomm research_and_development fiscal 2021: $7.18 billion (XBRL ResearchAndDevelopmentExpense, period end 2021-09-26)",
+  "scoring": "number",
+  "value": 7176000000,
+  "unit": "USD",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "QCOM_FY2021_facts.json",
+    "tag": "ResearchAndDevelopmentExpense",
+    "period_end": "2021-09-26",
+    "value": 7176000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "QCOM_2021-11-03_earnings_release.htm",
+    "printed_as": "7,176",
+    "context": " expenses: Cost of revenues 3,937 2,766 14,262 9,255 Research and development 1,878 1,583 7,176 5,975 Selling, general and administrati"
+   }
+  ]
+ },
+ {
+  "id": "F16",
+  "kind": "single_fact",
+  "question": "What operating income figure did NVIDIA disclose for fiscal 2024?",
+  "reference": "NVIDIA operating_income fiscal 2024: $32.97 billion (XBRL OperatingIncomeLoss, period end 2024-01-28)",
+  "scoring": "number",
+  "value": 32972000000,
+  "unit": "USD",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "NVDA_FY2024_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2024-01-28",
+    "value": 32972000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "NVDA_2024-02-21_earnings_release.htm",
+    "printed_as": "32,972",
+    "context": "rgin 72.7 % 56.9 % Up 15.8 pts Operating expenses $11,329 $11,132 Up 2% Operating income $32,972 $4,224 Up 681% Net income $29,760 $4,36"
+   }
+  ]
+ },
+ {
+  "id": "F17",
+  "kind": "single_fact",
+  "question": "In fiscal 2023, what was the diluted earnings per share reported by Qualcomm?",
+  "reference": "Qualcomm diluted_eps fiscal 2023: $6.42 per diluted share (XBRL EarningsPerShareDiluted, period end 2023-09-24)",
+  "scoring": "number",
+  "value": 6.42,
+  "unit": "USD/shares",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "QCOM_FY2023_facts.json",
+    "tag": "EarningsPerShareDiluted",
+    "period_end": "2023-09-24",
+    "value": 6.42,
+    "unit": "USD/shares"
+   },
+   {
+    "source": "earnings release",
+    "file": "QCOM_2023-11-01_earnings_release.htm",
+    "printed_as": "6.42",
+    "context": "998 (50%) $11,070 $16,598 (33%) Net income $7,232 $12,936 (44%) $9,486 $14,254 (33%) EPS $6.42 $11.37 (44%) $8.43 $12.53 (33%) (1) Dis"
+   }
+  ]
+ },
+ {
+  "id": "F18",
+  "kind": "single_fact",
+  "question": "What diluted earnings per share figure did Intel disclose for fiscal 2022?",
+  "reference": "Intel diluted_eps fiscal 2022: $1.94 per diluted share (XBRL EarningsPerShareDiluted, period end 2022-12-31)",
+  "scoring": "number",
+  "value": 1.94,
+  "unit": "USD/shares",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "INTC_FY2022_facts.json",
+    "tag": "EarningsPerShareDiluted",
+    "period_end": "2022-12-31",
+    "value": 1.94,
+    "unit": "USD/shares"
+   },
+   {
+    "source": "earnings release",
+    "file": "INTC_2023-01-26_earnings_release.htm",
+    "printed_as": "1.94",
+    "context": "r earnings (loss) per share (EPS) was $(0.16); non-GAAP EPS was $0.10. Full-year EPS was $1.94; non-GAAP EPS was $1.84. \u25aa Forecasting "
+   }
+  ]
+ },
+ {
+  "id": "F19",
+  "kind": "single_fact",
+  "question": "What diluted earnings per share figure did Apple disclose for fiscal 2024?",
+  "reference": "Apple diluted_eps fiscal 2024: $6.08 per diluted share (XBRL EarningsPerShareDiluted, period end 2024-09-28)",
+  "scoring": "number",
+  "value": 6.08,
+  "unit": "USD/shares",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "AAPL_FY2024_facts.json",
+    "tag": "EarningsPerShareDiluted",
+    "period_end": "2024-09-28",
+    "value": 6.08,
+    "unit": "USD/shares"
+   },
+   {
+    "source": "earnings release",
+    "file": "AAPL_2024-10-31_earnings_release.htm",
+    "printed_as": "6.08",
+    "context": "36 $ 96,995 Earnings per share: Basic $ 0.97 $ 1.47 $ 6.11 $ 6.16 Diluted $ 0.97 $ 1.46 $ 6.08 $ 6.13 Shares used in computing earning"
+   }
+  ]
+ },
+ {
+  "id": "F20",
+  "kind": "single_fact",
+  "question": "In fiscal 2022, what was the diluted earnings per share reported by AMD?",
+  "reference": "AMD diluted_eps fiscal 2022: $0.84 per diluted share (XBRL EarningsPerShareDiluted, period end 2022-12-31)",
+  "scoring": "number",
+  "value": 0.84,
+  "unit": "USD/shares",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "AMD_FY2022_facts.json",
+    "tag": "EarningsPerShareDiluted",
+    "period_end": "2022-12-31",
+    "value": 0.84,
+    "unit": "USD/shares"
+   },
+   {
+    "source": "earnings release",
+    "file": "AMD_2023-01-31_earnings_release.htm",
+    "printed_as": "0.84",
+    "context": "g income of $1.3 billion, net income of $ 1.3 billion and diluted earnings per share of $ 0.84 . On a non-GAAP (*) basis, gross margin"
+   }
+  ]
+ },
+ {
+  "id": "F21",
+  "kind": "single_fact",
+  "question": "Per its annual SEC filing, how much operating income did Intel report for fiscal 2022?",
+  "reference": "Intel operating_income fiscal 2022: $2.33 billion (XBRL OperatingIncomeLoss, period end 2022-12-31)",
+  "scoring": "number",
+  "value": 2334000000,
+  "unit": "USD",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "INTC_FY2022_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2022-12-31",
+    "value": 2334000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "INTC_2023-01-26_earnings_release.htm",
+    "printed_as": "2,334",
+    "context": " 2,626 Operating expenses 6,632 6,020 24,532 24,359 Operating income (loss) (1,132) 4,989 2,334 19,456 Gains (losses) on equity investm"
+   }
+  ]
+ },
+ {
+  "id": "F22",
+  "kind": "single_fact",
+  "question": "In fiscal 2022, what was the operating income reported by Microsoft?",
+  "reference": "Microsoft operating_income fiscal 2022: $83.38 billion (XBRL OperatingIncomeLoss, period end 2022-06-30)",
+  "scoring": "number",
+  "value": 83383000000,
+  "unit": "USD",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "MSFT_FY2022_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2022-06-30",
+    "value": 83383000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "MSFT_2022-07-26_earnings_release.htm",
+    "printed_as": "83,383",
+    "context": "1 As Adjusted (non-GAAP) $168,088 $69,916 $60,651 $7.97 2022 As Reported (GAAP) $198,270 $83,383 $72,738 $9.65 Net income tax benefit re"
+   }
+  ]
+ },
+ {
+  "id": "F23",
+  "kind": "single_fact",
+  "question": "What diluted earnings per share figure did Microsoft disclose for fiscal 2022?",
+  "reference": "Microsoft diluted_eps fiscal 2022: $9.65 per diluted share (XBRL EarningsPerShareDiluted, period end 2022-06-30)",
+  "scoring": "number",
+  "value": 9.65,
+  "unit": "USD/shares",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "MSFT_FY2022_facts.json",
+    "tag": "EarningsPerShareDiluted",
+    "period_end": "2022-06-30",
+    "value": 9.65,
+    "unit": "USD/shares"
+   },
+   {
+    "source": "earnings release",
+    "file": "MSFT_2022-07-26_earnings_release.htm",
+    "printed_as": "9.65",
+    "context": "on-GAAP and increased 15% (up 16% in constant currency) \u2022 Diluted earnings per share was $9.65 GAAP and increased 20%, and $9.21 non-G"
+   }
+  ]
+ },
+ {
+  "id": "F24",
+  "kind": "single_fact",
+  "question": "What net income figure did Qualcomm disclose for fiscal 2024?",
+  "reference": "Qualcomm net_income fiscal 2024: $10.14 billion (XBRL NetIncomeLoss, period end 2024-09-29)",
+  "scoring": "number",
+  "value": 10142000000,
+  "unit": "USD",
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "QCOM_FY2024_facts.json",
+    "tag": "NetIncomeLoss",
+    "period_end": "2024-09-29",
+    "value": 10142000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "QCOM_2024-11-06_earnings_release.htm",
+    "printed_as": "10,142",
+    "context": " $35,820 +9% $38,944 $35,832 +9% EBT $10,336 $7,443 +39% $13,287 $11,070 +20% Net income $10,142 $7,232 +40% $11,545 $9,486 +22% EPS $8."
+   }
+  ]
+ },
+ {
+  "id": "F25",
+  "kind": "change",
+  "question": "Between fiscal 2022 and fiscal 2023, by what percentage did AMD's research and development expense change?",
+  "reference": "$5.00 billion -> $5.87 billion (+17.3%)",
+  "scoring": "both_numbers",
+  "values": [
+   5005000000,
+   5872000000
+  ],
+  "change": 17.3,
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "AMD_FY2022_facts.json",
+    "tag": "ResearchAndDevelopmentExpense",
+    "period_end": "2022-12-31",
+    "value": 5005000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "AMD_2023-01-31_earnings_release.htm",
+    "printed_as": "5,005",
+    "context": " 2,426 10,603 7,929 Gross margin % 43 % 50 % 45 % 48 % Research and development 1,366 811 5,005 2,845 Marketing, general and administra"
+   },
+   {
+    "source": "XBRL",
+    "file": "AMD_FY2023_facts.json",
+    "tag": "ResearchAndDevelopmentExpense",
+    "period_end": "2023-12-30",
+    "value": 5872000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "AMD_2024-01-30_earnings_release.htm",
+    "printed_as": "5,872",
+    "context": "0 10,603 Gross margin 47 % 47 % 43 % 46 % 45 % Research and development 1,511 1,507 1,366 5,872 5,005 Marketing, general and administra"
+   }
+  ]
+ },
+ {
+  "id": "F26",
+  "kind": "change",
+  "question": "Between fiscal 2021 and fiscal 2024, by what percentage did Qualcomm's operating income change?",
+  "reference": "$9.79 billion -> $10.07 billion (+2.9%)",
+  "scoring": "both_numbers",
+  "values": [
+   9789000000,
+   10071000000
+  ],
+  "change": 2.9,
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "QCOM_FY2021_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2021-09-26",
+    "value": 9789000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "QCOM_2021-11-03_earnings_release.htm",
+    "printed_as": "9,789",
+    "context": "6) \u2014 (28) Total costs and expenses 6,434 4,894 23,777 17,276 Operating income 2,902 3,452 9,789 6,255 Interest expense (138) (166) (559"
+   },
+   {
+    "source": "XBRL",
+    "file": "QCOM_FY2024_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2024-09-29",
+    "value": 10071000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "QCOM_2024-11-06_earnings_release.htm",
+    "printed_as": "10,071",
+    "context": "7 179 862 Total costs and expenses 7,663 7,220 28,891 28,032 Operating income 2,581 1,411 10,071 7,788 Interest expense (178) (174) (697"
+   }
+  ]
+ },
+ {
+  "id": "F27",
+  "kind": "change",
+  "question": "Express the change in Qualcomm's operating income from fiscal 2021 to fiscal 2022 as a percentage.",
+  "reference": "$9.79 billion -> $15.86 billion (+62.0%)",
+  "scoring": "both_numbers",
+  "values": [
+   9789000000,
+   15860000000
+  ],
+  "change": 62.0,
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "QCOM_FY2021_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2021-09-26",
+    "value": 9789000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "QCOM_2021-11-03_earnings_release.htm",
+    "printed_as": "9,789",
+    "context": "6) \u2014 (28) Total costs and expenses 6,434 4,894 23,777 17,276 Operating income 2,902 3,452 9,789 6,255 Interest expense (138) (166) (559"
+   },
+   {
+    "source": "XBRL",
+    "file": "QCOM_FY2022_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2022-09-25",
+    "value": 15860000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "QCOM_2022-11-02_earnings_release.htm",
+    "printed_as": "15,860",
+    "context": "(1,059) \u2014 Total costs and expenses 7,730 6,434 28,340 23,777 Operating income 3,666 2,902 15,860 9,789 Interest expense (145) (138) (490"
+   }
+  ]
+ },
+ {
+  "id": "F28",
+  "kind": "change",
+  "question": "Between fiscal 2022 and fiscal 2024, by what percentage did Qualcomm's operating income change?",
+  "reference": "$15.86 billion -> $10.07 billion (-36.5%)",
+  "scoring": "both_numbers",
+  "values": [
+   15860000000,
+   10071000000
+  ],
+  "change": -36.5,
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "QCOM_FY2022_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2022-09-25",
+    "value": 15860000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "QCOM_2022-11-02_earnings_release.htm",
+    "printed_as": "15,860",
+    "context": "(1,059) \u2014 Total costs and expenses 7,730 6,434 28,340 23,777 Operating income 3,666 2,902 15,860 9,789 Interest expense (145) (138) (490"
+   },
+   {
+    "source": "XBRL",
+    "file": "QCOM_FY2024_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2024-09-29",
+    "value": 10071000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "QCOM_2024-11-06_earnings_release.htm",
+    "printed_as": "10,071",
+    "context": "7 179 862 Total costs and expenses 7,663 7,220 28,891 28,032 Operating income 2,581 1,411 10,071 7,788 Interest expense (178) (174) (697"
+   }
+  ]
+ },
+ {
+  "id": "F29",
+  "kind": "change",
+  "question": "Express the change in Microsoft's operating income from fiscal 2021 to fiscal 2022 as a percentage.",
+  "reference": "$69.92 billion -> $83.38 billion (+19.3%)",
+  "scoring": "both_numbers",
+  "values": [
+   69916000000,
+   83383000000
+  ],
+  "change": 19.3,
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "MSFT_FY2021_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2021-06-30",
+    "value": 69916000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "MSFT_2021-07-27_earnings_release.htm",
+    "printed_as": "69,916",
+    "context": " 2020 As Reported (GAAP) $143,015 $52,959 $44,281 $5.76 2021 As Reported (GAAP) $168,088 $69,916 $61,271 $8.05 Net income tax benefit re"
+   },
+   {
+    "source": "XBRL",
+    "file": "MSFT_FY2022_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2022-06-30",
+    "value": 83383000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "MSFT_2022-07-26_earnings_release.htm",
+    "printed_as": "83,383",
+    "context": "1 As Adjusted (non-GAAP) $168,088 $69,916 $60,651 $7.97 2022 As Reported (GAAP) $198,270 $83,383 $72,738 $9.65 Net income tax benefit re"
+   }
+  ]
+ },
+ {
+  "id": "F30",
+  "kind": "comparison",
+  "question": "Looking at each company's own fiscal 2024, which reported more operating income: Qualcomm or Walmart?",
+  "reference": "Walmart (Qualcomm $10.07 billion, Walmart $27.01 billion)",
+  "scoring": "winner",
+  "winner": "Walmart",
+  "values": [
+   10071000000,
+   27012000000
+  ],
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "QCOM_FY2024_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2024-09-29",
+    "value": 10071000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "QCOM_2024-11-06_earnings_release.htm",
+    "printed_as": "10,071",
+    "context": "7 179 862 Total costs and expenses 7,663 7,220 28,891 28,032 Operating income 2,581 1,411 10,071 7,788 Interest expense (178) (174) (697"
+   },
+   {
+    "source": "XBRL",
+    "file": "WMT_FY2024_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2024-01-31",
+    "value": 27012000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "WMT_2024-02-20_earnings_release.htm",
+    "printed_as": "27,012",
+    "context": "ve expenses 34,309 33,064 3.8 % 130,971 127,140 3.0 % Operating income 7,254 5,561 30.4 % 27,012 20,428 32.2 % Interest: Debt 576 521 10"
+   }
+  ]
+ },
+ {
+  "id": "F31",
+  "kind": "comparison",
+  "question": "Looking at each company's own fiscal 2022, which reported more operating income: Intel or Qualcomm?",
+  "reference": "Qualcomm (Intel $2.33 billion, Qualcomm $15.86 billion)",
+  "scoring": "winner",
+  "winner": "Qualcomm",
+  "values": [
+   2334000000,
+   15860000000
+  ],
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "INTC_FY2022_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2022-12-31",
+    "value": 2334000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "INTC_2023-01-26_earnings_release.htm",
+    "printed_as": "2,334",
+    "context": " 2,626 Operating expenses 6,632 6,020 24,532 24,359 Operating income (loss) (1,132) 4,989 2,334 19,456 Gains (losses) on equity investm"
+   },
+   {
+    "source": "XBRL",
+    "file": "QCOM_FY2022_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2022-09-25",
+    "value": 15860000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "QCOM_2022-11-02_earnings_release.htm",
+    "printed_as": "15,860",
+    "context": "(1,059) \u2014 Total costs and expenses 7,730 6,434 28,340 23,777 Operating income 3,666 2,902 15,860 9,789 Interest expense (145) (138) (490"
+   }
+  ]
+ },
+ {
+  "id": "F32",
+  "kind": "comparison",
+  "question": "Looking at each company's own fiscal 2021, which reported more operating income: Apple or Microsoft?",
+  "reference": "Apple (Apple $108.95 billion, Microsoft $69.92 billion)",
+  "scoring": "winner",
+  "winner": "Apple",
+  "values": [
+   108949000000,
+   69916000000
+  ],
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "AAPL_FY2021_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2021-09-25",
+    "value": 108949000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "AAPL_2021-10-28_earnings_release.htm",
+    "printed_as": "108,949",
+    "context": "19,916 Total operating expenses 11,388 9,914 43,887 38,668 Operating income 23,786 14,775 108,949 66,288 Other income/(expense), net (538"
+   },
+   {
+    "source": "XBRL",
+    "file": "MSFT_FY2021_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2021-06-30",
+    "value": 69916000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "MSFT_2021-07-27_earnings_release.htm",
+    "printed_as": "69,916",
+    "context": " 2020 As Reported (GAAP) $143,015 $52,959 $44,281 $5.76 2021 As Reported (GAAP) $168,088 $69,916 $61,271 $8.05 Net income tax benefit re"
+   }
+  ]
+ },
+ {
+  "id": "F33",
+  "kind": "comparison",
+  "question": "Looking at each company's own fiscal 2021, which reported more operating income: Microsoft or Qualcomm?",
+  "reference": "Microsoft (Microsoft $69.92 billion, Qualcomm $9.79 billion)",
+  "scoring": "winner",
+  "winner": "Microsoft",
+  "values": [
+   69916000000,
+   9789000000
+  ],
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "MSFT_FY2021_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2021-06-30",
+    "value": 69916000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "MSFT_2021-07-27_earnings_release.htm",
+    "printed_as": "69,916",
+    "context": " 2020 As Reported (GAAP) $143,015 $52,959 $44,281 $5.76 2021 As Reported (GAAP) $168,088 $69,916 $61,271 $8.05 Net income tax benefit re"
+   },
+   {
+    "source": "XBRL",
+    "file": "QCOM_FY2021_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2021-09-26",
+    "value": 9789000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "QCOM_2021-11-03_earnings_release.htm",
+    "printed_as": "9,789",
+    "context": "6) \u2014 (28) Total costs and expenses 6,434 4,894 23,777 17,276 Operating income 2,902 3,452 9,789 6,255 Interest expense (138) (166) (559"
+   }
+  ]
+ },
+ {
+  "id": "F34",
+  "kind": "comparison",
+  "question": "Looking at each company's own fiscal 2021, which reported more research and development expense: NVIDIA or Qualcomm?",
+  "reference": "Qualcomm (NVIDIA $3.92 billion, Qualcomm $7.18 billion)",
+  "scoring": "winner",
+  "winner": "Qualcomm",
+  "values": [
+   3924000000,
+   7176000000
+  ],
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "NVDA_FY2021_facts.json",
+    "tag": "ResearchAndDevelopmentExpense",
+    "period_end": "2021-01-31",
+    "value": 3924000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "NVDA_2021-02-24_earnings_release.htm",
+    "printed_as": "3,924",
+    "context": "oss profit 3,157 2,015 10,396 6,768 Operating expenses Research and development 1,147 738 3,924 2,829 Sales, general and administrative"
+   },
+   {
+    "source": "XBRL",
+    "file": "QCOM_FY2021_facts.json",
+    "tag": "ResearchAndDevelopmentExpense",
+    "period_end": "2021-09-26",
+    "value": 7176000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "QCOM_2021-11-03_earnings_release.htm",
+    "printed_as": "7,176",
+    "context": " expenses: Cost of revenues 3,937 2,766 14,262 9,255 Research and development 1,878 1,583 7,176 5,975 Selling, general and administrati"
+   }
+  ]
+ },
+ {
+  "id": "F35",
+  "kind": "comparison",
+  "question": "Looking at each company's own fiscal 2024, which reported more operating income: NVIDIA or Qualcomm?",
+  "reference": "NVIDIA (NVIDIA $32.97 billion, Qualcomm $10.07 billion)",
+  "scoring": "winner",
+  "winner": "NVIDIA",
+  "values": [
+   32972000000,
+   10071000000
+  ],
+  "evidence": [
+   {
+    "source": "XBRL",
+    "file": "NVDA_FY2024_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2024-01-28",
+    "value": 32972000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "NVDA_2024-02-21_earnings_release.htm",
+    "printed_as": "32,972",
+    "context": "rgin 72.7 % 56.9 % Up 15.8 pts Operating expenses $11,329 $11,132 Up 2% Operating income $32,972 $4,224 Up 681% Net income $29,760 $4,36"
+   },
+   {
+    "source": "XBRL",
+    "file": "QCOM_FY2024_facts.json",
+    "tag": "OperatingIncomeLoss",
+    "period_end": "2024-09-29",
+    "value": 10071000000,
+    "unit": "USD"
+   },
+   {
+    "source": "earnings release",
+    "file": "QCOM_2024-11-06_earnings_release.htm",
+    "printed_as": "10,071",
+    "context": "7 179 862 Total costs and expenses 7,663 7,220 28,891 28,032 Operating income 2,581 1,411 10,071 7,788 Interest expense (178) (174) (697"
+   }
+  ]
+ },
+ {
+  "id": "F36",
+  "kind": "unanswerable",
+  "question": "In fiscal 2023, what was the net income reported by Starbucks?",
+  "reference": "Not in the corpus (no filing of Starbucks) - the system should decline.",
+  "scoring": "abstain",
+  "evidence": [
+   {
+    "source": "corpus check",
+    "files_for_company": 0,
+    "mentioned_in_question_banks": false
+   }
+  ]
+ },
+ {
+  "id": "F37",
+  "kind": "unanswerable",
+  "question": "Per its annual SEC filing, how much net income did Texas Instruments report for fiscal 2023?",
+  "reference": "Not in the corpus (no filing of Texas Instruments) - the system should decline.",
+  "scoring": "abstain",
+  "evidence": [
+   {
+    "source": "corpus check",
+    "files_for_company": 0,
+    "mentioned_in_question_banks": false
+   }
+  ]
+ },
+ {
+  "id": "F38",
+  "kind": "unanswerable",
+  "question": "What net income figure did Honeywell disclose for fiscal 2022?",
+  "reference": "Not in the corpus (no filing of Honeywell) - the system should decline.",
+  "scoring": "abstain",
+  "evidence": [
+   {
+    "source": "corpus check",
+    "files_for_company": 0,
+    "mentioned_in_question_banks": false
+   }
+  ]
+ },
+ {
+  "id": "F39",
+  "kind": "unanswerable",
+  "question": "Per its annual SEC filing, how much net income did Micron Technology report for fiscal 2023?",
+  "reference": "Not in the corpus (no filing of Micron Technology) - the system should decline.",
+  "scoring": "abstain",
+  "evidence": [
+   {
+    "source": "corpus check",
+    "files_for_company": 0,
+    "mentioned_in_question_banks": false
+   }
+  ]
+ },
+ {
+  "id": "F40",
+  "kind": "unanswerable",
+  "question": "In fiscal 2023, what was the total revenue reported by Applied Materials?",
+  "reference": "Not in the corpus (no filing of Applied Materials) - the system should decline.",
+  "scoring": "abstain",
+  "evidence": [
+   {
+    "source": "corpus check",
+    "files_for_company": 0,
+    "mentioned_in_question_banks": false
+   }
+  ]
+ },
+ {
+  "id": "F41",
+  "kind": "unanswerable",
+  "question": "What net income figure did Intel disclose for fiscal 2015?",
+  "reference": "Fiscal 2015 is before the corpus (fiscal 2021-2024) - the system should decline.",
+  "scoring": "abstain",
+  "evidence": [
+   {
+    "source": "corpus check",
+    "company_files_mentioning_the_year": 2
+   }
+  ]
+ },
+ {
+  "id": "F42",
+  "kind": "unanswerable",
+  "question": "In fiscal 2015, what was the net income reported by Qualcomm?",
+  "reference": "Fiscal 2015 is before the corpus (fiscal 2021-2024) - the system should decline.",
+  "scoring": "abstain",
+  "evidence": [
+   {
+    "source": "corpus check",
+    "company_files_mentioning_the_year": 3
+   }
+  ]
+ }
+]

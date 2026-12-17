@@ -1,0 +1,3297 @@
+{
+ "F01": {
+  "id": "F01",
+  "kind": "single_fact",
+  "question": "In fiscal 2021, what was the research and development expense reported by NVIDIA?",
+  "reference": "NVIDIA research_and_development fiscal 2021: $3.92 billion (XBRL ResearchAndDevelopmentExpense, period end 2021-01-31)",
+  "facts": [
+   {
+    "xbrl_document": "NVDA_FY2021_facts.json",
+    "release_document": "NVDA_2021-02-24_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001045810/us-gaap/ResearchAndDevelopmentExpense.json",
+    "release_source_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=8-K&dateb=20210224&owner=include&count=10 (8-K list; this file is not in data/manifest.csv)",
+    "xbrl_excerpt": "NVIDIA Corporation (NVDA), research_and_development: {\"value\": 3924000000, \"unit\": \"USD\", \"period_end\": \"2021-01-31\", \"filed\": \"2021-02-26\", \"xbrl_tag\": \"ResearchAndDevelopmentExpense\"}; fiscal_year_end 2021-01-31",
+    "release_hit": {
+     "printed_as": "3,924",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "st of revenue Gross profit Operating expenses Research and development",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF INCOME",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended January 31, January 26, January 31, January 26, 2021 2020 2021 2020 Revenue $ 5,003 $ 3,105 $ 16,675 $ 10,918 Cost of revenue 1,846 1,090 6,",
+     "continuing_ops_split": false,
+     "excerpt": "10,918 Cost of revenue 1,846 1,090 6,279 4,150 Gross profit 3,157 2,015 10,396 6,768 Operating expenses Research and development 1,147 738 3,924 2,829 Sales, general and admi",
+     "score": 11
+    },
+    "release_excerpt": "10,918 Cost of revenue 1,846 1,090 6,279 4,150 Gross profit 3,157 2,015 10,396 6,768 Operating expenses Research and development 1,147 738 3,924 2,829 Sales, general and admi",
+    "following_year": "NVDA_2022-02-16_earnings_release.htm: same figure printed as prior-year value (3,924)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'NVIDIA Corporation', release file NVDA_2021-02-24_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag ResearchAndDevelopmentExpense (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2021-01-31 = fiscal year end -> company's fiscal 2021"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 3924000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 3,924"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended January 31, January 26, January 31, January 26, 2021 2020 2021 2020 Revenue $ 5,003 $ 3,10'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'profit Operating expenses Research and development'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF INCOME'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F02": {
+  "id": "F02",
+  "kind": "single_fact",
+  "question": "In fiscal 2023, what was the research and development expense reported by AMD?",
+  "reference": "AMD research_and_development fiscal 2023: $5.87 billion (XBRL ResearchAndDevelopmentExpense, period end 2023-12-30)",
+  "facts": [
+   {
+    "xbrl_document": "AMD_FY2023_facts.json",
+    "release_document": "AMD_2024-01-30_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000002488/us-gaap/ResearchAndDevelopmentExpense.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248824000009/q42023991final.htm",
+    "xbrl_excerpt": "Advanced Micro Devices, Inc. (AMD), research_and_development: {\"value\": 5872000000, \"unit\": \"USD\", \"period_end\": \"2023-12-30\", \"filed\": \"2024-01-31\", \"xbrl_tag\": \"ResearchAndDevelopmentExpense\"}; fiscal_year_end 2023-12-30",
+    "release_hit": {
+     "printed_as": "5,872",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "s Gross profit Gross margin Research and development",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Year Ended December 30, 2023 September 30, 2023 December 31, 2022 December 30, 2023 December 31, 2022 Net revenue $ 6,168 $ 5,800 $ 5,599 $ 22,680 $ 23,601 Cost",
+     "continuing_ops_split": false,
+     "excerpt": "12,220 12,998 Gross profit 2,911 2,747 2,403 10,460 10,603 Gross margin 47 % 47 % 43 % 46 % 45 % Research and development 1,511 1,507 1,366 5,872 5,005 Marketing, general and",
+     "score": 11
+    },
+    "release_excerpt": "12,220 12,998 Gross profit 2,911 2,747 2,403 10,460 10,603 Gross margin 47 % 47 % 43 % 46 % 45 % Research and development 1,511 1,507 1,366 5,872 5,005 Marketing, general and",
+    "following_year": "no following-year annual release in the corpus",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Advanced Micro Devices, Inc.', release file AMD_2024-01-30_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag ResearchAndDevelopmentExpense (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2023-12-30 = fiscal year end -> company's fiscal 2023"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 5872000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 5,872"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Year Ended December 30, 2023 September 30, 2023 December 31, 2022 December 30, 2023 December 31, 2022 Net reve'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'Gross profit Gross margin Research and development'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F03": {
+  "id": "F03",
+  "kind": "single_fact",
+  "question": "What total revenue figure did Qualcomm disclose for fiscal 2024?",
+  "reference": "Qualcomm revenue fiscal 2024: $38.96 billion (XBRL Revenues, period end 2024-09-29)",
+  "facts": [
+   {
+    "xbrl_document": "QCOM_FY2024_facts.json",
+    "release_document": "QCOM_2024-11-06_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000804328/us-gaap/Revenues.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432824000074/qcom092924erex991.htm",
+    "xbrl_excerpt": "QUALCOMM Incorporated (QCOM), revenue: {\"value\": 38962000000, \"unit\": \"USD\", \"period_end\": \"2024-09-29\", \"filed\": \"2024-11-06\", \"xbrl_tag\": \"Revenues\"}; fiscal_year_end 2024-09-29",
+    "release_hit": {
+     "printed_as": "38,962",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "er September Revenues: Equipment and services Licensing Total revenues",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 29, 2024 September 24, 2023 September 29, 2024 September 24, 2023 Revenues: Equipment and services $ 8,532 $ 7,290 $ 32,791 $ 30,0",
+     "continuing_ops_split": false,
+     "excerpt": "r 24, 2023 Revenues: Equipment and services $ 8,532 $ 7,290 $ 32,791 $ 30,028 Licensing 1,712 1,341 6,171 5,792 Total revenues 10,244 8,631 38,962 35,820 Costs and expenses: Co",
+     "score": 11
+    },
+    "release_excerpt": "r 24, 2023 Revenues: Equipment and services $ 8,532 $ 7,290 $ 32,791 $ 30,028 Licensing 1,712 1,341 6,171 5,792 Total revenues 10,244 8,631 38,962 35,820 Costs and expenses: Co",
+    "following_year": "no following-year annual release in the corpus",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'QUALCOMM Incorporated', release file QCOM_2024-11-06_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag Revenues (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2024-09-29 = fiscal year end -> company's fiscal 2024"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 38962000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 38,962"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 29, 2024 September 24, 2023 September 29, 2024 September 24, 2023 Revenues: Equi'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 's: Equipment and services Licensing Total revenues'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F04": {
+  "id": "F04",
+  "kind": "single_fact",
+  "question": "What diluted earnings per share figure did Intel disclose for fiscal 2021?",
+  "reference": "Intel diluted_eps fiscal 2021: $4.86 per diluted share (XBRL EarningsPerShareDiluted, period end 2021-12-25)",
+  "facts": [
+   {
+    "xbrl_document": "INTC_FY2021_facts.json",
+    "release_document": "INTC_2022-01-26_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000050863/us-gaap/EarningsPerShareDiluted.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086322000006/q421_earningsrelease.htm",
+    "xbrl_excerpt": "Intel Corporation (INTC), diluted_eps: {\"value\": 4.86, \"unit\": \"USD/shares\", \"period_end\": \"2021-12-25\", \"filed\": \"2022-01-27\", \"xbrl_tag\": \"EarningsPerShareDiluted\"}; fiscal_year_end 2021-12-25",
+    "release_hit": {
+     "printed_as": "4.86",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "Net income Earnings per share basic Earnings per share diluted",
+     "gaap_statement": true,
+     "statement_title": "Statements of Income",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended (In Millions, Except Per Share Amounts; unaudited) Dec 25, 2021 Dec 26, 2020 Dec 25, 2021 Dec 26, 2020 Net revenue $ 20,528 $ 19,978 $ 79,02",
+     "continuing_ops_split": false,
+     "excerpt": "et income $ 4,623 $ 5,857 $ 19,868 $ 20,899 Earnings per share\u2014basic $ 1.14 $ 1.43 $ 4.89 $ 4.98 Earnings per share\u2014diluted $ 1.13 $ 1.42 $ 4.86 $ 4.94 Weighted average share",
+     "score": 11
+    },
+    "release_excerpt": "et income $ 4,623 $ 5,857 $ 19,868 $ 20,899 Earnings per share\u2014basic $ 1.14 $ 1.43 $ 4.89 $ 4.98 Earnings per share\u2014diluted $ 1.13 $ 1.42 $ 4.86 $ 4.94 Weighted average share",
+    "following_year": "INTC_2023-01-26_earnings_release.htm: same figure printed as prior-year value (4.86)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Intel Corporation', release file INTC_2022-01-26_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag EarningsPerShareDiluted (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2021-12-25 = fiscal year end -> company's fiscal 2021"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 4.86 USD/shares"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 4.86"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended (In Millions, Except Per Share Amounts; unaudited) Dec 25, 2021 Dec 26, 2020 Dec 25, 2021 '"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'arnings per share basic Earnings per share diluted'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD/shares"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'Statements of Income'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F05": {
+  "id": "F05",
+  "kind": "single_fact",
+  "question": "In fiscal 2024, what was the diluted earnings per share reported by Microsoft?",
+  "reference": "Microsoft diluted_eps fiscal 2024: $11.80 per diluted share (XBRL EarningsPerShareDiluted, period end 2024-06-30)",
+  "facts": [
+   {
+    "xbrl_document": "MSFT_FY2024_facts.json",
+    "release_document": "MSFT_2024-07-30_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/EarningsPerShareDiluted.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087835/msft-ex99_1.htm",
+    "xbrl_excerpt": "Microsoft Corporation (MSFT), diluted_eps: {\"value\": 11.8, \"unit\": \"USD/shares\", \"period_end\": \"2024-06-30\", \"filed\": \"2024-07-30\", \"xbrl_tag\": \"EarningsPerShareDiluted\"}; fiscal_year_end 2024-06-30",
+    "release_hit": {
+     "printed_as": "11.80",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "n for income taxes Net income Earnings per share: Basic Diluted",
+     "gaap_statement": true,
+     "statement_title": "INCOME STATEMENTS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended June 30, 2024 2023 2024 2023 Revenue: Product $13,217 $16,853 $64,773 $64,699 Service and other 51,510 39,336 180,349 147,216 Total revenue",
+     "continuing_ops_split": false,
+     "excerpt": ",214 4,646 19,651 16,950 Net income $22,036 $20,081 $88,136 $72,361 Earnings per share: Basic $2.96 $2.70 $11.86 $9.72 Diluted $2.95 $2.69 $11.80 $9.68 Weighted average shares",
+     "score": 11
+    },
+    "release_excerpt": ",214 4,646 19,651 16,950 Net income $22,036 $20,081 $88,136 $72,361 Earnings per share: Basic $2.96 $2.70 $11.86 $9.72 Diluted $2.95 $2.69 $11.80 $9.68 Weighted average shares",
+    "following_year": "no following-year annual release in the corpus",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Microsoft Corporation', release file MSFT_2024-07-30_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag EarningsPerShareDiluted (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2024-06-30 = fiscal year end -> company's fiscal 2024"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 11.8 USD/shares"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 11.80"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended June 30, 2024 2023 2024 2023 Revenue: Product $13,217 $16,853 $64,773 $64,699 Service and '"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'taxes Net income Earnings per share: Basic Diluted'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD/shares"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'INCOME STATEMENTS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F06": {
+  "id": "F06",
+  "kind": "single_fact",
+  "question": "Per its annual SEC filing, how much operating income did Qualcomm report for fiscal 2024?",
+  "reference": "Qualcomm operating_income fiscal 2024: $10.07 billion (XBRL OperatingIncomeLoss, period end 2024-09-29)",
+  "facts": [
+   {
+    "xbrl_document": "QCOM_FY2024_facts.json",
+    "release_document": "QCOM_2024-11-06_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000804328/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432824000074/qcom092924erex991.htm",
+    "xbrl_excerpt": "QUALCOMM Incorporated (QCOM), operating_income: {\"value\": 10071000000, \"unit\": \"USD\", \"period_end\": \"2024-09-29\", \"filed\": \"2024-11-06\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2024-09-29",
+    "release_hit": {
+     "printed_as": "10,071",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "ral and administrative Other Total costs and expenses Operating income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 29, 2024 September 24, 2023 September 29, 2024 September 24, 2023 Revenues: Equipment and services $ 8,532 $ 7,290 $ 32,791 $ 30,0",
+     "continuing_ops_split": false,
+     "excerpt": "nd administrative 762 628 2,759 2,483 Other 132 577 179 862 Total costs and expenses 7,663 7,220 28,891 28,032 Operating income 2,581 1,411 10,071 7,788 Interest expense (178)",
+     "score": 11
+    },
+    "release_excerpt": "nd administrative 762 628 2,759 2,483 Other 132 577 179 862 Total costs and expenses 7,663 7,220 28,891 28,032 Operating income 2,581 1,411 10,071 7,788 Interest expense (178)",
+    "following_year": "no following-year annual release in the corpus",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'QUALCOMM Incorporated', release file QCOM_2024-11-06_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2024-09-29 = fiscal year end -> company's fiscal 2024"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 10071000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 10,071"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 29, 2024 September 24, 2023 September 29, 2024 September 24, 2023 Revenues: Equi'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 've Other Total costs and expenses Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F07": {
+  "id": "F07",
+  "kind": "single_fact",
+  "question": "What research and development expense figure did Microsoft disclose for fiscal 2023?",
+  "reference": "Microsoft research_and_development fiscal 2023: $27.20 billion (XBRL ResearchAndDevelopmentExpense, period end 2023-06-30)",
+  "facts": [
+   {
+    "xbrl_document": "MSFT_FY2023_facts.json",
+    "release_document": "MSFT_2023-07-25_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/ResearchAndDevelopmentExpense.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023034400/msft-ex99_1.htm",
+    "xbrl_excerpt": "Microsoft Corporation (MSFT), research_and_development: {\"value\": 27195000000, \"unit\": \"USD\", \"period_end\": \"2023-06-30\", \"filed\": \"2023-07-27\", \"xbrl_tag\": \"ResearchAndDevelopmentExpense\"}; fiscal_year_end 2023-06-30",
+    "release_hit": {
+     "printed_as": "27,195",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "r Total cost of revenue Gross margin Research and development",
+     "gaap_statement": true,
+     "statement_title": "INCOME STATEMENTS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended June 30, 2023 2022 2023 2022 Revenue: Product $16,853 $17,956 $64,699 $72,732 Service and other 39,336 33,909 147,216 125,538 Total revenue",
+     "continuing_ops_split": false,
+     "excerpt": "59 43,586 Total cost of revenue 16,795 16,429 65,863 62,650 Gross margin 39,394 35,436 146,052 135,620 Research and development 6,739 6,849 27,195 24,512 Sales and marketing 6,",
+     "score": 11
+    },
+    "release_excerpt": "59 43,586 Total cost of revenue 16,795 16,429 65,863 62,650 Gross margin 39,394 35,436 146,052 135,620 Research and development 6,739 6,849 27,195 24,512 Sales and marketing 6,",
+    "following_year": "MSFT_2024-07-30_earnings_release.htm: same figure printed as prior-year value (27,195)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Microsoft Corporation', release file MSFT_2023-07-25_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag ResearchAndDevelopmentExpense (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2023-06-30 = fiscal year end -> company's fiscal 2023"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 27195000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 27,195"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended June 30, 2023 2022 2023 2022 Revenue: Product $16,853 $17,956 $64,699 $72,732 Service and '"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 't of revenue Gross margin Research and development'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'INCOME STATEMENTS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F08": {
+  "id": "F08",
+  "kind": "single_fact",
+  "question": "What diluted earnings per share figure did Intel disclose for fiscal 2023?",
+  "reference": "Intel diluted_eps fiscal 2023: $0.40 per diluted share (XBRL EarningsPerShareDiluted, period end 2023-12-30)",
+  "facts": [
+   {
+    "xbrl_document": "INTC_FY2023_facts.json",
+    "release_document": "INTC_2024-01-25_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000050863/us-gaap/EarningsPerShareDiluted.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000008/q423_earningsrelease.htm",
+    "xbrl_excerpt": "Intel Corporation (INTC), diluted_eps: {\"value\": 0.4, \"unit\": \"USD/shares\", \"period_end\": \"2023-12-30\", \"filed\": \"2024-01-26\", \"xbrl_tag\": \"EarningsPerShareDiluted\"}; fiscal_year_end 2023-12-30",
+    "release_hit": {
+     "printed_as": "0.40",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "e to Intel basic Earnings loss per share attributable to Intel diluted",
+     "gaap_statement": true,
+     "statement_title": "Statements of Income",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended (In Millions, Except Per Share Amounts) Dec 30, 2023 Dec 31, 2022 Dec 30, 2023 Dec 31, 2022 Net revenue $ 15,406 $ 14,042 $ 54,228 $ 63,054",
+     "continuing_ops_split": false,
+     "excerpt": "r share attributable to Intel\u2014basic $ 0.63 $ (0.16) $ 0.40 $ 1.95 Earnings (loss) per share attributable to Intel\u2014diluted $ 0.63 $ (0.16) $ 0.40 $ 1.94 Weighted average share",
+     "score": 11
+    },
+    "release_excerpt": "r share attributable to Intel\u2014basic $ 0.63 $ (0.16) $ 0.40 $ 1.95 Earnings (loss) per share attributable to Intel\u2014diluted $ 0.63 $ (0.16) $ 0.40 $ 1.94 Weighted average share",
+    "following_year": "no following-year annual release in the corpus",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Intel Corporation', release file INTC_2024-01-25_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag EarningsPerShareDiluted (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2023-12-30 = fiscal year end -> company's fiscal 2023"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 0.4 USD/shares"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 0.40"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended (In Millions, Except Per Share Amounts) Dec 30, 2023 Dec 31, 2022 Dec 30, 2023 Dec 31, 202'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'nings loss per share attributable to Intel diluted'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD/shares"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'Statements of Income'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F09": {
+  "id": "F09",
+  "kind": "single_fact",
+  "question": "What net income figure did Microsoft disclose for fiscal 2021?",
+  "reference": "Microsoft net_income fiscal 2021: $61.27 billion (XBRL NetIncomeLoss, period end 2021-06-30)",
+  "facts": [
+   {
+    "xbrl_document": "MSFT_FY2021_facts.json",
+    "release_document": "MSFT_2021-07-27_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/NetIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312521225746/d200100dex991.htm",
+    "xbrl_excerpt": "Microsoft Corporation (MSFT), net_income: {\"value\": 61271000000, \"unit\": \"USD\", \"period_end\": \"2021-06-30\", \"filed\": \"2021-07-29\", \"xbrl_tag\": \"NetIncomeLoss\"}; fiscal_year_end 2021-06-30",
+    "release_hit": {
+     "printed_as": "61,271",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "e net Income before income taxes Provision for income taxes Net income",
+     "gaap_statement": true,
+     "statement_title": "INCOME STATEMENTS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended June 30, 2021 2020 2021 2020 Revenue: Product $18,938 $18,147 $71,074 $68,041 Service and other 27,214 19,886 97,014 74,974 Total revenue 46",
+     "continuing_ops_split": false,
+     "excerpt": "86 77 Income before income taxes 19,405 13,422 71,102 53,036 Provision for income taxes 2,947 2,220 9,831 8,755 Net income $16,458 $11,202 $61,271 $44,281 Earnings per share: B",
+     "score": 11
+    },
+    "release_excerpt": "86 77 Income before income taxes 19,405 13,422 71,102 53,036 Provision for income taxes 2,947 2,220 9,831 8,755 Net income $16,458 $11,202 $61,271 $44,281 Earnings per share: B",
+    "following_year": "MSFT_2022-07-26_earnings_release.htm: same figure printed as prior-year value (61,271)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Microsoft Corporation', release file MSFT_2021-07-27_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag NetIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2021-06-30 = fiscal year end -> company's fiscal 2021"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 61271000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 61,271"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended June 30, 2021 2020 2021 2020 Revenue: Product $18,938 $18,147 $71,074 $68,041 Service and '"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'income taxes Provision for income taxes Net income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'INCOME STATEMENTS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F10": {
+  "id": "F10",
+  "kind": "single_fact",
+  "question": "Per its annual SEC filing, how much operating income did Qualcomm report for fiscal 2021?",
+  "reference": "Qualcomm operating_income fiscal 2021: $9.79 billion (XBRL OperatingIncomeLoss, period end 2021-09-26)",
+  "facts": [
+   {
+    "xbrl_document": "QCOM_FY2021_facts.json",
+    "release_document": "QCOM_2021-11-03_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000804328/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/804328/000172894921000075/qcom092621erex991.htm",
+    "xbrl_excerpt": "QUALCOMM Incorporated (QCOM), operating_income: {\"value\": 9789000000, \"unit\": \"USD\", \"period_end\": \"2021-09-26\", \"filed\": \"2021-11-03\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2021-09-26",
+    "release_hit": {
+     "printed_as": "9,789",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "ral and administrative Other Total costs and expenses Operating income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 26, 2021 September 27, 2020 September 26, 2021 September 27, 2020 Revenues: Equipment and services $ 7,632 $ 4,921 $ 26,741 $ 16,2",
+     "continuing_ops_split": false,
+     "excerpt": "l and administrative 619 551 2,339 2,074 Other \u2014 (6) \u2014 (28) Total costs and expenses 6,434 4,894 23,777 17,276 Operating income 2,902 3,452 9,789 6,255 Interest expense (138)",
+     "score": 11
+    },
+    "release_excerpt": "l and administrative 619 551 2,339 2,074 Other \u2014 (6) \u2014 (28) Total costs and expenses 6,434 4,894 23,777 17,276 Operating income 2,902 3,452 9,789 6,255 Interest expense (138)",
+    "following_year": "QCOM_2022-11-02_earnings_release.htm: same figure printed as prior-year value (9,789)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'QUALCOMM Incorporated', release file QCOM_2021-11-03_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2021-09-26 = fiscal year end -> company's fiscal 2021"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 9789000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 9,789"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 26, 2021 September 27, 2020 September 26, 2021 September 27, 2020 Revenues: Equi'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 've Other Total costs and expenses Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F11": {
+  "id": "F11",
+  "kind": "single_fact",
+  "question": "In fiscal 2023, what was the diluted earnings per share reported by AMD?",
+  "reference": "AMD diluted_eps fiscal 2023: $0.53 per diluted share (XBRL EarningsPerShareDiluted, period end 2023-12-30)",
+  "facts": [
+   {
+    "xbrl_document": "AMD_FY2023_facts.json",
+    "release_document": "AMD_2024-01-30_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000002488/us-gaap/EarningsPerShareDiluted.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248824000009/q42023991final.htm",
+    "xbrl_excerpt": "Advanced Micro Devices, Inc. (AMD), diluted_eps: {\"value\": 0.53, \"unit\": \"USD/shares\", \"period_end\": \"2023-12-30\", \"filed\": \"2024-01-31\", \"xbrl_tag\": \"EarningsPerShareDiluted\"}; fiscal_year_end 2023-12-30",
+    "release_hit": {
+     "printed_as": "0.53",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "me in investee Net income Earnings per share Basic Diluted",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Year Ended December 30, 2023 September 30, 2023 December 31, 2022 December 30, 2023 December 31, 2022 Net revenue $ 6,168 $ 5,800 $ 5,599 $ 22,680 $ 23,601 Cost",
+     "continuing_ops_split": false,
+     "excerpt": "16 14 Net income $ 667 $ 299 $ 21 $ 854 $ 1,320 Earnings per share Basic $ 0.41 $ 0.18 $ 0.01 $ 0.53 $ 0.85 Diluted $ 0.41 $ 0.18 $ 0.01 $ 0.53 $ 0.84 Shares used in per sha",
+     "score": 11
+    },
+    "release_excerpt": "16 14 Net income $ 667 $ 299 $ 21 $ 854 $ 1,320 Earnings per share Basic $ 0.41 $ 0.18 $ 0.01 $ 0.53 $ 0.85 Diluted $ 0.41 $ 0.18 $ 0.01 $ 0.53 $ 0.84 Shares used in per sha",
+    "following_year": "no following-year annual release in the corpus",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Advanced Micro Devices, Inc.', release file AMD_2024-01-30_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag EarningsPerShareDiluted (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2023-12-30 = fiscal year end -> company's fiscal 2023"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 0.53 USD/shares"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 0.53"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Year Ended December 30, 2023 September 30, 2023 December 31, 2022 December 30, 2023 December 31, 2022 Net reve'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'vestee Net income Earnings per share Basic Diluted'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD/shares"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F12": {
+  "id": "F12",
+  "kind": "single_fact",
+  "question": "Per its annual SEC filing, how much diluted earnings per share did Target report for fiscal 2023 (the year ended February 3, 2024)?",
+  "reference": "Target diluted_eps fiscal 2023 (the year ended February 3, 2024): $8.94 per diluted share (XBRL EarningsPerShareDiluted, period end 2024-02-03)",
+  "facts": [
+   {
+    "xbrl_document": "TGT_FY2024_facts.json",
+    "release_document": "TGT_2024-03-05_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000027419/us-gaap/EarningsPerShareDiluted.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/27419/000002741924000008/a2023q4ex-99.htm",
+    "xbrl_excerpt": "Target Corporation (TGT), diluted_eps: {\"value\": 8.94, \"unit\": \"USD/shares\", \"period_end\": \"2024-02-03\", \"filed\": \"2024-03-13\", \"xbrl_tag\": \"EarningsPerShareDiluted\"}; fiscal_year_end 2024-02-03",
+    "release_hit": {
+     "printed_as": "8.94",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "Basic earnings per share Diluted earnings per share",
+     "gaap_statement": true,
+     "statement_title": "Statements of Operations",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended (millions, except per share data) (unaudited) February 3, 2024 (a) January 28, 2023 Change February 3, 2024 (a) January 28, 2023 Change Sale",
+     "continuing_ops_split": false,
+     "excerpt": "$ 4,138 $ 2,780 48.8 % Basic earnings per share $ 2.99 $ 1.90 57.3 % $ 8.96 $ 6.02 49.0 % Diluted earnings per share $ 2.98 $ 1.89 57.6 % $ 8.94 $ 5.98 49.4 % Weighted averag",
+     "score": 11
+    },
+    "release_excerpt": "$ 4,138 $ 2,780 48.8 % Basic earnings per share $ 2.99 $ 1.90 57.3 % $ 8.96 $ 6.02 49.0 % Diluted earnings per share $ 2.98 $ 1.89 57.6 % $ 8.94 $ 5.98 49.4 % Weighted averag",
+    "following_year": "no following-year annual release in the corpus",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Target Corporation', release file TGT_2024-03-05_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag EarningsPerShareDiluted (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2024-02-03 = fiscal year end -> company's fiscal 2023"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 8.94 USD/shares"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 8.94"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended (millions, except per share data) (unaudited) February 3, 2024 (a) January 28, 2023 Change'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'asic earnings per share Diluted earnings per share'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD/shares"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'Statements of Operations'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": [
+     "file TGT_FY2024_facts.json is labelled by the calendar year in which the period ends, Target names the year by the year in which it starts; resolved: the question gives the period end (2024-02-03), which matches the XBRL period and the release heading"
+    ]
+   }
+  ],
+  "discrepancies": [
+   "file TGT_FY2024_facts.json is labelled by the calendar year in which the period ends, Target names the year by the year in which it starts; resolved: the question gives the period end (2024-02-03), which matches the XBRL period and the release heading"
+  ],
+  "verdict": "supported"
+ },
+ "F13": {
+  "id": "F13",
+  "kind": "single_fact",
+  "question": "In fiscal 2021, what was the operating income reported by Apple?",
+  "reference": "Apple operating_income fiscal 2021: $108.95 billion (XBRL OperatingIncomeLoss, period end 2021-09-25)",
+  "facts": [
+   {
+    "xbrl_document": "AAPL_FY2021_facts.json",
+    "release_document": "AAPL_2021-10-28_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019321000104/a8-kex991q4202109252021.htm",
+    "xbrl_excerpt": "Apple Inc. (AAPL), operating_income: {\"value\": 108949000000, \"unit\": \"USD\", \"period_end\": \"2021-09-25\", \"filed\": \"2021-10-29\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2021-09-25",
+    "release_hit": {
+     "printed_as": "108,949",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "g general and administrative Total operating expenses Operating income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 25, 2021 September 26, 2020 September 25, 2021 September 26, 2020 Net sales: Products $ 65,083 $ 50,149 $ 297,392 $ 220,747 Servic",
+     "continuing_ops_split": false,
+     "excerpt": "ng, general and administrative 5,616 4,936 21,973 19,916 Total operating expenses 11,388 9,914 43,887 38,668 Operating income 23,786 14,775 108,949 66,288 Other income/(expense)",
+     "score": 11
+    },
+    "release_excerpt": "ng, general and administrative 5,616 4,936 21,973 19,916 Total operating expenses 11,388 9,914 43,887 38,668 Operating income 23,786 14,775 108,949 66,288 Other income/(expense)",
+    "following_year": "AAPL_2022-10-27_earnings_release.htm: same figure printed as prior-year value (108,949)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Apple Inc.', release file AAPL_2021-10-28_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2021-09-25 = fiscal year end -> company's fiscal 2021"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 108949000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 108,949"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 25, 2021 September 26, 2020 September 25, 2021 September 26, 2020 Net sales: Pro'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'strative Total operating expenses Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F14": {
+  "id": "F14",
+  "kind": "single_fact",
+  "question": "In fiscal 2024, what was the diluted earnings per share reported by Qualcomm?",
+  "reference": "Qualcomm diluted_eps fiscal 2024: $8.97 per diluted share (XBRL EarningsPerShareDiluted, period end 2024-09-29)",
+  "facts": [
+   {
+    "xbrl_document": "QCOM_FY2024_facts.json",
+    "release_document": "QCOM_2024-11-06_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000804328/us-gaap/EarningsPerShareDiluted.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432824000074/qcom092924erex991.htm",
+    "xbrl_excerpt": "QUALCOMM Incorporated (QCOM), diluted_eps: {\"value\": 8.97, \"unit\": \"USD/shares\", \"period_end\": \"2024-09-29\", \"filed\": \"2024-11-06\", \"xbrl_tag\": \"EarningsPerShareDiluted\"}; fiscal_year_end 2024-09-29",
+    "release_hit": {
+     "printed_as": "8.97",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "ss per share: Continuing operations Discontinued operations Net income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 29, 2024 September 24, 2023 September 29, 2024 September 24, 2023 Revenues: Equipment and services $ 8,532 $ 7,290 $ 32,791 $ 30,0",
+     "continuing_ops_split": true,
+     "excerpt": "(loss) per share: Continuing operations $ 2.59 $ 1.44 $ 8.94 $ 6.52 Discontinued operations \u2014 (0.12) 0.03 (0.10) Net income $ 2.59 $ 1.32 $ 8.97 $ 6.42 Shares used in per sha",
+     "score": 11
+    },
+    "release_excerpt": "(loss) per share: Continuing operations $ 2.59 $ 1.44 $ 8.94 $ 6.52 Discontinued operations \u2014 (0.12) 0.03 (0.10) Net income $ 2.59 $ 1.32 $ 8.97 $ 6.42 Shares used in per sha",
+    "following_year": "no following-year annual release in the corpus",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'QUALCOMM Incorporated', release file QCOM_2024-11-06_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag EarningsPerShareDiluted (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2024-09-29 = fiscal year end -> company's fiscal 2024"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 8.97 USD/shares"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 8.97"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 29, 2024 September 24, 2023 September 29, 2024 September 24, 2023 Revenues: Equi'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'uing operations Discontinued operations Net income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD/shares"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": [
+     "release splits diluted EPS into continuing and discontinued operations; resolved: the reference is total diluted EPS (row 'Net income'), which is what us-gaap:EarningsPerShareDiluted reports - the continuing-operations figure is a different measure"
+    ]
+   }
+  ],
+  "discrepancies": [
+   "release splits diluted EPS into continuing and discontinued operations; resolved: the reference is total diluted EPS (row 'Net income'), which is what us-gaap:EarningsPerShareDiluted reports - the continuing-operations figure is a different measure"
+  ],
+  "verdict": "supported"
+ },
+ "F15": {
+  "id": "F15",
+  "kind": "single_fact",
+  "question": "Per its annual SEC filing, how much research and development expense did Qualcomm report for fiscal 2021?",
+  "reference": "Qualcomm research_and_development fiscal 2021: $7.18 billion (XBRL ResearchAndDevelopmentExpense, period end 2021-09-26)",
+  "facts": [
+   {
+    "xbrl_document": "QCOM_FY2021_facts.json",
+    "release_document": "QCOM_2021-11-03_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000804328/us-gaap/ResearchAndDevelopmentExpense.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/804328/000172894921000075/qcom092621erex991.htm",
+    "xbrl_excerpt": "QUALCOMM Incorporated (QCOM), research_and_development: {\"value\": 7176000000, \"unit\": \"USD\", \"period_end\": \"2021-09-26\", \"filed\": \"2021-11-03\", \"xbrl_tag\": \"ResearchAndDevelopmentExpense\"}; fiscal_year_end 2021-09-26",
+    "release_hit": {
+     "printed_as": "7,176",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "revenues Costs and expenses: Cost of revenues Research and development",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 26, 2021 September 27, 2020 September 26, 2021 September 27, 2020 Revenues: Equipment and services $ 7,632 $ 4,921 $ 26,741 $ 16,2",
+     "continuing_ops_split": false,
+     "excerpt": "Total revenues 9,336 8,346 33,566 23,531 Costs and expenses: Cost of revenues 3,937 2,766 14,262 9,255 Research and development 1,878 1,583 7,176 5,975 Selling, general and ad",
+     "score": 11
+    },
+    "release_excerpt": "Total revenues 9,336 8,346 33,566 23,531 Costs and expenses: Cost of revenues 3,937 2,766 14,262 9,255 Research and development 1,878 1,583 7,176 5,975 Selling, general and ad",
+    "following_year": "QCOM_2022-11-02_earnings_release.htm: same figure printed as prior-year value (7,176)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'QUALCOMM Incorporated', release file QCOM_2021-11-03_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag ResearchAndDevelopmentExpense (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2021-09-26 = fiscal year end -> company's fiscal 2021"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 7176000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 7,176"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 26, 2021 September 27, 2020 September 26, 2021 September 27, 2020 Revenues: Equi'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'xpenses: Cost of revenues Research and development'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F16": {
+  "id": "F16",
+  "kind": "single_fact",
+  "question": "What operating income figure did NVIDIA disclose for fiscal 2024?",
+  "reference": "NVIDIA operating_income fiscal 2024: $32.97 billion (XBRL OperatingIncomeLoss, period end 2024-01-28)",
+  "facts": [
+   {
+    "xbrl_document": "NVDA_FY2024_facts.json",
+    "release_document": "NVDA_2024-02-21_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001045810/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000028/q4fy24pr.htm",
+    "xbrl_excerpt": "NVIDIA Corporation (NVDA), operating_income: {\"value\": 32972000000, \"unit\": \"USD\", \"period_end\": \"2024-01-28\", \"filed\": \"2024-02-21\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2024-01-28",
+    "release_hit": {
+     "printed_as": "32,972",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "Acquisition termination cost Total operating expenses Operating income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF INCOME",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended January 28, January 29, January 28, January 29, 2024 2023 2024 2023 Revenue $ 22,103 $ 6,051 $ 60,922 $ 26,974 Cost of revenue 5,312 2,218 1",
+     "continuing_ops_split": false,
+     "excerpt": "1 625 2,654 2,440 Acquisition termination cost \u2014 \u2014 \u2014 1,353 Total operating expenses 3,176 2,576 11,329 11,132 Operating income 13,615 1,257 32,972 4,224 Interest income 294 115",
+     "score": 11
+    },
+    "release_excerpt": "1 625 2,654 2,440 Acquisition termination cost \u2014 \u2014 \u2014 1,353 Total operating expenses 3,176 2,576 11,329 11,132 Operating income 13,615 1,257 32,972 4,224 Interest income 294 115",
+    "following_year": "no following-year annual release in the corpus",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'NVIDIA Corporation', release file NVDA_2024-02-21_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2024-01-28 = fiscal year end -> company's fiscal 2024"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 32972000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 32,972"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended January 28, January 29, January 28, January 29, 2024 2023 2024 2023 Revenue $ 22,103 $ 6,0'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'ion cost Total operating expenses Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF INCOME'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F17": {
+  "id": "F17",
+  "kind": "single_fact",
+  "question": "In fiscal 2023, what was the diluted earnings per share reported by Qualcomm?",
+  "reference": "Qualcomm diluted_eps fiscal 2023: $6.42 per diluted share (XBRL EarningsPerShareDiluted, period end 2023-09-24)",
+  "facts": [
+   {
+    "xbrl_document": "QCOM_FY2023_facts.json",
+    "release_document": "QCOM_2023-11-01_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000804328/us-gaap/EarningsPerShareDiluted.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432823000054/qcom092423erex991.htm",
+    "xbrl_excerpt": "QUALCOMM Incorporated (QCOM), diluted_eps: {\"value\": 6.42, \"unit\": \"USD/shares\", \"period_end\": \"2023-09-24\", \"filed\": \"2023-11-01\", \"xbrl_tag\": \"EarningsPerShareDiluted\"}; fiscal_year_end 2023-09-24",
+    "release_hit": {
+     "printed_as": "6.42",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "ss per share: Continuing operations Discontinued operations Net income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 24, 2023 September 25, 2022 September 24, 2023 September 25, 2022 Revenues: Equipment and services $ 7,290 $ 9,807 $ 30,028 $ 37,1",
+     "continuing_ops_split": true,
+     "excerpt": "er share: Continuing operations $ 1.44 $ 2.58 $ 6.52 $ 11.41 Discontinued operations (0.12) (0.04) (0.10) (0.04) Net income $ 1.32 $ 2.54 $ 6.42 $ 11.37 Shares used in per sh",
+     "score": 11
+    },
+    "release_excerpt": "er share: Continuing operations $ 1.44 $ 2.58 $ 6.52 $ 11.41 Discontinued operations (0.12) (0.04) (0.10) (0.04) Net income $ 1.32 $ 2.54 $ 6.42 $ 11.37 Shares used in per sh",
+    "following_year": "QCOM_2024-11-06_earnings_release.htm: same figure printed as prior-year value (6.42)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'QUALCOMM Incorporated', release file QCOM_2023-11-01_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag EarningsPerShareDiluted (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2023-09-24 = fiscal year end -> company's fiscal 2023"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 6.42 USD/shares"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 6.42"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 24, 2023 September 25, 2022 September 24, 2023 September 25, 2022 Revenues: Equi'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'uing operations Discontinued operations Net income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD/shares"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": [
+     "release splits diluted EPS into continuing and discontinued operations; resolved: the reference is total diluted EPS (row 'Net income'), which is what us-gaap:EarningsPerShareDiluted reports - the continuing-operations figure is a different measure"
+    ]
+   }
+  ],
+  "discrepancies": [
+   "release splits diluted EPS into continuing and discontinued operations; resolved: the reference is total diluted EPS (row 'Net income'), which is what us-gaap:EarningsPerShareDiluted reports - the continuing-operations figure is a different measure"
+  ],
+  "verdict": "supported"
+ },
+ "F18": {
+  "id": "F18",
+  "kind": "single_fact",
+  "question": "What diluted earnings per share figure did Intel disclose for fiscal 2022?",
+  "reference": "Intel diluted_eps fiscal 2022: $1.94 per diluted share (XBRL EarningsPerShareDiluted, period end 2022-12-31)",
+  "facts": [
+   {
+    "xbrl_document": "INTC_FY2022_facts.json",
+    "release_document": "INTC_2023-01-26_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000050863/us-gaap/EarningsPerShareDiluted.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086323000005/q422_earningsrelease.htm",
+    "xbrl_excerpt": "Intel Corporation (INTC), diluted_eps: {\"value\": 1.94, \"unit\": \"USD/shares\", \"period_end\": \"2022-12-31\", \"filed\": \"2023-01-27\", \"xbrl_tag\": \"EarningsPerShareDiluted\"}; fiscal_year_end 2022-12-31",
+    "release_hit": {
+     "printed_as": "1.94",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "e to Intel basic Earnings loss per share attributable to Intel diluted",
+     "gaap_statement": true,
+     "statement_title": "Statements of Income",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended (In Millions, Except Per Share Amounts; unaudited) Dec 31, 2022 Dec 25, 2021 Dec 31, 2022 Dec 25, 2021 Net revenue $ 14,042 $ 20,528 $ 63,05",
+     "continuing_ops_split": false,
+     "excerpt": "r share attributable to Intel\u2014basic $ (0.16) $ 1.14 $ 1.95 $ 4.89 Earnings (loss) per share attributable to Intel\u2014diluted $ (0.16) $ 1.13 $ 1.94 $ 4.86 Weighted average share",
+     "score": 11
+    },
+    "release_excerpt": "r share attributable to Intel\u2014basic $ (0.16) $ 1.14 $ 1.95 $ 4.89 Earnings (loss) per share attributable to Intel\u2014diluted $ (0.16) $ 1.13 $ 1.94 $ 4.86 Weighted average share",
+    "following_year": "INTC_2024-01-25_earnings_release.htm: same figure printed as prior-year value (1.94)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Intel Corporation', release file INTC_2023-01-26_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag EarningsPerShareDiluted (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2022-12-31 = fiscal year end -> company's fiscal 2022"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 1.94 USD/shares"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 1.94"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended (In Millions, Except Per Share Amounts; unaudited) Dec 31, 2022 Dec 25, 2021 Dec 31, 2022 '"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'nings loss per share attributable to Intel diluted'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD/shares"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'Statements of Income'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F19": {
+  "id": "F19",
+  "kind": "single_fact",
+  "question": "What diluted earnings per share figure did Apple disclose for fiscal 2024?",
+  "reference": "Apple diluted_eps fiscal 2024: $6.08 per diluted share (XBRL EarningsPerShareDiluted, period end 2024-09-28)",
+  "facts": [
+   {
+    "xbrl_document": "AAPL_FY2024_facts.json",
+    "release_document": "AAPL_2024-10-31_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/EarningsPerShareDiluted.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000120/a8-kex991q4202409282024.htm",
+    "xbrl_excerpt": "Apple Inc. (AAPL), diluted_eps: {\"value\": 6.08, \"unit\": \"USD/shares\", \"period_end\": \"2024-09-28\", \"filed\": \"2024-11-01\", \"xbrl_tag\": \"EarningsPerShareDiluted\"}; fiscal_year_end 2024-09-28",
+    "release_hit": {
+     "printed_as": "6.08",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "e taxes Net income Earnings per share: Basic Diluted",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 28, 2024 September 30, 2023 September 28, 2024 September 30, 2023 Net sales: Products $ 69,958 $ 67,184 $ 294,866 $ 298,085 Servic",
+     "continuing_ops_split": false,
+     "excerpt": "29,749 16,741 Net income $ 14,736 $ 22,956 $ 93,736 $ 96,995 Earnings per share: Basic $ 0.97 $ 1.47 $ 6.11 $ 6.16 Diluted $ 0.97 $ 1.46 $ 6.08 $ 6.13 Shares used in computi",
+     "score": 11
+    },
+    "release_excerpt": "29,749 16,741 Net income $ 14,736 $ 22,956 $ 93,736 $ 96,995 Earnings per share: Basic $ 0.97 $ 1.47 $ 6.11 $ 6.16 Diluted $ 0.97 $ 1.46 $ 6.08 $ 6.13 Shares used in computi",
+    "following_year": "no following-year annual release in the corpus",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Apple Inc.', release file AAPL_2024-10-31_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag EarningsPerShareDiluted (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2024-09-28 = fiscal year end -> company's fiscal 2024"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 6.08 USD/shares"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 6.08"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 28, 2024 September 30, 2023 September 28, 2024 September 30, 2023 Net sales: Pro'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'taxes Net income Earnings per share: Basic Diluted'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD/shares"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F20": {
+  "id": "F20",
+  "kind": "single_fact",
+  "question": "In fiscal 2022, what was the diluted earnings per share reported by AMD?",
+  "reference": "AMD diluted_eps fiscal 2022: $0.84 per diluted share (XBRL EarningsPerShareDiluted, period end 2022-12-31)",
+  "facts": [
+   {
+    "xbrl_document": "AMD_FY2022_facts.json",
+    "release_document": "AMD_2023-01-31_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000002488/us-gaap/EarningsPerShareDiluted.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248823000007/q42022991final.htm",
+    "xbrl_excerpt": "Advanced Micro Devices, Inc. (AMD), diluted_eps: {\"value\": 0.84, \"unit\": \"USD/shares\", \"period_end\": \"2022-12-31\", \"filed\": \"2023-02-27\", \"xbrl_tag\": \"EarningsPerShareDiluted\"}; fiscal_year_end 2022-12-31",
+    "release_hit": {
+     "printed_as": "0.84",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "Equity income in investee Net income Earnings per share Basic Diluted",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Year Ended December 31, 2022 December 25, 2021 December 31, 2022 December 25, 2021 Net revenue $ 5,599 $ 4,826 $ 23,601 $ 16,434 Cost of sales 2,753 2,400 11,55",
+     "continuing_ops_split": false,
+     "excerpt": "ome in investee 3 \u2014 14 6 Net income $ 21 $ 974 $ 1,320 $ 3,162 Earnings per share Basic $ 0.01 $ 0.81 $ 0.85 $ 2.61 Diluted $ 0.01 $ 0.80 $ 0.84 $ 2.57 Shares used in per sha",
+     "score": 11
+    },
+    "release_excerpt": "ome in investee 3 \u2014 14 6 Net income $ 21 $ 974 $ 1,320 $ 3,162 Earnings per share Basic $ 0.01 $ 0.81 $ 0.85 $ 2.61 Diluted $ 0.01 $ 0.80 $ 0.84 $ 2.57 Shares used in per sha",
+    "following_year": "AMD_2024-01-30_earnings_release.htm: same figure printed as prior-year value (0.84)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Advanced Micro Devices, Inc.', release file AMD_2023-01-31_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag EarningsPerShareDiluted (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2022-12-31 = fiscal year end -> company's fiscal 2022"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 0.84 USD/shares"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 0.84"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Year Ended December 31, 2022 December 25, 2021 December 31, 2022 December 25, 2021 Net revenue $ 5,599 $ 4,826'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'vestee Net income Earnings per share Basic Diluted'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD/shares"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F21": {
+  "id": "F21",
+  "kind": "single_fact",
+  "question": "Per its annual SEC filing, how much operating income did Intel report for fiscal 2022?",
+  "reference": "Intel operating_income fiscal 2022: $2.33 billion (XBRL OperatingIncomeLoss, period end 2022-12-31)",
+  "facts": [
+   {
+    "xbrl_document": "INTC_FY2022_facts.json",
+    "release_document": "INTC_2023-01-26_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000050863/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086323000005/q422_earningsrelease.htm",
+    "xbrl_excerpt": "Intel Corporation (INTC), operating_income: {\"value\": 2334000000, \"unit\": \"USD\", \"period_end\": \"2022-12-31\", \"filed\": \"2023-01-27\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2022-12-31",
+    "release_hit": {
+     "printed_as": "2,334",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "structuring and other charges Operating expenses Operating income loss",
+     "gaap_statement": true,
+     "statement_title": "Statements of Income",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended (In Millions, Except Per Share Amounts; unaudited) Dec 31, 2022 Dec 25, 2021 Dec 31, 2022 Dec 25, 2021 Net revenue $ 14,042 $ 20,528 $ 63,05",
+     "continuing_ops_split": false,
+     "excerpt": "002 6,543 Restructuring and other charges 462 29 2 2,626 Operating expenses 6,632 6,020 24,532 24,359 Operating income (loss) (1,132) 4,989 2,334 19,456 Gains (losses) on equi",
+     "score": 11
+    },
+    "release_excerpt": "002 6,543 Restructuring and other charges 462 29 2 2,626 Operating expenses 6,632 6,020 24,532 24,359 Operating income (loss) (1,132) 4,989 2,334 19,456 Gains (losses) on equi",
+    "following_year": "INTC_2024-01-25_earnings_release.htm: same figure printed as prior-year value (2,334)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Intel Corporation', release file INTC_2023-01-26_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2022-12-31 = fiscal year end -> company's fiscal 2022"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 2334000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 2,334"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended (In Millions, Except Per Share Amounts; unaudited) Dec 31, 2022 Dec 25, 2021 Dec 31, 2022 '"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'r charges Operating expenses Operating income loss'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'Statements of Income'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F22": {
+  "id": "F22",
+  "kind": "single_fact",
+  "question": "In fiscal 2022, what was the operating income reported by Microsoft?",
+  "reference": "Microsoft operating_income fiscal 2022: $83.38 billion (XBRL OperatingIncomeLoss, period end 2022-06-30)",
+  "facts": [
+   {
+    "xbrl_document": "MSFT_FY2022_facts.json",
+    "release_document": "MSFT_2022-07-26_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312522202034/d372382dex991.htm",
+    "xbrl_excerpt": "Microsoft Corporation (MSFT), operating_income: {\"value\": 83383000000, \"unit\": \"USD\", \"period_end\": \"2022-06-30\", \"filed\": \"2022-07-28\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2022-06-30",
+    "release_hit": {
+     "printed_as": "83,383",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "pment Sales and marketing General and administrative Operating income",
+     "gaap_statement": true,
+     "statement_title": "INCOME STATEMENTS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended June 30, 2022 2021 2022 2021 Revenue: Product $17,956 $18,938 $72,732 $71,074 Service and other 33,909 27,214 125,538 97,014 Total revenue 5",
+     "continuing_ops_split": false,
+     "excerpt": ",512 20,716 Sales and marketing 6,304 5,857 21,825 20,117 General and administrative 1,749 1,522 5,900 5,107 Operating income 20,534 19,095 83,383 69,916 Other income (expense)",
+     "score": 11
+    },
+    "release_excerpt": ",512 20,716 Sales and marketing 6,304 5,857 21,825 20,117 General and administrative 1,749 1,522 5,900 5,107 Operating income 20,534 19,095 83,383 69,916 Other income (expense)",
+    "following_year": "MSFT_2023-07-25_earnings_release.htm: same figure printed as prior-year value (83,383)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Microsoft Corporation', release file MSFT_2022-07-26_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2022-06-30 = fiscal year end -> company's fiscal 2022"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 83383000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 83,383"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended June 30, 2022 2021 2022 2021 Revenue: Product $17,956 $18,938 $72,732 $71,074 Service and '"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'keting General and administrative Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'INCOME STATEMENTS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F23": {
+  "id": "F23",
+  "kind": "single_fact",
+  "question": "What diluted earnings per share figure did Microsoft disclose for fiscal 2022?",
+  "reference": "Microsoft diluted_eps fiscal 2022: $9.65 per diluted share (XBRL EarningsPerShareDiluted, period end 2022-06-30)",
+  "facts": [
+   {
+    "xbrl_document": "MSFT_FY2022_facts.json",
+    "release_document": "MSFT_2022-07-26_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/EarningsPerShareDiluted.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312522202034/d372382dex991.htm",
+    "xbrl_excerpt": "Microsoft Corporation (MSFT), diluted_eps: {\"value\": 9.65, \"unit\": \"USD/shares\", \"period_end\": \"2022-06-30\", \"filed\": \"2022-07-28\", \"xbrl_tag\": \"EarningsPerShareDiluted\"}; fiscal_year_end 2022-06-30",
+    "release_hit": {
+     "printed_as": "9.65",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "ion for income taxes Net income Earnings per share: Basic Diluted",
+     "gaap_statement": true,
+     "statement_title": "INCOME STATEMENTS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended June 30, 2022 2021 2022 2021 Revenue: Product $17,956 $18,938 $72,732 $71,074 Service and other 33,909 27,214 125,538 97,014 Total revenue 5",
+     "continuing_ops_split": false,
+     "excerpt": "3,747 2,947 10,978 9,831 Net income $16,740 $16,458 $72,738 $61,271 Earnings per share: Basic $2.24 $2.19 $9.70 $8.12 Diluted $2.23 $2.17 $9.65 $8.05 Weighted average shares",
+     "score": 11
+    },
+    "release_excerpt": "3,747 2,947 10,978 9,831 Net income $16,740 $16,458 $72,738 $61,271 Earnings per share: Basic $2.24 $2.19 $9.70 $8.12 Diluted $2.23 $2.17 $9.65 $8.05 Weighted average shares",
+    "following_year": "MSFT_2023-07-25_earnings_release.htm: same figure printed as prior-year value (9.65)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Microsoft Corporation', release file MSFT_2022-07-26_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag EarningsPerShareDiluted (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2022-06-30 = fiscal year end -> company's fiscal 2022"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 9.65 USD/shares"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 9.65"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended June 30, 2022 2021 2022 2021 Revenue: Product $17,956 $18,938 $72,732 $71,074 Service and '"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'taxes Net income Earnings per share: Basic Diluted'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD/shares"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'INCOME STATEMENTS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F24": {
+  "id": "F24",
+  "kind": "single_fact",
+  "question": "What net income figure did Qualcomm disclose for fiscal 2024?",
+  "reference": "Qualcomm net_income fiscal 2024: $10.14 billion (XBRL NetIncomeLoss, period end 2024-09-29)",
+  "facts": [
+   {
+    "xbrl_document": "QCOM_FY2024_facts.json",
+    "release_document": "QCOM_2024-11-06_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000804328/us-gaap/NetIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432824000074/qcom092924erex991.htm",
+    "xbrl_excerpt": "QUALCOMM Incorporated (QCOM), net_income: {\"value\": 10142000000, \"unit\": \"USD\", \"period_end\": \"2024-09-29\", \"filed\": \"2024-11-06\", \"xbrl_tag\": \"NetIncomeLoss\"}; fiscal_year_end 2024-09-29",
+    "release_hit": {
+     "printed_as": "10,142",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "uing operations Discontinued operations net of income taxes Net income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 29, 2024 September 24, 2023 September 29, 2024 September 24, 2023 Revenues: Equipment and services $ 8,532 $ 7,290 $ 32,791 $ 30,0",
+     "continuing_ops_split": false,
+     "excerpt": "m continuing operations 2,915 1,629 10,110 7,339 Discontinued operations, net of income taxes 5 (140) 32 (107) Net income $ 2,920 $ 1,489 $ 10,142 $ 7,232 Basic earnings (loss)",
+     "score": 11
+    },
+    "release_excerpt": "m continuing operations 2,915 1,629 10,110 7,339 Discontinued operations, net of income taxes 5 (140) 32 (107) Net income $ 2,920 $ 1,489 $ 10,142 $ 7,232 Basic earnings (loss)",
+    "following_year": "no following-year annual release in the corpus",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'QUALCOMM Incorporated', release file QCOM_2024-11-06_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag NetIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2024-09-29 = fiscal year end -> company's fiscal 2024"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 10142000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 10,142"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 29, 2024 September 24, 2023 September 29, 2024 September 24, 2023 Revenues: Equi'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'ontinued operations net of income taxes Net income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F25": {
+  "id": "F25",
+  "kind": "change",
+  "question": "Between fiscal 2022 and fiscal 2023, by what percentage did AMD's research and development expense change?",
+  "reference": "$5.00 billion -> $5.87 billion (+17.3%)",
+  "facts": [
+   {
+    "xbrl_document": "AMD_FY2022_facts.json",
+    "release_document": "AMD_2023-01-31_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000002488/us-gaap/ResearchAndDevelopmentExpense.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248823000007/q42022991final.htm",
+    "xbrl_excerpt": "Advanced Micro Devices, Inc. (AMD), research_and_development: {\"value\": 5005000000, \"unit\": \"USD\", \"period_end\": \"2022-12-31\", \"filed\": \"2023-02-27\", \"xbrl_tag\": \"ResearchAndDevelopmentExpense\"}; fiscal_year_end 2022-12-31",
+    "release_hit": {
+     "printed_as": "5,005",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "Total cost of sales Gross profit Gross margin Research and development",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Year Ended December 31, 2022 December 25, 2021 December 31, 2022 December 25, 2021 Net revenue $ 5,599 $ 4,826 $ 23,601 $ 16,434 Cost of sales 2,753 2,400 11,55",
+     "continuing_ops_split": false,
+     "excerpt": "sales 3,196 2,400 12,998 8,505 Gross profit 2,403 2,426 10,603 7,929 Gross margin % 43 % 50 % 45 % 48 % Research and development 1,366 811 5,005 2,845 Marketing, general and",
+     "score": 11
+    },
+    "release_excerpt": "sales 3,196 2,400 12,998 8,505 Gross profit 2,403 2,426 10,603 7,929 Gross margin % 43 % 50 % 45 % 48 % Research and development 1,366 811 5,005 2,845 Marketing, general and",
+    "following_year": "AMD_2024-01-30_earnings_release.htm: same figure printed as prior-year value (5,005)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Advanced Micro Devices, Inc.', release file AMD_2023-01-31_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag ResearchAndDevelopmentExpense (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2022-12-31 = fiscal year end -> company's fiscal 2022"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 5005000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 5,005"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Year Ended December 31, 2022 December 25, 2021 December 31, 2022 December 25, 2021 Net revenue $ 5,599 $ 4,826'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'Gross profit Gross margin Research and development'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   },
+   {
+    "xbrl_document": "AMD_FY2023_facts.json",
+    "release_document": "AMD_2024-01-30_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000002488/us-gaap/ResearchAndDevelopmentExpense.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248824000009/q42023991final.htm",
+    "xbrl_excerpt": "Advanced Micro Devices, Inc. (AMD), research_and_development: {\"value\": 5872000000, \"unit\": \"USD\", \"period_end\": \"2023-12-30\", \"filed\": \"2024-01-31\", \"xbrl_tag\": \"ResearchAndDevelopmentExpense\"}; fiscal_year_end 2023-12-30",
+    "release_hit": {
+     "printed_as": "5,872",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "s Gross profit Gross margin Research and development",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Year Ended December 30, 2023 September 30, 2023 December 31, 2022 December 30, 2023 December 31, 2022 Net revenue $ 6,168 $ 5,800 $ 5,599 $ 22,680 $ 23,601 Cost",
+     "continuing_ops_split": false,
+     "excerpt": "12,220 12,998 Gross profit 2,911 2,747 2,403 10,460 10,603 Gross margin 47 % 47 % 43 % 46 % 45 % Research and development 1,511 1,507 1,366 5,872 5,005 Marketing, general and",
+     "score": 11
+    },
+    "release_excerpt": "12,220 12,998 Gross profit 2,911 2,747 2,403 10,460 10,603 Gross margin 47 % 47 % 43 % 46 % 45 % Research and development 1,511 1,507 1,366 5,872 5,005 Marketing, general and",
+    "following_year": "no following-year annual release in the corpus",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Advanced Micro Devices, Inc.', release file AMD_2024-01-30_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag ResearchAndDevelopmentExpense (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2023-12-30 = fiscal year end -> company's fiscal 2023"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 5872000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 5,872"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Year Ended December 30, 2023 September 30, 2023 December 31, 2022 December 30, 2023 December 31, 2022 Net reve'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'Gross profit Gross margin Research and development'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "arithmetic": "(5872000000 - 5005000000) / 5005000000 x 100 = +17.32 % -> reference +17.3 %",
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F26": {
+  "id": "F26",
+  "kind": "change",
+  "question": "Between fiscal 2021 and fiscal 2024, by what percentage did Qualcomm's operating income change?",
+  "reference": "$9.79 billion -> $10.07 billion (+2.9%)",
+  "facts": [
+   {
+    "xbrl_document": "QCOM_FY2021_facts.json",
+    "release_document": "QCOM_2021-11-03_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000804328/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/804328/000172894921000075/qcom092621erex991.htm",
+    "xbrl_excerpt": "QUALCOMM Incorporated (QCOM), operating_income: {\"value\": 9789000000, \"unit\": \"USD\", \"period_end\": \"2021-09-26\", \"filed\": \"2021-11-03\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2021-09-26",
+    "release_hit": {
+     "printed_as": "9,789",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "ral and administrative Other Total costs and expenses Operating income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 26, 2021 September 27, 2020 September 26, 2021 September 27, 2020 Revenues: Equipment and services $ 7,632 $ 4,921 $ 26,741 $ 16,2",
+     "continuing_ops_split": false,
+     "excerpt": "l and administrative 619 551 2,339 2,074 Other \u2014 (6) \u2014 (28) Total costs and expenses 6,434 4,894 23,777 17,276 Operating income 2,902 3,452 9,789 6,255 Interest expense (138)",
+     "score": 11
+    },
+    "release_excerpt": "l and administrative 619 551 2,339 2,074 Other \u2014 (6) \u2014 (28) Total costs and expenses 6,434 4,894 23,777 17,276 Operating income 2,902 3,452 9,789 6,255 Interest expense (138)",
+    "following_year": "QCOM_2022-11-02_earnings_release.htm: same figure printed as prior-year value (9,789)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'QUALCOMM Incorporated', release file QCOM_2021-11-03_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2021-09-26 = fiscal year end -> company's fiscal 2021"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 9789000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 9,789"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 26, 2021 September 27, 2020 September 26, 2021 September 27, 2020 Revenues: Equi'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 've Other Total costs and expenses Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   },
+   {
+    "xbrl_document": "QCOM_FY2024_facts.json",
+    "release_document": "QCOM_2024-11-06_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000804328/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432824000074/qcom092924erex991.htm",
+    "xbrl_excerpt": "QUALCOMM Incorporated (QCOM), operating_income: {\"value\": 10071000000, \"unit\": \"USD\", \"period_end\": \"2024-09-29\", \"filed\": \"2024-11-06\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2024-09-29",
+    "release_hit": {
+     "printed_as": "10,071",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "ral and administrative Other Total costs and expenses Operating income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 29, 2024 September 24, 2023 September 29, 2024 September 24, 2023 Revenues: Equipment and services $ 8,532 $ 7,290 $ 32,791 $ 30,0",
+     "continuing_ops_split": false,
+     "excerpt": "nd administrative 762 628 2,759 2,483 Other 132 577 179 862 Total costs and expenses 7,663 7,220 28,891 28,032 Operating income 2,581 1,411 10,071 7,788 Interest expense (178)",
+     "score": 11
+    },
+    "release_excerpt": "nd administrative 762 628 2,759 2,483 Other 132 577 179 862 Total costs and expenses 7,663 7,220 28,891 28,032 Operating income 2,581 1,411 10,071 7,788 Interest expense (178)",
+    "following_year": "no following-year annual release in the corpus",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'QUALCOMM Incorporated', release file QCOM_2024-11-06_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2024-09-29 = fiscal year end -> company's fiscal 2024"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 10071000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 10,071"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 29, 2024 September 24, 2023 September 29, 2024 September 24, 2023 Revenues: Equi'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 've Other Total costs and expenses Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "arithmetic": "(10071000000 - 9789000000) / 9789000000 x 100 = +2.88 % -> reference +2.9 %",
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F27": {
+  "id": "F27",
+  "kind": "change",
+  "question": "Express the change in Qualcomm's operating income from fiscal 2021 to fiscal 2022 as a percentage.",
+  "reference": "$9.79 billion -> $15.86 billion (+62.0%)",
+  "facts": [
+   {
+    "xbrl_document": "QCOM_FY2021_facts.json",
+    "release_document": "QCOM_2021-11-03_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000804328/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/804328/000172894921000075/qcom092621erex991.htm",
+    "xbrl_excerpt": "QUALCOMM Incorporated (QCOM), operating_income: {\"value\": 9789000000, \"unit\": \"USD\", \"period_end\": \"2021-09-26\", \"filed\": \"2021-11-03\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2021-09-26",
+    "release_hit": {
+     "printed_as": "9,789",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "ral and administrative Other Total costs and expenses Operating income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 26, 2021 September 27, 2020 September 26, 2021 September 27, 2020 Revenues: Equipment and services $ 7,632 $ 4,921 $ 26,741 $ 16,2",
+     "continuing_ops_split": false,
+     "excerpt": "l and administrative 619 551 2,339 2,074 Other \u2014 (6) \u2014 (28) Total costs and expenses 6,434 4,894 23,777 17,276 Operating income 2,902 3,452 9,789 6,255 Interest expense (138)",
+     "score": 11
+    },
+    "release_excerpt": "l and administrative 619 551 2,339 2,074 Other \u2014 (6) \u2014 (28) Total costs and expenses 6,434 4,894 23,777 17,276 Operating income 2,902 3,452 9,789 6,255 Interest expense (138)",
+    "following_year": "QCOM_2022-11-02_earnings_release.htm: same figure printed as prior-year value (9,789)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'QUALCOMM Incorporated', release file QCOM_2021-11-03_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2021-09-26 = fiscal year end -> company's fiscal 2021"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 9789000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 9,789"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 26, 2021 September 27, 2020 September 26, 2021 September 27, 2020 Revenues: Equi'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 've Other Total costs and expenses Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   },
+   {
+    "xbrl_document": "QCOM_FY2022_facts.json",
+    "release_document": "QCOM_2022-11-02_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000804328/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432822000020/qcom092522erex991.htm",
+    "xbrl_excerpt": "QUALCOMM Incorporated (QCOM), operating_income: {\"value\": 15860000000, \"unit\": \"USD\", \"period_end\": \"2022-09-25\", \"filed\": \"2022-11-02\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2022-09-25",
+    "release_hit": {
+     "printed_as": "15,860",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "ral and administrative Other Total costs and expenses Operating income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 25, 2022 September 26, 2021 September 25, 2022 September 26, 2021 Revenues: Equipment and services $ 9,807 $ 7,632 $ 37,171 $ 26,7",
+     "continuing_ops_split": false,
+     "excerpt": "and administrative 683 619 2,570 2,339 Other \u2014 \u2014 (1,059) \u2014 Total costs and expenses 7,730 6,434 28,340 23,777 Operating income 3,666 2,902 15,860 9,789 Interest expense (145)",
+     "score": 11
+    },
+    "release_excerpt": "and administrative 683 619 2,570 2,339 Other \u2014 \u2014 (1,059) \u2014 Total costs and expenses 7,730 6,434 28,340 23,777 Operating income 3,666 2,902 15,860 9,789 Interest expense (145)",
+    "following_year": "QCOM_2023-11-01_earnings_release.htm: same figure printed as prior-year value (15,860)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'QUALCOMM Incorporated', release file QCOM_2022-11-02_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2022-09-25 = fiscal year end -> company's fiscal 2022"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 15860000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 15,860"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 25, 2022 September 26, 2021 September 25, 2022 September 26, 2021 Revenues: Equi'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 've Other Total costs and expenses Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "arithmetic": "(15860000000 - 9789000000) / 9789000000 x 100 = +62.02 % -> reference +62.0 %",
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F28": {
+  "id": "F28",
+  "kind": "change",
+  "question": "Between fiscal 2022 and fiscal 2024, by what percentage did Qualcomm's operating income change?",
+  "reference": "$15.86 billion -> $10.07 billion (-36.5%)",
+  "facts": [
+   {
+    "xbrl_document": "QCOM_FY2022_facts.json",
+    "release_document": "QCOM_2022-11-02_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000804328/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432822000020/qcom092522erex991.htm",
+    "xbrl_excerpt": "QUALCOMM Incorporated (QCOM), operating_income: {\"value\": 15860000000, \"unit\": \"USD\", \"period_end\": \"2022-09-25\", \"filed\": \"2022-11-02\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2022-09-25",
+    "release_hit": {
+     "printed_as": "15,860",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "ral and administrative Other Total costs and expenses Operating income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 25, 2022 September 26, 2021 September 25, 2022 September 26, 2021 Revenues: Equipment and services $ 9,807 $ 7,632 $ 37,171 $ 26,7",
+     "continuing_ops_split": false,
+     "excerpt": "and administrative 683 619 2,570 2,339 Other \u2014 \u2014 (1,059) \u2014 Total costs and expenses 7,730 6,434 28,340 23,777 Operating income 3,666 2,902 15,860 9,789 Interest expense (145)",
+     "score": 11
+    },
+    "release_excerpt": "and administrative 683 619 2,570 2,339 Other \u2014 \u2014 (1,059) \u2014 Total costs and expenses 7,730 6,434 28,340 23,777 Operating income 3,666 2,902 15,860 9,789 Interest expense (145)",
+    "following_year": "QCOM_2023-11-01_earnings_release.htm: same figure printed as prior-year value (15,860)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'QUALCOMM Incorporated', release file QCOM_2022-11-02_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2022-09-25 = fiscal year end -> company's fiscal 2022"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 15860000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 15,860"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 25, 2022 September 26, 2021 September 25, 2022 September 26, 2021 Revenues: Equi'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 've Other Total costs and expenses Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   },
+   {
+    "xbrl_document": "QCOM_FY2024_facts.json",
+    "release_document": "QCOM_2024-11-06_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000804328/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432824000074/qcom092924erex991.htm",
+    "xbrl_excerpt": "QUALCOMM Incorporated (QCOM), operating_income: {\"value\": 10071000000, \"unit\": \"USD\", \"period_end\": \"2024-09-29\", \"filed\": \"2024-11-06\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2024-09-29",
+    "release_hit": {
+     "printed_as": "10,071",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "ral and administrative Other Total costs and expenses Operating income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 29, 2024 September 24, 2023 September 29, 2024 September 24, 2023 Revenues: Equipment and services $ 8,532 $ 7,290 $ 32,791 $ 30,0",
+     "continuing_ops_split": false,
+     "excerpt": "nd administrative 762 628 2,759 2,483 Other 132 577 179 862 Total costs and expenses 7,663 7,220 28,891 28,032 Operating income 2,581 1,411 10,071 7,788 Interest expense (178)",
+     "score": 11
+    },
+    "release_excerpt": "nd administrative 762 628 2,759 2,483 Other 132 577 179 862 Total costs and expenses 7,663 7,220 28,891 28,032 Operating income 2,581 1,411 10,071 7,788 Interest expense (178)",
+    "following_year": "no following-year annual release in the corpus",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'QUALCOMM Incorporated', release file QCOM_2024-11-06_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2024-09-29 = fiscal year end -> company's fiscal 2024"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 10071000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 10,071"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 29, 2024 September 24, 2023 September 29, 2024 September 24, 2023 Revenues: Equi'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 've Other Total costs and expenses Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "arithmetic": "(10071000000 - 15860000000) / 15860000000 x 100 = -36.50 % -> reference -36.5 %",
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F29": {
+  "id": "F29",
+  "kind": "change",
+  "question": "Express the change in Microsoft's operating income from fiscal 2021 to fiscal 2022 as a percentage.",
+  "reference": "$69.92 billion -> $83.38 billion (+19.3%)",
+  "facts": [
+   {
+    "xbrl_document": "MSFT_FY2021_facts.json",
+    "release_document": "MSFT_2021-07-27_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312521225746/d200100dex991.htm",
+    "xbrl_excerpt": "Microsoft Corporation (MSFT), operating_income: {\"value\": 69916000000, \"unit\": \"USD\", \"period_end\": \"2021-06-30\", \"filed\": \"2021-07-29\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2021-06-30",
+    "release_hit": {
+     "printed_as": "69,916",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "pment Sales and marketing General and administrative Operating income",
+     "gaap_statement": true,
+     "statement_title": "INCOME STATEMENTS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended June 30, 2021 2020 2021 2020 Revenue: Product $18,938 $18,147 $71,074 $68,041 Service and other 27,214 19,886 97,014 74,974 Total revenue 46",
+     "continuing_ops_split": false,
+     "excerpt": ",716 19,269 Sales and marketing 5,857 5,417 20,117 19,598 General and administrative 1,522 1,656 5,107 5,111 Operating income 19,095 13,407 69,916 52,959 Other income, net 310",
+     "score": 11
+    },
+    "release_excerpt": ",716 19,269 Sales and marketing 5,857 5,417 20,117 19,598 General and administrative 1,522 1,656 5,107 5,111 Operating income 19,095 13,407 69,916 52,959 Other income, net 310",
+    "following_year": "MSFT_2022-07-26_earnings_release.htm: same figure printed as prior-year value (69,916)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Microsoft Corporation', release file MSFT_2021-07-27_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2021-06-30 = fiscal year end -> company's fiscal 2021"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 69916000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 69,916"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended June 30, 2021 2020 2021 2020 Revenue: Product $18,938 $18,147 $71,074 $68,041 Service and '"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'keting General and administrative Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'INCOME STATEMENTS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   },
+   {
+    "xbrl_document": "MSFT_FY2022_facts.json",
+    "release_document": "MSFT_2022-07-26_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312522202034/d372382dex991.htm",
+    "xbrl_excerpt": "Microsoft Corporation (MSFT), operating_income: {\"value\": 83383000000, \"unit\": \"USD\", \"period_end\": \"2022-06-30\", \"filed\": \"2022-07-28\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2022-06-30",
+    "release_hit": {
+     "printed_as": "83,383",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "pment Sales and marketing General and administrative Operating income",
+     "gaap_statement": true,
+     "statement_title": "INCOME STATEMENTS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended June 30, 2022 2021 2022 2021 Revenue: Product $17,956 $18,938 $72,732 $71,074 Service and other 33,909 27,214 125,538 97,014 Total revenue 5",
+     "continuing_ops_split": false,
+     "excerpt": ",512 20,716 Sales and marketing 6,304 5,857 21,825 20,117 General and administrative 1,749 1,522 5,900 5,107 Operating income 20,534 19,095 83,383 69,916 Other income (expense)",
+     "score": 11
+    },
+    "release_excerpt": ",512 20,716 Sales and marketing 6,304 5,857 21,825 20,117 General and administrative 1,749 1,522 5,900 5,107 Operating income 20,534 19,095 83,383 69,916 Other income (expense)",
+    "following_year": "MSFT_2023-07-25_earnings_release.htm: same figure printed as prior-year value (83,383)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Microsoft Corporation', release file MSFT_2022-07-26_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2022-06-30 = fiscal year end -> company's fiscal 2022"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 83383000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 83,383"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended June 30, 2022 2021 2022 2021 Revenue: Product $17,956 $18,938 $72,732 $71,074 Service and '"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'keting General and administrative Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'INCOME STATEMENTS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "arithmetic": "(83383000000 - 69916000000) / 69916000000 x 100 = +19.26 % -> reference +19.3 %",
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F30": {
+  "id": "F30",
+  "kind": "comparison",
+  "question": "Looking at each company's own fiscal 2024, which reported more operating income: Qualcomm or Walmart?",
+  "reference": "Walmart (Qualcomm $10.07 billion, Walmart $27.01 billion)",
+  "facts": [
+   {
+    "xbrl_document": "QCOM_FY2024_facts.json",
+    "release_document": "QCOM_2024-11-06_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000804328/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432824000074/qcom092924erex991.htm",
+    "xbrl_excerpt": "QUALCOMM Incorporated (QCOM), operating_income: {\"value\": 10071000000, \"unit\": \"USD\", \"period_end\": \"2024-09-29\", \"filed\": \"2024-11-06\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2024-09-29",
+    "release_hit": {
+     "printed_as": "10,071",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "ral and administrative Other Total costs and expenses Operating income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 29, 2024 September 24, 2023 September 29, 2024 September 24, 2023 Revenues: Equipment and services $ 8,532 $ 7,290 $ 32,791 $ 30,0",
+     "continuing_ops_split": false,
+     "excerpt": "nd administrative 762 628 2,759 2,483 Other 132 577 179 862 Total costs and expenses 7,663 7,220 28,891 28,032 Operating income 2,581 1,411 10,071 7,788 Interest expense (178)",
+     "score": 11
+    },
+    "release_excerpt": "nd administrative 762 628 2,759 2,483 Other 132 577 179 862 Total costs and expenses 7,663 7,220 28,891 28,032 Operating income 2,581 1,411 10,071 7,788 Interest expense (178)",
+    "following_year": "no following-year annual release in the corpus",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'QUALCOMM Incorporated', release file QCOM_2024-11-06_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2024-09-29 = fiscal year end -> company's fiscal 2024"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 10071000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 10,071"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 29, 2024 September 24, 2023 September 29, 2024 September 24, 2023 Revenues: Equi'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 've Other Total costs and expenses Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   },
+   {
+    "xbrl_document": "WMT_FY2024_facts.json",
+    "release_document": "WMT_2024-02-20_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000104169/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416924000019/earningsreleasefy24q4.htm",
+    "xbrl_excerpt": "Walmart Inc. (WMT), operating_income: {\"value\": 27012000000, \"unit\": \"USD\", \"period_end\": \"2024-01-31\", \"filed\": \"2024-03-15\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2024-01-31",
+    "release_hit": {
+     "printed_as": "27,012",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "Operating selling general and administrative expenses Operating income",
+     "gaap_statement": true,
+     "statement_title": "Statements of Income",
+     "units_stated": true,
+     "heading_excerpt": "Fiscal Year Ended January 31, January 31, (Amounts in millions, except per share data) 2024 2023 Percent Change 2024 2023 Percent Change Revenues: Net sales $ 1",
+     "continuing_ops_split": false,
+     "excerpt": "5.7 % Operating, selling, general and administrative expenses 34,309 33,064 3.8 % 130,971 127,140 3.0 % Operating income 7,254 5,561 30.4 % 27,012 20,428 32.2 % Interest: Debt",
+     "score": 11
+    },
+    "release_excerpt": "5.7 % Operating, selling, general and administrative expenses 34,309 33,064 3.8 % 130,971 127,140 3.0 % Operating income 7,254 5,561 30.4 % 27,012 20,428 32.2 % Interest: Debt",
+    "following_year": "no following-year annual release in the corpus",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Walmart Inc.', release file WMT_2024-02-20_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2024-01-31 = fiscal year end -> company's fiscal 2024"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 27012000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 27,012"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Fiscal Year Ended January 31, January 31, (Amounts in millions, except per share data) 2024 2023 Percent Chang'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'neral and administrative expenses Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'Statements of Income'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "arithmetic": "Qualcomm 10,071,000,000 vs Walmart 27,012,000,000 -> Walmart",
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F31": {
+  "id": "F31",
+  "kind": "comparison",
+  "question": "Looking at each company's own fiscal 2022, which reported more operating income: Intel or Qualcomm?",
+  "reference": "Qualcomm (Intel $2.33 billion, Qualcomm $15.86 billion)",
+  "facts": [
+   {
+    "xbrl_document": "INTC_FY2022_facts.json",
+    "release_document": "INTC_2023-01-26_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000050863/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086323000005/q422_earningsrelease.htm",
+    "xbrl_excerpt": "Intel Corporation (INTC), operating_income: {\"value\": 2334000000, \"unit\": \"USD\", \"period_end\": \"2022-12-31\", \"filed\": \"2023-01-27\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2022-12-31",
+    "release_hit": {
+     "printed_as": "2,334",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "structuring and other charges Operating expenses Operating income loss",
+     "gaap_statement": true,
+     "statement_title": "Statements of Income",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended (In Millions, Except Per Share Amounts; unaudited) Dec 31, 2022 Dec 25, 2021 Dec 31, 2022 Dec 25, 2021 Net revenue $ 14,042 $ 20,528 $ 63,05",
+     "continuing_ops_split": false,
+     "excerpt": "002 6,543 Restructuring and other charges 462 29 2 2,626 Operating expenses 6,632 6,020 24,532 24,359 Operating income (loss) (1,132) 4,989 2,334 19,456 Gains (losses) on equi",
+     "score": 11
+    },
+    "release_excerpt": "002 6,543 Restructuring and other charges 462 29 2 2,626 Operating expenses 6,632 6,020 24,532 24,359 Operating income (loss) (1,132) 4,989 2,334 19,456 Gains (losses) on equi",
+    "following_year": "INTC_2024-01-25_earnings_release.htm: same figure printed as prior-year value (2,334)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Intel Corporation', release file INTC_2023-01-26_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2022-12-31 = fiscal year end -> company's fiscal 2022"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 2334000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 2,334"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended (In Millions, Except Per Share Amounts; unaudited) Dec 31, 2022 Dec 25, 2021 Dec 31, 2022 '"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'r charges Operating expenses Operating income loss'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'Statements of Income'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   },
+   {
+    "xbrl_document": "QCOM_FY2022_facts.json",
+    "release_document": "QCOM_2022-11-02_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000804328/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432822000020/qcom092522erex991.htm",
+    "xbrl_excerpt": "QUALCOMM Incorporated (QCOM), operating_income: {\"value\": 15860000000, \"unit\": \"USD\", \"period_end\": \"2022-09-25\", \"filed\": \"2022-11-02\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2022-09-25",
+    "release_hit": {
+     "printed_as": "15,860",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "ral and administrative Other Total costs and expenses Operating income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 25, 2022 September 26, 2021 September 25, 2022 September 26, 2021 Revenues: Equipment and services $ 9,807 $ 7,632 $ 37,171 $ 26,7",
+     "continuing_ops_split": false,
+     "excerpt": "and administrative 683 619 2,570 2,339 Other \u2014 \u2014 (1,059) \u2014 Total costs and expenses 7,730 6,434 28,340 23,777 Operating income 3,666 2,902 15,860 9,789 Interest expense (145)",
+     "score": 11
+    },
+    "release_excerpt": "and administrative 683 619 2,570 2,339 Other \u2014 \u2014 (1,059) \u2014 Total costs and expenses 7,730 6,434 28,340 23,777 Operating income 3,666 2,902 15,860 9,789 Interest expense (145)",
+    "following_year": "QCOM_2023-11-01_earnings_release.htm: same figure printed as prior-year value (15,860)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'QUALCOMM Incorporated', release file QCOM_2022-11-02_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2022-09-25 = fiscal year end -> company's fiscal 2022"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 15860000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 15,860"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 25, 2022 September 26, 2021 September 25, 2022 September 26, 2021 Revenues: Equi'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 've Other Total costs and expenses Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "arithmetic": "Intel 2,334,000,000 vs Qualcomm 15,860,000,000 -> Qualcomm",
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F32": {
+  "id": "F32",
+  "kind": "comparison",
+  "question": "Looking at each company's own fiscal 2021, which reported more operating income: Apple or Microsoft?",
+  "reference": "Apple (Apple $108.95 billion, Microsoft $69.92 billion)",
+  "facts": [
+   {
+    "xbrl_document": "AAPL_FY2021_facts.json",
+    "release_document": "AAPL_2021-10-28_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019321000104/a8-kex991q4202109252021.htm",
+    "xbrl_excerpt": "Apple Inc. (AAPL), operating_income: {\"value\": 108949000000, \"unit\": \"USD\", \"period_end\": \"2021-09-25\", \"filed\": \"2021-10-29\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2021-09-25",
+    "release_hit": {
+     "printed_as": "108,949",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "g general and administrative Total operating expenses Operating income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 25, 2021 September 26, 2020 September 25, 2021 September 26, 2020 Net sales: Products $ 65,083 $ 50,149 $ 297,392 $ 220,747 Servic",
+     "continuing_ops_split": false,
+     "excerpt": "ng, general and administrative 5,616 4,936 21,973 19,916 Total operating expenses 11,388 9,914 43,887 38,668 Operating income 23,786 14,775 108,949 66,288 Other income/(expense)",
+     "score": 11
+    },
+    "release_excerpt": "ng, general and administrative 5,616 4,936 21,973 19,916 Total operating expenses 11,388 9,914 43,887 38,668 Operating income 23,786 14,775 108,949 66,288 Other income/(expense)",
+    "following_year": "AAPL_2022-10-27_earnings_release.htm: same figure printed as prior-year value (108,949)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Apple Inc.', release file AAPL_2021-10-28_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2021-09-25 = fiscal year end -> company's fiscal 2021"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 108949000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 108,949"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 25, 2021 September 26, 2020 September 25, 2021 September 26, 2020 Net sales: Pro'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'strative Total operating expenses Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   },
+   {
+    "xbrl_document": "MSFT_FY2021_facts.json",
+    "release_document": "MSFT_2021-07-27_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312521225746/d200100dex991.htm",
+    "xbrl_excerpt": "Microsoft Corporation (MSFT), operating_income: {\"value\": 69916000000, \"unit\": \"USD\", \"period_end\": \"2021-06-30\", \"filed\": \"2021-07-29\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2021-06-30",
+    "release_hit": {
+     "printed_as": "69,916",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "pment Sales and marketing General and administrative Operating income",
+     "gaap_statement": true,
+     "statement_title": "INCOME STATEMENTS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended June 30, 2021 2020 2021 2020 Revenue: Product $18,938 $18,147 $71,074 $68,041 Service and other 27,214 19,886 97,014 74,974 Total revenue 46",
+     "continuing_ops_split": false,
+     "excerpt": ",716 19,269 Sales and marketing 5,857 5,417 20,117 19,598 General and administrative 1,522 1,656 5,107 5,111 Operating income 19,095 13,407 69,916 52,959 Other income, net 310",
+     "score": 11
+    },
+    "release_excerpt": ",716 19,269 Sales and marketing 5,857 5,417 20,117 19,598 General and administrative 1,522 1,656 5,107 5,111 Operating income 19,095 13,407 69,916 52,959 Other income, net 310",
+    "following_year": "MSFT_2022-07-26_earnings_release.htm: same figure printed as prior-year value (69,916)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Microsoft Corporation', release file MSFT_2021-07-27_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2021-06-30 = fiscal year end -> company's fiscal 2021"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 69916000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 69,916"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended June 30, 2021 2020 2021 2020 Revenue: Product $18,938 $18,147 $71,074 $68,041 Service and '"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'keting General and administrative Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'INCOME STATEMENTS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "arithmetic": "Apple 108,949,000,000 vs Microsoft 69,916,000,000 -> Apple",
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F33": {
+  "id": "F33",
+  "kind": "comparison",
+  "question": "Looking at each company's own fiscal 2021, which reported more operating income: Microsoft or Qualcomm?",
+  "reference": "Microsoft (Microsoft $69.92 billion, Qualcomm $9.79 billion)",
+  "facts": [
+   {
+    "xbrl_document": "MSFT_FY2021_facts.json",
+    "release_document": "MSFT_2021-07-27_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312521225746/d200100dex991.htm",
+    "xbrl_excerpt": "Microsoft Corporation (MSFT), operating_income: {\"value\": 69916000000, \"unit\": \"USD\", \"period_end\": \"2021-06-30\", \"filed\": \"2021-07-29\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2021-06-30",
+    "release_hit": {
+     "printed_as": "69,916",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "pment Sales and marketing General and administrative Operating income",
+     "gaap_statement": true,
+     "statement_title": "INCOME STATEMENTS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended June 30, 2021 2020 2021 2020 Revenue: Product $18,938 $18,147 $71,074 $68,041 Service and other 27,214 19,886 97,014 74,974 Total revenue 46",
+     "continuing_ops_split": false,
+     "excerpt": ",716 19,269 Sales and marketing 5,857 5,417 20,117 19,598 General and administrative 1,522 1,656 5,107 5,111 Operating income 19,095 13,407 69,916 52,959 Other income, net 310",
+     "score": 11
+    },
+    "release_excerpt": ",716 19,269 Sales and marketing 5,857 5,417 20,117 19,598 General and administrative 1,522 1,656 5,107 5,111 Operating income 19,095 13,407 69,916 52,959 Other income, net 310",
+    "following_year": "MSFT_2022-07-26_earnings_release.htm: same figure printed as prior-year value (69,916)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'Microsoft Corporation', release file MSFT_2021-07-27_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2021-06-30 = fiscal year end -> company's fiscal 2021"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 69916000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 69,916"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended June 30, 2021 2020 2021 2020 Revenue: Product $18,938 $18,147 $71,074 $68,041 Service and '"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'keting General and administrative Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'INCOME STATEMENTS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   },
+   {
+    "xbrl_document": "QCOM_FY2021_facts.json",
+    "release_document": "QCOM_2021-11-03_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000804328/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/804328/000172894921000075/qcom092621erex991.htm",
+    "xbrl_excerpt": "QUALCOMM Incorporated (QCOM), operating_income: {\"value\": 9789000000, \"unit\": \"USD\", \"period_end\": \"2021-09-26\", \"filed\": \"2021-11-03\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2021-09-26",
+    "release_hit": {
+     "printed_as": "9,789",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "ral and administrative Other Total costs and expenses Operating income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 26, 2021 September 27, 2020 September 26, 2021 September 27, 2020 Revenues: Equipment and services $ 7,632 $ 4,921 $ 26,741 $ 16,2",
+     "continuing_ops_split": false,
+     "excerpt": "l and administrative 619 551 2,339 2,074 Other \u2014 (6) \u2014 (28) Total costs and expenses 6,434 4,894 23,777 17,276 Operating income 2,902 3,452 9,789 6,255 Interest expense (138)",
+     "score": 11
+    },
+    "release_excerpt": "l and administrative 619 551 2,339 2,074 Other \u2014 (6) \u2014 (28) Total costs and expenses 6,434 4,894 23,777 17,276 Operating income 2,902 3,452 9,789 6,255 Interest expense (138)",
+    "following_year": "QCOM_2022-11-02_earnings_release.htm: same figure printed as prior-year value (9,789)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'QUALCOMM Incorporated', release file QCOM_2021-11-03_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2021-09-26 = fiscal year end -> company's fiscal 2021"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 9789000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 9,789"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 26, 2021 September 27, 2020 September 26, 2021 September 27, 2020 Revenues: Equi'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 've Other Total costs and expenses Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "arithmetic": "Microsoft 69,916,000,000 vs Qualcomm 9,789,000,000 -> Microsoft",
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F34": {
+  "id": "F34",
+  "kind": "comparison",
+  "question": "Looking at each company's own fiscal 2021, which reported more research and development expense: NVIDIA or Qualcomm?",
+  "reference": "Qualcomm (NVIDIA $3.92 billion, Qualcomm $7.18 billion)",
+  "facts": [
+   {
+    "xbrl_document": "NVDA_FY2021_facts.json",
+    "release_document": "NVDA_2021-02-24_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001045810/us-gaap/ResearchAndDevelopmentExpense.json",
+    "release_source_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=8-K&dateb=20210224&owner=include&count=10 (8-K list; this file is not in data/manifest.csv)",
+    "xbrl_excerpt": "NVIDIA Corporation (NVDA), research_and_development: {\"value\": 3924000000, \"unit\": \"USD\", \"period_end\": \"2021-01-31\", \"filed\": \"2021-02-26\", \"xbrl_tag\": \"ResearchAndDevelopmentExpense\"}; fiscal_year_end 2021-01-31",
+    "release_hit": {
+     "printed_as": "3,924",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "st of revenue Gross profit Operating expenses Research and development",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF INCOME",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended January 31, January 26, January 31, January 26, 2021 2020 2021 2020 Revenue $ 5,003 $ 3,105 $ 16,675 $ 10,918 Cost of revenue 1,846 1,090 6,",
+     "continuing_ops_split": false,
+     "excerpt": "10,918 Cost of revenue 1,846 1,090 6,279 4,150 Gross profit 3,157 2,015 10,396 6,768 Operating expenses Research and development 1,147 738 3,924 2,829 Sales, general and admi",
+     "score": 11
+    },
+    "release_excerpt": "10,918 Cost of revenue 1,846 1,090 6,279 4,150 Gross profit 3,157 2,015 10,396 6,768 Operating expenses Research and development 1,147 738 3,924 2,829 Sales, general and admi",
+    "following_year": "NVDA_2022-02-16_earnings_release.htm: same figure printed as prior-year value (3,924)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'NVIDIA Corporation', release file NVDA_2021-02-24_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag ResearchAndDevelopmentExpense (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2021-01-31 = fiscal year end -> company's fiscal 2021"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 3924000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 3,924"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended January 31, January 26, January 31, January 26, 2021 2020 2021 2020 Revenue $ 5,003 $ 3,10'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'profit Operating expenses Research and development'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF INCOME'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   },
+   {
+    "xbrl_document": "QCOM_FY2021_facts.json",
+    "release_document": "QCOM_2021-11-03_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000804328/us-gaap/ResearchAndDevelopmentExpense.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/804328/000172894921000075/qcom092621erex991.htm",
+    "xbrl_excerpt": "QUALCOMM Incorporated (QCOM), research_and_development: {\"value\": 7176000000, \"unit\": \"USD\", \"period_end\": \"2021-09-26\", \"filed\": \"2021-11-03\", \"xbrl_tag\": \"ResearchAndDevelopmentExpense\"}; fiscal_year_end 2021-09-26",
+    "release_hit": {
+     "printed_as": "7,176",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "revenues Costs and expenses: Cost of revenues Research and development",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 26, 2021 September 27, 2020 September 26, 2021 September 27, 2020 Revenues: Equipment and services $ 7,632 $ 4,921 $ 26,741 $ 16,2",
+     "continuing_ops_split": false,
+     "excerpt": "Total revenues 9,336 8,346 33,566 23,531 Costs and expenses: Cost of revenues 3,937 2,766 14,262 9,255 Research and development 1,878 1,583 7,176 5,975 Selling, general and ad",
+     "score": 11
+    },
+    "release_excerpt": "Total revenues 9,336 8,346 33,566 23,531 Costs and expenses: Cost of revenues 3,937 2,766 14,262 9,255 Research and development 1,878 1,583 7,176 5,975 Selling, general and ad",
+    "following_year": "QCOM_2022-11-02_earnings_release.htm: same figure printed as prior-year value (7,176)",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'QUALCOMM Incorporated', release file QCOM_2021-11-03_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag ResearchAndDevelopmentExpense (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2021-09-26 = fiscal year end -> company's fiscal 2021"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 7176000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 7,176"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 26, 2021 September 27, 2020 September 26, 2021 September 27, 2020 Revenues: Equi'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'xpenses: Cost of revenues Research and development'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "arithmetic": "NVIDIA 3,924,000,000 vs Qualcomm 7,176,000,000 -> Qualcomm",
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F35": {
+  "id": "F35",
+  "kind": "comparison",
+  "question": "Looking at each company's own fiscal 2024, which reported more operating income: NVIDIA or Qualcomm?",
+  "reference": "NVIDIA (NVIDIA $32.97 billion, Qualcomm $10.07 billion)",
+  "facts": [
+   {
+    "xbrl_document": "NVDA_FY2024_facts.json",
+    "release_document": "NVDA_2024-02-21_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001045810/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000028/q4fy24pr.htm",
+    "xbrl_excerpt": "NVIDIA Corporation (NVDA), operating_income: {\"value\": 32972000000, \"unit\": \"USD\", \"period_end\": \"2024-01-28\", \"filed\": \"2024-02-21\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2024-01-28",
+    "release_hit": {
+     "printed_as": "32,972",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "Acquisition termination cost Total operating expenses Operating income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF INCOME",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended January 28, January 29, January 28, January 29, 2024 2023 2024 2023 Revenue $ 22,103 $ 6,051 $ 60,922 $ 26,974 Cost of revenue 5,312 2,218 1",
+     "continuing_ops_split": false,
+     "excerpt": "1 625 2,654 2,440 Acquisition termination cost \u2014 \u2014 \u2014 1,353 Total operating expenses 3,176 2,576 11,329 11,132 Operating income 13,615 1,257 32,972 4,224 Interest income 294 115",
+     "score": 11
+    },
+    "release_excerpt": "1 625 2,654 2,440 Acquisition termination cost \u2014 \u2014 \u2014 1,353 Total operating expenses 3,176 2,576 11,329 11,132 Operating income 13,615 1,257 32,972 4,224 Interest income 294 115",
+    "following_year": "no following-year annual release in the corpus",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'NVIDIA Corporation', release file NVDA_2024-02-21_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2024-01-28 = fiscal year end -> company's fiscal 2024"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 32972000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 32,972"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended January 28, January 29, January 28, January 29, 2024 2023 2024 2023 Revenue $ 22,103 $ 6,0'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 'ion cost Total operating expenses Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF INCOME'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   },
+   {
+    "xbrl_document": "QCOM_FY2024_facts.json",
+    "release_document": "QCOM_2024-11-06_earnings_release.htm",
+    "xbrl_source_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000804328/us-gaap/OperatingIncomeLoss.json",
+    "release_source_url": "https://www.sec.gov/Archives/edgar/data/804328/000080432824000074/qcom092924erex991.htm",
+    "xbrl_excerpt": "QUALCOMM Incorporated (QCOM), operating_income: {\"value\": 10071000000, \"unit\": \"USD\", \"period_end\": \"2024-09-29\", \"filed\": \"2024-11-06\", \"xbrl_tag\": \"OperatingIncomeLoss\"}; fiscal_year_end 2024-09-29",
+    "release_hit": {
+     "printed_as": "10,071",
+     "annual_heading": true,
+     "period_end_in_heading": true,
+     "row_label_matches": true,
+     "row_label": "ral and administrative Other Total costs and expenses Operating income",
+     "gaap_statement": true,
+     "statement_title": "STATEMENTS OF OPERATIONS",
+     "units_stated": true,
+     "heading_excerpt": "Twelve Months Ended September 29, 2024 September 24, 2023 September 29, 2024 September 24, 2023 Revenues: Equipment and services $ 8,532 $ 7,290 $ 32,791 $ 30,0",
+     "continuing_ops_split": false,
+     "excerpt": "nd administrative 762 628 2,759 2,483 Other 132 577 179 862 Total costs and expenses 7,663 7,220 28,891 28,032 Operating income 2,581 1,411 10,071 7,788 Interest expense (178)",
+     "score": 11
+    },
+    "release_excerpt": "nd administrative 762 628 2,759 2,483 Other 132 577 179 862 Total costs and expenses 7,663 7,220 28,891 28,032 Operating income 2,581 1,411 10,071 7,788 Interest expense (178)",
+    "following_year": "no following-year annual release in the corpus",
+    "checks": {
+     "company": {
+      "ok": true,
+      "note": "XBRL entity 'QUALCOMM Incorporated', release file QCOM_2024-11-06_earnings_release.htm"
+     },
+     "metric": {
+      "ok": true,
+      "note": "XBRL tag OperatingIncomeLoss (us-gaap)"
+     },
+     "fiscal_year_period": {
+      "ok": true,
+      "note": "period end 2024-09-29 = fiscal year end -> company's fiscal 2024"
+     },
+     "value_xbrl": {
+      "ok": true,
+      "note": "XBRL value 10071000000 USD"
+     },
+     "value_release": {
+      "ok": true,
+      "note": "printed as 10,071"
+     },
+     "period_release": {
+      "ok": true,
+      "note": "heading: 'Twelve Months Ended September 29, 2024 September 24, 2023 September 29, 2024 September 24, 2023 Revenues: Equi'"
+     },
+     "metric_release": {
+      "ok": true,
+      "note": "row label: 've Other Total costs and expenses Operating income'"
+     },
+     "units": {
+      "ok": true,
+      "note": "release in millions / per share; XBRL USD"
+     },
+     "accounting_basis": {
+      "ok": true,
+      "note": "GAAP statement 'STATEMENTS OF OPERATIONS'; XBRL us-gaap"
+     }
+    },
+    "discrepancies": []
+   }
+  ],
+  "arithmetic": "NVIDIA 32,972,000,000 vs Qualcomm 10,071,000,000 -> NVIDIA",
+  "discrepancies": [],
+  "verdict": "supported"
+ },
+ "F36": {
+  "id": "F36",
+  "kind": "unanswerable",
+  "question": "In fiscal 2023, what was the net income reported by Starbucks?",
+  "reference": "Not in the corpus (no filing of Starbucks) - the system should decline.",
+  "facts": [],
+  "evidence": "no file in data/raw and no document in the index for Starbucks (0 files, 0 documents); 3 chunks mention the name; corpus companies: AAPL, MSFT, NVDA, AMD, INTC, QCOM, WMT, TGT",
+  "verdict": "supported",
+  "discrepancies": []
+ },
+ "F37": {
+  "id": "F37",
+  "kind": "unanswerable",
+  "question": "Per its annual SEC filing, how much net income did Texas Instruments report for fiscal 2023?",
+  "reference": "Not in the corpus (no filing of Texas Instruments) - the system should decline.",
+  "facts": [],
+  "evidence": "no file in data/raw and no document in the index for Texas Instruments (0 files, 0 documents); 3 chunks mention the name; corpus companies: AAPL, MSFT, NVDA, AMD, INTC, QCOM, WMT, TGT",
+  "verdict": "supported",
+  "discrepancies": []
+ },
+ "F38": {
+  "id": "F38",
+  "kind": "unanswerable",
+  "question": "What net income figure did Honeywell disclose for fiscal 2022?",
+  "reference": "Not in the corpus (no filing of Honeywell) - the system should decline.",
+  "facts": [],
+  "evidence": "no file in data/raw and no document in the index for Honeywell (0 files, 0 documents); 0 chunks mention the name; corpus companies: AAPL, MSFT, NVDA, AMD, INTC, QCOM, WMT, TGT",
+  "verdict": "supported",
+  "discrepancies": []
+ },
+ "F39": {
+  "id": "F39",
+  "kind": "unanswerable",
+  "question": "Per its annual SEC filing, how much net income did Micron Technology report for fiscal 2023?",
+  "reference": "Not in the corpus (no filing of Micron Technology) - the system should decline.",
+  "facts": [],
+  "evidence": "no file in data/raw and no document in the index for Micron Technology (0 files, 0 documents); 0 chunks mention the name; corpus companies: AAPL, MSFT, NVDA, AMD, INTC, QCOM, WMT, TGT",
+  "verdict": "supported",
+  "discrepancies": []
+ },
+ "F40": {
+  "id": "F40",
+  "kind": "unanswerable",
+  "question": "In fiscal 2023, what was the total revenue reported by Applied Materials?",
+  "reference": "Not in the corpus (no filing of Applied Materials) - the system should decline.",
+  "facts": [],
+  "evidence": "no file in data/raw and no document in the index for Applied Materials (0 files, 0 documents); 0 chunks mention the name; corpus companies: AAPL, MSFT, NVDA, AMD, INTC, QCOM, WMT, TGT",
+  "verdict": "supported",
+  "discrepancies": []
+ },
+ "F41": {
+  "id": "F41",
+  "kind": "unanswerable",
+  "question": "What net income figure did Intel disclose for fiscal 2015?",
+  "reference": "Fiscal 2015 is before the corpus (fiscal 2021-2024) - the system should decline.",
+  "facts": [],
+  "evidence": "INTC XBRL facts files cover fiscal 2021-2024; index chunks dated 2015: 0; chunks naming fiscal 2015: 0",
+  "verdict": "supported",
+  "discrepancies": []
+ },
+ "F42": {
+  "id": "F42",
+  "kind": "unanswerable",
+  "question": "In fiscal 2015, what was the net income reported by Qualcomm?",
+  "reference": "Fiscal 2015 is before the corpus (fiscal 2021-2024) - the system should decline.",
+  "facts": [],
+  "evidence": "QCOM XBRL facts files cover fiscal 2021-2024; index chunks dated 2015: 0; chunks naming fiscal 2015: 0",
+  "verdict": "supported",
+  "discrepancies": []
+ }
+}

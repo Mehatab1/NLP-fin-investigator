@@ -70,9 +70,19 @@ They exist to test requirement E in a controlled way.
 | Intent training (templates) | 892 | fine-tuning the intent classifier |
 | Intent validation (unseen templates) | 281 | model selection for the classifier |
 | Development queries (automatic, XBRL) | 30 | debugging and optimisation experiments (G1–G6) |
-| **Test queries (hand-written)** | **70** | final evaluation only |
-The test queries are not generated from the intent templates and use no
-(company, metric, year) combination of the development set.
+| **Test queries (hand-written)** | **70** | final evaluation; from 12 Dec also a regression set (REPORT 12-14) |
+| Paraphrases of the test queries | 2 x 70 | robustness to rewording (REPORT 12.6) |
+| Stress questions | 18 | self-audit; guided the REPORT 12 fixes |
+| Former "unseen" questions (UQ) | 30 | blind run 13 Dec; regression set from the 13 Dec repairs |
+| Holdout (generated from raw files) | 57 | two blind runs 13 Dec; development set from 14 Dec (REPORT 14) |
+| Fresh holdout (XBRL facts) | 42 | single first-contact run (code f721bdd, before the intent retrain); references verified by hand by the author (reports/fresh_holdout/) |
+
+The test queries were written by hand, not generated from the intent templates. Correction (REPORT section 15): the
+independence audit (reports/evaluation_independence/) found that the template filling nevertheless produced three of
+them verbatim (R01, R11, U02 in data/intent/train.json), and that seven test queries share a (company, metric, year)
+with the development set (M03, M04, M07, M08, T09; T07 and C05 under Target's fiscal-year naming). The three
+queries were later removed from data/intent/train.json and the intent model was retrained; the affected results
+are reported separately in REPORT section 15.
 
 ## Limitations
 * Risk factors: Walmart's 10-K filed in 2022 is not in EDGAR's recent-filings list, so Walmart

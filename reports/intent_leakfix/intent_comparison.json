@@ -1,0 +1,87 @@
+{
+ "test70_old_model": [
+  0.6,
+  70
+ ],
+ "test70_new_model": [
+  0.586,
+  70
+ ],
+ "test67_without_R01_R11_U02_old": [
+  0.582,
+  67
+ ],
+ "test67_without_R01_R11_U02_new": [
+  0.567,
+  67
+ ],
+ "leaked_items": {
+  "R01": {
+   "gold": "relationship",
+   "old": "relationship",
+   "new": "relationship"
+  },
+  "R11": {
+   "gold": "relationship",
+   "old": "relationship",
+   "new": "relationship"
+  },
+  "U02": {
+   "gold": "relationship",
+   "old": "relationship",
+   "new": "relationship"
+  }
+ },
+ "test70_changed_predictions": [
+  {
+   "id": "E01",
+   "old": "relationship",
+   "new": "exact",
+   "gold": "exact"
+  },
+  {
+   "id": "C02",
+   "old": "multi_hop",
+   "new": "temporal",
+   "gold": "multi_hop"
+  },
+  {
+   "id": "C08",
+   "old": "multi_hop",
+   "new": "temporal",
+   "gold": "multi_hop"
+  }
+ ],
+ "routing_changes_other_sets": [
+  {
+   "file": "evaluation/paraphrase_queries.json",
+   "n": 70,
+   "changed": 5
+  },
+  {
+   "file": "evaluation/paraphrase_queries_heldout.json",
+   "n": 70,
+   "changed": 5
+  },
+  {
+   "file": "reports/unseen_question_evaluation/questions_frozen.json",
+   "n": 30,
+   "changed": 2
+  },
+  {
+   "file": "reports/holdout_evaluation/questions_frozen.json",
+   "n": 57,
+   "changed": 1
+  },
+  {
+   "file": "reports/fresh_holdout/questions_frozen.json",
+   "n": 42,
+   "changed": 5
+  },
+  {
+   "file": "reports/fresh_holdout_2/DRAFT_questions.json",
+   "n": 37,
+   "changed": 0
+  }
+ ]
+}

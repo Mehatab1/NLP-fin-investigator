@@ -1,14 +1,194 @@
 [
  {
-  "query": "Is the revenue reported for Netflix consistent across all documents?",
+  "query": "Is the operating income reported for Netflix consistent across all documents?",
   "intent": "multi_hop"
  },
  {
-  "query": "When did Costco report its highest operating cash flow?",
+  "query": "Which Walmart document contains the phrase \"Annual Report on Form 10-K\"?",
+  "intent": "exact"
+ },
+ {
+  "query": "When did Target report its highest gross margin?",
   "intent": "temporal"
  },
  {
-  "query": "How does Cisco describe its business outlook?",
+  "query": "Oracle reported diluted EPS exact number",
+  "intent": "exact"
+ },
+ {
+  "query": "Which of Qualcomm and Tesla grew data center revenue faster between 2022 and 2024?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "What are the main growth drivers for Walmart?",
+  "intent": "semantic"
+ },
+ {
+  "query": "Is Intel the parent company of any Irish entity?",
+  "intent": "relationship"
+ },
+ {
+  "query": "What was the revenue of Adobe for the second quarter of 2024?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What was Walmart's diluted EPS in fiscal 2023?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Rank Intel, Costco and IBM by operating income in fiscal 2023",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "NVIDIA's dividend growth year over year in fiscal 2023",
+  "intent": "temporal"
+ },
+ {
+  "query": "Who leads Target?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Qualcomm's net income growth year over year in 2024",
+  "intent": "temporal"
+ },
+ {
+  "query": "What does Nike's press release say under \"share repurchase\"?",
+  "intent": "exact"
+ },
+ {
+  "query": "Quote the segment information section of Tesla",
+  "intent": "exact"
+ },
+ {
+  "query": "What did Microsoft say about store traffic?",
+  "intent": "semantic"
+ },
+ {
+  "query": "What did Intel say about store traffic?",
+  "intent": "semantic"
+ },
+ {
+  "query": "Show the paragraph mentioning \"forward-looking statements\" for Target",
+  "intent": "exact"
+ },
+ {
+  "query": "What was Tesla's operating income in 2023?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Explain how artificial intelligence demand is affecting Qualcomm",
+  "intent": "semantic"
+ },
+ {
+  "query": "Find the exact data center revenue figure in Apple's segment information filing",
+  "intent": "exact"
+ },
+ {
+  "query": "How did AMD's free cash flow change from 2022 to 2024 and what explanation did management give?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Which subsidiaries does Walmart own?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Are there conflicting figures for Nike's operating cash flow?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Apple's R&D expense growth year over year in fiscal 2024",
+  "intent": "temporal"
+ },
+ {
+  "query": "Did the CEO of Apple comment on gaming demand, and how did dividend develop that year?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Compare Tesla and NVIDIA gross margin in FY24",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Find the exact free cash flow figure in Apple's GAAP diluted EPS filing",
+  "intent": "exact"
+ },
+ {
+  "query": "Rank Target, Qualcomm and Adobe by operating cash flow in fiscal 2022",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Is the net income reported for Microsoft consistent across all documents?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "What was the diluted EPS of AMD for Q2 of fiscal 2022?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Which had higher diluted EPS in fiscal 2022, Netflix or Qualcomm?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "What was Intel's free cash flow in 2024?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Oracle reported dividend exact number",
+  "intent": "exact"
+ },
+ {
+  "query": "Did the CEO of Tesla comment on store traffic, and how did operating income develop that year?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Why did Walmart's management sound cautious?",
+  "intent": "semantic"
+ },
+ {
+  "query": "How did Apple's revenue change from 2021 to 2023 and what explanation did management give?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Where is \"Exhibit 21\" defined by Netflix?",
+  "intent": "exact"
+ },
+ {
+  "query": "Intel reported R&D expense exact number",
+  "intent": "exact"
+ },
+ {
+  "query": "Cisco net income the first quarter fiscal 2023",
+  "intent": "temporal"
+ },
+ {
+  "query": "Did the CEO of Cisco comment on artificial intelligence demand, and how did net income develop that year?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "List documents with the term forward-looking statements",
+  "intent": "exact"
+ },
+ {
+  "query": "How did Walmart's free cash flow change from 2021 to 2022?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Which subsidiaries does Adobe own?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Intel reported diluted EPS exact number",
+  "intent": "exact"
+ },
+ {
+  "query": "Where is \"Form 8-K\" defined by Oracle?",
+  "intent": "exact"
+ },
+ {
+  "query": "Quote the share repurchase section of Intel",
+  "intent": "exact"
+ },
+ {
+  "query": "How is Tesla positioning itself in the market?",
   "intent": "semantic"
  },
  {
@@ -16,207 +196,27 @@
   "intent": "exact"
  },
  {
-  "query": "Tesla's R&D expense growth year over year in FY24",
+  "query": "Which had higher gross margin in 2024, AMD or Nike?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Show the trend of Oracle's free cash flow over the last three years",
   "intent": "temporal"
- },
- {
-  "query": "Where is \"GAAP diluted EPS\" defined by Microsoft?",
-  "intent": "exact"
- },
- {
-  "query": "How did Microsoft's net income change from 2022 to 2023 and what explanation did management give?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Show the trend of NVIDIA's operating cash flow over the last three years",
-  "intent": "temporal"
- },
- {
-  "query": "What did Target say about artificial intelligence demand?",
-  "intent": "semantic"
- },
- {
-  "query": "Which subsidiaries does AMD own?",
-  "intent": "relationship"
- },
- {
-  "query": "How does Netflix describe its business outlook?",
-  "intent": "semantic"
- },
- {
-  "query": "Did Netflix's diluted EPS increase or decrease in fiscal 2022?",
-  "intent": "temporal"
- },
- {
-  "query": "Compare Tesla and Costco operating cash flow in 2024",
-  "intent": "multi_hop"
- },
- {
-  "query": "What does Nike's press release say under \"share repurchase\"?",
-  "intent": "exact"
- },
- {
-  "query": "How did Apple's revenue change from 2021 to 2023 and what explanation did management give?",
-  "intent": "multi_hop"
- },
- {
-  "query": "What are the main growth drivers for Nike?",
-  "intent": "semantic"
- },
- {
-  "query": "Which had higher net income in fiscal 2023, Adobe or Netflix?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Show the paragraph mentioning \"forward-looking statements\" for Target",
-  "intent": "exact"
- },
- {
-  "query": "Is the operating income reported for Microsoft consistent across all documents?",
-  "intent": "multi_hop"
- },
- {
-  "query": "When did Target report its highest gross margin?",
-  "intent": "temporal"
- },
- {
-  "query": "Find the exact data center revenue figure in Apple's segment information filing",
-  "intent": "exact"
- },
- {
-  "query": "Rank Intel, IBM and Netflix by diluted EPS in 2022",
-  "intent": "multi_hop"
- },
- {
-  "query": "Quote the segment information section of Tesla",
-  "intent": "exact"
- },
- {
-  "query": "Are there conflicting figures for Nike's operating cash flow?",
-  "intent": "multi_hop"
- },
- {
-  "query": "How did Nike's R&D expense change from 2021 to 2024?",
-  "intent": "temporal"
- },
- {
-  "query": "Did the CEO of Adobe comment on supply chain problems, and how did operating income develop that year?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Summarise Tesla's comments on supply chain problems",
-  "intent": "semantic"
- },
- {
-  "query": "Find the exact free cash flow figure in Apple's GAAP diluted EPS filing",
-  "intent": "exact"
- },
- {
-  "query": "Quote the non-GAAP section of Nike",
-  "intent": "exact"
- },
- {
-  "query": "Is Netflix the parent company of any Irish entity?",
-  "intent": "relationship"
- },
- {
-  "query": "Oracle reported dividend exact number",
-  "intent": "exact"
- },
- {
-  "query": "Which Walmart document contains the phrase \"Annual Report on Form 10-K\"?",
-  "intent": "exact"
- },
- {
-  "query": "Apple data center revenue the second quarter 2023",
-  "intent": "temporal"
- },
- {
-  "query": "Rank Walmart, Intel and Microsoft by operating cash flow in 2022",
-  "intent": "multi_hop"
- },
- {
-  "query": "Did the CEO of Cisco comment on artificial intelligence demand, and how did net income develop that year?",
-  "intent": "multi_hop"
- },
- {
-  "query": "How much did Apple earn in the second quarter fiscal 2024?",
-  "intent": "temporal"
- },
- {
-  "query": "Did the CEO of Microsoft comment on inventory levels, and how did gross margin develop that year?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Summarise Adobe's comments on gaming demand",
-  "intent": "semantic"
- },
- {
-  "query": "Which company did Oracle acquire?",
-  "intent": "relationship"
- },
- {
-  "query": "Why did Netflix's management sound cautious?",
-  "intent": "semantic"
- },
- {
-  "query": "Quote the Item 2.02 section of Walmart",
-  "intent": "exact"
- },
- {
-  "query": "Which had higher dividend in fiscal 2023, Tesla or Nike?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Rank Microsoft, Qualcomm and Netflix by data center revenue in fiscal 2024",
-  "intent": "multi_hop"
- },
- {
-  "query": "Who is the CEO of Nike?",
-  "intent": "relationship"
- },
- {
-  "query": "Did the CEO of IBM comment on artificial intelligence demand, and how did R&D expense develop that year?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Is the net income reported for Intel consistent across all documents?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Cisco dividend Q1 FY2023",
-  "intent": "temporal"
- },
- {
-  "query": "What did Microsoft say about store traffic?",
-  "intent": "semantic"
- },
- {
-  "query": "AMD reported operating cash flow exact number",
-  "intent": "exact"
- },
- {
-  "query": "Summarise Intel's comments on supply chain problems",
-  "intent": "semantic"
- },
- {
-  "query": "Where is \"Exhibit 21\" defined by Netflix?",
-  "intent": "exact"
  },
  {
   "query": "Find the exact data center revenue figure in AMD's Form 8-K filing",
   "intent": "exact"
  },
  {
-  "query": "How did Adobe's dividend change from 2021 to 2023 and what explanation did management give?",
+  "query": "Which of Tesla and Microsoft grew dividend faster between 2021 and 2022?",
   "intent": "multi_hop"
  },
  {
-  "query": "Which company did Adobe acquire?",
+  "query": "Which company did IBM acquire?",
   "intent": "relationship"
  },
  {
-  "query": "Where is \"non-GAAP\" defined by Target?",
+  "query": "Quote the non-GAAP section of Nike",
   "intent": "exact"
  },
  {
@@ -228,47 +228,23 @@
   "intent": "exact"
  },
  {
-  "query": "Which Tesla document contains the phrase \"Form 8-K\"?",
-  "intent": "exact"
- },
- {
-  "query": "Which company did Tesla acquire?",
+  "query": "Where are Adobe's subsidiaries incorporated?",
   "intent": "relationship"
  },
  {
-  "query": "Is Qualcomm the parent company of any Irish entity?",
-  "intent": "relationship"
- },
- {
-  "query": "Why did Intel's management sound cautious?",
+  "query": "What are the main growth drivers for Nike?",
   "intent": "semantic"
  },
  {
-  "query": "Where are Microsoft's subsidiaries incorporated?",
-  "intent": "relationship"
+  "query": "Netflix operating income the fourth quarter 2024",
+  "intent": "temporal"
  },
  {
-  "query": "Quote the share repurchase section of Microsoft",
-  "intent": "exact"
+  "query": "What did Walmart say about PC market weakness?",
+  "intent": "semantic"
  },
  {
-  "query": "How did AMD's gross margin change from 2022 to 2024 and what explanation did management give?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Did the CEO of Microsoft comment on artificial intelligence demand, and how did diluted EPS develop that year?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Intel reported diluted EPS exact number",
-  "intent": "exact"
- },
- {
-  "query": "Which subsidiaries does Adobe own?",
-  "intent": "relationship"
- },
- {
-  "query": "What was the diluted EPS of AMD for the second quarter of 2022?",
+  "query": "When did Nike report its highest operating income?",
   "intent": "temporal"
  },
  {
@@ -276,19 +252,43 @@
   "intent": "exact"
  },
  {
-  "query": "List executives quoted in Adobe's releases",
+  "query": "When did IBM report its highest dividend?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Do the analyst notes about Qualcomm contradict the official filings?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "What was the gross margin of Oracle for Q2 of 2021?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Did the CEO of Nike comment on consumer spending, and how did operating income develop that year?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "What was Microsoft's operating cash flow in 2021?",
+  "intent": "temporal"
+ },
+ {
+  "query": "When did Target report its highest revenue?",
+  "intent": "temporal"
+ },
+ {
+  "query": "How did Cisco's R&D expense change from 2021 to 2024 and what explanation did management give?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Who is the CEO of Adobe?",
   "intent": "relationship"
  },
  {
-  "query": "Who is the CEO of Qualcomm?",
-  "intent": "relationship"
- },
- {
-  "query": "Oracle reported diluted EPS exact number",
+  "query": "Quote the Item 2.02 section of Walmart",
   "intent": "exact"
  },
  {
-  "query": "Nike reported operating cash flow exact number",
+  "query": "Quote the share repurchase section of Microsoft",
   "intent": "exact"
  },
  {
@@ -300,28 +300,28 @@
   "intent": "exact"
  },
  {
-  "query": "Did Cisco's free cash flow increase or decrease in 2021?",
-  "intent": "temporal"
- },
- {
-  "query": "Why did Microsoft's management sound cautious?",
-  "intent": "semantic"
- },
- {
-  "query": "Where are NVIDIA's subsidiaries incorporated?",
-  "intent": "relationship"
- },
- {
-  "query": "Did Microsoft's R&D expense increase or decrease in FY24?",
-  "intent": "temporal"
- },
- {
-  "query": "Tesla operating income the third quarter 2021",
-  "intent": "temporal"
- },
- {
-  "query": "Which of Walmart and Oracle grew net income faster between 2023 and 2024?",
+  "query": "Rank Intel, Costco and Oracle by free cash flow in fiscal 2023",
   "intent": "multi_hop"
+ },
+ {
+  "query": "Are there conflicting figures for Intel's free cash flow?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "When did AMD report its highest operating cash flow?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Which of Netflix and Target grew data center revenue faster between 2023 and 2024?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Is the dividend reported for IBM consistent across all documents?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "What companies has Microsoft bought?",
+  "intent": "relationship"
  },
  {
   "query": "What does Walmart's press release say under \"non-GAAP\"?",
@@ -332,15 +332,15 @@
   "intent": "exact"
  },
  {
-  "query": "Quote the share repurchase section of Intel",
+  "query": "Where is \"Exhibit 21\" defined by Nike?",
   "intent": "exact"
  },
  {
-  "query": "Show the trend of Costco's operating cash flow over the last three years",
-  "intent": "temporal"
+  "query": "What companies has IBM bought?",
+  "intent": "relationship"
  },
  {
-  "query": "What did Walmart say about PC market weakness?",
+  "query": "What risks does Oracle see for its business?",
   "intent": "semantic"
  },
  {
@@ -348,39 +348,39 @@
   "intent": "exact"
  },
  {
-  "query": "Do the analyst notes about IBM contradict the official filings?",
+  "query": "Do the analyst notes about Netflix contradict the official filings?",
   "intent": "multi_hop"
  },
  {
-  "query": "How did Intel's free cash flow change from 2021 to 2023 and what explanation did management give?",
-  "intent": "multi_hop"
- },
- {
-  "query": "How did Microsoft's gross margin change from 2022 to 2024?",
+  "query": "How much did Adobe earn in the third quarter 2023?",
   "intent": "temporal"
  },
  {
-  "query": "Show the trend of Nike's diluted EPS over the last three years",
-  "intent": "temporal"
- },
- {
-  "query": "Explain how artificial intelligence demand is affecting Qualcomm",
+  "query": "Summarise Adobe's comments on gaming demand",
   "intent": "semantic"
  },
  {
-  "query": "What was the net income of Adobe for Q2 of 2021?",
-  "intent": "temporal"
+  "query": "How is Adobe positioning itself in the market?",
+  "intent": "semantic"
  },
  {
-  "query": "Cisco's dividend growth year over year in fiscal 2023",
-  "intent": "temporal"
+  "query": "AMD reported operating cash flow exact number",
+  "intent": "exact"
+ },
+ {
+  "query": "Why did Microsoft's management sound cautious?",
+  "intent": "semantic"
+ },
+ {
+  "query": "What did Qualcomm say about consumer spending?",
+  "intent": "semantic"
  },
  {
   "query": "Find the exact net income figure in Microsoft's GAAP diluted EPS filing",
   "intent": "exact"
  },
  {
-  "query": "Intel reported R&D expense exact number",
+  "query": "Quote the Exhibit 21 section of IBM",
   "intent": "exact"
  },
  {
@@ -388,187 +388,179 @@
   "intent": "multi_hop"
  },
  {
-  "query": "What was Nike's data center revenue in fiscal 2024?",
+  "query": "Which had higher gross margin in fiscal 2024, Nike or Costco?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Did the CEO of Microsoft comment on PC market weakness, and how did dividend develop that year?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Apple R&D expense Q4 2024",
   "intent": "temporal"
  },
  {
-  "query": "Explain how store traffic is affecting Adobe",
+  "query": "Are there conflicting figures for Apple's free cash flow?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "How did IBM's diluted EPS change from 2021 to 2024?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Which company did Qualcomm acquire?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Where is \"non-GAAP\" defined by Target?",
+  "intent": "exact"
+ },
+ {
+  "query": "Why did Cisco's management sound cautious?",
   "intent": "semantic"
- },
- {
-  "query": "Where are Netflix's subsidiaries incorporated?",
-  "intent": "relationship"
- },
- {
-  "query": "What risks does Qualcomm see for its business?",
-  "intent": "semantic"
- },
- {
-  "query": "What was the diluted EPS of IBM for the fourth quarter of 2024?",
-  "intent": "temporal"
- },
- {
-  "query": "Is Oracle the parent company of any Irish entity?",
-  "intent": "relationship"
- },
- {
-  "query": "What was the operating income of NVIDIA for the fourth quarter of FY24?",
-  "intent": "temporal"
- },
- {
-  "query": "Who leads Oracle?",
-  "intent": "relationship"
  },
  {
   "query": "Which AMD document contains the phrase \"GAAP diluted EPS\"?",
   "intent": "exact"
  },
  {
-  "query": "When did AMD report its highest operating cash flow?",
-  "intent": "temporal"
+  "query": "How does Netflix describe its business outlook?",
+  "intent": "semantic"
  },
  {
   "query": "Find the exact free cash flow figure in Target's Annual Report on Form 10-K filing",
   "intent": "exact"
  },
  {
-  "query": "Is the gross margin reported for Intel consistent across all documents?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Are there conflicting figures for Adobe's dividend?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Which had higher dividend in fiscal 2022, IBM or Adobe?",
-  "intent": "multi_hop"
- },
- {
-  "query": "How is Tesla positioning itself in the market?",
-  "intent": "semantic"
- },
- {
-  "query": "List documents with the term forward-looking statements",
-  "intent": "exact"
- },
- {
-  "query": "Cisco R&D expense the first quarter fiscal 2024",
+  "query": "Did Intel's free cash flow increase or decrease in 2022?",
   "intent": "temporal"
  },
  {
-  "query": "How did Oracle's dividend change from 2022 to 2024 and what explanation did management give?",
+  "query": "How did Microsoft's diluted EPS change from 2022 to 2024 and what explanation did management give?",
   "intent": "multi_hop"
  },
  {
-  "query": "Why did Target's management sound cautious?",
+  "query": "Summarise Nike's comments on PC market weakness",
   "intent": "semantic"
  },
  {
-  "query": "Where is \"Exhibit 21\" defined by Nike?",
+  "query": "Netflix revenue Q3 fiscal 2024",
+  "intent": "temporal"
+ },
+ {
+  "query": "Nike reported operating cash flow exact number",
   "intent": "exact"
  },
  {
-  "query": "Is NVIDIA the parent company of any Irish entity?",
+  "query": "Why did Intel's management sound cautious?",
+  "intent": "semantic"
+ },
+ {
+  "query": "Who leads Intel?",
   "intent": "relationship"
  },
  {
-  "query": "What was the dividend of Oracle for the first quarter of 2024?",
-  "intent": "temporal"
+  "query": "Where is \"Exhibit 99.1\" defined by Costco?",
+  "intent": "exact"
  },
  {
-  "query": "Why did Walmart's management sound cautious?",
+  "query": "Did the CEO of Walmart comment on store traffic, and how did diluted EPS develop that year?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Which had higher revenue in FY24, Apple or Cisco?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Is AMD optimistic about future demand?",
   "intent": "semantic"
- },
- {
-  "query": "When did Oracle report its highest operating income?",
-  "intent": "temporal"
  },
  {
   "query": "Find the exact net income figure in Nike's Exhibit 21 filing",
   "intent": "exact"
  },
  {
-  "query": "Which subsidiaries does Intel own?",
+  "query": "Which subsidiaries does Oracle own?",
   "intent": "relationship"
  },
  {
-  "query": "AMD R&D expense Q2 fiscal 2024",
-  "intent": "temporal"
- },
- {
-  "query": "Did the CEO of Intel comment on chip shortages, and how did net income develop that year?",
+  "query": "Compare NVIDIA and Microsoft dividend in fiscal 2024",
   "intent": "multi_hop"
  },
  {
-  "query": "Show the trend of Adobe's free cash flow over the last three years",
+  "query": "How much did Apple earn in the second quarter fiscal 2024?",
   "intent": "temporal"
  },
  {
-  "query": "Where is \"Form 8-K\" defined by Oracle?",
-  "intent": "exact"
+  "query": "How did Cisco's operating cash flow change from 2023 to 2024?",
+  "intent": "temporal"
  },
  {
-  "query": "Which subsidiaries does Tesla own?",
+  "query": "Who leads Apple?",
   "intent": "relationship"
+ },
+ {
+  "query": "Do the analyst notes about Adobe contradict the official filings?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Which Tesla document contains the phrase \"Form 8-K\"?",
+  "intent": "exact"
  },
  {
   "query": "Which Target document contains the phrase \"Form 8-K\"?",
   "intent": "exact"
  },
  {
-  "query": "What risks does Tesla see for its business?",
+  "query": "What risks does NVIDIA see for its business?",
   "intent": "semantic"
  },
  {
-  "query": "Quote the Exhibit 21 section of IBM",
-  "intent": "exact"
- },
- {
-  "query": "What was Microsoft's operating cash flow in 2021?",
+  "query": "What was Qualcomm's operating income in 2022?",
   "intent": "temporal"
- },
- {
-  "query": "Rank Costco, Nike and Netflix by operating income in fiscal 2023",
-  "intent": "multi_hop"
- },
- {
-  "query": "How did Walmart's net income change from 2021 to 2022?",
-  "intent": "temporal"
- },
- {
-  "query": "How did NVIDIA's operating cash flow change from 2022 to 2023?",
-  "intent": "temporal"
- },
- {
-  "query": "Where are Adobe's subsidiaries incorporated?",
-  "intent": "relationship"
- },
- {
-  "query": "Compare NVIDIA and AMD operating income in 2021",
-  "intent": "multi_hop"
  },
  {
   "query": "How is Apple positioning itself in the market?",
   "intent": "semantic"
  },
  {
-  "query": "Did the CEO of AMD comment on chip shortages, and how did dividend develop that year?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Do the analyst notes about Walmart contradict the official filings?",
-  "intent": "multi_hop"
- },
- {
-  "query": "How much did Apple earn in the third quarter 2023?",
+  "query": "How did NVIDIA's operating cash flow change from 2023 to 2024?",
   "intent": "temporal"
  },
  {
-  "query": "Are there conflicting figures for Nike's gross margin?",
+  "query": "Compare Apple and Cisco diluted EPS in 2022",
   "intent": "multi_hop"
  },
  {
-  "query": "What was the diluted EPS of AMD for Q2 of fiscal 2022?",
+  "query": "Did the CEO of Adobe comment on supply chain problems, and how did operating income develop that year?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "How much did Qualcomm earn in the fourth quarter 2024?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Is the revenue reported for Oracle consistent across all documents?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Did IBM's R&D expense increase or decrease in 2023?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Apple's R&D expense growth year over year in 2022",
+  "intent": "temporal"
+ },
+ {
+  "query": "Why did AMD's management sound cautious?",
+  "intent": "semantic"
+ },
+ {
+  "query": "Explain how supply chain problems is affecting Qualcomm",
+  "intent": "semantic"
+ },
+ {
+  "query": "What was the operating income of NVIDIA for the fourth quarter of FY24?",
   "intent": "temporal"
  },
  {
@@ -580,111 +572,23 @@
   "intent": "exact"
  },
  {
-  "query": "How much did Qualcomm earn in the fourth quarter 2024?",
+  "query": "Oracle dividend Q3 fiscal 2023",
   "intent": "temporal"
  },
  {
-  "query": "Which subsidiaries does IBM own?",
-  "intent": "relationship"
- },
- {
-  "query": "When did Apple report its highest gross margin?",
+  "query": "How much did Costco earn in Q3 2022?",
   "intent": "temporal"
  },
  {
-  "query": "Do the analyst notes about Microsoft contradict the official filings?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Did Microsoft's dividend increase or decrease in 2024?",
-  "intent": "temporal"
- },
- {
-  "query": "Where is \"Exhibit 99.1\" defined by Costco?",
-  "intent": "exact"
- },
- {
-  "query": "Adobe Annual Report on Form 10-K",
-  "intent": "exact"
- },
- {
-  "query": "Is the gross margin reported for IBM consistent across all documents?",
-  "intent": "multi_hop"
- },
- {
-  "query": "What does IBM's press release say under \"GAAP diluted EPS\"?",
-  "intent": "exact"
- },
- {
-  "query": "Target's operating income growth year over year in 2023",
-  "intent": "temporal"
- },
- {
-  "query": "How did Target's net income change from 2021 to 2022?",
-  "intent": "temporal"
- },
- {
-  "query": "How did Walmart's operating cash flow change from 2022 to 2024 and what explanation did management give?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Are there conflicting figures for Adobe's R&D expense?",
-  "intent": "multi_hop"
- },
- {
-  "query": "What are the main growth drivers for Qualcomm?",
+  "query": "Why did Netflix's management sound cautious?",
   "intent": "semantic"
  },
  {
-  "query": "Are there conflicting figures for Apple's free cash flow?",
+  "query": "Did the CEO of Microsoft comment on chip shortages, and how did operating cash flow develop that year?",
   "intent": "multi_hop"
  },
  {
-  "query": "Which had higher gross margin in 2024, AMD or Nike?",
-  "intent": "multi_hop"
- },
- {
-  "query": "What risks does AMD see for its business?",
-  "intent": "semantic"
- },
- {
-  "query": "Which of Qualcomm and Tesla grew data center revenue faster between 2022 and 2024?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Did Qualcomm's diluted EPS increase or decrease in 2023?",
-  "intent": "temporal"
- },
- {
-  "query": "Which had higher net income in fiscal 2023, Apple or Walmart?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Is Adobe the parent company of any Irish entity?",
-  "intent": "relationship"
- },
- {
-  "query": "Find the exact revenue figure in Target's Exhibit 99.1 filing",
-  "intent": "exact"
- },
- {
-  "query": "Rank Cisco, Tesla and Target by free cash flow in fiscal 2023",
-  "intent": "multi_hop"
- },
- {
-  "query": "How did Cisco's operating cash flow change from 2023 to 2024?",
-  "intent": "temporal"
- },
- {
-  "query": "Summarise Microsoft's comments on cloud growth",
-  "intent": "semantic"
- },
- {
-  "query": "What did Qualcomm say about consumer spending?",
-  "intent": "semantic"
- },
- {
-  "query": "How did Walmart's free cash flow change from 2021 to 2022?",
+  "query": "Show the trend of Apple's revenue over the last three years",
   "intent": "temporal"
  },
  {
@@ -692,27 +596,79 @@
   "intent": "temporal"
  },
  {
-  "query": "Who is the CEO of Oracle?",
-  "intent": "relationship"
- },
- {
-  "query": "When did Apple report its highest operating income?",
-  "intent": "temporal"
- },
- {
-  "query": "Explain how store traffic is affecting Microsoft",
-  "intent": "semantic"
- },
- {
-  "query": "Quote the GAAP diluted EPS section of Qualcomm",
+  "query": "Adobe Annual Report on Form 10-K",
   "intent": "exact"
  },
  {
-  "query": "Are there conflicting figures for Cisco's net income?",
-  "intent": "multi_hop"
+  "query": "Is Tesla optimistic about future demand?",
+  "intent": "semantic"
  },
  {
-  "query": "Why did Cisco's management sound cautious?",
+  "query": "What does IBM's press release say under \"GAAP diluted EPS\"?",
+  "intent": "exact"
+ },
+ {
+  "query": "Where are Microsoft's subsidiaries incorporated?",
+  "intent": "relationship"
+ },
+ {
+  "query": "How did Target's net income change from 2021 to 2022?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Why did Target's management sound cautious?",
+  "intent": "semantic"
+ },
+ {
+  "query": "Adobe dividend Q4 fiscal 2023",
+  "intent": "temporal"
+ },
+ {
+  "query": "Who leads NVIDIA?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Where is \"GAAP diluted EPS\" defined by Microsoft?",
+  "intent": "exact"
+ },
+ {
+  "query": "Which company did Netflix acquire?",
+  "intent": "relationship"
+ },
+ {
+  "query": "What risks does Tesla see for its business?",
+  "intent": "semantic"
+ },
+ {
+  "query": "Adobe gross margin Q4 2021",
+  "intent": "temporal"
+ },
+ {
+  "query": "Did Netflix's diluted EPS increase or decrease in fiscal 2022?",
+  "intent": "temporal"
+ },
+ {
+  "query": "What was the diluted EPS of AMD for the second quarter of 2022?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Is IBM the parent company of any Irish entity?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Find the exact revenue figure in Target's Exhibit 99.1 filing",
+  "intent": "exact"
+ },
+ {
+  "query": "What companies has NVIDIA bought?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Tesla's R&D expense growth year over year in FY24",
+  "intent": "temporal"
+ },
+ {
+  "query": "What did Target say about artificial intelligence demand?",
   "intent": "semantic"
  },
  {
@@ -720,7 +676,39 @@
   "intent": "multi_hop"
  },
  {
-  "query": "Is the revenue reported for Oracle consistent across all documents?",
+  "query": "Which company did Tesla acquire?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Explain how cloud growth is affecting Walmart",
+  "intent": "semantic"
+ },
+ {
+  "query": "Where are Target's subsidiaries incorporated?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Do the analyst notes about Nike contradict the official filings?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Quote the GAAP diluted EPS section of Qualcomm",
+  "intent": "exact"
+ },
+ {
+  "query": "Compare Cisco and Intel operating income in 2021",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Show the trend of Qualcomm's gross margin over the last three years",
+  "intent": "temporal"
+ },
+ {
+  "query": "Is Target optimistic about future demand?",
+  "intent": "semantic"
+ },
+ {
+  "query": "Are there conflicting figures for Adobe's dividend?",
   "intent": "multi_hop"
  },
  {
@@ -728,11 +716,11 @@
   "intent": "exact"
  },
  {
-  "query": "Rank Qualcomm, Microsoft and Target by diluted EPS in fiscal 2023",
+  "query": "Rank Netflix, Target and Costco by free cash flow in 2022",
   "intent": "multi_hop"
  },
  {
-  "query": "How much did IBM earn in Q2 2024?",
+  "query": "Show the trend of NVIDIA's operating cash flow over the last three years",
   "intent": "temporal"
  },
  {
@@ -740,51 +728,51 @@
   "intent": "exact"
  },
  {
-  "query": "Why did AMD's management sound cautious?",
+  "query": "How does Cisco describe its business outlook?",
   "intent": "semantic"
  },
  {
-  "query": "Apple R&D expense Q4 2024",
+  "query": "How much did Intel earn in the second quarter 2021?",
   "intent": "temporal"
  },
  {
-  "query": "Do the analyst notes about Apple contradict the official filings?",
+  "query": "Do the analyst notes about Intel contradict the official filings?",
   "intent": "multi_hop"
  },
  {
-  "query": "What was Walmart's diluted EPS in fiscal 2023?",
+  "query": "What was Costco's diluted EPS in fiscal 2022?",
   "intent": "temporal"
  },
  {
-  "query": "Who is the CEO of Netflix?",
-  "intent": "relationship"
- },
- {
-  "query": "Where are Oracle's subsidiaries incorporated?",
-  "intent": "relationship"
- },
- {
-  "query": "How did IBM's diluted EPS change from 2021 to 2024?",
+  "query": "Target's net income growth year over year in 2023",
   "intent": "temporal"
+ },
+ {
+  "query": "Where are Tesla's subsidiaries incorporated?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Did the CEO of Netflix comment on chip shortages, and how did operating cash flow develop that year?",
+  "intent": "multi_hop"
  },
  {
   "query": "Quote the Exhibit 99.1 section of IBM",
   "intent": "exact"
  },
  {
-  "query": "Do the analyst notes about NVIDIA contradict the official filings?",
-  "intent": "multi_hop"
+  "query": "List executives quoted in Intel's releases",
+  "intent": "relationship"
  },
  {
-  "query": "What was the operating cash flow of Netflix for the third quarter of fiscal 2024?",
-  "intent": "temporal"
+  "query": "Did the CEO of Microsoft comment on artificial intelligence demand, and how did diluted EPS develop that year?",
+  "intent": "multi_hop"
  },
  {
   "query": "Intel Exhibit 21",
   "intent": "exact"
  },
  {
-  "query": "Who is Oracle's chief financial officer?",
+  "query": "Who is Tesla's chief financial officer?",
   "intent": "relationship"
  },
  {
@@ -792,39 +780,39 @@
   "intent": "exact"
  },
  {
-  "query": "What was Tesla's operating income in 2023?",
+  "query": "Did Cisco's free cash flow increase or decrease in 2021?",
   "intent": "temporal"
  },
  {
-  "query": "Compare Oracle and NVIDIA data center revenue in FY24",
-  "intent": "multi_hop"
- },
- {
-  "query": "Adobe dividend Q4 fiscal 2023",
+  "query": "When did Nike report its highest free cash flow?",
   "intent": "temporal"
  },
  {
-  "query": "Is the free cash flow reported for Apple consistent across all documents?",
-  "intent": "multi_hop"
+  "query": "Apple operating income Q4 2021",
+  "intent": "temporal"
  },
  {
-  "query": "What did Intel say about store traffic?",
+  "query": "Explain how store traffic is affecting Apple",
   "intent": "semantic"
+ },
+ {
+  "query": "Is the dividend reported for Oracle consistent across all documents?",
+  "intent": "multi_hop"
  },
  {
   "query": "Quote the segment information section of Intel",
   "intent": "exact"
  },
  {
-  "query": "Compare Microsoft and IBM operating cash flow in fiscal 2022",
+  "query": "Which of Costco and Apple grew net income faster between 2021 and 2022?",
   "intent": "multi_hop"
  },
  {
-  "query": "Compare Microsoft and Intel dividend in 2023",
+  "query": "Compare Netflix and Nike gross margin in FY2023",
   "intent": "multi_hop"
  },
  {
-  "query": "Summarise Nike's comments on PC market weakness",
+  "query": "Summarise Nike's comments on cloud growth",
   "intent": "semantic"
  },
  {
@@ -836,96 +824,96 @@
   "intent": "exact"
  },
  {
-  "query": "Summarise Nike's comments on cloud growth",
-  "intent": "semantic"
- },
- {
-  "query": "What was Costco's diluted EPS in fiscal 2022?",
-  "intent": "temporal"
- },
- {
-  "query": "Compare Target and IBM diluted EPS in fiscal 2024",
+  "query": "Did the CEO of NVIDIA comment on cloud growth, and how did operating cash flow develop that year?",
   "intent": "multi_hop"
  },
  {
-  "query": "Did the CEO of Tesla comment on consumer spending, and how did operating income develop that year?",
+  "query": "Which had higher revenue in 2023, Nike or Cisco?",
   "intent": "multi_hop"
- },
- {
-  "query": "Is Tesla optimistic about future demand?",
-  "intent": "semantic"
- },
- {
-  "query": "Which company did Nike acquire?",
-  "intent": "relationship"
- },
- {
-  "query": "What companies has IBM bought?",
-  "intent": "relationship"
- },
- {
-  "query": "Explain how supply chain problems is affecting Walmart",
-  "intent": "semantic"
- },
- {
-  "query": "What risks does Apple see for its business?",
-  "intent": "semantic"
- },
- {
-  "query": "Which of Netflix and Target grew data center revenue faster between 2023 and 2024?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Explain how supply chain problems is affecting Qualcomm",
-  "intent": "semantic"
- },
- {
-  "query": "What are the main growth drivers for Walmart?",
-  "intent": "semantic"
- },
- {
-  "query": "Explain how store traffic is affecting Apple",
-  "intent": "semantic"
- },
- {
-  "query": "Is AMD optimistic about future demand?",
-  "intent": "semantic"
  },
  {
   "query": "Who is the CEO of AMD?",
   "intent": "relationship"
  },
  {
-  "query": "Who is IBM's chief financial officer?",
-  "intent": "relationship"
- },
- {
-  "query": "Show the trend of Cisco's operating cash flow over the last three years",
-  "intent": "temporal"
- },
- {
-  "query": "What risks does NVIDIA see for its business?",
-  "intent": "semantic"
- },
- {
-  "query": "Is Nike the parent company of any Irish entity?",
-  "intent": "relationship"
- },
- {
-  "query": "When did Target report its highest revenue?",
-  "intent": "temporal"
- },
- {
-  "query": "Did Qualcomm's revenue increase or decrease in fiscal 2022?",
-  "intent": "temporal"
- },
- {
   "query": "Summarise IBM's comments on cloud growth",
   "intent": "semantic"
  },
  {
-  "query": "How did Walmart's data center revenue change from 2021 to 2024 and what explanation did management give?",
+  "query": "What companies has Netflix bought?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Which company did Adobe acquire?",
+  "intent": "relationship"
+ },
+ {
+  "query": "What risks does Qualcomm see for its business?",
+  "intent": "semantic"
+ },
+ {
+  "query": "How did IBM's free cash flow change from 2021 to 2022?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Summarise Tesla's comments on supply chain problems",
+  "intent": "semantic"
+ },
+ {
+  "query": "When did Oracle report its highest operating income?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Explain how store traffic is affecting Adobe",
+  "intent": "semantic"
+ },
+ {
+  "query": "Compare Adobe and IBM operating cash flow in FY24",
   "intent": "multi_hop"
+ },
+ {
+  "query": "Rank Cisco, Tesla and Adobe by R&D expense in 2023",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Summarise Intel's comments on supply chain problems",
+  "intent": "semantic"
+ },
+ {
+  "query": "Which of Tesla and Walmart grew R&D expense faster between 2023 and 2024?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Who is Nike's chief financial officer?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Show the trend of Nike's diluted EPS over the last three years",
+  "intent": "temporal"
+ },
+ {
+  "query": "Which company did Oracle acquire?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Cisco dividend Q1 FY2023",
+  "intent": "temporal"
+ },
+ {
+  "query": "When did Apple report its highest gross margin?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Where are Nike's subsidiaries incorporated?",
+  "intent": "relationship"
+ },
+ {
+  "query": "What was the net income of Adobe for Q2 of 2021?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Show the trend of Qualcomm's diluted EPS over the last three years",
+  "intent": "temporal"
  },
  {
   "query": "Show the paragraph mentioning \"Item 2.02\" for Microsoft",
@@ -936,35 +924,35 @@
   "intent": "exact"
  },
  {
-  "query": "Did the CEO of Netflix comment on chip shortages, and how did operating cash flow develop that year?",
+  "query": "Rank Adobe, IBM and Walmart by revenue in FY2023",
   "intent": "multi_hop"
  },
  {
-  "query": "Compare Target and Adobe net income in 2023",
-  "intent": "multi_hop"
- },
- {
-  "query": "What was Adobe's net income in fiscal 2023?",
-  "intent": "temporal"
- },
- {
-  "query": "Summarise Qualcomm's comments on chip shortages",
+  "query": "What are the main growth drivers for Target?",
   "intent": "semantic"
  },
  {
-  "query": "Apple's R&D expense growth year over year in fiscal 2024",
-  "intent": "temporal"
- },
- {
-  "query": "How did Nike's free cash flow change from 2021 to 2024 and what explanation did management give?",
+  "query": "Is the gross margin reported for Costco consistent across all documents?",
   "intent": "multi_hop"
  },
  {
-  "query": "How did IBM's operating cash flow change from 2023 to 2024?",
+  "query": "What was IBM's free cash flow in FY24?",
   "intent": "temporal"
  },
  {
-  "query": "Who is Apple's chief financial officer?",
+  "query": "What risks does Apple see for its business?",
+  "intent": "semantic"
+ },
+ {
+  "query": "Did the CEO of Microsoft comment on supply chain problems, and how did dividend develop that year?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "What was the net income of AMD for Q4 of fiscal 2024?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Where are Intel's subsidiaries incorporated?",
   "intent": "relationship"
  },
  {
@@ -976,31 +964,31 @@
   "intent": "exact"
  },
  {
-  "query": "Target's net income growth year over year in 2023",
-  "intent": "temporal"
+  "query": "List executives quoted in AMD's releases",
+  "intent": "relationship"
  },
  {
   "query": "Show the paragraph mentioning \"GAAP diluted EPS\" for Oracle",
   "intent": "exact"
  },
  {
-  "query": "Is the dividend reported for Qualcomm consistent across all documents?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Explain how cloud growth is affecting Walmart",
-  "intent": "semantic"
- },
- {
-  "query": "How is Adobe positioning itself in the market?",
-  "intent": "semantic"
- },
- {
-  "query": "What was the net income of AMD for Q4 of fiscal 2024?",
+  "query": "Apple's data center revenue growth year over year in fiscal 2022",
   "intent": "temporal"
  },
  {
-  "query": "Compare Netflix and Nike gross margin in FY2023",
+  "query": "Explain how supply chain problems is affecting Walmart",
+  "intent": "semantic"
+ },
+ {
+  "query": "Rank NVIDIA, Apple and IBM by data center revenue in 2021",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "What was the operating cash flow of Netflix for the third quarter of fiscal 2024?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Compare Intel and Tesla diluted EPS in fiscal 2024",
   "intent": "multi_hop"
  },
  {
@@ -1012,19 +1000,31 @@
   "intent": "exact"
  },
  {
-  "query": "Which of Tesla and Microsoft grew dividend faster between 2021 and 2022?",
+  "query": "How did Adobe's dividend change from 2021 to 2023 and what explanation did management give?",
   "intent": "multi_hop"
  },
  {
-  "query": "Nike's operating cash flow growth year over year in fiscal 2022",
+  "query": "How is Target positioning itself in the market?",
+  "intent": "semantic"
+ },
+ {
+  "query": "Are there conflicting figures for Nike's gross margin?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Do the analyst notes about AMD contradict the official filings?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Did Qualcomm's revenue increase or decrease in fiscal 2022?",
   "intent": "temporal"
  },
  {
-  "query": "Did the CEO of Walmart comment on store traffic, and how did diluted EPS develop that year?",
+  "query": "Compare NVIDIA and AMD operating income in 2021",
   "intent": "multi_hop"
  },
  {
-  "query": "What was Oracle's operating income in fiscal 2022?",
+  "query": "What was Nike's data center revenue in fiscal 2024?",
   "intent": "temporal"
  },
  {
@@ -1032,24 +1032,20 @@
   "intent": "temporal"
  },
  {
-  "query": "Which company did Microsoft acquire?",
-  "intent": "relationship"
- },
- {
-  "query": "Rank Qualcomm, Netflix and Intel by data center revenue in 2024",
+  "query": "Rank Walmart, Intel and Microsoft by operating cash flow in 2022",
   "intent": "multi_hop"
  },
  {
-  "query": "Oracle dividend Q3 fiscal 2023",
+  "query": "Tesla operating income the third quarter 2021",
   "intent": "temporal"
  },
  {
-  "query": "Rank Intel, Adobe and Apple by operating cash flow in fiscal 2022",
+  "query": "Compare Target and Adobe net income in 2023",
   "intent": "multi_hop"
  },
  {
-  "query": "Which had higher dividend in 2023, Target or Tesla?",
-  "intent": "multi_hop"
+  "query": "Explain how store traffic is affecting Microsoft",
+  "intent": "semantic"
  },
  {
   "query": "What does AMD's press release say under \"forward-looking statements\"?",
@@ -1060,20 +1056,20 @@
   "intent": "semantic"
  },
  {
-  "query": "Did Intel's free cash flow increase or decrease in 2022?",
-  "intent": "temporal"
+  "query": "Did the CEO of Netflix comment on store traffic, and how did free cash flow develop that year?",
+  "intent": "multi_hop"
  },
  {
   "query": "Which of Tesla and Intel grew R&D expense faster between 2021 and 2023?",
   "intent": "multi_hop"
  },
  {
-  "query": "What risks does Microsoft see for its business?",
+  "query": "What risks does AMD see for its business?",
   "intent": "semantic"
  },
  {
-  "query": "Which company did NVIDIA acquire?",
-  "intent": "relationship"
+  "query": "Summarise Qualcomm's comments on chip shortages",
+  "intent": "semantic"
  },
  {
   "query": "How does AMD describe its business outlook?",
@@ -1084,11 +1080,11 @@
   "intent": "exact"
  },
  {
-  "query": "What risks does Oracle see for its business?",
-  "intent": "semantic"
+  "query": "Which of Nike and Apple grew dividend faster between 2021 and 2023?",
+  "intent": "multi_hop"
  },
  {
-  "query": "What are the main growth drivers for Target?",
+  "query": "What are the main growth drivers for Qualcomm?",
   "intent": "semantic"
  },
  {
@@ -1100,35 +1096,35 @@
   "intent": "semantic"
  },
  {
-  "query": "How much did Adobe earn in the third quarter 2023?",
-  "intent": "temporal"
+  "query": "Did the CEO of Adobe comment on PC market weakness, and how did data center revenue develop that year?",
+  "intent": "multi_hop"
  },
  {
-  "query": "AMD's data center revenue growth year over year in FY2023",
-  "intent": "temporal"
- },
- {
-  "query": "Where are Cisco's subsidiaries incorporated?",
+  "query": "Which company did Nike acquire?",
   "intent": "relationship"
  },
  {
-  "query": "Did the CEO of Netflix comment on store traffic, and how did free cash flow develop that year?",
+  "query": "Is Nike the parent company of any Irish entity?",
+  "intent": "relationship"
+ },
+ {
+  "query": "How did Adobe's revenue change from 2021 to 2022 and what explanation did management give?",
   "intent": "multi_hop"
  },
  {
-  "query": "How did Tesla's gross margin change from 2021 to 2022 and what explanation did management give?",
-  "intent": "multi_hop"
+  "query": "When did AMD report its highest operating income?",
+  "intent": "temporal"
  },
  {
   "query": "NVIDIA share repurchase",
   "intent": "exact"
  },
  {
-  "query": "What did Microsoft say about PC market weakness?",
-  "intent": "semantic"
+  "query": "When did Apple report its highest operating income?",
+  "intent": "temporal"
  },
  {
-  "query": "Compare Nike and Intel data center revenue in 2021",
+  "query": "How did Microsoft's gross margin change from 2022 to 2023 and what explanation did management give?",
   "intent": "multi_hop"
  },
  {
@@ -1136,8 +1132,8 @@
   "intent": "exact"
  },
  {
-  "query": "NVIDIA net income the fourth quarter FY24",
-  "intent": "temporal"
+  "query": "What risks does Microsoft see for its business?",
+  "intent": "semantic"
  },
  {
   "query": "What did Walmart say about consumer spending?",
@@ -1152,7 +1148,7 @@
   "intent": "exact"
  },
  {
-  "query": "Is IBM the parent company of any Irish entity?",
+  "query": "Is NVIDIA the parent company of any Irish entity?",
   "intent": "relationship"
  },
  {
@@ -1160,15 +1156,15 @@
   "intent": "exact"
  },
  {
-  "query": "How is Target positioning itself in the market?",
-  "intent": "semantic"
- },
- {
-  "query": "Which of Nike and Apple grew dividend faster between 2021 and 2023?",
+  "query": "How did IBM's data center revenue change from 2022 to 2023 and what explanation did management give?",
   "intent": "multi_hop"
  },
  {
-  "query": "Apple operating income Q4 2021",
+  "query": "What companies has Target bought?",
+  "intent": "relationship"
+ },
+ {
+  "query": "How did Microsoft's gross margin change from 2022 to 2024?",
   "intent": "temporal"
  },
  {
@@ -1176,63 +1172,63 @@
   "intent": "exact"
  },
  {
-  "query": "Is Target optimistic about future demand?",
-  "intent": "semantic"
+  "query": "Which company did Walmart acquire?",
+  "intent": "relationship"
  },
  {
   "query": "Where is \"Form 8-K\" defined by Nike?",
   "intent": "exact"
  },
  {
-  "query": "Where are Target's subsidiaries incorporated?",
-  "intent": "relationship"
+  "query": "Summarise Microsoft's comments on cloud growth",
+  "intent": "semantic"
  },
  {
   "query": "Show the paragraph mentioning \"GAAP diluted EPS\" for Costco",
   "intent": "exact"
  },
  {
-  "query": "What was Adobe's diluted EPS in 2024?",
+  "query": "What was Oracle's operating income in fiscal 2022?",
   "intent": "temporal"
  },
  {
-  "query": "How much did Intel earn in the second quarter 2021?",
-  "intent": "temporal"
+  "query": "Where are Apple's subsidiaries incorporated?",
+  "intent": "relationship"
  },
  {
-  "query": "What was the revenue of Adobe for the second quarter of 2024?",
-  "intent": "temporal"
+  "query": "Where are AMD's subsidiaries incorporated?",
+  "intent": "relationship"
  },
  {
   "query": "Are there conflicting figures for NVIDIA's dividend?",
   "intent": "multi_hop"
  },
  {
-  "query": "NVIDIA's dividend growth year over year in fiscal 2023",
+  "query": "NVIDIA net income the fourth quarter FY24",
   "intent": "temporal"
  },
  {
-  "query": "How did IBM's free cash flow change from 2021 to 2022?",
-  "intent": "temporal"
+  "query": "What companies has Cisco bought?",
+  "intent": "relationship"
  },
  {
   "query": "Which of Adobe and NVIDIA grew diluted EPS faster between 2022 and 2024?",
   "intent": "multi_hop"
  },
  {
-  "query": "Are there conflicting figures for Qualcomm's revenue?",
-  "intent": "multi_hop"
+  "query": "How did NVIDIA's operating cash flow change from 2022 to 2023?",
+  "intent": "temporal"
  },
  {
   "query": "How does Tesla describe its business outlook?",
   "intent": "semantic"
  },
  {
-  "query": "Show the trend of Oracle's free cash flow over the last three years",
+  "query": "When did Tesla report its highest data center revenue?",
   "intent": "temporal"
  },
  {
-  "query": "What companies has Intel bought?",
+  "query": "What companies has Apple bought?",
   "intent": "relationship"
  },
  {
@@ -1248,27 +1244,27 @@
   "intent": "exact"
  },
  {
-  "query": "Which of Apple and Netflix grew operating cash flow faster between 2022 and 2023?",
+  "query": "How did Walmart's operating cash flow change from 2022 to 2024 and what explanation did management give?",
   "intent": "multi_hop"
  },
  {
-  "query": "What was Intel's free cash flow in 2024?",
+  "query": "Cisco R&D expense the first quarter fiscal 2024",
   "intent": "temporal"
  },
  {
-  "query": "What was Qualcomm's operating income in 2022?",
+  "query": "What was Adobe's net income in fiscal 2023?",
   "intent": "temporal"
  },
  {
-  "query": "Which of Tesla and Walmart grew R&D expense faster between 2023 and 2024?",
-  "intent": "multi_hop"
+  "query": "Show the trend of Cisco's free cash flow over the last three years",
+  "intent": "temporal"
  },
  {
   "query": "Quote the Exhibit 99.1 section of Tesla",
   "intent": "exact"
  },
  {
-  "query": "Is the dividend reported for IBM consistent across all documents?",
+  "query": "Rank Qualcomm, IBM and AMD by dividend in 2022",
   "intent": "multi_hop"
  },
  {
@@ -1288,32 +1284,32 @@
   "intent": "exact"
  },
  {
-  "query": "What companies has Cisco bought?",
+  "query": "What companies has Adobe bought?",
   "intent": "relationship"
  },
  {
-  "query": "Rank Netflix, Target and Costco by free cash flow in 2022",
+  "query": "Show the trend of Apple's operating income over the last three years",
+  "intent": "temporal"
+ },
+ {
+  "query": "How much did AMD earn in Q1 fiscal 2024?",
+  "intent": "temporal"
+ },
+ {
+  "query": "How did Walmart's net income change from 2021 to 2022?",
+  "intent": "temporal"
+ },
+ {
+  "query": "Are there conflicting figures for Cisco's net income?",
   "intent": "multi_hop"
  },
  {
-  "query": "When did Nike report its highest operating income?",
+  "query": "How did IBM's operating cash flow change from 2023 to 2024?",
   "intent": "temporal"
  },
  {
-  "query": "Netflix operating income the fourth quarter 2024",
+  "query": "How much did Apple earn in Q1 fiscal 2022?",
   "intent": "temporal"
- },
- {
-  "query": "What was IBM's free cash flow in FY24?",
-  "intent": "temporal"
- },
- {
-  "query": "Show the trend of Qualcomm's diluted EPS over the last three years",
-  "intent": "temporal"
- },
- {
-  "query": "List executives quoted in Nike's releases",
-  "intent": "relationship"
  },
  {
   "query": "Costco reported free cash flow exact number",
@@ -1344,27 +1340,27 @@
   "intent": "semantic"
  },
  {
-  "query": "Is the operating income reported for Qualcomm consistent across all documents?",
-  "intent": "multi_hop"
+  "query": "What was Adobe's diluted EPS in 2024?",
+  "intent": "temporal"
  },
  {
   "query": "Summarise NVIDIA's comments on cloud growth",
   "intent": "semantic"
  },
  {
-  "query": "Which had higher data center revenue in 2021, Microsoft or Costco?",
+  "query": "Which had higher R&D expense in FY24, Apple or Walmart?",
   "intent": "multi_hop"
  },
  {
-  "query": "Cisco net income the first quarter fiscal 2023",
-  "intent": "temporal"
- },
- {
-  "query": "Who is Tesla's chief financial officer?",
+  "query": "Is AMD the parent company of any Irish entity?",
   "intent": "relationship"
  },
  {
-  "query": "Are there conflicting figures for Oracle's gross margin?",
+  "query": "Who is Qualcomm's chief financial officer?",
+  "intent": "relationship"
+ },
+ {
+  "query": "Did the CEO of Nike comment on chip shortages, and how did operating cash flow develop that year?",
   "intent": "multi_hop"
  },
  {
@@ -1372,11 +1368,11 @@
   "intent": "exact"
  },
  {
-  "query": "Which of Adobe and Costco grew dividend faster between 2021 and 2022?",
+  "query": "Which of Walmart and Oracle grew net income faster between 2023 and 2024?",
   "intent": "multi_hop"
  },
  {
-  "query": "Netflix revenue Q3 fiscal 2024",
+  "query": "AMD R&D expense Q2 fiscal 2024",
   "intent": "temporal"
  },
  {
@@ -1384,23 +1380,23 @@
   "intent": "semantic"
  },
  {
-  "query": "Which had higher operating cash flow in 2024, Tesla or Nike?",
-  "intent": "multi_hop"
+  "query": "Did IBM's revenue increase or decrease in fiscal 2023?",
+  "intent": "temporal"
  },
  {
-  "query": "What companies has Costco bought?",
-  "intent": "relationship"
+  "query": "What was the diluted EPS of IBM for the fourth quarter of 2024?",
+  "intent": "temporal"
  },
  {
-  "query": "Rank IBM, Tesla and Target by R&D expense in 2021",
-  "intent": "multi_hop"
+  "query": "Did Costco's free cash flow increase or decrease in FY24?",
+  "intent": "temporal"
  },
  {
   "query": "Quote the forward-looking statements section of Netflix",
   "intent": "exact"
  },
  {
-  "query": "Compare NVIDIA and Apple free cash flow in 2023",
+  "query": "Compare Oracle and NVIDIA data center revenue in FY24",
   "intent": "multi_hop"
  },
  {
@@ -1424,23 +1420,23 @@
   "intent": "exact"
  },
  {
-  "query": "Show the trend of Apple's revenue over the last three years",
+  "query": "Apple data center revenue the second quarter 2023",
   "intent": "temporal"
  },
  {
-  "query": "Adobe gross margin Q4 2021",
+  "query": "Show the trend of Adobe's free cash flow over the last three years",
   "intent": "temporal"
  },
  {
-  "query": "Which had higher R&D expense in 2023, Cisco or Nike?",
-  "intent": "multi_hop"
+  "query": "Who is the CEO of Netflix?",
+  "intent": "relationship"
  },
  {
   "query": "Qualcomm reported dividend exact number",
   "intent": "exact"
  },
  {
-  "query": "How did IBM's data center revenue change from 2022 to 2023 and what explanation did management give?",
+  "query": "Which of Walmart and Cisco grew free cash flow faster between 2021 and 2024?",
   "intent": "multi_hop"
  },
  {
@@ -1448,7 +1444,7 @@
   "intent": "semantic"
  },
  {
-  "query": "How did Adobe's gross margin change from 2022 to 2024?",
+  "query": "How did Nike's R&D expense change from 2021 to 2024?",
   "intent": "temporal"
  },
  {
@@ -1456,11 +1452,11 @@
   "intent": "exact"
  },
  {
-  "query": "Did IBM's revenue increase or decrease in fiscal 2023?",
+  "query": "Did NVIDIA's operating income increase or decrease in 2023?",
   "intent": "temporal"
  },
  {
-  "query": "When did Tesla report its highest data center revenue?",
+  "query": "When did Costco report its highest operating cash flow?",
   "intent": "temporal"
  },
  {
@@ -1468,24 +1464,24 @@
   "intent": "exact"
  },
  {
-  "query": "How did NVIDIA's operating cash flow change from 2023 to 2024?",
+  "query": "How did Adobe's gross margin change from 2022 to 2024?",
   "intent": "temporal"
  },
  {
-  "query": "Did the CEO of NVIDIA comment on cloud growth, and how did operating cash flow develop that year?",
+  "query": "How much did Apple earn in the third quarter 2023?",
+  "intent": "temporal"
+ },
+ {
+  "query": "How did Walmart's operating cash flow change from 2022 to 2023 and what explanation did management give?",
   "intent": "multi_hop"
  },
  {
-  "query": "When did Oracle report its highest net income?",
+  "query": "NVIDIA's revenue growth year over year in 2022",
   "intent": "temporal"
  },
  {
-  "query": "Qualcomm's net income growth year over year in 2024",
+  "query": "What was the net income of Apple for the third quarter of 2021?",
   "intent": "temporal"
- },
- {
-  "query": "Which had higher operating income in FY24, Adobe or Netflix?",
-  "intent": "multi_hop"
  },
  {
   "query": "Where is \"Exhibit 99.1\" defined by Nike?",
@@ -1496,27 +1492,27 @@
   "intent": "exact"
  },
  {
-  "query": "How much did AMD earn in Q1 fiscal 2024?",
-  "intent": "temporal"
+  "query": "Which of Oracle and NVIDIA grew net income faster between 2021 and 2022?",
+  "intent": "multi_hop"
  },
  {
   "query": "List documents with the term segment information",
   "intent": "exact"
  },
  {
-  "query": "What was the net income of Apple for the third quarter of 2021?",
-  "intent": "temporal"
+  "query": "Compare Microsoft and IBM operating cash flow in fiscal 2022",
+  "intent": "multi_hop"
  },
  {
   "query": "How does IBM describe its business outlook?",
   "intent": "semantic"
  },
  {
-  "query": "What companies has Nike bought?",
+  "query": "What companies has Intel bought?",
   "intent": "relationship"
  },
  {
-  "query": "Did the CEO of Nike comment on chip shortages, and how did operating cash flow develop that year?",
+  "query": "Did the CEO of Microsoft comment on inventory levels, and how did gross margin develop that year?",
   "intent": "multi_hop"
  },
  {
@@ -1528,47 +1524,47 @@
   "intent": "semantic"
  },
  {
-  "query": "Which company did Apple acquire?",
-  "intent": "relationship"
+  "query": "Is the gross margin reported for Cisco consistent across all documents?",
+  "intent": "multi_hop"
  },
  {
   "query": "Which AMD document contains the phrase \"Exhibit 99.1\"?",
   "intent": "exact"
  },
  {
-  "query": "Where are Walmart's subsidiaries incorporated?",
-  "intent": "relationship"
- },
- {
-  "query": "When did IBM report its highest dividend?",
-  "intent": "temporal"
- },
- {
-  "query": "Is the dividend reported for Oracle consistent across all documents?",
+  "query": "Which had higher dividend in fiscal 2023, Tesla or Nike?",
   "intent": "multi_hop"
+ },
+ {
+  "query": "Which had higher dividend in fiscal 2022, IBM or Adobe?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Did Microsoft's dividend increase or decrease in 2024?",
+  "intent": "temporal"
  },
  {
   "query": "Which Oracle document contains the phrase \"Form 8-K\"?",
   "intent": "exact"
  },
  {
-  "query": "Intel's R&D expense growth year over year in FY24",
-  "intent": "temporal"
- },
- {
-  "query": "How much did Apple earn in Q1 fiscal 2022?",
-  "intent": "temporal"
- },
- {
-  "query": "Which subsidiaries does Cisco own?",
+  "query": "Who is Apple's chief financial officer?",
   "intent": "relationship"
+ },
+ {
+  "query": "How much did IBM earn in Q2 2024?",
+  "intent": "temporal"
+ },
+ {
+  "query": "How did Adobe's operating cash flow change from 2023 to 2024 and what explanation did management give?",
+  "intent": "multi_hop"
  },
  {
   "query": "Which Target document contains the phrase \"non-GAAP\"?",
   "intent": "exact"
  },
  {
-  "query": "When did Nike report its highest free cash flow?",
+  "query": "Show the trend of Costco's operating cash flow over the last three years",
   "intent": "temporal"
  },
  {
@@ -1576,11 +1572,11 @@
   "intent": "semantic"
  },
  {
-  "query": "Is the operating cash flow reported for Microsoft consistent across all documents?",
+  "query": "Is the net income reported for Intel consistent across all documents?",
   "intent": "multi_hop"
  },
  {
-  "query": "Show the trend of Cisco's free cash flow over the last three years",
+  "query": "Show the trend of Cisco's operating cash flow over the last three years",
   "intent": "temporal"
  },
  {
@@ -1596,7 +1592,7 @@
   "intent": "exact"
  },
  {
-  "query": "Is the gross margin reported for Target consistent across all documents?",
+  "query": "Is the operating income reported for Qualcomm consistent across all documents?",
   "intent": "multi_hop"
  },
  {
@@ -1604,16 +1600,16 @@
   "intent": "exact"
  },
  {
-  "query": "Rank Target, Qualcomm and Adobe by operating cash flow in fiscal 2022",
+  "query": "Rank Intel, IBM and Netflix by diluted EPS in 2022",
   "intent": "multi_hop"
  },
  {
-  "query": "Which of Oracle and NVIDIA grew net income faster between 2021 and 2022?",
+  "query": "Are there conflicting figures for NVIDIA's operating cash flow?",
   "intent": "multi_hop"
  },
  {
-  "query": "What companies has Apple bought?",
-  "intent": "relationship"
+  "query": "Which had higher R&D expense in fiscal 2024, NVIDIA or Intel?",
+  "intent": "multi_hop"
  },
  {
   "query": "What does Adobe's press release say under \"Annual Report on Form 10-K\"?",
@@ -1628,19 +1624,19 @@
   "intent": "semantic"
  },
  {
-  "query": "Where are Tesla's subsidiaries incorporated?",
-  "intent": "relationship"
+  "query": "Cisco's dividend growth year over year in fiscal 2023",
+  "intent": "temporal"
  },
  {
   "query": "What does Adobe's press release say under \"segment information\"?",
   "intent": "exact"
  },
  {
-  "query": "What companies has Oracle bought?",
+  "query": "Which subsidiaries does Qualcomm own?",
   "intent": "relationship"
  },
  {
-  "query": "Is the operating cash flow reported for Target consistent across all documents?",
+  "query": "Is the operating income reported for Microsoft consistent across all documents?",
   "intent": "multi_hop"
  },
  {
@@ -1652,7 +1648,7 @@
   "intent": "exact"
  },
  {
-  "query": "Did IBM's R&D expense increase or decrease in 2023?",
+  "query": "Did Microsoft's R&D expense increase or decrease in FY24?",
   "intent": "temporal"
  },
  {
@@ -1660,7 +1656,7 @@
   "intent": "exact"
  },
  {
-  "query": "What was the gross margin of Oracle for Q2 of 2021?",
+  "query": "What was the dividend of Oracle for the first quarter of 2024?",
   "intent": "temporal"
  },
  {
@@ -1668,11 +1664,11 @@
   "intent": "exact"
  },
  {
-  "query": "Who leads Apple?",
+  "query": "Who leads Qualcomm?",
   "intent": "relationship"
  },
  {
-  "query": "When did AMD report its highest operating income?",
+  "query": "When did Oracle report its highest net income?",
   "intent": "temporal"
  },
  {
@@ -1680,19 +1676,19 @@
   "intent": "multi_hop"
  },
  {
-  "query": "Did Costco's free cash flow increase or decrease in FY24?",
-  "intent": "temporal"
- },
- {
-  "query": "Rank Adobe, IBM and Walmart by revenue in FY2023",
+  "query": "How did Microsoft's net income change from 2022 to 2023 and what explanation did management give?",
   "intent": "multi_hop"
  },
  {
-  "query": "Is Intel the parent company of any Irish entity?",
+  "query": "Rank Target, NVIDIA and Qualcomm by gross margin in fiscal 2023",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Is Adobe the parent company of any Irish entity?",
   "intent": "relationship"
  },
  {
-  "query": "Which had higher gross margin in fiscal 2024, Netflix or Target?",
+  "query": "Which had higher data center revenue in 2021, Microsoft or Costco?",
   "intent": "multi_hop"
  },
  {
@@ -1704,8 +1700,8 @@
   "intent": "temporal"
  },
  {
-  "query": "List executives quoted in Apple's releases",
-  "intent": "relationship"
+  "query": "Which had higher dividend in 2023, Target or Tesla?",
+  "intent": "multi_hop"
  },
  {
   "query": "What was Nike's data center revenue in FY2023?",
@@ -1720,7 +1716,7 @@
   "intent": "exact"
  },
  {
-  "query": "Apple's R&D expense growth year over year in 2022",
+  "query": "Nike's operating cash flow growth year over year in fiscal 2022",
   "intent": "temporal"
  },
  {
@@ -1732,15 +1728,15 @@
   "intent": "temporal"
  },
  {
-  "query": "How much did Costco earn in Q3 2022?",
-  "intent": "temporal"
- },
- {
-  "query": "Which company did Target acquire?",
+  "query": "Is Costco the parent company of any Irish entity?",
   "intent": "relationship"
  },
  {
-  "query": "Which had higher free cash flow in 2022, NVIDIA or Costco?",
+  "query": "Which company did Costco acquire?",
+  "intent": "relationship"
+ },
+ {
+  "query": "How did Nike's dividend change from 2022 to 2023 and what explanation did management give?",
   "intent": "multi_hop"
  },
  {
@@ -1752,39 +1748,39 @@
   "intent": "temporal"
  },
  {
-  "query": "Rank Qualcomm, IBM and AMD by dividend in 2022",
+  "query": "Rank NVIDIA, Netflix and Nike by revenue in fiscal 2023",
   "intent": "multi_hop"
  },
  {
-  "query": "Show the trend of Qualcomm's gross margin over the last three years",
-  "intent": "temporal"
+  "query": "Where are Walmart's subsidiaries incorporated?",
+  "intent": "relationship"
  },
  {
   "query": "Microsoft reported dividend exact number",
   "intent": "exact"
  },
  {
-  "query": "Did Netflix's operating cash flow increase or decrease in fiscal 2024?",
-  "intent": "temporal"
+  "query": "Rank Intel, Adobe and Apple by operating cash flow in fiscal 2022",
+  "intent": "multi_hop"
  },
  {
   "query": "Quote the forward-looking statements section of Tesla",
   "intent": "exact"
  },
  {
-  "query": "Compare Apple and Cisco diluted EPS in 2022",
+  "query": "Compare Cisco and Walmart gross margin in 2024",
   "intent": "multi_hop"
  },
  {
-  "query": "Which company did Walmart acquire?",
-  "intent": "relationship"
+  "query": "Target's operating income growth year over year in 2023",
+  "intent": "temporal"
  },
  {
   "query": "How did IBM's R&D expense change from 2022 to 2024?",
   "intent": "temporal"
  },
  {
-  "query": "Who is Costco's chief financial officer?",
+  "query": "Who is IBM's chief financial officer?",
   "intent": "relationship"
  },
  {
@@ -1812,11 +1808,11 @@
   "intent": "multi_hop"
  },
  {
-  "query": "Who is the CEO of Adobe?",
+  "query": "Who is the CEO of Nike?",
   "intent": "relationship"
  },
  {
-  "query": "Which had higher R&D expense in fiscal 2024, NVIDIA or Intel?",
+  "query": "Which had higher free cash flow in 2022, NVIDIA or Costco?",
   "intent": "multi_hop"
  },
  {
@@ -1844,11 +1840,11 @@
   "intent": "multi_hop"
  },
  {
-  "query": "Did the CEO of Nike comment on consumer spending, and how did operating income develop that year?",
-  "intent": "multi_hop"
+  "query": "Which subsidiaries does Intel own?",
+  "intent": "relationship"
  },
  {
-  "query": "Are there conflicting figures for Walmart's diluted EPS?",
+  "query": "Compare NVIDIA and Apple free cash flow in 2023",
   "intent": "multi_hop"
  },
  {
@@ -1856,7 +1852,7 @@
   "intent": "exact"
  },
  {
-  "query": "Did the CEO of Tesla comment on supply chain problems, and how did operating income develop that year?",
+  "query": "Do the analyst notes about IBM contradict the official filings?",
   "intent": "multi_hop"
  },
  {
@@ -1868,24 +1864,24 @@
   "intent": "semantic"
  },
  {
-  "query": "Who is AMD's chief financial officer?",
-  "intent": "relationship"
+  "query": "Did Netflix's operating cash flow increase or decrease in fiscal 2024?",
+  "intent": "temporal"
  },
  {
   "query": "Quote the segment information section of NVIDIA",
   "intent": "exact"
  },
  {
-  "query": "Which company did Qualcomm acquire?",
-  "intent": "relationship"
+  "query": "Which of Oracle and IBM grew gross margin faster between 2023 and 2024?",
+  "intent": "multi_hop"
  },
  {
   "query": "Which Tesla document contains the phrase \"forward-looking statements\"?",
   "intent": "exact"
  },
  {
-  "query": "How did Adobe's revenue change from 2021 to 2022 and what explanation did management give?",
-  "intent": "multi_hop"
+  "query": "Who is the CEO of Qualcomm?",
+  "intent": "relationship"
  },
  {
   "query": "What was Walmart's operating income in 2023?",
@@ -1904,12 +1900,12 @@
   "intent": "exact"
  },
  {
-  "query": "Did NVIDIA's operating income increase or decrease in 2023?",
+  "query": "Did Qualcomm's diluted EPS increase or decrease in 2023?",
   "intent": "temporal"
  },
  {
-  "query": "Rank Intel, Costco and Oracle by free cash flow in fiscal 2023",
-  "intent": "multi_hop"
+  "query": "List executives quoted in Adobe's releases",
+  "intent": "relationship"
  },
  {
   "query": "Explain how consumer spending is affecting Apple",
@@ -1924,7 +1920,7 @@
   "intent": "semantic"
  },
  {
-  "query": "Who is Walmart's chief financial officer?",
+  "query": "Which subsidiaries does IBM own?",
   "intent": "relationship"
  },
  {
@@ -1936,11 +1932,11 @@
   "intent": "semantic"
  },
  {
-  "query": "Where are IBM's subsidiaries incorporated?",
+  "query": "Which company did NVIDIA acquire?",
   "intent": "relationship"
  },
  {
-  "query": "Apple's data center revenue growth year over year in fiscal 2022",
+  "query": "Intel's R&D expense growth year over year in FY24",
   "intent": "temporal"
  },
  {
@@ -1948,40 +1944,40 @@
   "intent": "semantic"
  },
  {
-  "query": "Who is Target's chief financial officer?",
+  "query": "List executives quoted in Cisco's releases",
   "intent": "relationship"
  },
  {
-  "query": "Compare Apple and Cisco data center revenue in 2023",
+  "query": "Compare Walmart and Adobe free cash flow in FY24",
   "intent": "multi_hop"
  },
  {
-  "query": "Which company did IBM acquire?",
+  "query": "Compare Tesla and Costco operating cash flow in 2024",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "How did Tesla's gross margin change from 2021 to 2022 and what explanation did management give?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Who leads Tesla?",
   "intent": "relationship"
  },
  {
-  "query": "How did AMD's R&D expense change from 2021 to 2024 and what explanation did management give?",
+  "query": "Is the R&D expense reported for Netflix consistent across all documents?",
   "intent": "multi_hop"
  },
  {
-  "query": "Which of Intel and Tesla grew operating income faster between 2022 and 2024?",
-  "intent": "multi_hop"
+  "query": "AMD's data center revenue growth year over year in FY2023",
+  "intent": "temporal"
  },
  {
-  "query": "Is the operating income reported for Netflix consistent across all documents?",
-  "intent": "multi_hop"
- },
- {
-  "query": "Where are Intel's subsidiaries incorporated?",
+  "query": "Where are Qualcomm's subsidiaries incorporated?",
   "intent": "relationship"
  },
  {
-  "query": "Where are AMD's subsidiaries incorporated?",
+  "query": "List executives quoted in Apple's releases",
   "intent": "relationship"
- },
- {
-  "query": "Did the CEO of IBM comment on pricing pressure, and how did R&D expense develop that year?",
-  "intent": "multi_hop"
  },
  {
   "query": "Are there conflicting figures for Walmart's gross margin?",
@@ -2000,8 +1996,8 @@
   "intent": "temporal"
  },
  {
-  "query": "How did AMD's free cash flow change from 2022 to 2024 and what explanation did management give?",
-  "intent": "multi_hop"
+  "query": "Which company did Target acquire?",
+  "intent": "relationship"
  },
  {
   "query": "Qualcomm reported net income exact number",
@@ -2036,20 +2032,20 @@
   "intent": "semantic"
  },
  {
-  "query": "NVIDIA's revenue growth year over year in 2022",
-  "intent": "temporal"
+  "query": "Which subsidiaries does Netflix own?",
+  "intent": "relationship"
  },
  {
   "query": "Summarise Qualcomm's comments on cloud growth",
   "intent": "semantic"
  },
  {
-  "query": "Show the trend of Apple's operating income over the last three years",
-  "intent": "temporal"
+  "query": "What did Microsoft say about PC market weakness?",
+  "intent": "semantic"
  },
  {
-  "query": "Who leads Cisco?",
-  "intent": "relationship"
+  "query": "Which of Intel and Tesla grew operating income faster between 2022 and 2024?",
+  "intent": "multi_hop"
  },
  {
   "query": "How did Oracle's R&D expense change from 2022 to 2024?",
@@ -2064,8 +2060,8 @@
   "intent": "temporal"
  },
  {
-  "query": "Did the CEO of Apple comment on gaming demand, and how did dividend develop that year?",
-  "intent": "multi_hop"
+  "query": "Where are Cisco's subsidiaries incorporated?",
+  "intent": "relationship"
  },
  {
   "query": "How is Oracle positioning itself in the market?",
@@ -2080,15 +2076,15 @@
   "intent": "exact"
  },
  {
-  "query": "Who leads NVIDIA?",
-  "intent": "relationship"
+  "query": "Are there conflicting figures for Walmart's diluted EPS?",
+  "intent": "multi_hop"
  },
  {
   "query": "When did Costco report its highest revenue?",
   "intent": "temporal"
  },
  {
-  "query": "Which had higher R&D expense in FY24, Apple or Walmart?",
+  "query": "Which had higher R&D expense in 2024, Netflix or Walmart?",
   "intent": "multi_hop"
  },
  {
@@ -2112,15 +2108,15 @@
   "intent": "exact"
  },
  {
-  "query": "Did the CEO of Adobe comment on PC market weakness, and how did data center revenue develop that year?",
+  "query": "Did the CEO of Apple comment on pricing pressure, and how did R&D expense develop that year?",
   "intent": "multi_hop"
  },
  {
-  "query": "Did the CEO of Nike comment on chip shortages, and how did revenue develop that year?",
+  "query": "Did the CEO of IBM comment on pricing pressure, and how did R&D expense develop that year?",
   "intent": "multi_hop"
  },
  {
-  "query": "Who is Netflix's chief financial officer?",
+  "query": "Who is Oracle's chief financial officer?",
   "intent": "relationship"
  },
  {
@@ -2148,11 +2144,11 @@
   "intent": "temporal"
  },
  {
-  "query": "Who is Qualcomm's chief financial officer?",
+  "query": "Who is Adobe's chief financial officer?",
   "intent": "relationship"
  },
  {
-  "query": "Which subsidiaries does Netflix own?",
+  "query": "Which subsidiaries does Tesla own?",
   "intent": "relationship"
  },
  {
@@ -2160,7 +2156,7 @@
   "intent": "semantic"
  },
  {
-  "query": "Is Microsoft the parent company of any Irish entity?",
+  "query": "Who is Target's chief financial officer?",
   "intent": "relationship"
  },
  {
@@ -2168,12 +2164,12 @@
   "intent": "temporal"
  },
  {
-  "query": "Who is Nike's chief financial officer?",
+  "query": "Who is Netflix's chief financial officer?",
   "intent": "relationship"
  },
  {
-  "query": "Who leads IBM?",
-  "intent": "relationship"
+  "query": "Are there conflicting figures for Adobe's R&D expense?",
+  "intent": "multi_hop"
  },
  {
   "query": "What did Netflix say about PC market weakness?",
@@ -2184,7 +2180,7 @@
   "intent": "semantic"
  },
  {
-  "query": "Is the data center revenue reported for NVIDIA consistent across all documents?",
+  "query": "Is the gross margin reported for IBM consistent across all documents?",
   "intent": "multi_hop"
  },
  {
@@ -2200,11 +2196,11 @@
   "intent": "temporal"
  },
  {
-  "query": "Rank Costco, Walmart and Apple by operating cash flow in 2022",
+  "query": "Rank Costco, Nike and Netflix by operating income in fiscal 2023",
   "intent": "multi_hop"
  },
  {
-  "query": "Where are Qualcomm's subsidiaries incorporated?",
+  "query": "Where are NVIDIA's subsidiaries incorporated?",
   "intent": "relationship"
  },
  {
@@ -2228,7 +2224,7 @@
   "intent": "temporal"
  },
  {
-  "query": "How did Adobe's operating cash flow change from 2023 to 2024 and what explanation did management give?",
+  "query": "How did Apple's operating income change from 2021 to 2024 and what explanation did management give?",
   "intent": "multi_hop"
  },
  {
@@ -2260,7 +2256,7 @@
   "intent": "semantic"
  },
  {
-  "query": "Which subsidiaries does Costco own?",
+  "query": "Which subsidiaries does Cisco own?",
   "intent": "relationship"
  },
  {
@@ -2268,11 +2264,11 @@
   "intent": "semantic"
  },
  {
-  "query": "What companies has NVIDIA bought?",
-  "intent": "relationship"
+  "query": "How did AMD's gross margin change from 2022 to 2024 and what explanation did management give?",
+  "intent": "multi_hop"
  },
  {
-  "query": "Did the CEO of Microsoft comment on PC market weakness, and how did dividend develop that year?",
+  "query": "Did the CEO of Tesla comment on supply chain problems, and how did operating income develop that year?",
   "intent": "multi_hop"
  },
  {
@@ -2284,11 +2280,11 @@
   "intent": "exact"
  },
  {
-  "query": "Rank NVIDIA, Netflix and Nike by revenue in fiscal 2023",
+  "query": "Rank Intel, Oracle and Nike by data center revenue in fiscal 2022",
   "intent": "multi_hop"
  },
  {
-  "query": "Compare Oracle and IBM revenue in 2022",
+  "query": "Compare Microsoft and Intel dividend in 2023",
   "intent": "multi_hop"
  },
  {
@@ -2316,15 +2312,15 @@
   "intent": "temporal"
  },
  {
-  "query": "List executives quoted in Walmart's releases",
+  "query": "Are there conflicting figures for Qualcomm's net income?",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Is Qualcomm the parent company of any Irish entity?",
   "intent": "relationship"
  },
  {
-  "query": "List executives quoted in Qualcomm's releases",
-  "intent": "relationship"
- },
- {
-  "query": "Which had higher operating cash flow in 2021, Intel or Oracle?",
+  "query": "Which had higher operating cash flow in 2024, Tesla or Nike?",
   "intent": "multi_hop"
  },
  {
@@ -2332,11 +2328,11 @@
   "intent": "temporal"
  },
  {
-  "query": "Which had higher revenue in 2023, Nike or Cisco?",
+  "query": "Which had higher operating income in FY24, Adobe or Netflix?",
   "intent": "multi_hop"
  },
  {
-  "query": "Compare AMD and Qualcomm operating cash flow in FY2023",
+  "query": "Compare Target and AMD free cash flow in FY2023",
   "intent": "multi_hop"
  },
  {
@@ -2344,8 +2340,8 @@
   "intent": "exact"
  },
  {
-  "query": "Compare Adobe and IBM operating cash flow in FY24",
-  "intent": "multi_hop"
+  "query": "Is Oracle the parent company of any Irish entity?",
+  "intent": "relationship"
  },
  {
   "query": "How is IBM positioning itself in the market?",
@@ -2380,19 +2376,19 @@
   "intent": "temporal"
  },
  {
-  "query": "Is AMD the parent company of any Irish entity?",
+  "query": "Is Apple the parent company of any Irish entity?",
   "intent": "relationship"
  },
  {
-  "query": "Compare Target and AMD free cash flow in FY2023",
-  "intent": "multi_hop"
+  "query": "Which company did Cisco acquire?",
+  "intent": "relationship"
  },
  {
   "query": "What did Qualcomm say about inventory levels?",
   "intent": "semantic"
  },
  {
-  "query": "What companies has Tesla bought?",
+  "query": "What companies has Nike bought?",
   "intent": "relationship"
  },
  {
@@ -2404,7 +2400,7 @@
   "intent": "semantic"
  },
  {
-  "query": "Compare Cisco and Intel operating income in 2021",
+  "query": "Did the CEO of Intel comment on chip shortages, and how did net income develop that year?",
   "intent": "multi_hop"
  },
  {
@@ -2420,7 +2416,7 @@
   "intent": "temporal"
  },
  {
-  "query": "Compare Cisco and Microsoft R&D expense in 2022",
+  "query": "Compare AMD and Qualcomm operating cash flow in FY2023",
   "intent": "multi_hop"
  },
  {
@@ -2432,15 +2428,15 @@
   "intent": "temporal"
  },
  {
-  "query": "Who leads Target?",
+  "query": "Who leads IBM?",
   "intent": "relationship"
  },
  {
-  "query": "Is the operating cash flow reported for Walmart consistent across all documents?",
+  "query": "Is the operating income reported for Adobe consistent across all documents?",
   "intent": "multi_hop"
  },
  {
-  "query": "Did the CEO of Apple comment on pricing pressure, and how did R&D expense develop that year?",
+  "query": "Is the dividend reported for Qualcomm consistent across all documents?",
   "intent": "multi_hop"
  },
  {
@@ -2452,7 +2448,7 @@
   "intent": "semantic"
  },
  {
-  "query": "Who is Adobe's chief financial officer?",
+  "query": "Who is AMD's chief financial officer?",
   "intent": "relationship"
  },
  {
@@ -2464,7 +2460,7 @@
   "intent": "temporal"
  },
  {
-  "query": "Do the analyst notes about Qualcomm contradict the official filings?",
+  "query": "Do the analyst notes about Walmart contradict the official filings?",
   "intent": "multi_hop"
  },
  {
@@ -2484,7 +2480,7 @@
   "intent": "multi_hop"
  },
  {
-  "query": "How did Microsoft's diluted EPS change from 2022 to 2024 and what explanation did management give?",
+  "query": "How did Oracle's revenue change from 2021 to 2024 and what explanation did management give?",
   "intent": "multi_hop"
  },
  {
@@ -2500,23 +2496,23 @@
   "intent": "exact"
  },
  {
-  "query": "List executives quoted in Tesla's releases",
-  "intent": "relationship"
- },
- {
-  "query": "Rank Intel, Oracle and Nike by data center revenue in fiscal 2022",
+  "query": "Do the analyst notes about Oracle contradict the official filings?",
   "intent": "multi_hop"
  },
  {
-  "query": "Is the net income reported for Microsoft consistent across all documents?",
+  "query": "Which had higher R&D expense in 2023, Cisco or Nike?",
   "intent": "multi_hop"
  },
  {
-  "query": "Rank Qualcomm, Tesla and Nike by dividend in fiscal 2023",
+  "query": "Is the operating cash flow reported for Walmart consistent across all documents?",
   "intent": "multi_hop"
  },
  {
-  "query": "Which company did Cisco acquire?",
+  "query": "Rank Microsoft, Qualcomm and Netflix by data center revenue in fiscal 2024",
+  "intent": "multi_hop"
+ },
+ {
+  "query": "Which company did Microsoft acquire?",
   "intent": "relationship"
  },
  {
@@ -2544,7 +2540,7 @@
   "intent": "temporal"
  },
  {
-  "query": "Who leads Nike?",
+  "query": "List executives quoted in Walmart's releases",
   "intent": "relationship"
  },
  {
@@ -2572,11 +2568,11 @@
   "intent": "temporal"
  },
  {
-  "query": "Compare Tesla and NVIDIA gross margin in FY24",
+  "query": "Which had higher operating income in fiscal 2023, Apple or Adobe?",
   "intent": "multi_hop"
  },
  {
-  "query": "Are there conflicting figures for NVIDIA's operating cash flow?",
+  "query": "Rank Microsoft, Nike and Walmart by R&D expense in 2021",
   "intent": "multi_hop"
  },
  {
@@ -2588,11 +2584,11 @@
   "intent": "multi_hop"
  },
  {
-  "query": "Did the CEO of Tesla comment on store traffic, and how did operating income develop that year?",
+  "query": "Did the CEO of AMD comment on chip shortages, and how did dividend develop that year?",
   "intent": "multi_hop"
  },
  {
-  "query": "Compare Cisco and Walmart gross margin in 2024",
+  "query": "Compare Target and IBM diluted EPS in fiscal 2024",
   "intent": "multi_hop"
  },
  {
@@ -2600,7 +2596,7 @@
   "intent": "temporal"
  },
  {
-  "query": "Which of Costco and Apple grew net income faster between 2021 and 2022?",
+  "query": "Compare Apple and Cisco data center revenue in 2023",
   "intent": "multi_hop"
  },
  {
@@ -2608,15 +2604,15 @@
   "intent": "temporal"
  },
  {
-  "query": "Who is the CEO of Apple?",
+  "query": "Who is Costco's chief financial officer?",
   "intent": "relationship"
  },
  {
-  "query": "Compare Walmart and Adobe free cash flow in FY24",
+  "query": "Compare Apple and IBM R&D expense in 2021",
   "intent": "multi_hop"
  },
  {
-  "query": "Did the CEO of Apple comment on cloud growth, and how did free cash flow develop that year?",
+  "query": "Did the CEO of Tesla comment on consumer spending, and how did operating income develop that year?",
   "intent": "multi_hop"
  },
  {
@@ -2628,7 +2624,7 @@
   "intent": "temporal"
  },
  {
-  "query": "List executives quoted in Intel's releases",
+  "query": "List executives quoted in IBM's releases",
   "intent": "relationship"
  },
  {
@@ -2640,7 +2636,7 @@
   "intent": "semantic"
  },
  {
-  "query": "Rank Intel, Costco and IBM by operating income in fiscal 2023",
+  "query": "Are there conflicting figures for Oracle's gross margin?",
   "intent": "multi_hop"
  },
  {
@@ -2652,7 +2648,7 @@
   "intent": "temporal"
  },
  {
-  "query": "Who leads Tesla?",
+  "query": "Is Netflix the parent company of any Irish entity?",
   "intent": "relationship"
  },
  {
@@ -2660,7 +2656,7 @@
   "intent": "exact"
  },
  {
-  "query": "Which of Oracle and IBM grew gross margin faster between 2023 and 2024?",
+  "query": "Are there conflicting figures for Apple's diluted EPS?",
   "intent": "multi_hop"
  },
  {
@@ -2668,7 +2664,7 @@
   "intent": "semantic"
  },
  {
-  "query": "Which had higher diluted EPS in fiscal 2022, Netflix or Qualcomm?",
+  "query": "Which had higher operating cash flow in 2021, Intel or Oracle?",
   "intent": "multi_hop"
  },
  {
@@ -2704,7 +2700,7 @@
   "intent": "exact"
  },
  {
-  "query": "Compare Nike and Walmart data center revenue in 2022",
+  "query": "Rank Nike, AMD and Walmart by free cash flow in FY2023",
   "intent": "multi_hop"
  },
  {
@@ -2716,7 +2712,7 @@
   "intent": "exact"
  },
  {
-  "query": "Do the analyst notes about Costco contradict the official filings?",
+  "query": "Did the CEO of Nike comment on chip shortages, and how did revenue develop that year?",
   "intent": "multi_hop"
  },
  {
@@ -2744,15 +2740,15 @@
   "intent": "exact"
  },
  {
-  "query": "Is the gross margin reported for Cisco consistent across all documents?",
+  "query": "Is the operating cash flow reported for Microsoft consistent across all documents?",
   "intent": "multi_hop"
  },
  {
-  "query": "Who is the CEO of NVIDIA?",
+  "query": "Who is the CEO of Intel?",
   "intent": "relationship"
  },
  {
-  "query": "Do the analyst notes about AMD contradict the official filings?",
+  "query": "Rank Qualcomm, Netflix and Intel by data center revenue in 2024",
   "intent": "multi_hop"
  },
  {
@@ -2764,7 +2760,7 @@
   "intent": "exact"
  },
  {
-  "query": "Is the operating income reported for Adobe consistent across all documents?",
+  "query": "Did the CEO of Apple comment on cloud growth, and how did free cash flow develop that year?",
   "intent": "multi_hop"
  },
  {
@@ -2772,15 +2768,15 @@
   "intent": "temporal"
  },
  {
-  "query": "Which subsidiaries does Qualcomm own?",
+  "query": "Which subsidiaries does AMD own?",
   "intent": "relationship"
  },
  {
-  "query": "Is Apple the parent company of any Irish entity?",
+  "query": "Is Microsoft the parent company of any Irish entity?",
   "intent": "relationship"
  },
  {
-  "query": "Who is the CEO of Intel?",
+  "query": "Who is the CEO of Apple?",
   "intent": "relationship"
  },
  {
@@ -2792,7 +2788,7 @@
   "intent": "multi_hop"
  },
  {
-  "query": "Do the analyst notes about Adobe contradict the official filings?",
+  "query": "Are there conflicting figures for Target's dividend?",
   "intent": "multi_hop"
  },
  {
@@ -2808,7 +2804,7 @@
   "intent": "temporal"
  },
  {
-  "query": "Which had higher gross margin in fiscal 2024, Nike or Costco?",
+  "query": "Which had higher net income in fiscal 2023, Apple or Walmart?",
   "intent": "multi_hop"
  },
  {
@@ -2824,7 +2820,7 @@
   "intent": "exact"
  },
  {
-  "query": "Which of Walmart and Cisco grew free cash flow faster between 2021 and 2024?",
+  "query": "Is the revenue reported for Target consistent across all documents?",
   "intent": "multi_hop"
  },
  {
@@ -2840,7 +2836,7 @@
   "intent": "exact"
  },
  {
-  "query": "Did the CEO of Microsoft comment on chip shortages, and how did operating cash flow develop that year?",
+  "query": "Did the CEO of IBM comment on artificial intelligence demand, and how did R&D expense develop that year?",
   "intent": "multi_hop"
  },
  {
@@ -2856,7 +2852,7 @@
   "intent": "exact"
  },
  {
-  "query": "Are there conflicting figures for Target's dividend?",
+  "query": "Which had higher free cash flow in 2023, IBM or Microsoft?",
   "intent": "multi_hop"
  },
  {
@@ -2864,11 +2860,11 @@
   "intent": "semantic"
  },
  {
-  "query": "List executives quoted in Costco's releases",
+  "query": "List executives quoted in Tesla's releases",
   "intent": "relationship"
  },
  {
-  "query": "Which subsidiaries does Oracle own?",
+  "query": "Which subsidiaries does Costco own?",
   "intent": "relationship"
  },
  {
@@ -2880,7 +2876,7 @@
   "intent": "semantic"
  },
  {
-  "query": "Which had higher operating income in 2021, Adobe or Qualcomm?",
+  "query": "Which had higher net income in fiscal 2023, Adobe or Netflix?",
   "intent": "multi_hop"
  },
  {
@@ -2932,11 +2928,11 @@
   "intent": "temporal"
  },
  {
-  "query": "Compare Intel and Tesla diluted EPS in fiscal 2024",
+  "query": "Which had higher gross margin in fiscal 2024, Netflix or Target?",
   "intent": "multi_hop"
  },
  {
-  "query": "Which had higher operating income in fiscal 2023, Target or Cisco?",
+  "query": "Do the analyst notes about Costco contradict the official filings?",
   "intent": "multi_hop"
  },
  {
@@ -2944,11 +2940,11 @@
   "intent": "temporal"
  },
  {
-  "query": "List executives quoted in Netflix's releases",
+  "query": "List executives quoted in Qualcomm's releases",
   "intent": "relationship"
  },
  {
-  "query": "Did the CEO of Microsoft comment on supply chain problems, and how did dividend develop that year?",
+  "query": "How did AMD's R&D expense change from 2021 to 2024 and what explanation did management give?",
   "intent": "multi_hop"
  },
  {
@@ -2956,7 +2952,7 @@
   "intent": "exact"
  },
  {
-  "query": "Which had higher revenue in FY24, IBM or Walmart?",
+  "query": "Do the analyst notes about Microsoft contradict the official filings?",
   "intent": "multi_hop"
  },
  {
@@ -2988,19 +2984,19 @@
   "intent": "semantic"
  },
  {
-  "query": "Rank Nike, AMD and Walmart by free cash flow in FY2023",
+  "query": "Rank Qualcomm, Microsoft and Target by diluted EPS in fiscal 2023",
   "intent": "multi_hop"
  },
  {
-  "query": "Is the gross margin reported for Adobe consistent across all documents?",
+  "query": "Is the gross margin reported for Intel consistent across all documents?",
   "intent": "multi_hop"
  },
  {
-  "query": "Compare Apple and IBM R&D expense in 2021",
+  "query": "Compare Oracle and IBM revenue in 2022",
   "intent": "multi_hop"
  },
  {
-  "query": "Rank Target, NVIDIA and Qualcomm by gross margin in fiscal 2023",
+  "query": "Rank Cisco, Tesla and Target by free cash flow in fiscal 2023",
   "intent": "multi_hop"
  },
  {
@@ -3020,11 +3016,11 @@
   "intent": "exact"
  },
  {
-  "query": "How did Cisco's R&D expense change from 2021 to 2024 and what explanation did management give?",
+  "query": "How did Intel's free cash flow change from 2021 to 2023 and what explanation did management give?",
   "intent": "multi_hop"
  },
  {
-  "query": "Do the analyst notes about Tesla contradict the official filings?",
+  "query": "Is the gross margin reported for Adobe consistent across all documents?",
   "intent": "multi_hop"
  },
  {
@@ -3032,11 +3028,11 @@
   "intent": "temporal"
  },
  {
-  "query": "Is the revenue reported for Target consistent across all documents?",
+  "query": "Is the operating cash flow reported for Target consistent across all documents?",
   "intent": "multi_hop"
  },
  {
-  "query": "Which company did Costco acquire?",
+  "query": "Which company did Apple acquire?",
   "intent": "relationship"
  },
  {
@@ -3060,11 +3056,11 @@
   "intent": "exact"
  },
  {
-  "query": "How did Walmart's gross margin change from 2023 to 2024 and what explanation did management give?",
+  "query": "How did Nike's free cash flow change from 2021 to 2024 and what explanation did management give?",
   "intent": "multi_hop"
  },
  {
-  "query": "Rank NVIDIA, Apple and IBM by data center revenue in 2021",
+  "query": "Rank Qualcomm, Tesla and Nike by dividend in fiscal 2023",
   "intent": "multi_hop"
  },
  {
@@ -3076,7 +3072,7 @@
   "intent": "semantic"
  },
  {
-  "query": "How did Nike's dividend change from 2022 to 2023 and what explanation did management give?",
+  "query": "How did Apple's diluted EPS change from 2022 to 2023 and what explanation did management give?",
   "intent": "multi_hop"
  },
  {
@@ -3088,11 +3084,11 @@
   "intent": "semantic"
  },
  {
-  "query": "Which had higher operating income in fiscal 2023, Apple or Adobe?",
+  "query": "Which had higher operating income in 2021, Adobe or Qualcomm?",
   "intent": "multi_hop"
  },
  {
-  "query": "Where are Apple's subsidiaries incorporated?",
+  "query": "Where are IBM's subsidiaries incorporated?",
   "intent": "relationship"
  },
  {
@@ -3120,11 +3116,11 @@
   "intent": "semantic"
  },
  {
-  "query": "Do the analyst notes about Oracle contradict the official filings?",
+  "query": "Do the analyst notes about Tesla contradict the official filings?",
   "intent": "multi_hop"
  },
  {
-  "query": "Where are Nike's subsidiaries incorporated?",
+  "query": "Where are Oracle's subsidiaries incorporated?",
   "intent": "relationship"
  },
  {
@@ -3136,7 +3132,7 @@
   "intent": "exact"
  },
  {
-  "query": "List executives quoted in Microsoft's releases",
+  "query": "List executives quoted in Netflix's releases",
   "intent": "relationship"
  },
  {
@@ -3144,7 +3140,7 @@
   "intent": "multi_hop"
  },
  {
-  "query": "Do the analyst notes about Netflix contradict the official filings?",
+  "query": "Is the gross margin reported for Target consistent across all documents?",
   "intent": "multi_hop"
  },
  {
@@ -3156,7 +3152,7 @@
   "intent": "temporal"
  },
  {
-  "query": "How did Microsoft's gross margin change from 2022 to 2023 and what explanation did management give?",
+  "query": "Which of Apple and Netflix grew operating cash flow faster between 2022 and 2023?",
   "intent": "multi_hop"
  },
  {
@@ -3168,7 +3164,7 @@
   "intent": "exact"
  },
  {
-  "query": "Is the R&D expense reported for Netflix consistent across all documents?",
+  "query": "Is the revenue reported for Netflix consistent across all documents?",
   "intent": "multi_hop"
  },
  {
@@ -3176,7 +3172,7 @@
   "intent": "temporal"
  },
  {
-  "query": "Rank Microsoft, Nike and Walmart by R&D expense in 2021",
+  "query": "Rank Costco, Walmart and Apple by operating cash flow in 2022",
   "intent": "multi_hop"
  },
  {
@@ -3192,7 +3188,7 @@
   "intent": "relationship"
  },
  {
-  "query": "What companies has Target bought?",
+  "query": "What companies has Costco bought?",
   "intent": "relationship"
  },
  {
@@ -3208,7 +3204,7 @@
   "intent": "semantic"
  },
  {
-  "query": "Which subsidiaries does Walmart own?",
+  "query": "Where are Netflix's subsidiaries incorporated?",
   "intent": "relationship"
  },
  {
@@ -3240,7 +3236,7 @@
   "intent": "exact"
  },
  {
-  "query": "How did Oracle's revenue change from 2021 to 2024 and what explanation did management give?",
+  "query": "How did Walmart's data center revenue change from 2021 to 2024 and what explanation did management give?",
   "intent": "multi_hop"
  },
  {
@@ -3256,11 +3252,11 @@
   "intent": "temporal"
  },
  {
-  "query": "Which had higher R&D expense in 2024, Netflix or Walmart?",
+  "query": "Which had higher operating income in fiscal 2023, Target or Cisco?",
   "intent": "multi_hop"
  },
  {
-  "query": "Is Costco the parent company of any Irish entity?",
+  "query": "List executives quoted in Nike's releases",
   "intent": "relationship"
  },
  {
@@ -3268,11 +3264,11 @@
   "intent": "exact"
  },
  {
-  "query": "List executives quoted in Cisco's releases",
+  "query": "List executives quoted in Microsoft's releases",
   "intent": "relationship"
  },
  {
-  "query": "List executives quoted in IBM's releases",
+  "query": "What companies has Oracle bought?",
   "intent": "relationship"
  },
  {
@@ -3288,8 +3284,8 @@
   "intent": "semantic"
  },
  {
-  "query": "What companies has Microsoft bought?",
-  "intent": "relationship"
+  "query": "Compare Cisco and Microsoft R&D expense in 2022",
+  "intent": "multi_hop"
  },
  {
   "query": "Did Costco's diluted EPS increase or decrease in FY24?",
@@ -3316,7 +3312,7 @@
   "intent": "temporal"
  },
  {
-  "query": "What companies has Netflix bought?",
+  "query": "What companies has Tesla bought?",
   "intent": "relationship"
  },
  {
@@ -3336,7 +3332,7 @@
   "intent": "exact"
  },
  {
-  "query": "Do the analyst notes about Intel contradict the official filings?",
+  "query": "Do the analyst notes about NVIDIA contradict the official filings?",
   "intent": "multi_hop"
  },
  {
@@ -3348,20 +3344,16 @@
   "intent": "temporal"
  },
  {
-  "query": "Which had higher free cash flow in 2023, IBM or Microsoft?",
+  "query": "Do the analyst notes about Apple contradict the official filings?",
   "intent": "multi_hop"
  },
  {
-  "query": "List executives quoted in AMD's releases",
+  "query": "List executives quoted in Costco's releases",
   "intent": "relationship"
  },
  {
   "query": "What did Nike say about gaming demand?",
   "intent": "semantic"
- },
- {
-  "query": "Rank Intel, Oracle and Microsoft by data center revenue in FY2023",
-  "intent": "multi_hop"
  },
  {
   "query": "Microsoft reported free cash flow exact number",
@@ -3372,16 +3364,12 @@
   "intent": "exact"
  },
  {
-  "query": "How did Apple's diluted EPS change from 2022 to 2023 and what explanation did management give?",
+  "query": "Rank IBM, Tesla and Target by R&D expense in 2021",
   "intent": "multi_hop"
  },
  {
   "query": "Quote the GAAP diluted EPS section of AMD",
   "intent": "exact"
- },
- {
-  "query": "Are there conflicting figures for Qualcomm's net income?",
-  "intent": "multi_hop"
  },
  {
   "query": "Which of IBM and Target grew data center revenue faster between 2021 and 2022?",
@@ -3420,7 +3408,7 @@
   "intent": "semantic"
  },
  {
-  "query": "Which company did Netflix acquire?",
+  "query": "Who leads Oracle?",
   "intent": "relationship"
  },
  {
@@ -3428,11 +3416,11 @@
   "intent": "semantic"
  },
  {
-  "query": "Who is Intel's chief financial officer?",
+  "query": "Who is Walmart's chief financial officer?",
   "intent": "relationship"
  },
  {
-  "query": "Rank Cisco, Tesla and Adobe by R&D expense in 2023",
+  "query": "Rank Intel, Oracle and Microsoft by data center revenue in FY2023",
   "intent": "multi_hop"
  },
  {
@@ -3460,7 +3448,7 @@
   "intent": "multi_hop"
  },
  {
-  "query": "Which had higher revenue in FY24, Apple or Cisco?",
+  "query": "Which had higher revenue in FY24, IBM or Walmart?",
   "intent": "multi_hop"
  },
  {
@@ -3476,7 +3464,7 @@
   "intent": "exact"
  },
  {
-  "query": "Do the analyst notes about Nike contradict the official filings?",
+  "query": "Is the free cash flow reported for Apple consistent across all documents?",
   "intent": "multi_hop"
  },
  {
@@ -3484,11 +3472,11 @@
   "intent": "relationship"
  },
  {
-  "query": "Are there conflicting figures for Intel's free cash flow?",
+  "query": "Which of Adobe and Costco grew dividend faster between 2021 and 2022?",
   "intent": "multi_hop"
  },
  {
-  "query": "How did Apple's operating income change from 2021 to 2024 and what explanation did management give?",
+  "query": "How did Walmart's gross margin change from 2023 to 2024 and what explanation did management give?",
   "intent": "multi_hop"
  },
  {
@@ -3504,19 +3492,19 @@
   "intent": "exact"
  },
  {
-  "query": "Compare NVIDIA and Microsoft dividend in fiscal 2024",
+  "query": "Compare Nike and Intel data center revenue in 2021",
   "intent": "multi_hop"
  },
  {
-  "query": "What companies has Adobe bought?",
-  "intent": "relationship"
+  "query": "Compare Nike and Walmart data center revenue in 2022",
+  "intent": "multi_hop"
  },
  {
   "query": "How much did Target earn in the first quarter 2024?",
   "intent": "temporal"
  },
  {
-  "query": "Who leads Adobe?",
+  "query": "Who leads Nike?",
   "intent": "relationship"
  },
  {
@@ -3524,7 +3512,7 @@
   "intent": "exact"
  },
  {
-  "query": "Is the gross margin reported for Costco consistent across all documents?",
+  "query": "Is the data center revenue reported for NVIDIA consistent across all documents?",
   "intent": "multi_hop"
  },
  {
@@ -3532,11 +3520,11 @@
   "intent": "exact"
  },
  {
-  "query": "Who leads Intel?",
+  "query": "Who leads Adobe?",
   "intent": "relationship"
  },
  {
-  "query": "Who leads Qualcomm?",
+  "query": "Who leads Cisco?",
   "intent": "relationship"
  },
  {
@@ -3560,11 +3548,11 @@
   "intent": "temporal"
  },
  {
-  "query": "How did Walmart's operating cash flow change from 2022 to 2023 and what explanation did management give?",
+  "query": "How did Oracle's dividend change from 2022 to 2024 and what explanation did management give?",
   "intent": "multi_hop"
  },
  {
-  "query": "Are there conflicting figures for Apple's diluted EPS?",
+  "query": "Are there conflicting figures for Qualcomm's revenue?",
   "intent": "multi_hop"
  }
 ]

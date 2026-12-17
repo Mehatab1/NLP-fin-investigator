@@ -6,7 +6,11 @@ in different styles (questions, commands, keyword-style). The split is made BY
 TEMPLATE: validation templates are never seen in training, so the validation
 score measures generalisation to new phrasings, not memorised templates.
 The hand-written evaluation queries (evaluation/queries.json) are written
-separately and are NOT generated from these templates (no leakage).
+separately and are NOT generated from these templates. Because the random template
+filling can still produce an evaluation question word for word (it produced test
+queries R01, R11 and U02 before 16 Dec 2026), every generated query that matches an
+evaluation question (case, spacing and final punctuation ignored) is dropped; the
+dropped queries are listed when the script runs.
 
 Intents
   exact         exact terms, figures or document names
@@ -119,9 +123,33 @@ def fill(template, generator):
     )
 
 
+EVALUATION_FILES = ["evaluation/queries.json", "evaluation/dev_queries.json", "evaluation/paraphrase_queries.json",
+                    "evaluation/paraphrase_queries_heldout.json", "evaluation/stress_test_questions.json",
+                    "reports/unseen_question_evaluation/questions_frozen.json",
+                    "reports/holdout_evaluation/questions_frozen.json", "reports/fresh_holdout/questions_frozen.json"]
+
+
+def normalise(text):
+    return " ".join(text.lower().split()).rstrip("?.! ")
+
+
+def evaluation_questions():
+    """Every question of every evaluation set present in the project (normalised)."""
+    found = set()
+    for name in EVALUATION_FILES:
+        path = config.PROJECT_ROOT / name
+        if not path.exists():
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        items = data.values() if isinstance(data, dict) else [item.get("question", "") for item in data]
+        found.update(normalise(text) for text in items if isinstance(text, str))
+    return found
+
+
 def main(samples_per_template=25, seed=13):
     generator = random.Random(seed)
     train, validation = [], []
+    excluded, dropped = evaluation_questions(), []
     for intent, templates in TEMPLATES.items():
         # Template-level split: the last 3 templates of every intent are validation-only
         for number, template in enumerate(templates):
@@ -129,6 +157,9 @@ def main(samples_per_template=25, seed=13):
             seen = set()
             for _ in range(samples_per_template):
                 query = fill(template, generator)
+                if normalise(query) in excluded:     # never train on an evaluation question
+                    dropped.append(query)
+                    continue
                 if query not in seen:
                     seen.add(query)
                     target.append({"query": query, "intent": intent})
@@ -138,6 +169,7 @@ def main(samples_per_template=25, seed=13):
     (output_dir / "train.json").write_text(json.dumps(train, indent=1), encoding="utf-8")
     (output_dir / "validation.json").write_text(json.dumps(validation, indent=1), encoding="utf-8")
     print(f"train: {len(train)}  validation: {len(validation)}")
+    print(f"dropped {len(dropped)} generated queries that match evaluation questions: {sorted(set(dropped))}")
 
 
 if __name__ == "__main__":

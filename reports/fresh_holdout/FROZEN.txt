@@ -1,0 +1,4 @@
+questions_frozen.json SHA-256: 856a00f73bae1bdc5c1d542c774c3a849f888d3018953387af39aac5801fc78f
+Frozen: 2026-12-15T19:08:42Z, at commit f721bdd, before any system run on these questions.
+Status: CANDIDATE - every reference must be checked by the student in verification_sheet.csv before the single blind run (python -m evaluation.frozen_set run --dir reports/fresh_holdout).
+Reference corrections found before the run go to reference_corrections.json; the questions and scoring rules are never changed.

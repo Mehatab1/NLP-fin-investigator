@@ -1,0 +1,257 @@
+set,id,question,other_bank,other_id,other_text,level,similarity,by_design
+dev30,D01,What was Qualcomm's R&D expense in fiscal 2022?,intent_train,train:735,What was Costco's R&D expense in FY2023?,template_similar,0.86,False
+dev30,D01,What was Qualcomm's R&D expense in fiscal 2022?,intent_train,train:850,What was Walmart's R&D expense in fiscal 2024?,template_similar,0.874,False
+dev30,D01,What was Qualcomm's R&D expense in fiscal 2022?,unit_tests,tests/test_period_resolution.py:87,What was Qualcomm's revenue in fiscal 2022?,template_similar,0.905,False
+dev30,D01,What was Qualcomm's R&D expense in fiscal 2022?,paraphrase1,T06,What was Qualcomm's R&D budget in FY2024?,template_similar,0.851,False
+dev30,D01,What was Qualcomm's R&D expense in fiscal 2022?,holdout57,H48,What was Broadcom's R&D expense in fiscal 2024?,template_similar,0.886,False
+dev30,D02,What was NVIDIA's operating income in fiscal 2021?,intent_train,train:256,What was Oracle's operating income in fiscal 2022?,template_similar,0.872,False
+dev30,D02,What was NVIDIA's operating income in fiscal 2021?,intent_train,train:703,What was Netflix's operating income in fiscal 2022?,template_similar,0.884,False
+dev30,D02,What was NVIDIA's operating income in fiscal 2021?,test70,T14,What was NVIDIA's net income in fiscal 2023?,template_similar,0.886,False
+dev30,D03,What was Target's revenue in fiscal 2020?,unit_tests,tests/test_external_audit_fixes.py:26,What was Target's revenue in fiscal 2023?,template_similar,0.974,False
+dev30,D03,What was Target's revenue in fiscal 2020?,test70,T07,What was Target's total revenue in fiscal 2022?,template_similar,0.902,False
+dev30,D03,What was Target's revenue in fiscal 2020?,test70,U01,What was Apple's revenue in fiscal 2026?,template_similar,0.88,False
+dev30,D03,What was Target's revenue in fiscal 2020?,holdout57,H50,What was Apple's revenue in fiscal 2018?,template_similar,0.853,False
+dev30,D04,What was AMD's net income in fiscal 2021?,intent_train,train:236,What was Adobe's net income in fiscal 2023?,template_similar,0.923,False
+dev30,D04,What was AMD's net income in fiscal 2021?,intent_train,train:425,What was Cisco's net income in FY2023?,template_similar,0.872,False
+dev30,D04,What was AMD's net income in fiscal 2021?,test70,T05,What was AMD's net income in 2022?,template_similar,0.87,False
+dev30,D04,What was AMD's net income in fiscal 2021?,test70,T14,What was NVIDIA's net income in fiscal 2023?,template_similar,0.886,False
+dev30,D05,What was Walmart's operating income in fiscal 2021?,intent_train,train:256,What was Oracle's operating income in fiscal 2022?,template_similar,0.884,False
+dev30,D05,What was Walmart's operating income in fiscal 2021?,intent_train,train:432,What was Walmart's operating income in 2021?,near_duplicate,0.921,False
+dev30,D05,What was Walmart's operating income in fiscal 2021?,intent_train,train:472,What was Walmart's operating income in 2023?,template_similar,0.899,False
+dev30,D05,What was Walmart's operating income in fiscal 2021?,intent_train,train:703,What was Netflix's operating income in fiscal 2022?,template_similar,0.854,False
+dev30,D06,What was Target's revenue in fiscal 2023?,unit_tests,tests/test_external_audit_fixes.py:26,What was Target's revenue in fiscal 2023?,exact,1.0,False
+dev30,D06,What was Target's revenue in fiscal 2023?,test70,T07,What was Target's total revenue in fiscal 2022?,template_similar,0.902,False
+dev30,D06,What was Target's revenue in fiscal 2023?,test70,U01,What was Apple's revenue in fiscal 2026?,template_similar,0.88,False
+dev30,D06,What was Target's revenue in fiscal 2023?,holdout57,H04,What were Target's total revenues in fiscal 2023?,near_duplicate,0.857,False
+dev30,D06,What was Target's revenue in fiscal 2023?,holdout57,H50,What was Apple's revenue in fiscal 2018?,template_similar,0.853,False
+dev30,D07,What was Qualcomm's R&D expense in fiscal 2023?,intent_train,train:735,What was Costco's R&D expense in FY2023?,template_similar,0.884,False
+dev30,D07,What was Qualcomm's R&D expense in fiscal 2023?,intent_train,train:850,What was Walmart's R&D expense in fiscal 2024?,template_similar,0.874,False
+dev30,D07,What was Qualcomm's R&D expense in fiscal 2023?,unit_tests,tests/test_period_resolution.py:87,What was Qualcomm's revenue in fiscal 2022?,template_similar,0.881,False
+dev30,D07,What was Qualcomm's R&D expense in fiscal 2023?,paraphrase1,T06,What was Qualcomm's R&D budget in FY2024?,template_similar,0.851,False
+dev30,D07,What was Qualcomm's R&D expense in fiscal 2023?,holdout57,H48,What was Broadcom's R&D expense in fiscal 2024?,template_similar,0.886,False
+dev30,D08,What was Intel's operating income in fiscal 2023?,intent_train,train:198,What was Tesla's operating income in 2023?,template_similar,0.871,False
+dev30,D08,What was Intel's operating income in fiscal 2023?,intent_train,train:256,What was Oracle's operating income in fiscal 2022?,template_similar,0.882,False
+dev30,D08,What was Intel's operating income in fiscal 2023?,intent_train,train:669,What was Intel's operating income in 2022?,template_similar,0.894,False
+dev30,D08,What was Intel's operating income in fiscal 2023?,intent_train,train:703,What was Netflix's operating income in fiscal 2022?,template_similar,0.872,False
+dev30,D09,What was Apple's revenue in fiscal 2022?,unit_tests,tests/test_external_audit_fixes.py:26,What was Target's revenue in fiscal 2023?,template_similar,0.88,False
+dev30,D09,What was Apple's revenue in fiscal 2022?,unit_tests,tests/test_period_resolution.py:87,What was Qualcomm's revenue in fiscal 2022?,template_similar,0.883,False
+dev30,D09,What was Apple's revenue in fiscal 2022?,test70,U01,What was Apple's revenue in fiscal 2026?,template_similar,0.973,False
+dev30,D09,What was Apple's revenue in fiscal 2022?,holdout57,H50,What was Apple's revenue in fiscal 2018?,template_similar,0.946,False
+dev30,D10,What was Intel's net income in fiscal 2021?,intent_train,train:236,What was Adobe's net income in fiscal 2023?,template_similar,0.875,False
+dev30,D10,What was Intel's net income in fiscal 2021?,intent_train,train:425,What was Cisco's net income in FY2023?,template_similar,0.875,False
+dev30,D10,What was Intel's net income in fiscal 2021?,test70,T14,What was NVIDIA's net income in fiscal 2023?,template_similar,0.864,False
+dev30,D11,What was NVIDIA's net income in fiscal 2021?,intent_train,train:236,What was Adobe's net income in fiscal 2023?,template_similar,0.864,False
+dev30,D11,What was NVIDIA's net income in fiscal 2021?,intent_train,train:425,What was Cisco's net income in FY2023?,template_similar,0.864,False
+dev30,D11,What was NVIDIA's net income in fiscal 2021?,test70,T14,What was NVIDIA's net income in fiscal 2023?,template_similar,0.976,False
+dev30,D12,What was Target's net income in fiscal 2021?,intent_train,train:236,What was Adobe's net income in fiscal 2023?,template_similar,0.889,False
+dev30,D12,What was Target's net income in fiscal 2021?,test70,T14,What was NVIDIA's net income in fiscal 2023?,template_similar,0.854,False
+dev30,D13,What was Apple's R&D expense in fiscal 2022?,intent_train,train:850,What was Walmart's R&D expense in fiscal 2024?,template_similar,0.881,False
+dev30,D13,What was Apple's R&D expense in fiscal 2022?,test70,U01,What was Apple's revenue in fiscal 2026?,template_similar,0.872,False
+dev30,D14,What was Microsoft's net income in fiscal 2022?,intent_train,train:425,What was Cisco's net income in FY2023?,template_similar,0.881,False
+dev30,D15,What was Apple's R&D expense in fiscal 2024?,intent_train,train:850,What was Walmart's R&D expense in fiscal 2024?,template_similar,0.905,False
+dev30,D15,What was Apple's R&D expense in fiscal 2024?,test70,U01,What was Apple's revenue in fiscal 2026?,template_similar,0.872,False
+dev30,D15,What was Apple's R&D expense in fiscal 2024?,holdout57,H48,What was Broadcom's R&D expense in fiscal 2024?,template_similar,0.871,False
+dev30,D16,What was AMD's R&D expense in fiscal 2021?,intent_train,train:735,What was Costco's R&D expense in FY2023?,template_similar,0.864,False
+dev30,D16,What was AMD's R&D expense in fiscal 2021?,intent_train,train:850,What was Walmart's R&D expense in fiscal 2024?,template_similar,0.902,False
+dev30,D16,What was AMD's R&D expense in fiscal 2021?,holdout57,H48,What was Broadcom's R&D expense in fiscal 2024?,template_similar,0.892,False
+dev30,D17,What was Intel's operating income in fiscal 2021?,intent_train,train:256,What was Oracle's operating income in fiscal 2022?,template_similar,0.882,False
+dev30,D17,What was Intel's operating income in fiscal 2021?,intent_train,train:669,What was Intel's operating income in 2022?,template_similar,0.894,False
+dev30,D17,What was Intel's operating income in fiscal 2021?,intent_train,train:703,What was Netflix's operating income in fiscal 2022?,template_similar,0.872,False
+dev30,D18,What was Target's operating income in fiscal 2021?,intent_train,train:256,What was Oracle's operating income in fiscal 2022?,template_similar,0.894,False
+dev30,D18,What was Target's operating income in fiscal 2021?,intent_train,train:703,What was Netflix's operating income in fiscal 2022?,template_similar,0.884,False
+dev30,D19,What was AMD's revenue in fiscal 2022?,unit_tests,tests/test_external_audit_fixes.py:26,What was Target's revenue in fiscal 2023?,template_similar,0.877,False
+dev30,D19,What was AMD's revenue in fiscal 2022?,unit_tests,tests/test_period_resolution.py:87,What was Qualcomm's revenue in fiscal 2022?,template_similar,0.907,False
+dev30,D19,What was AMD's revenue in fiscal 2022?,test70,U01,What was Apple's revenue in fiscal 2026?,template_similar,0.889,False
+dev30,D19,What was AMD's revenue in fiscal 2022?,holdout57,H50,What was Apple's revenue in fiscal 2018?,template_similar,0.861,False
+dev30,D20,What was Intel's revenue in fiscal 2024?,unit_tests,tests/test_external_audit_fixes.py:26,What was Target's revenue in fiscal 2023?,template_similar,0.88,False
+dev30,D20,What was Intel's revenue in fiscal 2024?,unit_tests,tests/test_normalise.py:45,What was Intel's total revenue in fiscal 2023?,template_similar,0.9,False
+dev30,D20,What was Intel's revenue in fiscal 2024?,unit_tests,tests/test_stage6.py:29,What was Intel's revenue in 2023?,template_similar,0.866,False
+dev30,D20,What was Intel's revenue in fiscal 2024?,test70,T01,What was Intel's total revenue in fiscal 2023?,template_similar,0.9,False
+dev30,D20,What was Intel's revenue in fiscal 2024?,test70,U01,What was Apple's revenue in fiscal 2026?,template_similar,0.865,False
+dev30,D21,What was Apple's operating income in fiscal 2024?,intent_train,train:256,What was Oracle's operating income in fiscal 2022?,template_similar,0.925,False
+dev30,D21,What was Apple's operating income in fiscal 2024?,intent_train,train:703,What was Netflix's operating income in fiscal 2022?,template_similar,0.872,False
+dev30,D22,What was Qualcomm's net income in fiscal 2021?,intent_train,train:236,What was Adobe's net income in fiscal 2023?,template_similar,0.867,False
+dev30,D22,What was Qualcomm's net income in fiscal 2021?,intent_train,train:425,What was Cisco's net income in FY2023?,template_similar,0.867,False
+dev30,D23,What was Walmart's net income in fiscal 2021?,intent_train,train:236,What was Adobe's net income in fiscal 2023?,template_similar,0.854,False
+dev30,D23,What was Walmart's net income in fiscal 2021?,test70,T12,What was Walmart's net income for fiscal 2024?,template_similar,0.918,False
+dev30,D24,What was Apple's net income in fiscal 2021?,intent_train,train:236,What was Adobe's net income in fiscal 2023?,template_similar,0.9,False
+dev30,D24,What was Apple's net income in fiscal 2021?,intent_train,train:425,What was Cisco's net income in FY2023?,template_similar,0.85,False
+dev30,D24,What was Apple's net income in fiscal 2021?,test70,T14,What was NVIDIA's net income in fiscal 2023?,template_similar,0.864,False
+dev30,D25,What was Microsoft's revenue in fiscal 2024?,test70,U03,What was Microsoft's revenue in fiscal 2019?,template_similar,0.951,False
+dev30,D26,What was AMD's net income in fiscal 2023?,intent_train,train:236,What was Adobe's net income in fiscal 2023?,template_similar,0.949,False
+dev30,D26,What was AMD's net income in fiscal 2023?,intent_train,train:425,What was Cisco's net income in FY2023?,template_similar,0.897,False
+dev30,D26,What was AMD's net income in fiscal 2023?,test70,T05,What was AMD's net income in 2022?,template_similar,0.87,False
+dev30,D26,What was AMD's net income in fiscal 2023?,test70,T14,What was NVIDIA's net income in fiscal 2023?,template_similar,0.911,False
+dev30,D26,What was AMD's net income in fiscal 2023?,holdout57,H17,What was AMD's bottom line in fiscal 2023?,near_duplicate,0.857,False
+dev30,D27,What was NVIDIA's net income in fiscal 2022?,intent_train,train:236,What was Adobe's net income in fiscal 2023?,template_similar,0.864,False
+dev30,D27,What was NVIDIA's net income in fiscal 2022?,intent_train,train:425,What was Cisco's net income in FY2023?,template_similar,0.864,False
+dev30,D27,What was NVIDIA's net income in fiscal 2022?,test70,T14,What was NVIDIA's net income in fiscal 2023?,template_similar,0.976,False
+dev30,D28,What was Microsoft's revenue in fiscal 2023?,unit_tests,tests/test_external_audit_fixes.py:26,What was Target's revenue in fiscal 2023?,template_similar,0.861,False
+dev30,D28,What was Microsoft's revenue in fiscal 2023?,test70,U03,What was Microsoft's revenue in fiscal 2019?,template_similar,0.951,False
+dev30,D29,What was AMD's operating income in fiscal 2022?,intent_train,train:256,What was Oracle's operating income in fiscal 2022?,template_similar,0.923,False
+dev30,D29,What was AMD's operating income in fiscal 2022?,intent_train,train:703,What was Netflix's operating income in fiscal 2022?,template_similar,0.891,False
+dev30,D29,What was AMD's operating income in fiscal 2022?,test70,T13,What was AMD's operating income in 2023?,template_similar,0.889,False
+dev30,D30,What was Walmart's net income in fiscal 2023?,intent_train,train:236,What was Adobe's net income in fiscal 2023?,template_similar,0.878,False
+dev30,D30,What was Walmart's net income in fiscal 2023?,intent_train,train:425,What was Cisco's net income in FY2023?,template_similar,0.854,False
+dev30,D30,What was Walmart's net income in fiscal 2023?,test70,T12,What was Walmart's net income for fiscal 2024?,template_similar,0.918,False
+dev30,D30,What was Walmart's net income in fiscal 2023?,test70,T14,What was NVIDIA's net income in fiscal 2023?,template_similar,0.867,False
+test70,T01,What was Intel's total revenue in fiscal 2023?,unit_tests,tests/test_normalise.py:45,What was Intel's total revenue in fiscal 2023?,exact,1.0,False
+test70,T01,What was Intel's total revenue in fiscal 2023?,dev30,D20,What was Intel's revenue in fiscal 2024?,template_similar,0.9,False
+test70,T02,How much net income did Microsoft report for fiscal year 2024?,holdout57,H47,How much net income did Tesla report for fiscal 2022?,template_similar,0.87,False
+test70,T03,What was NVIDIA's revenue for fiscal 2024?,holdout57,H53,What was NVIDIA's revenue in fiscal 2030?,template_similar,0.883,False
+test70,T04,What was Apple's diluted earnings per share in fiscal 2022?,holdout57,H15,What were Apple's diluted earnings per share for fiscal 2023?,template_similar,0.895,False
+test70,T05,What was AMD's net income in 2022?,dev30,D04,What was AMD's net income in fiscal 2021?,template_similar,0.87,False
+test70,T05,What was AMD's net income in 2022?,dev30,D26,What was AMD's net income in fiscal 2023?,template_similar,0.87,False
+test70,T06,How much did Qualcomm spend on research and development in fiscal 2024?,holdout57,H03,How much did Microsoft spend on research and development in fiscal 2022?,template_similar,0.894,False
+test70,T06,How much did Qualcomm spend on research and development in fiscal 2024?,holdout57,H11,How much did Intel spend on research and development in fiscal 2022?,template_similar,0.905,False
+test70,T06,How much did Qualcomm spend on research and development in fiscal 2024?,holdout57,H14,How much did Apple spend on research and development in fiscal 2021?,template_similar,0.92,False
+test70,T06,How much did Qualcomm spend on research and development in fiscal 2024?,holdout57,H16,How much did Apple spend on research and development in fiscal 2023?,template_similar,0.92,False
+test70,T07,What was Target's total revenue in fiscal 2022?,unit_tests,tests/test_external_audit_fixes.py:26,What was Target's revenue in fiscal 2023?,template_similar,0.902,False
+test70,T07,What was Target's total revenue in fiscal 2022?,unit_tests,tests/test_normalise.py:45,What was Intel's total revenue in fiscal 2023?,template_similar,0.897,False
+test70,T07,What was Target's total revenue in fiscal 2022?,dev30,D03,What was Target's revenue in fiscal 2020?,template_similar,0.902,False
+test70,T07,What was Target's total revenue in fiscal 2022?,dev30,D06,What was Target's revenue in fiscal 2023?,template_similar,0.902,False
+test70,T07,What was Target's total revenue in fiscal 2022?,holdout57,H04,What were Target's total revenues in fiscal 2023?,template_similar,0.911,False
+test70,T10,Did Qualcomm's revenue increase or decrease in fiscal 2023?,intent_train,train:229,Did Qualcomm's revenue increase or decrease in fiscal 2022?,template_similar,0.982,False
+test70,T10,Did Qualcomm's revenue increase or decrease in fiscal 2023?,intent_train,train:364,Did IBM's revenue increase or decrease in fiscal 2023?,template_similar,0.916,False
+test70,T10,Did Qualcomm's revenue increase or decrease in fiscal 2023?,intent_train,train:757,Did Walmart's revenue increase or decrease in fiscal 2022?,template_similar,0.901,False
+test70,T12,What was Walmart's net income for fiscal 2024?,dev30,D23,What was Walmart's net income in fiscal 2021?,template_similar,0.918,False
+test70,T12,What was Walmart's net income for fiscal 2024?,dev30,D30,What was Walmart's net income in fiscal 2023?,template_similar,0.918,False
+test70,T13,What was AMD's operating income in 2023?,intent_train,train:198,What was Tesla's operating income in 2023?,template_similar,0.921,False
+test70,T13,What was AMD's operating income in 2023?,intent_train,train:314,What was Qualcomm's operating income in 2022?,template_similar,0.886,False
+test70,T13,What was AMD's operating income in 2023?,intent_train,train:432,What was Walmart's operating income in 2021?,template_similar,0.897,False
+test70,T13,What was AMD's operating income in 2023?,intent_train,train:472,What was Walmart's operating income in 2023?,template_similar,0.923,False
+test70,T13,What was AMD's operating income in 2023?,intent_train,train:669,What was Intel's operating income in 2022?,template_similar,0.868,False
+test70,T13,What was AMD's operating income in 2023?,dev30,D29,What was AMD's operating income in fiscal 2022?,template_similar,0.889,False
+test70,T14,What was NVIDIA's net income in fiscal 2023?,intent_train,train:236,What was Adobe's net income in fiscal 2023?,template_similar,0.889,False
+test70,T14,What was NVIDIA's net income in fiscal 2023?,intent_train,train:425,What was Cisco's net income in FY2023?,template_similar,0.889,False
+test70,T14,What was NVIDIA's net income in fiscal 2023?,dev30,D02,What was NVIDIA's operating income in fiscal 2021?,template_similar,0.864,False
+test70,T14,What was NVIDIA's net income in fiscal 2023?,dev30,D04,What was AMD's net income in fiscal 2021?,template_similar,0.886,False
+test70,T14,What was NVIDIA's net income in fiscal 2023?,dev30,D10,What was Intel's net income in fiscal 2021?,template_similar,0.864,False
+test70,T14,What was NVIDIA's net income in fiscal 2023?,dev30,D11,What was NVIDIA's net income in fiscal 2021?,template_similar,0.976,False
+test70,T14,What was NVIDIA's net income in fiscal 2023?,dev30,D12,What was Target's net income in fiscal 2021?,template_similar,0.854,False
+test70,T14,What was NVIDIA's net income in fiscal 2023?,dev30,D24,What was Apple's net income in fiscal 2021?,template_similar,0.864,False
+test70,T14,What was NVIDIA's net income in fiscal 2023?,dev30,D26,What was AMD's net income in fiscal 2023?,template_similar,0.911,False
+test70,T14,What was NVIDIA's net income in fiscal 2023?,dev30,D27,What was NVIDIA's net income in fiscal 2022?,template_similar,0.976,False
+test70,T14,What was NVIDIA's net income in fiscal 2023?,dev30,D30,What was Walmart's net income in fiscal 2023?,template_similar,0.867,False
+test70,R01,Who is the CEO of NVIDIA?,intent_train,train:43,Who is the CEO of Nike?,template_similar,0.87,False
+test70,R01,Who is the CEO of NVIDIA?,intent_train,train:687,Who is the CEO of NVIDIA?,exact,1.0,False
+test70,R01,Who is the CEO of NVIDIA?,app_examples,app:2,Who is the CEO of NVIDIA?,exact,1.0,False
+test70,R02,Who is Microsoft's chief financial officer?,intent_train,train:224,Who is IBM's chief financial officer?,template_similar,0.865,False
+test70,R02,Who is Microsoft's chief financial officer?,intent_train,train:446,Who is Costco's chief financial officer?,template_similar,0.909,False
+test70,R02,Who is Microsoft's chief financial officer?,intent_train,train:467,Who is AMD's chief financial officer?,template_similar,0.865,False
+test70,R02,Who is Microsoft's chief financial officer?,intent_train,train:481,Who is Walmart's chief financial officer?,template_similar,0.872,False
+test70,R02,Who is Microsoft's chief financial officer?,intent_train,train:487,Who is Target's chief financial officer?,template_similar,0.857,False
+test70,R02,Who is Microsoft's chief financial officer?,intent_train,train:542,Who is Nike's chief financial officer?,template_similar,0.853,False
+test70,R02,Who is Microsoft's chief financial officer?,intent_train,train:857,Who is Intel's chief financial officer?,template_similar,0.868,False
+test70,R10,In which country is Apple Distribution International Limited incorporated?,paraphrase2,R10,Which country is Apple Distribution International Limited based in?,near_duplicate,0.863,True
+test70,R11,Who is Intel's chief financial officer?,intent_train,train:196,Who is Oracle's chief financial officer?,template_similar,0.877,False
+test70,R11,Who is Intel's chief financial officer?,intent_train,train:224,Who is IBM's chief financial officer?,template_similar,0.914,False
+test70,R11,Who is Intel's chief financial officer?,intent_train,train:241,Who is Apple's chief financial officer?,template_similar,0.889,False
+test70,R11,Who is Intel's chief financial officer?,intent_train,train:340,Who is Tesla's chief financial officer?,template_similar,0.944,False
+test70,R11,Who is Intel's chief financial officer?,intent_train,train:446,Who is Costco's chief financial officer?,template_similar,0.877,False
+test70,R11,Who is Intel's chief financial officer?,intent_train,train:467,Who is AMD's chief financial officer?,template_similar,0.886,False
+test70,R11,Who is Intel's chief financial officer?,intent_train,train:481,Who is Walmart's chief financial officer?,template_similar,0.865,False
+test70,R11,Who is Intel's chief financial officer?,intent_train,train:487,Who is Target's chief financial officer?,template_similar,0.904,False
+test70,R11,Who is Intel's chief financial officer?,intent_train,train:530,Who is Netflix's chief financial officer?,template_similar,0.865,False
+test70,R11,Who is Intel's chief financial officer?,intent_train,train:537,Who is Qualcomm's chief financial officer?,template_similar,0.853,False
+test70,R11,Who is Intel's chief financial officer?,intent_train,train:542,Who is Nike's chief financial officer?,template_similar,0.93,False
+test70,R11,Who is Intel's chief financial officer?,intent_train,train:613,Who is Adobe's chief financial officer?,template_similar,0.889,False
+test70,R11,Who is Intel's chief financial officer?,intent_train,train:857,Who is Intel's chief financial officer?,exact,1.0,False
+test70,R12,Who is AMD's chief executive?,paraphrase2,R01,Who is NVIDIA's chief executive?,template_similar,0.873,False
+test70,R12,Who is AMD's chief executive?,paraphrase2,U02,Who is Oracle's chief executive?,template_similar,0.873,False
+test70,E01,"Where is ""RF360 Technology (Wuxi) Co., Ltd."" incorporated and who owns it?",unit_tests,tests/test_normalise.py:53,"Where is RF360 Technology (Wuxi) Co., Ltd. incorporated?",near_duplicate,0.862,False
+test70,M01,Compare Intel and AMD revenue in fiscal 2023.,app_examples,app:0,Compare Intel and AMD revenue in fiscal 2023,normalised,1.0,False
+test70,C01,Do the analyst notes about Apple contradict the official filings on net income?,intent_train,train:187,Do the analyst notes about Apple contradict the official filings?,template_similar,0.901,False
+test70,C01,Do the analyst notes about Apple contradict the official filings on net income?,intent_train,train:688,Do the analyst notes about AMD contradict the official filings?,template_similar,0.857,False
+test70,C01,Do the analyst notes about Apple contradict the official filings on net income?,intent_train,train:698,Do the analyst notes about Adobe contradict the official filings?,template_similar,0.859,False
+test70,C01,Do the analyst notes about Apple contradict the official filings on net income?,intent_train,train:780,Do the analyst notes about Oracle contradict the official filings?,template_similar,0.867,False
+test70,C01,Do the analyst notes about Apple contradict the official filings on net income?,intent_train,train:869,Do the analyst notes about Nike contradict the official filings?,template_similar,0.851,False
+test70,C01,Do the analyst notes about Apple contradict the official filings on net income?,app_examples,app:1,Do the analyst notes about Microsoft contradict the official filings on operating income?,template_similar,0.855,False
+test70,C01,Do the analyst notes about Apple contradict the official filings on net income?,unit_tests,tests/test_core.py:139,Do the analyst notes about Apple contradict the official filings on net income?,exact,1.0,False
+test70,C03,Does the analyst note on Intel report Intel's fiscal 2024 net income correctly?,paraphrase2,C08,Does the analyst note about Walmart report its fiscal 2024 net income correctly?,template_similar,0.877,False
+test70,U01,What was Apple's revenue in fiscal 2026?,unit_tests,tests/test_external_audit_fixes.py:26,What was Target's revenue in fiscal 2023?,template_similar,0.88,False
+test70,U01,What was Apple's revenue in fiscal 2026?,unit_tests,tests/test_period_resolution.py:87,What was Qualcomm's revenue in fiscal 2022?,template_similar,0.857,False
+test70,U01,What was Apple's revenue in fiscal 2026?,dev30,D03,What was Target's revenue in fiscal 2020?,template_similar,0.88,False
+test70,U01,What was Apple's revenue in fiscal 2026?,dev30,D06,What was Target's revenue in fiscal 2023?,template_similar,0.88,False
+test70,U01,What was Apple's revenue in fiscal 2026?,dev30,D09,What was Apple's revenue in fiscal 2022?,template_similar,0.973,False
+test70,U01,What was Apple's revenue in fiscal 2026?,dev30,D13,What was Apple's R&D expense in fiscal 2022?,template_similar,0.872,False
+test70,U01,What was Apple's revenue in fiscal 2026?,dev30,D15,What was Apple's R&D expense in fiscal 2024?,template_similar,0.872,False
+test70,U01,What was Apple's revenue in fiscal 2026?,dev30,D19,What was AMD's revenue in fiscal 2022?,template_similar,0.889,False
+test70,U01,What was Apple's revenue in fiscal 2026?,dev30,D20,What was Intel's revenue in fiscal 2024?,template_similar,0.865,False
+test70,U01,What was Apple's revenue in fiscal 2026?,holdout57,H50,What was Apple's revenue in fiscal 2018?,template_similar,0.946,False
+test70,U02,Who is the CEO of Oracle?,intent_train,train:173,Who is the CEO of Oracle?,exact,1.0,False
+test70,U02,Who is the CEO of Oracle?,intent_train,train:453,Who is the CEO of Adobe?,template_similar,0.851,False
+test70,U02,Who is the CEO of Oracle?,intent_train,train:652,Who is the CEO of Apple?,template_similar,0.894,False
+test70,U03,What was Microsoft's revenue in fiscal 2019?,dev30,D25,What was Microsoft's revenue in fiscal 2024?,template_similar,0.951,False
+test70,U03,What was Microsoft's revenue in fiscal 2019?,dev30,D28,What was Microsoft's revenue in fiscal 2023?,template_similar,0.951,False
+test70,U06,What was Tesla's net income in 2023?,intent_train,train:198,What was Tesla's operating income in 2023?,template_similar,0.861,False
+paraphrase1,T01,How much money did Intel bring in during FY23?,unit_tests,tests/test_normalise.py:23,How much did Intel bring in during FY23?,near_duplicate,0.939,False
+paraphrase1,T02,What were Microsoft's profits in FY2024?,unit_tests,tests/test_normalise.py:39,What were Microsoft's profits in FY2024?,exact,1.0,False
+paraphrase1,T05,What was AMD's bottom line in 2022?,unit_tests,tests/test_normalise.py:19,What was AMD's bottom line in 2022?,exact,1.0,False
+paraphrase1,T05,What was AMD's bottom line in 2022?,holdout57,H17,What was AMD's bottom line in fiscal 2023?,template_similar,0.873,False
+paraphrase1,T06,What was Qualcomm's R&D budget in FY2024?,dev30,D01,What was Qualcomm's R&D expense in fiscal 2022?,template_similar,0.851,False
+paraphrase1,T06,What was Qualcomm's R&D budget in FY2024?,dev30,D07,What was Qualcomm's R&D expense in fiscal 2023?,template_similar,0.851,False
+paraphrase1,T08,Did Intel make or lose money in fiscal 2024?,unit_tests,tests/test_normalise.py:20,Did Intel make or lose money in 2024?,near_duplicate,0.911,False
+paraphrase1,T13,How much did AMD earn from operations in 2023?,unit_tests,tests/test_normalise.py:21,How much did AMD earn from operations in 2023?,exact,1.0,False
+paraphrase1,R01,Who runs Nvidia?,unit_tests,tests/test_normalise.py:31,Who runs Nvidia?,exact,1.0,False
+paraphrase1,R02,Who is the CFO at Microsoft?,intent_train,train:672,Who is the CEO of Microsoft?,template_similar,0.889,False
+paraphrase1,R02,Who is the CFO at Microsoft?,intent_validation,val:197,Which person is the CFO at Microsoft?,near_duplicate,0.857,False
+paraphrase1,R04,Who was running Intel when the January 2021 earnings came out?,unit_tests,tests/test_normalise.py:27,Who was CEO when the January 2021 earnings came out?,template_similar,0.875,False
+paraphrase1,R07,What did Microsoft buy in October 2023?,unit_tests,tests/test_normalise.py:51,What did Microsoft buy in October 2023?,exact,1.0,False
+paraphrase1,R11,Who is the finance chief at Intel?,unit_tests,tests/test_normalise.py:32,Who is the finance chief at Intel?,exact,1.0,False
+paraphrase1,R11,Who is the finance chief at Intel?,unit_tests,tests/test_normalise.py:33,Who is the finance chief at Intel?,exact,1.0,False
+paraphrase1,E04,Who bought Mipsology?,unit_tests,tests/test_normalise.py:34,Who bought Mipsology?,exact,1.0,False
+paraphrase1,E07,In which country is Intel Products (Chengdu) Ltd. registered?,paraphrase2,E07,Under which country's laws is Intel Products (Chengdu) Ltd. organised?,near_duplicate,0.86,True
+paraphrase2,T11,What did Apple spend on research and development during FY 2021?,holdout57,H14,How much did Apple spend on research and development in fiscal 2021?,template_similar,0.91,False
+paraphrase2,T11,What did Apple spend on research and development during FY 2021?,holdout57,H16,How much did Apple spend on research and development in fiscal 2023?,template_similar,0.896,False
+paraphrase2,R01,Who is NVIDIA's chief executive?,test70,R12,Who is AMD's chief executive?,template_similar,0.873,False
+paraphrase2,R10,Which country is Apple Distribution International Limited based in?,test70,R10,In which country is Apple Distribution International Limited incorporated?,near_duplicate,0.878,True
+paraphrase2,E07,Under which country's laws is Intel Products (Chengdu) Ltd. organised?,paraphrase1,E07,In which country is Intel Products (Chengdu) Ltd. registered?,near_duplicate,0.86,True
+paraphrase2,C08,Does the analyst note about Walmart report its fiscal 2024 net income correctly?,test70,C03,Does the analyst note on Intel report Intel's fiscal 2024 net income correctly?,template_similar,0.877,False
+paraphrase2,U02,Who is Oracle's chief executive?,test70,R12,Who is AMD's chief executive?,template_similar,0.873,False
+paraphrase2,U06,How much did Tesla earn in 2023?,unit_tests,tests/test_stage6.py:24,How much did NVIDIA earn in 2023?,template_similar,0.857,False
+uq30,UQ01,What diluted earnings per share did Qualcomm report for its fiscal year ended September 2022?,unit_tests,tests/test_period_resolution.py:66,What diluted earnings per share did Qualcomm report for its fiscal year ended September 2022?,exact,1.0,False
+uq30,UQ09,In which of its fiscal years 2021 to 2024 did Target report its lowest net income?,unit_tests,tests/test_period_resolution.py:33,In which of its fiscal years 2021 to 2024 did Target report its lowest net income?,exact,1.0,False
+uq30,UQ10,How did AMD's diluted earnings per share evolve from 2021 through 2024?,unit_tests,tests/test_period_resolution.py:34,How did AMD's diluted EPS evolve from 2021 through 2024?,template_similar,0.86,False
+uq30,UQ11,What revenue did Qualcomm report for the quarter that ended in December 2022?,unit_tests,tests/test_period_resolution.py:59,What revenue did Qualcomm report for the quarter that ended in December 2022?,exact,1.0,False
+uq30,UQ11,What revenue did Qualcomm report for the quarter that ended in December 2022?,unit_tests,tests/test_period_resolution.py:93,What revenue did Qualcomm report for the quarter that ended in December 2022?,exact,1.0,False
+uq30,UQ13,"Among the eight companies in the corpus, which had the highest net profit margin in fiscal 2023?",unit_tests,tests/test_decomposer_dataset_risk.py:36,"Among the eight companies, which had the highest net profit margin in fiscal 2023?",near_duplicate,0.92,False
+uq30,UQ17,Which companies warn that the responsible use of artificial intelligence could damage their reputation?,unit_tests,tests/test_stage6.py:39,Which companies warn that the use of artificial intelligence could damage their reputation?,near_duplicate,0.938,False
+holdout57,H03,How much did Microsoft spend on research and development in fiscal 2022?,test70,T06,How much did Qualcomm spend on research and development in fiscal 2024?,template_similar,0.879,False
+holdout57,H04,What were Target's total revenues in fiscal 2023?,unit_tests,tests/test_external_audit_fixes.py:26,What was Target's revenue in fiscal 2023?,near_duplicate,0.857,False
+holdout57,H04,What were Target's total revenues in fiscal 2023?,dev30,D06,What was Target's revenue in fiscal 2023?,near_duplicate,0.857,False
+holdout57,H04,What were Target's total revenues in fiscal 2023?,test70,T07,What was Target's total revenue in fiscal 2022?,template_similar,0.911,False
+holdout57,H11,How much did Intel spend on research and development in fiscal 2022?,test70,T06,How much did Qualcomm spend on research and development in fiscal 2024?,template_similar,0.905,False
+holdout57,H14,How much did Apple spend on research and development in fiscal 2021?,test70,T06,How much did Qualcomm spend on research and development in fiscal 2024?,template_similar,0.92,False
+holdout57,H14,How much did Apple spend on research and development in fiscal 2021?,paraphrase2,T11,What did Apple spend on research and development during FY 2021?,template_similar,0.896,False
+holdout57,H15,What were Apple's diluted earnings per share for fiscal 2023?,test70,T04,What was Apple's diluted earnings per share in fiscal 2022?,template_similar,0.895,False
+holdout57,H16,How much did Apple spend on research and development in fiscal 2023?,test70,T06,How much did Qualcomm spend on research and development in fiscal 2024?,template_similar,0.92,False
+holdout57,H16,How much did Apple spend on research and development in fiscal 2023?,paraphrase2,T11,What did Apple spend on research and development during FY 2021?,template_similar,0.881,False
+holdout57,H17,What was AMD's bottom line in fiscal 2023?,unit_tests,tests/test_normalise.py:19,What was AMD's bottom line in 2022?,template_similar,0.873,False
+holdout57,H17,What was AMD's bottom line in fiscal 2023?,paraphrase1,T05,What was AMD's bottom line in 2022?,template_similar,0.873,False
+holdout57,H32,"Among the eight companies, which reported the highest revenue for fiscal 2023?",unit_tests,tests/test_decomposer_dataset_risk.py:28,"Among the eight companies, which reported the highest revenue for fiscal 2023?",exact,1.0,False
+holdout57,H32,"Among the eight companies, which reported the highest revenue for fiscal 2023?",unit_tests,tests/test_decomposer_dataset_risk.py:30,"Among the eight companies, which reported the lowest net income for fiscal 2023?",template_similar,0.883,False
+holdout57,H34,"Among the eight companies, which reported the lowest net income for fiscal 2022?",unit_tests,tests/test_decomposer_dataset_risk.py:28,"Among the eight companies, which reported the highest revenue for fiscal 2023?",template_similar,0.857,False
+holdout57,H34,"Among the eight companies, which reported the lowest net income for fiscal 2022?",unit_tests,tests/test_decomposer_dataset_risk.py:30,"Among the eight companies, which reported the lowest net income for fiscal 2023?",template_similar,0.987,False
+holdout57,H35,"Among the eight companies, which reported the lowest operating income for fiscal 2023?",unit_tests,tests/test_decomposer_dataset_risk.py:28,"Among the eight companies, which reported the highest revenue for fiscal 2023?",template_similar,0.85,False
+holdout57,H35,"Among the eight companies, which reported the lowest operating income for fiscal 2023?",unit_tests,tests/test_decomposer_dataset_risk.py:30,"Among the eight companies, which reported the lowest net income for fiscal 2023?",template_similar,0.951,False
+holdout57,H40,Which company in the corpus lists Icera LLC as a subsidiary?,unit_tests,tests/test_decomposer_dataset_risk.py:101,Which company in the corpus lists Icera LLC as a subsidiary?,exact,1.0,False
+holdout57,H40,Which company in the corpus lists Icera LLC as a subsidiary?,unit_tests,tests/test_decomposer_dataset_risk.py:113,Which company lists Icera LLC as a subsidiary?,near_duplicate,0.865,False
+holdout57,H44,Which companies mention labor shortages or labor costs in the risk factors of their annual reports?,unit_tests,tests/test_incremental_risks.py:79,Which companies mention labor shortages or labor costs in the risk factors of their annual reports?,exact,1.0,False
+holdout57,H44,Which companies mention labor shortages or labor costs in the risk factors of their annual reports?,unit_tests,tests/test_risk.py:41,Which companies mention labor shortages or labor costs in the risk factors of their annual reports?,exact,1.0,False
+holdout57,H44,Which companies mention labor shortages or labor costs in the risk factors of their annual reports?,unit_tests,tests/test_universal_verification.py:34,Which companies mention labor shortages or labor costs in their risk factors?,near_duplicate,0.851,False
+holdout57,H44,Which companies mention labor shortages or labor costs in the risk factors of their annual reports?,unit_tests,tests/test_universal_verification.py:165,Which companies mention labor shortages or labor costs in the risk factors of their annual reports?,exact,1.0,False
+holdout57,H47,How much net income did Tesla report for fiscal 2022?,test70,T02,How much net income did Microsoft report for fiscal year 2024?,template_similar,0.87,False
+holdout57,H48,What was Broadcom's R&D expense in fiscal 2024?,intent_train,train:735,What was Costco's R&D expense in FY2023?,template_similar,0.86,False
+holdout57,H48,What was Broadcom's R&D expense in fiscal 2024?,intent_train,train:850,What was Walmart's R&D expense in fiscal 2024?,template_similar,0.851,False
+holdout57,H48,What was Broadcom's R&D expense in fiscal 2024?,dev30,D01,What was Qualcomm's R&D expense in fiscal 2022?,template_similar,0.886,False
+holdout57,H48,What was Broadcom's R&D expense in fiscal 2024?,dev30,D07,What was Qualcomm's R&D expense in fiscal 2023?,template_similar,0.886,False
+holdout57,H48,What was Broadcom's R&D expense in fiscal 2024?,dev30,D15,What was Apple's R&D expense in fiscal 2024?,template_similar,0.871,False
+holdout57,H48,What was Broadcom's R&D expense in fiscal 2024?,dev30,D16,What was AMD's R&D expense in fiscal 2021?,template_similar,0.892,False
+holdout57,H50,What was Apple's revenue in fiscal 2018?,unit_tests,tests/test_external_audit_fixes.py:26,What was Target's revenue in fiscal 2023?,template_similar,0.853,False
+holdout57,H50,What was Apple's revenue in fiscal 2018?,dev30,D03,What was Target's revenue in fiscal 2020?,template_similar,0.853,False
+holdout57,H50,What was Apple's revenue in fiscal 2018?,dev30,D06,What was Target's revenue in fiscal 2023?,template_similar,0.853,False
+holdout57,H50,What was Apple's revenue in fiscal 2018?,dev30,D09,What was Apple's revenue in fiscal 2022?,template_similar,0.946,False
+holdout57,H50,What was Apple's revenue in fiscal 2018?,dev30,D19,What was AMD's revenue in fiscal 2022?,template_similar,0.861,False
+holdout57,H50,What was Apple's revenue in fiscal 2018?,test70,U01,What was Apple's revenue in fiscal 2026?,template_similar,0.946,False
+holdout57,H53,What was NVIDIA's revenue in fiscal 2030?,test70,T03,What was NVIDIA's revenue for fiscal 2024?,template_similar,0.883,False

@@ -1,0 +1,32 @@
+{
+ "n": 42,
+ "correct": 39,
+ "wrong_shown": 3,
+ "abstained": 0,
+ "by_kind": {
+  "single_fact": {
+   "n": 24,
+   "correct": 24,
+   "wrong_shown": 0,
+   "abstained": 0
+  },
+  "change": {
+   "n": 5,
+   "correct": 2,
+   "wrong_shown": 3,
+   "abstained": 0
+  },
+  "comparison": {
+   "n": 6,
+   "correct": 6,
+   "wrong_shown": 0,
+   "abstained": 0
+  },
+  "unanswerable": {
+   "n": 7,
+   "correct": 7,
+   "wrong_shown": 0,
+   "abstained": 0
+  }
+ }
+}

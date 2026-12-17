@@ -1,0 +1,172 @@
+{
+  "rule_based": {
+    "accuracy": 0.6832740213523132,
+    "macro_f1": 0.6885945608702608,
+    "per_class": {
+      "exact": {
+        "precision": 0.9512195121951219,
+        "recall": 0.5492957746478874,
+        "f1-score": 0.6964285714285714,
+        "support": 71.0
+      },
+      "multi_hop": {
+        "precision": 1.0,
+        "recall": 0.7361111111111112,
+        "f1-score": 0.848,
+        "support": 72.0
+      },
+      "relationship": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.8,
+        "support": 42.0
+      },
+      "semantic": {
+        "precision": 0.25274725274725274,
+        "recall": 1.0,
+        "f1-score": 0.40350877192982454,
+        "support": 23.0
+      },
+      "temporal": {
+        "precision": 0.7205882352941176,
+        "recall": 0.6712328767123288,
+        "f1-score": 0.6950354609929078,
+        "support": 73.0
+      },
+      "accuracy": 0.6832740213523132,
+      "macro avg": {
+        "precision": 0.7849110000472985,
+        "recall": 0.7246612858275988,
+        "f1-score": 0.6885945608702608,
+        "support": 281.0
+      },
+      "weighted avg": {
+        "precision": 0.8539242468167653,
+        "recall": 0.6832740213523132,
+        "f1-score": 0.7264082525918035,
+        "support": 281.0
+      }
+    }
+  },
+  "tfidf_logreg": {
+    "accuracy": 0.8327402135231317,
+    "macro_f1": 0.8552729237077059,
+    "per_class": {
+      "exact": {
+        "precision": 0.9696969696969697,
+        "recall": 0.9014084507042254,
+        "f1-score": 0.9343065693430657,
+        "support": 71.0
+      },
+      "multi_hop": {
+        "precision": 0.6867469879518072,
+        "recall": 0.7916666666666666,
+        "f1-score": 0.7354838709677419,
+        "support": 72.0
+      },
+      "relationship": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1-score": 0.8571428571428571,
+        "support": 42.0
+      },
+      "semantic": {
+        "precision": 1.0,
+        "recall": 0.9565217391304348,
+        "f1-score": 0.9777777777777777,
+        "support": 23.0
+      },
+      "temporal": {
+        "precision": 0.9074074074074074,
+        "recall": 0.6712328767123288,
+        "f1-score": 0.7716535433070866,
+        "support": 73.0
+      },
+      "accuracy": 0.8327402135231317,
+      "macro avg": {
+        "precision": 0.8627702730112368,
+        "recall": 0.8641659466427309,
+        "f1-score": 0.8552729237077059,
+        "support": 281.0
+      },
+      "weighted avg": {
+        "precision": 0.8506583940276005,
+        "recall": 0.8327402135231317,
+        "f1-score": 0.8331323938908943,
+        "support": 281.0
+      }
+    }
+  },
+  "deberta_v3_small_finetuned": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "per_class": {
+      "exact": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 71.0
+      },
+      "multi_hop": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 72.0
+      },
+      "relationship": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 42.0
+      },
+      "semantic": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 23.0
+      },
+      "temporal": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 73.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 281.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 281.0
+      }
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.25871124916843,
+        "validation_macro_f1": 0.7851462755696074
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.07633903497896556,
+        "validation_macro_f1": 1.0
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.0062135423400572366,
+        "validation_macro_f1": 1.0
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.004385421189778883,
+        "validation_macro_f1": 1.0
+      }
+    ],
+    "training_seconds": 18.6
+  }
+}

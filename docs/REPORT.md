@@ -129,6 +129,11 @@ unnecessary. Training data: 892 template-generated queries; validation: 281 quer
 | TF-IDF (word+char n-grams) + LR | 0.833 / 0.855 | 0.614 / 0.511 |
 | **DeBERTa-v3-small, fine-tuned** | **1.000 / 1.000** | 0.600 / 0.479 |
 
+*Correction (§15): three test queries (R01, R11, U02) occur verbatim in the intent training data. Without
+them the test accuracies are 0.687 (rule-based), 0.597 (TF-IDF) and 0.582 (DeBERTa).
+The leak was then removed and the model retrained (§15): DeBERTa scores 1.000 on validation, 0.586 on the 70 test
+queries and 0.567 without R01, R11 and U02.*
+
 The fine-tuned model is best on the template distribution but **does not generalise** to
 the hand-written test questions, where the simple rules are better. Two causes: (1) the
 template data lacks the diversity of real questions (distribution shift), and (2) the
@@ -264,6 +269,9 @@ exact FAISS, k = 5, 6 context passages, Qwen2.5-7B-Instruct (fallback 1.5B for s
 * **Separation:** the intent model never sees test queries; a separate 30-query
   **development set** (automatically generated from XBRL facts for other company/metric/year
   combinations) was used for debugging and all configuration choices.
+  *Correction (§15): the audit found three test queries verbatim in the intent training data (R01, R11, U02)
+  and seven test queries that share a (company, metric, year) with the development set (M03, M04, M07, M08, T09, and
+  T07 and C05 under Target's fiscal-year naming). The intent-data overlap was later removed and the model retrained (§15).*
 * **History, reported honestly:** a first full test run (v1, 1.5B generator, MiniLM, before the
   development set existed) is kept unchanged in `evaluation/results/v1_initial/`. After
   v1, problems were diagnosed on the dev set only. The automatic scoring script itself had
@@ -694,6 +702,92 @@ corruption is still accepted; Target has no SUBSIDIARY_OF relations until the in
 training data contains three test queries verbatim. Diffs, backups and run outputs: `.git/cleanup_backups/`
 (`p_out/base`, `p_out/uq09`, `p_out/h44`).
 
+## 15. Evaluation independence
+An audit (python -m evaluation.audit_independence; reports/evaluation_independence/README.md) compared every
+evaluation question with every other question bank - the intent training and validation data, the development set,
+the test set, both paraphrase sets, the stress questions, the 30 UQ questions, the holdout, the app's example
+questions and the question strings in the unit tests - for exact, normalised and near-duplicate wording and for the
+same (company, metric, fiscal year). It also recorded which items guided a code change. No data, question, reference
+or earlier result was changed; the stored per-query results were split without re-running the system.
+
+**Overlaps.** R01 ("Who is the CEO of NVIDIA?"), R11 ("Who is Intel's chief financial officer?") and U02 ("Who is the
+CEO of Oracle?") are verbatim in the intent training data: the random template filling of
+scripts/make_intent_data.py produced them. R01 and M01 are also app example questions, and the holdout question H04
+nearly duplicates dev question D06. Fact overlap: 12 test, 10 UQ and 24 holdout items ask about a fact of an earlier
+development set. Eleven evaluation questions are copied into unit tests, which shows they guided fixes.
+
+**Which results are independent.** Only first-contact runs: test v1 (11 Dec, old system), UQ first run (13 Dec), and
+the two blind holdout runs (13 Dec). Every later run, including all figures for the current code (f721bdd), is a
+development result.
+
+| Result | All | No text or fact overlap |
+|---|---|---|
+| Holdout, blind, before repairs (4f7dd32): correct / wrong shown / abstained | 37 / 12 / 8 (57) | 18 / 9 / 6 (33) |
+| **Holdout, blind, after repairs (a370205)** | **42 / 11 / 4 (57)** | **24 / 7 / 2 (33)** |
+| UQ first run: pass / partial / fail | 6 / 7 / 17 (30) | 2 / 5 / 13 (20) |
+| *Current code, test 70 (development): accuracy answerable* | *0.750* | *0.740 (50 answerable)* |
+| *Current code, holdout (development): correct / wrong / abstained* | *51 / 3 / 3* | *30 / 1 / 2* |
+
+On the current code, the 41 holdout items that no fix targeted are all correct - as they already were in the blind
+run - and the gain from 42 to 51 comes entirely from the 16 targeted items. On the test set the targeted items score
+0.304 and the others 1.000. The gains show that the fixes work on the questions they were written for, not that the
+system generalises.
+
+**Impact on validity.** The current figures in README and section 14 are development results and are reported only
+as such. The best estimate of performance on new questions is the blind holdout run on the repaired code: 42 / 57
+correct with 11 wrong answers shown (24 / 33 and 7 on items with no overlap); it describes code a370205, and the
+later fixes have not been measured on unseen questions. The three leaked intent items lower the intent accuracy
+by under 0.02 when removed (§5.2) and change no answer result: without the four text-overlap items the current test
+accuracy is 0.738 instead of 0.750. The sets are small; differences of a few questions are within noise.
+
+**Fresh holdout (run once).** reports/fresh_holdout/ holds 42 new questions frozen at f721bdd before any run
+(evaluation.build_fresh_holdout): 24 single facts, 5 changes, 6 comparisons and 7 unanswerable questions, using only
+facts and wording that no earlier set used, with each reference taken from the XBRL file and confirmed in the
+company's own earnings release. The current code (f721bdd, unchanged) was run once, before the author's manual check of
+the references (the author's decision), and scored with the holdout's rules (evaluation.frozen_set, whose selftest
+reproduces the stored holdout scores). The author then verified every reference by hand against the XBRL files and
+earnings releases (35 confirmed; the 7 unanswerable items confirmed as "decline", the frozen rule; no figure
+changed), and the stored answers were re-scored without running the system again - the score is unchanged:
+
+| Fresh holdout, single run, current code | n | Correct | Wrong shown | Abstained |
+|---|---|---|---|---|
+| Single facts / changes / comparisons / unanswerable | 24 / 5 / 6 / 7 | 24 / 2 / 6 / 7 | 0 / 3 / 0 / 0 | 0 |
+| **All** | **42** | **39** | **3** | **0** |
+
+The three "wrong" answers (F25, F26, F28) give the correct percentage change but not the two yearly values the
+frozen rule requires; the question asked only for the percentage, a design flaw of the set that is reported, not
+re-scored. 13 of the 35 correct answers were labelled CONFLICTING EVIDENCE by the qualitative contradiction check
+without any numeric contradiction (the known false-badge issue). This is the only result for the current code on
+unseen questions. It is a first-contact result with hand-verified references - an independent estimate - but it covers XBRL fact questions only: relationship, contradiction, commentary and risk questions - the
+weakest kinds in the blind holdout - are not tested. With 42 questions the 95 % interval for 39 / 42 is about
+81-98 %. Details: reports/fresh_holdout/RESULTS.md.
+
+**Intent-data leak removed.** scripts/make_intent_data.py now drops every generated query whose normalised wording
+(case, spacing and final punctuation ignored) matches a question of any evaluation set. This removed exactly R01,
+R11 and U02 (training set 892 → 889; validation set unchanged at 281), and the DeBERTa intent model was retrained
+with the same settings. The earlier data and weights are kept in a backup; details in reports/intent_leakfix/README.md.
+
+| Intent accuracy, DeBERTa | Before | After |
+|---|---|---|
+| Validation (281) | 1.000 | 1.000 |
+| Test, all 70 | 0.600 | 0.586 |
+| Test without R01, R11, U02 (67) | 0.582 | 0.567 |
+
+R01, R11 and U02 are still classified correctly; three other test predictions changed (E01 now correct, C02 and C08
+now wrong). Re-running the 70 test queries gave the same answer metrics (accuracy 0.750 on answerable queries,
+9.4 % wrong answers shown, 6 / 6 declined); of the 30 UQ questions only UQ25 changed, slightly weaker (it no longer
+cites the SEC figure). These are regression checks on development sets, not independent results. Routing changed on
+5 of the 42 fresh-holdout questions, so the fresh-holdout result above describes the model before the retrain; it
+has not been re-run.
+
+**Manual verification and scope.** The author verified all 70 test references by hand
+(evaluation/verification_sheet.csv: 70 / 70 confirmed; the six unanswerable references confirmed as not answerable
+from the corpus). A second draft set of 37 questions was written but dropped before any run, because the requirements
+ask for at least 50 test queries kept separate from training and tuning, not for a second independent set; the fresh
+holdout therefore remains limited to XBRL fact questions.
+
 ## Appendix: reproduction
 See README.md. One command per step; all random seeds are fixed (intent training 42, data
-generation 13, dev set 5, claim set 11, MinHash 42).
+generation 13, dev set 5, claim set 11, MinHash 42, fresh holdout 20261215).
+Evaluation independence: python -m evaluation.audit_independence; python -m evaluation.frozen_set selftest;
+the fresh holdout protocol is in reports/fresh_holdout/README.md.

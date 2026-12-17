@@ -17,7 +17,7 @@ differences in period, entity, scope or terminology, writes a cited answer with 
 | Verification | Claim-level checks: NLI entailment, numeric grounding, structured fact matching (company, metric, period), direction and period checks; one extra retrieval round, then abstention |
 | Evaluation | 70 test queries, 30 development queries, 57-question holdout, 30 unseen questions, retrieval and answer metrics, ablations, verifier evaluation on 160 claims, optimisation experiments G1–G7 |
 
-## Current results (14 Dec 2026)
+## Current results
 Measured on DataLab (NVIDIA A6000) with the code in this repository. Details: `docs/REPORT.md` §14.
 
 | Set | Result |
@@ -25,21 +25,33 @@ Measured on DataLab (NVIDIA A6000) with the code in this repository. Details: `d
 | 70 test queries | accuracy 0.750 on 64 answerable queries; 9.4 % wrong answers shown; 6 / 6 unanswerable queries declined |
 | 57-question holdout | 51 correct, 3 wrong answers shown, 3 abstained |
 | Verifier fault injection (21 real answers) | wrong number 14 / 14, wrong company 14 / 14, reversed direction 7 / 7, fabricated sentence 14 / 14, shifted year 10 / 11 caught |
-| Unit tests | 165 passed (`python -m pytest -q -m ''`) |
+| Unit tests | 191 passed (`python -m pytest -q -m ''`) |
 
 **These figures are not an independent estimate.** The test queries, the holdout and the
 fault-injection cases were used while repairing the system, so they are development and
 regression sets now. The first blind holdout run (before those repairs) gave 42 / 57 correct and
 11 wrong answers shown. See `docs/REPORT.md` §13–§14.
 
+**Evaluation independence (§15).** An audit of all question sets (`reports/evaluation_independence/`) found three
+test queries (R01, R11, U02) verbatim in the intent training data and splits every stored result into clean and
+affected items. The only independent results are first-contact runs on older code; the best of these is the blind
+holdout run on the repaired code (42 / 57 correct; 24 / 33 on items with no overlap). A fresh 42-question holdout is
+frozen in `reports/fresh_holdout/` and run once on the current code: **39 / 42 correct, 3 wrong answers
+shown, 0 abstained** (the 3 give the right percentage change but not the yearly values the frozen rule requires).
+Its references were then verified by hand (no figure changed), so this is an independent first-contact result - but
+for XBRL fact questions only (`reports/fresh_holdout/RESULTS.md`).
+
+**Intent-data leak removed.** `scripts/make_intent_data.py` now drops every generated query that matches an
+evaluation question. This removed exactly R01, R11 and U02 (training set 892 → 889), and the intent model was
+retrained (`reports/intent_leakfix/`). Intent accuracy on the 70 test queries went from 0.600 to 0.586 (0.582 → 0.567
+without the three); the answer metrics of the 70 test queries are unchanged. Routing changed on 5 of the 42
+fresh-holdout questions, so the fresh-holdout result above describes the model before the retrain and has not been
+re-run. All 70 test references are verified by hand (`evaluation/verification_sheet.csv`).
+
 ## Documentation
 * [docs/REPORT.md](docs/REPORT.md) — technical report (architecture, rationale, results, ablations, failure analysis, recommendations)
-* [docs/EXPLANATIONS.md](docs/EXPLANATIONS.md) — study guide explaining every concept and algorithm
 * [docs/DATASET.md](docs/DATASET.md) — provenance, scope, limitations, reproduction
-* [docs/COMPLIANCE_MATRIX.md](docs/COMPLIANCE_MATRIX.md) — examination requirements → code → evidence
 * [docs/AI_USAGE_DECLARATION.md](docs/AI_USAGE_DECLARATION.md) — declaration of the use of generative AI tools
-* [docs/VIVA_PREPARATION.md](docs/VIVA_PREPARATION.md) — demo scenarios and likely examiner questions
-* [docs/PROGRESS.md](docs/PROGRESS.md) — project progress tracker
 
 ## Repository structure
 ```
@@ -95,6 +107,12 @@ python -m evaluation.verifier_eval          # independent verifier evaluation
 python -m evaluation.risk_eval              # risk classification vs the companies' own section headers
 python -m evaluation.stress_test            # 18 stress questions
 python -m experiments.run_optimisation      # G1–G7 (~30 min)
+
+python -m evaluation.audit_independence     # overlaps between all question sets, results split (CPU, <1 min, read-only)
+python -m evaluation.frozen_set selftest    # the holdout scorer reproduces the stored holdout summaries
+python -m evaluation.frozen_set check       # fresh holdout: hash + reference verification status
+# fresh holdout, after the references are verified (reports/fresh_holdout/README.md): run once, then score
+python -m evaluation.frozen_set run && python -m evaluation.frozen_set score
 ```
 Models are downloaded from Hugging Face automatically on first use.
 `evaluation.run_evaluation` writes into `evaluation/results/` and replaces the stored result files;

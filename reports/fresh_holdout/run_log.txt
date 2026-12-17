@@ -1,0 +1,53 @@
+START 2026-12-16T00:12:28Z
+The tokenizer you are loading from '/home/jovyan/vault/fin-investigator/models/intent-deberta-v3-small' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.48it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.50it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.54it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.56it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.54it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+F01 accept 7.49
+F02 accept 1.06
+F03 accept 1.06
+F04 accept 1.03
+F05 accept 0.97
+F06 accept 1.2
+F07 accept 1.06
+F08 accept 1.08
+F09 accept 1.05
+F10 accept 1.28
+F11 accept 1.05
+F12 accept 0.98
+F13 accept 1.26
+F14 accept 1.08
+F15 accept 1.07
+F16 accept 1.05
+F17 accept 1.14
+F18 accept 1.08
+F19 accept 1.06
+F20 accept 1.09
+F21 accept 0.99
+F22 accept 1.04
+F23 accept 1.02
+F24 accept 1.04
+F25 accept 1.35
+F26 accept 1.35
+F27 accept 2.36
+F28 accept 1.26
+F29 accept 3.17
+F30 accept 0.07
+F31 accept 0.07
+F32 accept 0.07
+F33 accept 0.07
+F34 accept 0.07
+F35 accept 0.07
+F36 abstain 0.94
+F37 abstain 1.2
+F38 abstain 2.63
+F39 abstain 0.99
+F40 abstain 0.9
+F41 abstain 2.09
+F42 abstain 2.38
+
+real	1m2.205s
+user	1m16.194s
+sys	0m5.548s
+EXIT=0
+END 2026-12-16T00:13:31Z

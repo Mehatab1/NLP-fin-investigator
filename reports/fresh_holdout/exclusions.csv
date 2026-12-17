@@ -1,0 +1,119 @@
+candidate,reason
+AAPL/revenue/2021,fact used by an earlier question
+AAPL/net_income/2021,fact used by an earlier question
+AAPL/research_and_development/2021,fact used by an earlier question
+AAPL/revenue/2022,fact used by an earlier question
+AAPL/net_income/2022,fact used by an earlier question
+AAPL/operating_income/2022,fact used by an earlier question
+AAPL/diluted_eps/2022,fact used by an earlier question
+AAPL/research_and_development/2022,fact used by an earlier question
+AAPL/revenue/2023,fact used by an earlier question
+AAPL/net_income/2023,fact used by an earlier question
+AAPL/operating_income/2023,fact used by an earlier question
+AAPL/diluted_eps/2023,fact used by an earlier question
+AAPL/research_and_development/2023,fact used by an earlier question
+AAPL/revenue/2024,fact used by an earlier question
+AAPL/net_income/2024,fact used by an earlier question
+AAPL/operating_income/2024,fact used by an earlier question
+AAPL/research_and_development/2024,fact used by an earlier question
+AMD/revenue/2021,fact used by an earlier question
+AMD/net_income/2021,fact used by an earlier question
+AMD/diluted_eps/2021,fact used by an earlier question
+AMD/research_and_development/2021,fact used by an earlier question
+AMD/revenue/2022,fact used by an earlier question
+AMD/net_income/2022,fact used by an earlier question
+AMD/operating_income/2022,fact used by an earlier question
+AMD/revenue/2023,fact used by an earlier question
+AMD/net_income/2023,fact used by an earlier question
+AMD/operating_income/2023,fact used by an earlier question
+AMD/revenue/2024,figure not found in an earnings release published within 100 days after the year end
+AMD/net_income/2024,figure not found in an earnings release published within 100 days after the year end
+AMD/operating_income/2024,figure not found in an earnings release published within 100 days after the year end
+AMD/diluted_eps/2024,fact used by an earlier question
+AMD/research_and_development/2024,fact used by an earlier question
+INTC/revenue/2021,fact used by an earlier question
+INTC/net_income/2021,fact used by an earlier question
+INTC/operating_income/2021,fact used by an earlier question
+INTC/net_income/2022,fact used by an earlier question
+INTC/research_and_development/2022,fact used by an earlier question
+INTC/revenue/2023,fact used by an earlier question
+INTC/net_income/2023,fact used by an earlier question
+INTC/operating_income/2023,fact used by an earlier question
+INTC/research_and_development/2023,fact used by an earlier question
+INTC/revenue/2024,fact used by an earlier question
+INTC/net_income/2024,fact used by an earlier question
+INTC/operating_income/2024,figure not found in an earnings release published within 100 days after the year end
+INTC/diluted_eps/2024,figure not found in an earnings release published within 100 days after the year end
+INTC/research_and_development/2024,fact used by an earlier question
+MSFT/revenue/2021,fact used by an earlier question
+MSFT/research_and_development/2021,fact used by an earlier question
+MSFT/revenue/2022,fact used by an earlier question
+MSFT/net_income/2022,fact used by an earlier question
+MSFT/research_and_development/2022,fact used by an earlier question
+MSFT/revenue/2023,fact used by an earlier question
+MSFT/net_income/2023,fact used by an earlier question
+MSFT/operating_income/2023,fact used by an earlier question
+MSFT/diluted_eps/2023,fact used by an earlier question
+MSFT/revenue/2024,fact used by an earlier question
+MSFT/net_income/2024,fact used by an earlier question
+MSFT/operating_income/2024,fact used by an earlier question
+MSFT/research_and_development/2024,fact used by an earlier question
+NVDA/revenue/2021,fact used by an earlier question
+NVDA/net_income/2021,fact used by an earlier question
+NVDA/operating_income/2021,fact used by an earlier question
+NVDA/diluted_eps/2021,per-share value ambiguous: stock split during or after the year (as reported vs split-adjusted)
+NVDA/revenue/2022,fact used by an earlier question
+NVDA/net_income/2022,fact used by an earlier question
+NVDA/operating_income/2022,fact used by an earlier question
+NVDA/diluted_eps/2022,per-share value ambiguous: stock split during or after the year (as reported vs split-adjusted)
+NVDA/research_and_development/2022,fact used by an earlier question
+NVDA/revenue/2023,fact used by an earlier question
+NVDA/net_income/2023,fact used by an earlier question
+NVDA/operating_income/2023,fact used by an earlier question
+NVDA/diluted_eps/2023,per-share value ambiguous: stock split during or after the year (as reported vs split-adjusted)
+NVDA/research_and_development/2023,fact used by an earlier question
+NVDA/revenue/2024,fact used by an earlier question
+NVDA/net_income/2024,fact used by an earlier question
+NVDA/diluted_eps/2024,per-share value ambiguous: stock split during or after the year (as reported vs split-adjusted)
+NVDA/research_and_development/2024,fact used by an earlier question
+QCOM/revenue/2021,fact used by an earlier question
+QCOM/net_income/2021,fact used by an earlier question
+QCOM/revenue/2022,fact used by an earlier question
+QCOM/net_income/2022,fact used by an earlier question
+QCOM/diluted_eps/2022,fact used by an earlier question
+QCOM/research_and_development/2022,fact used by an earlier question
+QCOM/revenue/2023,fact used by an earlier question
+QCOM/net_income/2023,fact used by an earlier question
+QCOM/operating_income/2023,fact used by an earlier question
+QCOM/research_and_development/2023,fact used by an earlier question
+QCOM/research_and_development/2024,fact used by an earlier question
+TGT/revenue/2020,fact used by an earlier question
+TGT/net_income/2020,fact used by an earlier question
+TGT/operating_income/2020,fact used by an earlier question
+TGT/diluted_eps/2020,fact used by an earlier question
+TGT/revenue/2021,fact used by an earlier question
+TGT/net_income/2021,fact used by an earlier question
+TGT/operating_income/2021,fact used by an earlier question
+TGT/diluted_eps/2021,fact used by an earlier question
+TGT/revenue/2022,fact used by an earlier question
+TGT/net_income/2022,fact used by an earlier question
+TGT/operating_income/2022,fact used by an earlier question
+TGT/diluted_eps/2022,fact used by an earlier question
+TGT/revenue/2023,fact used by an earlier question
+TGT/net_income/2023,fact used by an earlier question
+TGT/operating_income/2023,fact used by an earlier question
+WMT/revenue/2021,fact used by an earlier question
+WMT/net_income/2021,fact used by an earlier question
+WMT/operating_income/2021,fact used by an earlier question
+WMT/diluted_eps/2021,per-share value ambiguous: stock split during or after the year (as reported vs split-adjusted)
+WMT/revenue/2022,figure not found in an earnings release published within 100 days after the year end
+WMT/net_income/2022,fact used by an earlier question
+WMT/operating_income/2022,figure not found in an earnings release published within 100 days after the year end
+WMT/diluted_eps/2022,per-share value ambiguous: stock split during or after the year (as reported vs split-adjusted)
+WMT/revenue/2023,fact used by an earlier question
+WMT/net_income/2023,fact used by an earlier question
+WMT/operating_income/2023,fact used by an earlier question
+WMT/diluted_eps/2023,per-share value ambiguous: stock split during or after the year (as reported vs split-adjusted)
+WMT/revenue/2024,fact used by an earlier question
+WMT/net_income/2024,fact used by an earlier question
+WMT/diluted_eps/2024,per-share value ambiguous: stock split during or after the year (as reported vs split-adjusted)
