@@ -28,8 +28,8 @@ The prompts below are **reconstructed summaries** of those texts and of the earl
 
 | # | Prompt (type of assistance) | What was requested | What the student did with the output |
 |---|---|---|---|
-| 1 | Master prompt and questionnaire (planning) | A step-by-step build with "no fabricated results" and examination compliance. The student's answers set a Streamlit interface, local models only, the DataLab GPU, the deliverables and the deadline |
-| 2 | Requirements audit and 18 stress questions (code review) | An evidence-based audit of nine capabilities without changing any files, using 18 stress questions. Ordered the fixes by priority: P0 correctness, P1 dataset-wide questions, P2 risk intelligence |
+| 1 | Master prompt and questionnaire (planning) | A step-by-step build with "no fabricated results" and examination compliance. The student's answers set a Streamlit interface, local models only, the DataLab GPU, the deliverables and the deadline | Approved the blueprint, set one checkpoint per phase
+| 2 | Requirements audit and 18 stress questions (code review) | An evidence-based audit of nine capabilities without changing any files, using 18 stress questions.| Ordered the fixes by priority: P0 correctness, P1 dataset-wide questions, P2 risk intelligence |
 | 3 | Staged repairs (debugging) | Root-cause analysis of every wrong answer, then separately tested repair stages | Approved each stage. The 57-question holdout was frozen before it was run |
 | 4 | Implementation brief for the partial requirements S4/F1, A7, E1, S4/E4 (implementation) | Mandatory rules: back up files first, record a test baseline, add no new dependencies | Approved the phases |
 | 5 | Evaluation independence, V4 (evaluation method) | "Do not fabricate an independent test set"; present the findings before making any change | Required the fresh holdout to be run once only. Proposed removing the leaked items and retraining. Dropped 37 draft questions as not required |
