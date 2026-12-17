@@ -2,7 +2,7 @@
 
 **Project:** Fin-Investigator: SEC EDGAR Financial Intelligence and Multi-Document Investigation System
 **Student:** Mehatab (GitHub: mehatab1) · **Examination:** NLP, WS 2026
-**Repository:** github.com/Mehatab1/NLP-fin-investigator (latest commit f721bdd, plus the uncommitted changes described in §4.3)
+**Repository:** github.com/Mehatab1/NLP-fin-investigator 
 
 **Summary.** Fin-Investigator was built with substantial help from an AI coding agent:
 
