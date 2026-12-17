@@ -13,8 +13,8 @@
 
 | Tool / model | Provider | Purpose | Actual usage | Role |
 |---|---|---|---|---|
-| Claude, (called "Jax" in later sessions) | Anthropic | Development assistant | the code and tests, experiments , debugging, first drafts of the documentation and of this declaration | Development |
-| Qwen2.5-7B-Instruct (1.5B as fallback; 0.5B, 1.5B and 7B compared in experiment G1) | Alibaba (Qwen) | Writes answers from retrieved evidence | Runs locally | Application |
+| Claude,(called "Jax" in later sessions) | Anthropic | Development assistant | the code and tests, experiments , debugging, first drafts of the documentation and of this declaration | Development |
+| Qwen2.5-7B-Instruct (1.5B as fallback; 0.5B, 1.5B and 7B compared in the experiment G1) | Alibaba (Qwen) | Writes answers from retrieved evidence | Runs locally | Application |
 | DeBERTa-v3-small, fine-tuned in this project | Microsoft (base model) | Classifies question intent | Trained on generated intent data, retrained after the leak fix | Application |
 | cross-encoder/nli-deberta-v3-small | sentence-transformers | NLI | Claim verification, contradiction analysis, zero-shot risk categories | Application |
 | intfloat/e5-small-v2 | intfloat | Dense embeddings for FAISS | Chosen over all-MiniLM-L6-v2 and bge-small-en-v1.5 in experiment G4 | Application |
